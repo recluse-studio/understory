@@ -1,121 +1,85 @@
 <p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
-  </a>
+  <img src="./assets/understory/understory-spider-master.png" width="128" height="128" alt="Understory: the Recluse Studio spider with a U" />
 </p>
 
-<h1 align="center">T3 Code</h1>
+<h1 align="center">Understory</h1>
 
-<p align="center">The open-source control plane for coding agents.</p>
+<p align="center">A Recluse Studio control plane for coding agents.</p>
 
-<p align="center">
-  <a href="https://t3.codes/download"><strong>Download</strong></a> ·
-  <a href="https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824">iOS</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.t3tools.t3code">Android</a> ·
-  <a href="https://app.t3.codes">Web</a> ·
-  <a href="./docs/README.md">Docs</a> ·
-  <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
-</p>
+> [!IMPORTANT]
+> **Understory is an unofficial fork based on the T3 Code source code.** It is not affiliated with, endorsed by, sponsored by, or maintained by T3 Tools, Inc. "T3 Code", "T3 Connect", "T3 Tools", and the T3 logos are trademarks of T3 Tools, Inc. The official project lives at [github.com/pingdotgg/t3code](https://github.com/pingdotgg/t3code). Please send Understory bugs to [this repository](https://github.com/recluse-studio/understory/issues), not to the T3 Code maintainers. See [NOTICE.md](./NOTICE.md).
 
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./.github/readme/hero.webp" width="100%" alt="T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex" />
-  </a>
-</p>
+Understory runs the coding agents on your machine and gives them one interface on desktop, web, and phone. It works with the agents you are already signed in to, including Claude Code, Codex, OpenCode, Cursor, Grok, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent.
 
-T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
+## What Understory changes
 
-It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+Understory tracks upstream T3 Code closely. The changes so far are identity changes:
 
-## What you get
+- **Name.** The app calls itself Understory wherever a person reads its name: window titles, menus, settings, notifications, command-line messages, user documentation, and every translated language.
+- **Icon.** The app icon and in-app mark are the Recluse Studio spider with a U, built from the studio's spider master. No T3 logo, wordmark, or icon artwork is used, and the T3 blueprint and night-sky icon backgrounds are gone.
+- **Notices.** This README, [NOTICE.md](./NOTICE.md), and the fork notes at the top of [CONTRIBUTING.md](./CONTRIBUTING.md) and [SECURITY.md](./SECURITY.md).
 
-- **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to.
-- **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
-- **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.
-- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [T3 Connect](./docs/user/remote-access.md).
-- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
-- **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.
-- **Open.** Source code is MIT licensed. If you don't like something, fork it under your own branding (see [Trademarks and forks](#trademarks-and-forks)).
+Internal names stay as upstream wrote them, so upstream changes merge cleanly. These include the `@t3tools/*` package names, the `t3` command, the `~/.t3` data folder (the "T3 home"), `T3CODE_*` environment variables, app bundle identifiers, and code comments. These are code identifiers, not branding.
 
 ## Install
 
-### Desktop app
+Understory does not publish release builds or app store listings yet. Build it from source.
 
-[Download T3 Code](https://t3.codes/download) for macOS, Windows, or Linux. You can also use a package manager:
+1. Install [Vite+](https://viteplus.dev/guide/), which provides the pinned Node version:
 
-| Platform       | Command                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| macOS          | `brew install --cask t3-code`                                        |
-| Windows        | `winget install T3Tools.T3Code` or `scoop install extras/t3code`     |
-| Arch Linux     | `yay -S t3code-bin`                                                  |
-| Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |
-| Debian, Ubuntu | `.deb` from [Releases](https://github.com/pingdotgg/t3code/releases) |
+   ```sh
+   curl -fsSL https://vite.plus | bash
+   ```
 
-### Command line
+2. Clone and start the development build:
 
-This installs the `t3` command. Run `t3` to start the server and open the web app.
+   ```sh
+   git clone https://github.com/recluse-studio/understory.git
+   cd understory
+   vp i
+   vp run dev
+   ```
 
-```bash
-curl -fsSL https://t3.codes/install.sh | sh
+3. Open the pairing URL that the dev runner prints.
+
+You also need one agent installed and signed in, for example [Claude Code](https://claude.com/product/claude-code) (`claude auth login`) or [Codex CLI](https://developers.openai.com/codex/cli) (`codex login`). The [development runbook](./docs/operations/00_development.md) covers ports, test data, and dev containers.
+
+Do not install the `t3` npm package, run the `t3.codes` install scripts, or use the T3 Code app store listings to get Understory. Those install official T3 Code.
+
+## Services that still belong to T3
+
+Some features call services that T3 Tools, Inc. runs. Understory has not replaced them, so they behave as they do in T3 Code:
+
+- **T3 Connect** remote access uses T3's relay and account service, and T3's terms apply.
+- **Usage analytics** go to T3's analytics endpoint by default. Set `T3CODE_TELEMETRY_ENABLED=false` to turn them off.
+- **Feedback reports** that you approve inside the app go to the T3 team.
+
+[NOTICE.md](./NOTICE.md) has the details.
+
+## Keeping up with upstream
+
+The `main` branch follows `pingdotgg/t3code` `main`. To pull in upstream changes:
+
+```sh
+git remote add upstream https://github.com/pingdotgg/t3code.git
+git fetch upstream
+git merge upstream/main
 ```
 
-On Windows, in PowerShell:
-
-```powershell
-irm https://t3.codes/install.ps1 | iex
-```
-
-To try it once without an install, run `npx t3@latest`.
-
-### Phone
-
-Get the app from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.
-
-### Sign in to an agent
-
-T3 Code needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
-
-[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install T3 Code](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.
-
-## "Wait, what are you selling me?"
-
-Nothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
-
-We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork the source code and build the tool that you want, under your own name and branding.
+When upstream adds new user-facing text that names T3 Code, rename it in the new strings and regenerate the translation catalogs with `vp run i18n:generate` in `apps/web`, `apps/mobile`, and `apps/desktop`.
 
 ## Documentation
 
-- [Install and first run](./docs/user/install.md)
 - [Remote access from a phone or another machine](./docs/user/remote-access.md)
 - [Permission modes](./docs/user/permission-modes.md)
 - [Source control](./docs/user/source-control.md)
 - [Connect outside agents over MCP](./docs/user/outside-agents.md)
-- [FAQ](./docs/user/faq.md)
+- [Architecture overview](./docs/internals/01_architecture.md)
 
-[All docs](./docs/README.md) has the full list.
-
-## Contributing
-
-We have limited review capacity. Small, focused fixes are the most likely to be merged. Features need an approved discussion first.
-
-- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you report a bug or open a pull request.
-- Put feature requests in [Ideas](https://github.com/pingdotgg/t3code/discussions/categories/ideas).
-- Build from source with the [development runbook](./docs/operations/00_development.md#first-checkout). The [architecture overview](./docs/internals/01_architecture.md) explains how it works.
-- Get help in [Discord](https://discord.gg/jn4EGJjrvv).
+[All docs](./docs/README.md) has the full list. Some documentation still describes official T3 Code downloads and services; for Understory, build from source as shown above.
 
 ## License
 
-The source code in this repository is licensed under the [MIT License](./LICENSE).
+The source code is licensed under the [MIT License](./LICENSE). The original copyright notice of T3 Tools, Inc. is kept as the license requires, alongside the Recluse Studio notice for Understory's changes.
 
-## Trademarks and forks
-
-The MIT license applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, branding, or trade dress, including the **T3 Code** name, wordmark, logos, and application icons.
-
-If you fork, redistribute, or build on T3 Code's source code:
-
-- **Use your own branding.** Replace the T3 Code name, wordmark, logos, and application icons in any public fork, redistributed build, website, package, or app store listing.
-- **Be explicitly clear that your project is unofficial.** Do not use the T3 Code name, wordmark, logo, or branding in your own projects without making it unmistakably clear that your project is unofficial and not affiliated with or endorsed by T3 Tools, Inc.
-
-Using our name, wordmark, logo, or branding in a way that suggests official status or affiliation is trademark infringement and unlawful. **Any project indicating or implying that it is an official version of T3 Code when it is not will be pursued to the full extent of the law.**
-
-See [TRADEMARK.md](./TRADEMARK.md) for the full trademark and branding policy.
+The MIT License covers source code only. It grants no rights to T3 Tools, Inc.'s trademarks; see upstream's [TRADEMARK.md](./TRADEMARK.md). The Recluse Studio name, the Understory name, and the Recluse spider artwork are Recluse Studio's.

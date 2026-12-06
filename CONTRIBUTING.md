@@ -1,3 +1,6 @@
+> [!NOTE]
+> **This is Understory, an unofficial fork of T3 Code by Recluse Studio.** It is not affiliated with or endorsed by T3 Tools, Inc. ([NOTICE.md](./NOTICE.md)). File Understory issues and pull requests at [recluse-studio/understory](https://github.com/recluse-studio/understory). The guide below is upstream's, kept for reference; contributions to T3 Code itself go to [pingdotgg/t3code](https://github.com/pingdotgg/t3code).
+
 # Contributing
 
 T3 Code is a project built by and for the community of agentic devs pushing the absolute limits of

@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Understory is an unofficial fork of T3 Code** ([NOTICE.md](./NOTICE.md)). Report a vulnerability in Understory privately through [GitHub security advisories for recluse-studio/understory](https://github.com/recluse-studio/understory/security/advisories/new), not to T3 Tools, Inc. Report a vulnerability in upstream T3 Code itself, or in infrastructure T3 Tools, Inc. operates such as T3 Connect, to T3 under the policy below.
+
 # Security
 
 Report vulnerabilities to [security@t3.codes](mailto:security@t3.codes). The
