@@ -101,6 +101,15 @@
           <span class="status stated">Stated</span>Just aesthetics: the app is not refeatured. Every
           feature, setting, trigger and behaviour stays as it is.
         </p>
+        <p>
+          <span class="status stated">Stated</span>Later the same evening: rounded corners and 3 px
+          gaps between all of the app's panes, like Omarchy's tiling, and a slightly translucent
+          background.
+        </p>
+        <p>
+          <span class="status stated">Stated</span>And again: Understory is not refeatured as
+          Woodland. It borrows Woodland's look, never its features, places or story.
+        </p>
 
         <h3>What was studied</h3>
         <div class="cols">
@@ -369,17 +378,27 @@
         <p>
           <span class="status stated">Stated</span>Gradients, not lines.
           <span class="status made">Made</span>Woodland's book separates its sections "by space and
-          by a fade to the background". These six recipes replace every border in Understory.
+          by a fade to the background". These six recipes replace every border in Understory;
+          between panes, the 3 px gap does.
         </p>
         <div class="grads">
           <figure>
             <div
               class="demo"
-              style="background: linear-gradient(90deg, #09090c 55%, var(--ground))"
-            ></div>
+              style="
+                display: grid;
+                grid-template-columns: 1fr 2fr;
+                gap: 3px;
+                padding: 3px;
+                background: linear-gradient(135deg, #3a2f4a, #23403a);
+              "
+            >
+              <div style="border-radius: 10px; background: rgba(11, 11, 14, 0.88)"></div>
+              <div style="border-radius: 10px; background: rgba(11, 11, 14, 0.88)"></div>
+            </div>
             <figcaption>
-              Column seam. The sidebar and right panel darken toward their outer edge and fade into
-              the ground at the seam.
+              Pane gap. Panes are separate 10 px tiles, 3 px apart. The gap is the seam, so no line
+              is drawn between them.
             </figcaption>
           </figure>
           <figure>
@@ -466,11 +485,12 @@
           <span class="status stated">Stated</span>Rounded corners.
           <span class="status thought">Thought</span>Six radii, each assigned by the size of the
           thing, so nearby shapes nest cleanly. Today's <code>--control-radius</code> of 8 px
-          becomes 10.
+          becomes 10. Each pane of the window is a 10 px tile, and the window's own corners are 13
+          px, the pane radius plus the 3 px gap, so the curves stay concentric.
         </p>
         <div class="radii">
           <div style="border-radius: 6px">6 · keys, rows</div>
-          <div style="border-radius: 10px">10 · fields, cards</div>
+          <div style="border-radius: 10px">10 · fields, cards, panes</div>
           <div style="border-radius: 14px">14 · panels, menus</div>
           <div style="border-radius: 18px">18 · composer</div>
           <div style="border-radius: 20px">20 · boxes, sheets</div>
@@ -868,103 +888,133 @@
           resizing.
         </p>
 
-        <div
-          class="screen u"
-          role="img"
-          aria-label="Understory's main window drawn with this book's rules"
-        >
-          <aside class="s-side">
-            <div class="s-brand">
-              <img src="mark.png" alt="" /><span
-                style="font: 500 14px var(--serif); color: var(--mid)"
-                >Understory</span
-              >
-            </div>
-            <div class="s-proj"><span class="s-fav">ec</span>engineering-calculator</div>
-            <div class="s-row l4">units-and-sums <i data-i="smoke"></i></div>
-            <div class="s-row l5 breathe" style="background: var(--lift)">
-              the-window <i data-i="eyes"></i>
-            </div>
-            <div class="s-proj"><span class="s-fav">tt</span>tide-tables</div>
-            <div class="s-row sel">harbour-data</div>
-            <div class="s-row l2">six-harbours</div>
-            <div class="s-proj l1">
-              <span class="s-fav" style="opacity: 0.5">fn</span>field-notes
-            </div>
-            <div class="s-row l1">old-notebooks <i data-i="reach"></i></div>
-            <div class="s-foot">
-              <span title="Settings"><i data-i="gear"></i></span
-              ><span title="Pull requests"><i data-i="merge"></i></span
-              ><span title="Issues"><i data-i="mushroom"></i></span
-              ><span title="Usage"><i data-i="rings"></i></span>
-            </div>
-          </aside>
-          <div class="s-main">
-            <div class="s-top">
-              <b>harbour-data</b><span title="Branch"><i data-i="twig"></i></span
-              ><span title="Terminal"><i data-i="terminal"></i></span
-              ><span title="Diff"><i data-i="diff"></i></span
-              ><span title="Open in"><i data-i="out"></i></span
-              ><span title="More"><i data-i="more"></i></span>
-            </div>
-            <div class="s-chat">
-              <div class="s-user">
-                Pull a year of tide readings for the six harbours and store them.
+        <div class="desk">
+          <div
+            class="screen u"
+            role="img"
+            aria-label="Understory's main window drawn with this book's rules"
+          >
+            <aside class="s-side">
+              <div class="s-brand">
+                <img src="mark.png" alt="" /><span
+                  style="font: 500 14px var(--serif); color: var(--mid)"
+                  >Understory</span
+                >
               </div>
-              <div class="s-work">
-                <div><i data-i="globe"></i>fetched tidesandcurrents.noaa.gov, 6 stations</div>
-                <div><i data-i="page"></i>read src/store/readings.ts</div>
-                <div><i data-i="quill"></i>edited src/store/readings.ts +42 −6</div>
-                <div><i data-i="run"></i>ran npm test, 18 passed</div>
+              <div class="s-proj"><span class="s-fav">ec</span>engineering-calculator</div>
+              <div class="s-row l4">units-and-sums <i data-i="smoke"></i></div>
+              <div class="s-row l5 breathe" style="background: var(--lift)">
+                the-window <i data-i="eyes"></i>
               </div>
-              <div class="s-prose">
-                The year is stored, one row per reading, keyed by harbour and time. Two harbours
-                report every six minutes and four every hour, so I kept each at its own rate rather
-                than resampling.
+              <div class="s-proj"><span class="s-fav">tt</span>tide-tables</div>
+              <div class="s-row sel">harbour-data</div>
+              <div class="s-row l2">six-harbours</div>
+              <div class="s-proj l1">
+                <span class="s-fav" style="opacity: 0.5">fn</span>field-notes
               </div>
-              <div class="s-ask breathe">
-                <i data-i="eyes"></i
-                ><span style="flex: 1">Push to <code>tides/store-year</code>?</span
-                ><span class="u-btn quiet u-ib" title="Deny"><i data-i="x"></i></span
-                ><span class="u-btn primary u-ib" title="Approve"><i data-i="check"></i></span>
+              <div class="s-row l1">old-notebooks <i data-i="reach"></i></div>
+              <div class="s-foot">
+                <span title="Settings"><i data-i="gear"></i></span
+                ><span title="Pull requests"><i data-i="merge"></i></span
+                ><span title="Issues"><i data-i="mushroom"></i></span
+                ><span title="Usage"><i data-i="rings"></i></span>
+              </div>
+            </aside>
+            <div class="s-main">
+              <div class="s-top">
+                <b>harbour-data</b><span title="Branch"><i data-i="twig"></i></span
+                ><span title="Terminal"><i data-i="terminal"></i></span
+                ><span title="Diff"><i data-i="diff"></i></span
+                ><span title="Open in"><i data-i="out"></i></span
+                ><span title="More"><i data-i="more"></i></span>
+              </div>
+              <div class="s-chat">
+                <div class="s-user">
+                  Pull a year of tide readings for the six harbours and store them.
+                </div>
+                <div class="s-work">
+                  <div><i data-i="globe"></i>fetched tidesandcurrents.noaa.gov, 6 stations</div>
+                  <div><i data-i="page"></i>read src/store/readings.ts</div>
+                  <div><i data-i="quill"></i>edited src/store/readings.ts +42 −6</div>
+                  <div><i data-i="run"></i>ran npm test, 18 passed</div>
+                </div>
+                <div class="s-prose">
+                  The year is stored, one row per reading, keyed by harbour and time. Two harbours
+                  report every six minutes and four every hour, so I kept each at its own rate
+                  rather than resampling.
+                </div>
+                <div class="s-ask breathe">
+                  <i data-i="eyes"></i
+                  ><span style="flex: 1">Push to <code>tides/store-year</code>?</span
+                  ><span class="u-btn quiet u-ib" title="Deny"><i data-i="x"></i></span
+                  ><span class="u-btn primary u-ib" title="Approve"><i data-i="check"></i></span>
+                </div>
+              </div>
+              <div class="s-comp">
+                <p>&nbsp;</p>
+                <div class="s-ctl">
+                  <span title="Attach"><i data-i="attach"></i></span
+                  ><span title="Model"><i data-i="spider"></i></span
+                  ><span title="Effort"><i data-i="effort-high"></i></span
+                  ><span title="Plan"><i data-i="plan"></i></span
+                  ><span title="Voice"><i data-i="mic"></i></span
+                  ><span class="send" title="Send"><i data-i="send"></i></span>
+                </div>
               </div>
             </div>
-            <div class="s-comp">
-              <p>&nbsp;</p>
-              <div class="s-ctl">
-                <span title="Attach"><i data-i="attach"></i></span
-                ><span title="Model"><i data-i="spider"></i></span
-                ><span title="Effort"><i data-i="effort-high"></i></span
-                ><span title="Plan"><i data-i="plan"></i></span
-                ><span title="Voice"><i data-i="mic"></i></span
-                ><span class="send" title="Send"><i data-i="send"></i></span>
+            <aside class="s-right">
+              <div class="s-tile">
+                <div class="s-tabs">
+                  <span class="on" title="Diff"><i data-i="diff"></i></span
+                  ><span title="Preview"><i data-i="window"></i></span
+                  ><span title="Files"><i data-i="folder"></i></span
+                  ><span title="Details"><i data-i="page"></i></span>
+                </div>
+                <div class="s-diff">
+                  <div>export function store(r) {</div>
+                  <div class="d">- db.put(r)</div>
+                  <div class="a">+ const key = `${r.harbour}:${r.at}`</div>
+                  <div class="a">+ db.put(key, r)</div>
+                  <div>}</div>
+                </div>
               </div>
-            </div>
+              <div class="s-tile s-term">
+                <b>$</b> npm test<br />18 passed<br /><b>$</b>
+                <span style="color: var(--faint)">_</span>
+              </div>
+            </aside>
           </div>
-          <aside class="s-right">
-            <div class="s-tabs">
-              <span class="on" title="Diff"><i data-i="diff"></i></span
-              ><span title="Preview"><i data-i="window"></i></span
-              ><span title="Files"><i data-i="folder"></i></span
-              ><span title="Details"><i data-i="page"></i></span>
-            </div>
-            <div class="s-diff">
-              <div>export function store(r) {</div>
-              <div class="d">- db.put(r)</div>
-              <div class="a">+ const key = `${r.harbour}:${r.at}`</div>
-              <div class="a">+ db.put(key, r)</div>
-              <div>}</div>
-            </div>
-            <div class="s-term">
-              <b>$</b> npm test<br />18 passed<br /><b>$</b>
-              <span style="color: var(--faint)">_</span>
-            </div>
-          </aside>
         </div>
         <p class="small" style="margin-top: 0.8rem">
           A mock-up drawn with this book's CSS, using sample names. It shows a thread at work, an
-          approval waiting on the person, and the diff and terminal beside them. At 1000 px the
-          right panel folds away, and at 680 px only the chat remains, as on a phone.
+          approval waiting on the person, and the diff and terminal beside them. The panes sit 3 px
+          apart, and the picture behind the window shows faintly through them. At 1000 px the right
+          panel folds away, and at 680 px only the chat remains, as on a phone.
+        </p>
+
+        <h3>Panes, gaps and glass</h3>
+        <p>
+          <span class="status stated">Stated</span>Rounded corners, 3 px gaps between all windows,
+          and a slightly translucent background. <span class="status thought">Thought</span>Every
+          pane the app already has becomes its own rounded tile: the sidebar, the chat, the right
+          panel, and each split inside it (diff, preview, files, details and terminal). Tiles stand
+          3 px apart and 3 px in from the window's edge. The gap is the only seam between panes, so
+          no line or edge gradient is drawn there. Pane sizes, resizing, collapsing and order are
+          unchanged; the 3 px comes out of the existing width.
+        </p>
+        <p>
+          <span class="status thought">Thought</span>The tiles are 88 percent opaque ground, so the
+          desktop behind shows only as a faint tint. Text never sits on anything more transparent
+          than that. Menus, popovers, dialogs and toasts float above the tiles and stay fully
+          opaque, so their words read cleanly.
+        </p>
+        <p>
+          <span class="status thought">Thought</span>On desktop the translucency comes from the
+          operating system's own window material: vibrancy on macOS and acrylic or mica on Windows.
+          That is cheaper than a CSS blur over the whole window, which would repaint on every
+          scroll. On Linux, where compositors differ, the window stays opaque ground. In a browser
+          tab, on app.t3.codes or through <code>t3</code>, and on mobile, nothing lies behind the
+          page, so the gaps show solid hollow ground (#060608) and the tiles are opaque.
         </p>
 
         <h3>Every surface</h3>
@@ -988,8 +1038,13 @@
           titles and DMG background say Understory.
         </p>
         <p>
-          <span class="status thought">Thought</span>The traffic lights sit over the sidebar's dark
-          seam with no title bar rule. System notifications, the Dock badge and sounds behave as
+          <span class="status thought">Thought</span>The window is created with a transparent
+          background and the platform material described above, with 13 px corners. Its size,
+          position, title bar buttons and behaviour are unchanged.
+        </p>
+        <p>
+          <span class="status thought">Thought</span>The traffic lights sit inside the sidebar's
+          tile with no title bar rule. System notifications, the Dock badge and sounds behave as
           they do today; macOS draws them, and the spider is the icon they carry.
         </p>
 
@@ -1071,7 +1126,9 @@
                 <td>2. No lines</td>
                 <td>
                   Replace borders and the drawn line of <code>Separator</code> with the six
-                  gradients. Set the radius scale and <code>--control-radius</code> to 10 px.
+                  gradients. Set the radius scale and <code>--control-radius</code> to 10 px. Draw
+                  each pane as a 10 px tile with 3 px gaps, and give the desktop window its
+                  translucent material.
                 </td>
                 <td>A browser pass shows no visible rule.</td>
               </tr>
@@ -1173,6 +1230,10 @@
           icons, as a change of icon only.
         </p>
         <p><span class="status open">Open</span>Windows and Linux title bars.</p>
+        <p>
+          <span class="status open">Open</span>The exact opacity of the tiles. 88 percent is a
+          starting point to judge against a bright wallpaper and a busy one.
+        </p>
       </section>
 
       <div class="foot">

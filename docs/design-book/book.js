@@ -215,7 +215,7 @@
     ["separator", "Same places. Drawn as a fade instead of a line."],
     [
       "sidebar",
-      "Column seam gradient. Rows are 6 px round with fading selection, and state is shown by brightness.",
+      "A 10 px pane, 3 px from its neighbours. Rows are 6 px round with fading selection, and state is shown by brightness.",
     ],
     ["skeleton", "A still lift block with no shimmer, shown exactly when it is today."],
     ["spinner", "Same places and timing. Drawn as the smoke icon fading slowly, never spinning."],
@@ -298,7 +298,7 @@
     [
       "Right panel",
       "RightPanelTabs.tsx, ChatRightPanel.tsx",
-      "Tabs are icons on a round well. The column seam replaces the border.",
+      "Tabs are icons on a round well. A 10 px pane, 3 px from its neighbours, replaces the border.",
     ],
     [
       "Diff",
@@ -434,7 +434,7 @@
     ["searchMatchForeground", "#ecebe6", ""],
     ["searchMatchActiveBackground", "#b5a3e0", "lilac"],
     ["searchMatchActiveForeground", "#0b0b0e", ""],
-    ["sidebar", "#09090c", "column seam"],
+    ["sidebar", "#09090c", "sidebar pane"],
     ["sidebarForeground", "#c9c7c1", ""],
     ["sidebarMutedForeground", "#7d7b78", ""],
     ["sidebarControlSurface", "#15151a", ""],

@@ -821,17 +821,31 @@ figcaption {
 }
 
 /* The whole screen */
+/* A stand-in desktop, so the window's translucency has something to show */
+.desk {
+  padding: 28px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(60% 80% at 15% 10%, #3a2f4a, transparent),
+    radial-gradient(50% 70% at 90% 90%, #23403a, transparent), #121216;
+}
 .screen {
   display: grid;
   grid-template-columns: 236px minmax(0, 1fr) 260px;
+  gap: 3px;
+  padding: 3px;
   height: 640px;
-  border-radius: var(--r-xl);
+  border-radius: 13px;
   overflow: hidden;
-  background: var(--ground);
+  background: rgba(6, 6, 8, 0.35);
   box-shadow: 0 50px 120px -50px #000;
 }
+.screen > * {
+  border-radius: var(--r-m);
+  background: rgba(11, 11, 14, 0.88);
+  min-height: 0;
+}
 .s-side {
-  background: linear-gradient(90deg, #09090c 85%, var(--ground));
   padding: 14px 10px 10px;
   display: flex;
   flex-direction: column;
@@ -926,7 +940,6 @@ figcaption {
   gap: 6px;
   padding: 0 12px 0 18px;
   color: var(--dim);
-  background: linear-gradient(var(--ground) 60%, rgba(11, 11, 14, 0));
 }
 .s-top b {
   font-weight: 400;
@@ -1021,11 +1034,23 @@ figcaption {
   color: var(--ground);
 }
 .s-right {
-  background: linear-gradient(270deg, #09090c 85%, var(--ground));
+  background: none !important;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.s-tile {
+  border-radius: var(--r-m);
+  background: rgba(11, 11, 14, 0.88);
   padding: 14px 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+.s-tile:first-child {
+  flex: 1;
+  min-height: 0;
 }
 .s-tabs {
   display: flex;
@@ -1064,10 +1089,7 @@ figcaption {
   color: #d99a8b;
 }
 .s-term {
-  margin-top: auto;
-  border-radius: var(--r-m);
-  background: var(--hollow);
-  padding: 10px;
+  display: block;
   font: 11.5px/1.6 var(--mono);
   color: var(--dim);
 }
@@ -1156,4 +1178,9 @@ pre {
   opacity: 0.6;
   display: block;
   margin: 0 auto 0.6rem;
+}
+@media (max-width: 680px) {
+  .desk {
+    padding: 12px;
+  }
 }
