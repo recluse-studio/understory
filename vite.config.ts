@@ -227,6 +227,8 @@ export default defineConfig({
     ignorePatterns: [
       ".repos",
       ".repos/**",
+      // Plain browser scripts shared through globals, not app code.
+      "docs/design-book/**",
       "infra/task-cache/vendor/**",
       "dist",
       "dist-electron",

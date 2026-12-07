@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Understory Design Book</title>
+    <link rel="stylesheet" href="book.css" />
+  </head>
+  <body>
+    <a class="skip" href="#asked">Skip to the book</a>
+
+    <div class="hero">
+      <svg class="wood" id="wood" aria-hidden="true"></svg>
+      <div class="title">
+        <img src="mark.png" alt="The Recluse spider with a U" />
+        <h1>Understory</h1>
+        <p>The design book for the Recluse Studio rebrand</p>
+      </div>
+    </div>
+
+    <nav class="contents" aria-label="Chapters">
+      <ul>
+        <li>
+          <a href="#asked"><i data-i="speech"></i>What was asked</a>
+        </li>
+        <li>
+          <a href="#idea"><i data-i="sycamore"></i>The idea</a>
+        </li>
+        <li>
+          <a href="#calm"><i data-i="bell"></i>Calm</a>
+        </li>
+        <li>
+          <a href="#ground"><i data-i="moon"></i>Foundations</a>
+        </li>
+        <li>
+          <a href="#icons"><i data-i="spider"></i>Icons</a>
+        </li>
+        <li>
+          <a href="#wood-ch"><i data-i="fir"></i>The wood</a>
+        </li>
+        <li>
+          <a href="#parts"><i data-i="grip"></i>Every part</a>
+        </li>
+        <li>
+          <a href="#screens"><i data-i="window"></i>Every screen</a>
+        </li>
+        <li>
+          <a href="#build"><i data-i="hammer"></i>Building it</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="ch" id="asked">
+        <header>
+          <i data-i="speech"></i>
+          <h2>What was asked, and where it comes from</h2>
+        </header>
+        <p class="dek">
+          This book specifies Understory's full Recluse Studio look: every surface, part and state.
+          Like Woodland's book, it labels every statement by where it stands.
+        </p>
+        <ul class="key">
+          <li><span class="status stated">Stated</span>Drew has said it.</li>
+          <li><span class="status made">Made</span>It exists in a project folder.</li>
+          <li>
+            <span class="status thought">Thought</span>Reasoning offered for Drew to accept, change
+            or strike.
+          </li>
+          <li><span class="status open">Open</span>Not yet settled.</li>
+        </ul>
+
+        <h3>What Drew said, 6 December 2026</h3>
+        <p>
+          <span class="status stated">Stated</span>Understory gets a full Recluse Studio aesthetic
+          rebrand, and this design book covers every single element.
+        </p>
+        <p>
+          <span class="status stated">Stated</span>It follows calm computing: calm notifications and
+          calm movements.
+        </p>
+        <p>
+          <span class="status stated">Stated</span>Its graphics are Woodland's icon level: "the
+          icons on black", not the crown-down, isometric or hi-def views.
+        </p>
+        <p><span class="status stated">Stated</span>Rounded corners. Gradients, not lines.</p>
+        <p><span class="status stated">Stated</span>The interface is as wordless as possible.</p>
+        <p>
+          <span class="status stated">Stated</span>The book is built from a study of the Recluse
+          skills and of the work in Woodland.
+        </p>
+        <p>
+          <span class="status stated">Stated</span>Earlier the same day: the icon is the Recluse
+          spider with a U, and it must not imitate T3's logo.
+        </p>
+
+        <h3>What was studied</h3>
+        <div class="cols">
+          <div class="panel">
+            <p>
+              <span class="status made">Made</span><b>The Recluse aesthetic skill.</b> A bright
+              Vienna day seen from a cobweb-filled underground print shop. The image is precise,
+              with colour used very sparingly against darkness. Spiders are an affinity, never an
+              obligation. The writing is exact, and the wit is dry.
+            </p>
+            <p class="small"><code>~/.claude/skills/recluse-aesthetic/SKILL.md</code></p>
+          </div>
+          <div class="panel">
+            <p>
+              <span class="status made">Made</span><b>Woodland's design book.</b> Its Calm computing
+              page holds the attention ladder and its rules. Its Fidelities page defines Icon-only:
+              a black pane, icon trees and dotted paths. Its Icons page fixes the hand: 24 by 24,
+              one line 1.5 wide, round ends, bone on black. The book uses no dividing lines.
+            </p>
+            <p class="small"><code>/Volumes/LaCie/drewwiberg-lacie/jeffries/design-site/</code></p>
+          </div>
+          <div class="panel">
+            <p>
+              <span class="status made">Made</span><b>Understory itself.</b> Every web part in
+              <code>apps/web/src/components/ui</code>, every feature surface, 28 settings pages, the
+              theme system's 61 colour roles, both mobile clients and the desktop shell. Each one
+              appears below.
+            </p>
+            <p class="small">
+              <code>/Users/drewwiberg/dev/t3code</code>, at <code>db2ea7a7f3</code>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch" id="idea">
+        <header>
+          <i data-i="sycamore"></i>
+          <h2>
+            The understory is the wood beneath the canopy, where the work goes on in the shade
+          </h2>
+        </header>
+        <p class="dek">
+          <span class="status thought">Thought</span>The name already holds the idea. Agents do
+          their work low down and out of the glare. The person stands above and looks in when they
+          choose. The interface is that wood at night, drawn as line icons on black: Woodland's
+          Icon-only view made into an application.
+        </p>
+        <div class="cols3">
+          <div class="law">
+            <b>Lit from the ground</b>
+            <p>
+              Black is the ground. Everything is lit out of it, and brightness is the only
+              hierarchy. Whatever matters most is brightest. Whatever is resting is dim. Whatever
+              has gone away is dimmer, but still visible.
+            </p>
+          </div>
+          <div class="law">
+            <b>Light falls off; nothing is outlined</b>
+            <p>
+              No borders, rules or dividers. Columns, panels and rows separate by space and by a
+              gradient fading to the ground. Every shape has rounded corners.
+            </p>
+          </div>
+          <div class="law">
+            <b>Words only where nothing else will do</b>
+            <p>
+              Icons carry the actions, brightness carries the state, and the wood carries the empty
+              places. Words remain for names, for what the person and the agents say, for one status
+              line, and for settings.
+            </p>
+          </div>
+        </div>
+        <p>
+          <span class="status thought">Thought</span>The print shop belongs in the details. Agent
+          prose is set in a book serif, like type set for a commission. The interface speaks in the
+          monospace of the composing stick. Colour appears only when it is the content itself: a
+          diff, a terminal, a picture. One accent marks what the person searched for.
+        </p>
+      </section>
+
+      <section class="ch" id="calm">
+        <header>
+          <i data-i="bell"></i>
+          <h2>Calm: the screen offers, and the person decides what comes to the centre</h2>
+        </header>
+        <p class="dek">
+          Woodland's research applies here unchanged. Weiser and Brown separate the centre of
+          attention from the periphery. Amber Case ranks signals from a status light to a pop-up.
+          Matthews, and Pousman and Stasko, set a ladder of how hard a signal pulls. Mark measured
+          the cost of an interruption, and McCrickard found that a half-second fade in place
+          intrudes least.
+        </p>
+        <p>
+          <span class="status made">Made</span>The sources and their summaries are on Woodland's
+          <code>calm.html</code> and in <code>woodland-graph/research/calm-computing.md</code>.
+        </p>
+
+        <h3>The ladder Understory uses</h3>
+        <div class="ladder" aria-label="Six rungs from looking when the person chooses to a demand">
+          <div style="background: #0e0e11">
+            <b class="r0">0</b><span class="r1">Looked at when the person chooses</span>
+          </div>
+          <div style="background: #121216">
+            <b class="r1">1</b><span class="r2">Changes too gently to notice</span>
+          </div>
+          <div style="background: #16161b">
+            <b class="r2">2</b><span class="r3">Aware, in place</span>
+          </div>
+          <div style="background: #1b1b21">
+            <b class="r3">3</b><span class="r4">Breathes: waiting on you</span>
+          </div>
+          <div style="background: #222228">
+            <b class="r4">4</b><span class="r4">Interrupts, once</span>
+          </div>
+          <div style="background: #2a1915">
+            <b class="r5">5</b><span style="color: #e8a493">Demands: the box</span>
+          </div>
+        </div>
+
+        <h3>Every event, and how hard it may pull</h3>
+        <p>
+          <span class="status thought">Thought</span>The more important the news, the higher the
+          rung, and never higher than that. The last column records what T3 Code does today, read
+          from the source, so the change is visible.
+        </p>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>What happens</th>
+                <th>Rung</th>
+                <th>What the person sees or hears</th>
+                <th>Today</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><i data-i="quill"></i>An agent reads, edits, runs or searches</td>
+                <td class="rung r0">0</td>
+                <td>
+                  Its work rows appear in the thread, dim, one icon and one line each. The thread
+                  row in the sidebar sits at working brightness.
+                </td>
+                <td>A pulsing status dot (<code>animate-status-pulse</code>)</td>
+              </tr>
+              <tr>
+                <td><i data-i="speech"></i>A reply streams in</td>
+                <td class="rung r0">0</td>
+                <td>
+                  Text arrives as it is written. No cursor blinks, and nothing fades per word.
+                </td>
+                <td>Streaming markdown</td>
+              </tr>
+              <tr>
+                <td><i data-i="smoke"></i>A long command runs</td>
+                <td class="rung r1">1</td>
+                <td>A still smoke icon at the thread row and the work row.</td>
+                <td>A spinner</td>
+              </tr>
+              <tr>
+                <td><i data-i="check"></i>A turn finishes while the app is in front</td>
+                <td class="rung r1">1</td>
+                <td>
+                  The thread row settles from working to resting brightness over 600 ms. Nothing
+                  else happens.
+                </td>
+                <td>Status change, sometimes a notice</td>
+              </tr>
+              <tr>
+                <td><i data-i="bell"></i>A turn finishes while the app is behind</td>
+                <td class="rung r0">0</td>
+                <td>
+                  Nothing, unless the person rang the bell on that thread. Then one quiet system
+                  notice is sent.
+                </td>
+                <td>A system notification, depending on settings</td>
+              </tr>
+              <tr>
+                <td>
+                  <i data-i="eyes"></i>An agent asks for approval, an answer or a plan decision
+                </td>
+                <td class="rung r3">3</td>
+                <td>
+                  The question card and the thread row breathe, once in about four seconds. The eyes
+                  icon sits on the row.
+                </td>
+                <td>Status pill and pulse</td>
+              </tr>
+              <tr>
+                <td><i data-i="eyes"></i>The same, while the app is behind</td>
+                <td class="rung r4">4</td>
+                <td>
+                  One quiet system notice, and a count of waiting agents on the Dock. No second
+                  notice is sent while that count rises.
+                </td>
+                <td>A notification per event</td>
+              </tr>
+              <tr>
+                <td><i data-i="dust"></i>A tool call fails and the agent tries again</td>
+                <td class="rung r1">1</td>
+                <td>Dust once on the work row. Nothing else.</td>
+                <td>An error icon in the row</td>
+              </tr>
+              <tr>
+                <td><i data-i="dust"></i>A turn fails</td>
+                <td class="rung r2">2</td>
+                <td>
+                  Dust on the thread row, and one still line in the thread that says what failed. No
+                  coloured banner.
+                </td>
+                <td>Red error banner</td>
+              </tr>
+              <tr>
+                <td><i data-i="key"></i>A provider's sign-in has expired</td>
+                <td class="rung r2">2</td>
+                <td>One line above the composer with the single action that fixes it.</td>
+                <td>Provider status banner</td>
+              </tr>
+              <tr>
+                <td><i data-i="reach"></i>A machine goes out of reach</td>
+                <td class="rung r2">2</td>
+                <td>
+                  Its house, projects and threads go dim and still, kept as they stood. The rest of
+                  the app carries on.
+                </td>
+                <td>Connection dot and toasts</td>
+              </tr>
+              <tr>
+                <td><i data-i="reach"></i>It comes back</td>
+                <td class="rung r1">1</td>
+                <td>Everything fades back to its own brightness.</td>
+                <td>Toast</td>
+              </tr>
+              <tr>
+                <td><i data-i="thorn"></i>The host is under memory or CPU pressure</td>
+                <td class="rung r2">2</td>
+                <td>A thorn at the foot of the sidebar. The words are in its tooltip.</td>
+                <td>Warning card in the sidebar</td>
+              </tr>
+              <tr>
+                <td><i data-i="sprout"></i>An app, server or provider update is ready</td>
+                <td class="rung r1">1</td>
+                <td>
+                  A small sprout beside the spider mark, or on the provider's row in Settings. It is
+                  never a pill and never a pop-up.
+                </td>
+                <td>Update pills and a launch notification</td>
+              </tr>
+              <tr>
+                <td><i data-i="copy"></i>Something is copied, pinned or saved</td>
+                <td class="rung r0">0</td>
+                <td>
+                  The icon the person pressed becomes a check for about a second, then fades back.
+                </td>
+                <td>Anchored copy toast</td>
+              </tr>
+              <tr>
+                <td><i data-i="log"></i>A thread is archived, snoozed or deleted</td>
+                <td class="rung r1">1</td>
+                <td>
+                  The row fades out. The notice line offers undo for eight seconds. Snoozed rows
+                  fade back when they wake.
+                </td>
+                <td>Undo notice and toasts</td>
+              </tr>
+              <tr>
+                <td><i data-i="folder"></i>A clone, setup script or worktree job finishes</td>
+                <td class="rung r1">1</td>
+                <td>The project or thread row settles. Nothing pops up.</td>
+                <td>Toast</td>
+              </tr>
+              <tr>
+                <td><i data-i="sundial"></i>A request is slow</td>
+                <td class="rung r0">0 then 2</td>
+                <td>
+                  Nothing for ten seconds. After that, one dim line appears in place where the wait
+                  is.
+                </td>
+                <td>Slow request toast</td>
+              </tr>
+              <tr>
+                <td><i data-i="keys"></i>The keybindings file has an error</td>
+                <td class="rung r2">2</td>
+                <td>A thorn on Settings, Keybindings, and one line in the notice line, once.</td>
+                <td>Toast</td>
+              </tr>
+              <tr>
+                <td><i data-i="mic"></i>Voice input is listening</td>
+                <td class="rung r2">2</td>
+                <td>
+                  The microphone stays bright and still while it listens. The person started it, so
+                  it does not breathe.
+                </td>
+                <td>Voice pill</td>
+              </tr>
+              <tr>
+                <td><i data-i="merge"></i>A pull request's checks change</td>
+                <td class="rung r1">1</td>
+                <td>The icon on the PR row changes, fading in place.</td>
+                <td>Status indicators</td>
+              </tr>
+              <tr>
+                <td><i data-i="spider"></i>The app asks for a GitHub star</td>
+                <td class="rung r0">never</td>
+                <td>Removed. This is an app asking for attention it does not need.</td>
+                <td><code>GitHubStarPrompt.tsx</code></td>
+              </tr>
+              <tr>
+                <td><i data-i="strike"></i>Something important is about to be deleted</td>
+                <td class="rung r5">5</td>
+                <td>
+                  The box: one sentence saying what goes, an x at the upper right and a check at the
+                  lower right.
+                </td>
+                <td>Alert dialog</td>
+              </tr>
+              <tr>
+                <td><i data-i="stop"></i>The app quits while agents are working</td>
+                <td class="rung r5">5</td>
+                <td>Hold to quit, as now, restyled as the box.</td>
+                <td><code>QuitHoldOverlay.tsx</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The rules that follow</h3>
+        <p>
+          <span class="status thought">Thought</span
+          ><b>One thing breathes: what waits on the person.</b> Its brightness rises and falls once
+          in about four seconds. With reduced motion on, it holds still at the brighter level.
+        </p>
+        <p>
+          <span class="status thought">Thought</span><b>No colour and no badge for state.</b> A
+          state is shown by brightness, one small line icon and one line of words. The Dock count is
+          the one number, and it counts only agents waiting on the person.
+        </p>
+        <p>
+          <span class="status thought">Thought</span><b>Two speeds, both fades.</b> An answer to the
+          person's own action (a menu opening, a press) fades in 140 ms. A change the system makes
+          on its own fades in place over 600 ms. Nothing slides in, scales, bounces, blinks,
+          shimmers or spins.
+        </p>
+        <p>
+          <span class="status thought">Thought</span><b>Toasts are retired.</b> A single notice line
+          at the foot of the sidebar holds at most one sentence. It fades in, and fades out after
+          eight seconds. An error stays until the person has seen it.
+        </p>
+        <p>
+          <span class="status thought">Thought</span><b>A question waits for a pause.</b> While the
+          person is typing, nothing starts breathing. It begins two seconds after they stop.
+        </p>
+        <p>
+          <span class="status thought">Thought</span><b>In the background, one notice.</b> The app
+          sends one notice when an agent first needs the person. The Dock icon never bounces.
+          Nothing else sends a notice unless the person rings the bell on a thread to be told when
+          it finishes. That is Case's third case: something the person asked to be told of.
+        </p>
+        <p>
+          <span class="status thought">Thought</span
+          ><b>Sound is off unless the person turns it on.</b> Turned on, it is one short soft tone
+          played with the background notice, never alone and never twice.
+        </p>
+        <p>
+          <span class="status thought">Thought</span><b>Calm must not mean hidden.</b> Every state
+          can be read in full somewhere: in the thread, under Thread details, or in Settings,
+          Diagnostics. Every way in has a way out: snooze and wake, archive and restore, mute and
+          ring.
+        </p>
+        <p>
+          <span class="status thought">Thought</span><b>Mobile follows the same ladder.</b> Push
+          notifications are sent only for rung 4. A haptic tap answers only the person's own press.
+        </p>
+        <blockquote>
+          <span class="status open">Open</span>This needs a sign-off. AGENTS.md forbids continuously
+          repainting animations because they load the GPU on high-refresh displays. Breathing is the
+          one exception this book asks for. It animates opacity only, on one composited element,
+          only while something waits, and it pauses when the window is hidden. If the measured cost
+          is too high, the waiting state holds at the brighter level and does not move.
+          <footer>
+            AGENTS.md, Taste: "No continuously repainting animations; they peg the GPU on
+            high-refresh displays."
+          </footer>
+        </blockquote>
+      </section>
+
+      <section class="ch" id="ground">
+        <header>
+          <i data-i="moon"></i>
+          <h2>Foundations: a black ground, bone ink, and a handful of greys between them</h2>
+        </header>
+
+        <h3>Grounds, from deepest to highest</h3>
+        <p>
+          <span class="status thought">Thought</span>Surfaces rise by brightness, never by a border.
+          Woodland's <code>--ground</code>, <code>--lift</code> and <code>--bone</code> are kept
+          exactly. The steps between them are new.
+        </p>
+        <div class="swatches" id="grounds"></div>
+
+        <h3>Ink, from faint to bone</h3>
+        <p>
+          <span class="status thought">Thought</span>Five inks make the whole hierarchy. Faint is
+          for what has gone away. Dim is for what rests. Mid is for secondary words. Ink is for
+          reading. Bone is for what is chosen, active or waiting.
+        </p>
+        <div class="swatches" id="inks"></div>
+
+        <h3>The only colours</h3>
+        <p>
+          <span class="status thought">Thought</span>Each colour has one job, and the jobs never
+          overlap. Moss and ember appear in diffs and in the terminal, at low strength. Lilac marks
+          a search match. Ember at full strength appears only inside the deletion box. Lantern amber
+          is the hut window in the wood and nowhere in the interface. Woodland's two label colours
+          stay in this book's own labels.
+        </p>
+        <div class="swatches" id="hues"></div>
+
+        <h3>Gradients instead of lines</h3>
+        <p>
+          <span class="status stated">Stated</span>Gradients, not lines.
+          <span class="status made">Made</span>Woodland's book separates its sections "by space and
+          by a fade to the background". These six recipes replace every border in Understory.
+        </p>
+        <div class="grads">
+          <figure>
+            <div
+              class="demo"
+              style="background: linear-gradient(90deg, #09090c 55%, var(--ground))"
+            ></div>
+            <figcaption>
+              Column seam. The sidebar and right panel darken toward their outer edge and fade into
+              the ground at the seam.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="demo">
+              <div
+                style="
+                  position: absolute;
+                  inset: 18px;
+                  border-radius: 14px;
+                  background: radial-gradient(140% 120% at 20% 0%, var(--lift2), var(--lift));
+                "
+              ></div>
+            </div>
+            <figcaption>
+              Raised surface. Light falls from the upper left across a composer, menu or box.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="demo" style="background: var(--shade)">
+              <div
+                style="
+                  position: absolute;
+                  left: 0;
+                  right: 0;
+                  top: 0;
+                  height: 46px;
+                  background: linear-gradient(var(--ground), rgba(11, 11, 14, 0));
+                "
+              ></div>
+            </div>
+            <figcaption>
+              Scroll edge. Content passes under a 24 px fade at the top bar and the composer. It
+              replaces the title bar rule.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="demo" style="display: grid; place-items: center">
+              <span class="u-notice u"
+                ><i data-i="log"></i>Archived<span class="u-btn quiet" style="height: 24px"
+                  ><i data-i="undo"></i></span
+              ></span>
+            </div>
+            <figcaption>Notice. A horizontal fade, brightest where the icon sits.</figcaption>
+          </figure>
+          <figure>
+            <div
+              class="demo"
+              style="display: grid; align-content: center; gap: 8px; padding: 0 18px"
+            >
+              <div class="u-skel" style="background: var(--shade)"></div>
+              <div
+                class="u-skel"
+                style="
+                  background: linear-gradient(90deg, var(--lift2), var(--lift) 60%, var(--shade));
+                "
+              ></div>
+              <div class="u-skel" style="background: var(--shade)"></div>
+            </div>
+            <figcaption>
+              Row hover and selection. A fill that fades toward the row's end, never an outline.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="demo">
+              <div
+                style="
+                  position: absolute;
+                  inset: 26px 40px;
+                  border-radius: 20px;
+                  background: var(--lift2);
+                  box-shadow: 0 40px 90px -30px #000;
+                "
+              ></div>
+            </div>
+            <figcaption>
+              Lift above the page. A box sits in a pool of darkness beneath it. Shadow is allowed
+              because it is darkness, not a line.
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3>Rounded corners</h3>
+        <p>
+          <span class="status stated">Stated</span>Rounded corners.
+          <span class="status thought">Thought</span>Six radii, each assigned by the size of the
+          thing, so nearby shapes nest cleanly. Today's <code>--control-radius</code> of 8 px
+          becomes 10.
+        </p>
+        <div class="radii">
+          <div style="border-radius: 6px">6 · keys, rows</div>
+          <div style="border-radius: 10px">10 · fields, cards</div>
+          <div style="border-radius: 14px">14 · panels, menus</div>
+          <div style="border-radius: 18px">18 · composer</div>
+          <div style="border-radius: 20px">20 · boxes, sheets</div>
+          <div style="border-radius: 999px">full · buttons</div>
+        </div>
+
+        <h3>Type</h3>
+        <p>
+          <span class="status thought">Thought</span>Two faces, used in four sizes. The interface
+          speaks in monospace, as Woodland's cards and lists do. Whatever is meant to be read as
+          writing is set in the book serif, as Woodland's chat is.
+        </p>
+        <div class="panel">
+          <div class="type-row">
+            <span>28 · serif 500</span
+            ><span style="font: 500 28px/1.1 var(--serif); color: var(--bone)"
+              >Pair this device</span
+            >
+          </div>
+          <div class="type-row">
+            <span>15 · serif</span
+            ><span style="font: 15px/1.6 var(--serif)"
+              >The units are in and the build is running. I am reading how the tape should store a
+              result.</span
+            >
+          </div>
+          <div class="type-row">
+            <span>13 · mono</span
+            ><span style="font: 13px var(--mono); color: var(--bone)"
+              >engineering-calculator · units-and-sums</span
+            >
+          </div>
+          <div class="type-row">
+            <span>12 · mono, code</span
+            ><span style="font: 12px var(--mono); color: var(--mid)"
+              >const value = metres(3).add(seconds(2)) // refused</span
+            >
+          </div>
+        </div>
+        <p class="small">
+          <span class="status open">Open</span>Iowan Old Style ships with macOS and iOS. Elsewhere
+          the stack falls to Palatino, Georgia, then the system serif. Whether to bundle a serif for
+          web, Windows, Linux and Android is open, and it has a licence and size cost.
+        </p>
+
+        <h3>Movement</h3>
+        <div class="motion">
+          <figure>
+            <div class="stage">
+              <span class="u-btn u" id="answer"><i data-i="plus"></i></span>
+            </div>
+            <figcaption>Answer, 140 ms. Press it: the fill fades. Nothing moves.</figcaption>
+          </figure>
+          <figure>
+            <div class="stage">
+              <span class="u-notice u settle" id="settle"
+                ><i data-i="reach"></i>studio-mac is back</span
+              >
+            </div>
+            <figcaption>Settle, 600 ms, in place. It replays every five seconds here.</figcaption>
+          </figure>
+          <figure>
+            <div class="stage">
+              <span class="u-card u breathe" style="color: var(--bone)"
+                ><i data-i="eyes"></i> waiting on you</span
+              >
+            </div>
+            <figcaption>
+              Breathe, 4 s, waiting on you only. Holds still with reduced motion.
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          <span class="status thought">Thought</span>Drawers and sheets open with a fade of 140 ms,
+          not a slide. The terminal drawer, the right panel and the mobile sheets show their content
+          at full height and fade it in. <code>--ease-drawer</code> and the slide keyframes are
+          retired.
+        </p>
+
+        <h3>Focus, space and the scrollbar</h3>
+        <p>
+          <span class="status thought">Thought</span>Focus is a soft double ring, ground then bone
+          at 50 percent, following the element's own radius. It is the one ring in the app, and it
+          appears only for the keyboard.
+        </p>
+        <p>
+          <span class="status thought">Thought</span>Space runs on a 4 px step, and the gutters stay
+          at 12 and 20 px as now. Scrollbars are 6 px, dim, and fully round. They fade in while
+          scrolling and on hover.
+        </p>
+      </section>
+
+      <section class="ch" id="icons">
+        <header>
+          <i data-i="spider"></i>
+          <h2>Icons: Woodland's hand, extended to every action in Understory</h2>
+        </header>
+        <p class="dek">
+          <span class="status made">Made</span>Every icon below is in this book's
+          <code>icons.js</code>. Those marked W are Woodland's own, copied unchanged. The rest were
+          drawn for Understory in the same hand: a 24 by 24 grid, one line 1.5 wide, round ends and
+          round joins, and small filled dots for eyes.
+        </p>
+        <div class="sizes"><span id="sz"></span></div>
+        <p>
+          <span class="status thought">Thought</span>Each icon replaces the Lucide icon named
+          beneath it. A plain shape is used where a plain shape is clearest: search, copy, send. A
+          shape from the wood is used where the metaphor is quick to read: a twig for a branch,
+          growth rings for usage, a log for archive, a crescent for snooze, a web for workflows,
+          moon phases for effort.
+        </p>
+        <div class="icons" id="sheet"></div>
+        <p>
+          <span class="status thought">Thought</span>Icons are drawn at 16 px in rows and the
+          sidebar, 20 px in toolbars, and 24 px alone. Their state is shown only by their ink:
+          faint, dim, mid, ink or bone.
+        </p>
+        <p>
+          <span class="status thought">Thought</span>Every icon keeps a translated name, used for
+          its <code>aria-label</code> and its tooltip. Wordless on the screen does not mean
+          nameless.
+        </p>
+        <p>
+          <span class="status open">Open</span>Provider marks (Claude, Codex, Cursor and the rest)
+          are other companies' marks. This book keeps them, drawn monochrome in bone and shown only
+          in the model picker and the composer's model control. Whether each provider should instead
+          get a woodland creature, as Woodland's agents do, is open.
+        </p>
+        <p>
+          <span class="status open">Open</span>Woodland draws a group of sub-agents as that many
+          dots. Whether Understory's subagent bar does the same, or shows one spiderling and a
+          count, is open.
+        </p>
+      </section>
+
+      <section class="ch" id="wood-ch">
+        <header>
+          <i data-i="fir"></i>
+          <h2>The wood: Icon-only art wherever Understory has nothing to show</h2>
+        </header>
+        <p class="dek">
+          <span class="status stated">Stated</span>The graphics are Woodland's icon level, the icons
+          on black. <span class="status thought">Thought</span>The wood is the periphery. It appears
+          where the screen would otherwise be empty, it never stands behind words that must be read,
+          and it never moves on its own.
+        </p>
+        <p>
+          <span class="status made">Made</span>Woodland's rules for this view are kept as they are.
+          Firs and mounds are dim. Old trees and paths are mid grey. Sycamores, pools and places are
+          bone. Paths are dotted, creeks are dashed, and every icon keeps one line weight whatever
+          its size. The hut window is the one point of amber.
+        </p>
+        <div class="scenes">
+          <figure>
+            <svg
+              data-scene="clearing"
+              role="img"
+              aria-label="A clearing ringed by firs, with a dim plus at its centre"
+            ></svg>
+            <figcaption>
+              A new thread. A clearing with a plus at its centre. The composer sits below it, and no
+              sentence is needed.
+            </figcaption>
+          </figure>
+          <figure>
+            <svg
+              data-scene="bare"
+              role="img"
+              aria-label="A wood with no houses and a bright plus in a dotted ring"
+            ></svg>
+            <figcaption>
+              No projects yet. The wood has no houses. The plus adds the first project. Replaces
+              <code>NoProjectsHero</code>.
+            </figcaption>
+          </figure>
+          <figure>
+            <svg
+              data-scene="reach"
+              role="img"
+              aria-label="Two houses joined by a dotted path with a spiderling between them"
+            ></svg>
+            <figcaption>
+              Pairing and connecting. Two houses and the path between them, used on the pair,
+              connect, approve-agent and guest pages.
+            </figcaption>
+          </figure>
+          <figure>
+            <svg
+              data-scene="hanging"
+              role="img"
+              aria-label="A spiderling hanging still on a silk thread"
+            ></svg>
+            <figcaption>
+              Loading. A spiderling hangs still on its thread. Replaces
+              <code>LoadingScreen</code> and every spinner.
+            </figcaption>
+          </figure>
+          <figure>
+            <svg
+              data-scene="fallen"
+              role="img"
+              aria-label="A fallen log with dust beneath it"
+            ></svg>
+            <figcaption>
+              Something broke. A fallen log with dust, and the error's own words beneath. Replaces
+              <code>RenderErrorBoundary</code>'s panel.
+            </figcaption>
+          </figure>
+          <figure>
+            <svg data-scene="lost" role="img" aria-label="A dotted path that ends in mist"></svg>
+            <figcaption>
+              Not found. The path ends in mist. Used for a missing thread or project, and an expired
+              link.
+            </figcaption>
+          </figure>
+          <figure>
+            <svg
+              data-scene="away"
+              role="img"
+              aria-label="A dim turf house with its agent, still"
+            ></svg>
+            <figcaption>
+              A machine out of reach. Its house and its work stay dim and still, kept as they stood.
+            </figcaption>
+          </figure>
+          <figure>
+            <svg
+              data-scene="waiting"
+              role="img"
+              aria-label="A mead hall with eyes beside it, breathing"
+            ></svg>
+            <figcaption>
+              Waiting on you. The only scene that moves, and only by breathing.
+            </figcaption>
+          </figure>
+          <figure>
+            <svg data-scene="archive" role="img" aria-label="Two logs with a mushroom"></svg>
+            <figcaption>
+              Nothing archived. Logs stacked for later. Settings, Archived, when it is empty.
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3>Machines are houses</h3>
+        <p>
+          <span class="status made">Made</span>Woodland gives each machine one of ten Nordic wood
+          buildings, each very distinct from the others.
+          <span class="status thought">Thought</span>Understory's environments already have an icon
+          (<code>EnvironmentMachineIcon</code>). Each environment takes one of these ten houses,
+          chosen in its settings, with the first unused house as the default.
+        </p>
+        <div class="houses" id="houses"></div>
+
+        <h3>Movement in the wood</h3>
+        <p>
+          <span class="status made">Made</span>Woodland has 21 moving icons, one move per creature.
+          <span class="status thought">Thought</span>Understory plays a move once, when a state
+          changes, and then holds still. This follows the rule against continuous repainting and
+          Woodland's own rule that quiet means all is well. The spiderling drops once when a
+          subagent starts. Smoke rises once when a long command begins.
+        </p>
+      </section>
+
+      <section class="ch" id="parts">
+        <header>
+          <i data-i="grip"></i>
+          <h2>Every part: Understory's interface pieces, redrawn without lines</h2>
+        </header>
+        <p class="dek">
+          Each part in <code>apps/web/src/components/ui</code> appears below. The small set drawn
+          here uses only this book's rules, so the look can be judged before any code changes.
+        </p>
+
+        <div class="cols u">
+          <div class="panel">
+            <h3 style="margin-top: 0">Buttons</h3>
+            <p style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center">
+              <span class="u-btn primary u-ib" title="Send"><i data-i="send"></i></span
+              ><span class="u-btn u-ib" title="New thread"><i data-i="plus"></i></span
+              ><span class="u-btn quiet u-ib" title="More"><i data-i="more"></i></span
+              ><span class="u-btn">Pair device</span
+              ><span class="u-btn danger u-ib" title="Delete"><i data-i="strike"></i></span
+              ><span class="u-btn u-ib" disabled title="Unavailable"><i data-i="push"></i></span>
+            </p>
+            <p class="small">
+              Fully round. Bone fill for the one primary action on a surface. Lift fill for the
+              rest. Quiet buttons have no fill until hovered. An icon alone wherever the icon is
+              known.
+            </p>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top: 0">Fields</h3>
+            <div class="u-field">
+              <i data-i="search"></i><input aria-label="Search threads" placeholder="" />
+            </div>
+            <p class="small">
+              A lift fill with a 10 px radius and no outline. The focus ring appears only for the
+              keyboard. 16 px text so that phones do not zoom. A placeholder is used only when the
+              icon cannot say what goes in.
+            </p>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top: 0">Choices</h3>
+            <p style="display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center">
+              <span class="u-switch on" role="img" aria-label="On"></span
+              ><span class="u-switch" role="img" aria-label="Off"></span
+              ><span class="u-check"><i data-i="check"></i></span><span class="u-check"></span
+              ><span class="u-radio on"></span><span class="u-radio"></span>
+              <span class="u-seg"
+                ><span><i data-i="effort-low"></i></span
+                ><span class="on"><i data-i="effort-medium"></i></span
+                ><span><i data-i="effort-high"></i></span><span><i data-i="effort-max"></i></span
+              ></span>
+            </p>
+            <p class="small">
+              Switch, checkbox, radio and toggle group. The chosen one is bone, and the rest are dim
+              on lift. Effort is chosen by moon phase.
+            </p>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top: 0">Menu, tooltip and keys</h3>
+            <div class="u-menu">
+              <div><i data-i="pin"></i>Pin<span class="u-kbd">⌘P</span></div>
+              <div class="hl"><i data-i="moon"></i>Snooze<span class="u-kbd">⌘S</span></div>
+              <div><i data-i="log"></i>Archive</div>
+              <div class="gap"></div>
+              <div style="color: #e8a493"><i data-i="strike"></i>Delete</div>
+            </div>
+            <p style="margin: 0.8rem 0 0"><span class="u-tip">Snooze until tomorrow</span></p>
+            <p class="small">
+              Menus keep their words because they list choices. Groups are separated by a gap, not a
+              rule. A tooltip holds the words an icon leaves out and appears after 600 ms.
+            </p>
+          </div>
+          <div class="panel" style="display: grid; place-items: center; padding: 2rem 1rem">
+            <div class="u-box u">
+              <span class="u-btn quiet u-ib x" title="Close and change nothing"
+                ><i data-i="x"></i
+              ></span>
+              <p style="margin: 0 2rem 0 0; font: 15px/1.55 var(--serif); color: var(--bone)">
+                Delete the worktree for units-and-sums, with 3 changed files?
+              </p>
+              <span class="u-btn danger u-ib ok" title="Delete"><i data-i="check"></i></span>
+            </div>
+            <p class="small" style="margin-top: 1rem">
+              The box, from Woodland: an x at the upper right closes it and changes nothing, and a
+              check at the lower right confirms. The check stays dim until everything needed is
+              chosen.
+            </p>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top: 0">Thread rows, in every state</h3>
+            <div class="u" style="display: grid; gap: 3px">
+              <div class="s-row l4" style="padding-left: 8px">
+                units-and-sums <i data-i="smoke"></i>
+              </div>
+              <div class="s-row l5 breathe" style="padding-left: 8px; background: var(--lift)">
+                the-window <i data-i="eyes"></i>
+              </div>
+              <div class="s-row sel" style="padding-left: 8px">tide-tables</div>
+              <div class="s-row l3" style="padding-left: 8px">
+                old-notebooks <i data-i="dust"></i>
+              </div>
+              <div class="s-row l2" style="padding-left: 8px">harbour-data</div>
+              <div class="s-row l1" style="padding-left: 8px">
+                studio-mac / field-notes <i data-i="reach"></i>
+              </div>
+            </div>
+            <p class="small">
+              From the top: working, waiting on you, selected, failed, resting, and out of reach.
+              Sample names, as in Woodland's mock-ups.
+            </p>
+          </div>
+        </div>
+
+        <h3>Every part, and its rule</h3>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Part</th>
+                <th>Rule</th>
+              </tr>
+            </thead>
+            <tbody id="parts-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="ch" id="screens">
+        <header>
+          <i data-i="window"></i>
+          <h2>Every screen: one window, three columns, the same rules everywhere</h2>
+        </header>
+        <p class="dek">
+          <span class="status thought">Thought</span>The layout stays as it is. Theo's note asks for
+          the smallest change that makes the right behaviour unsurprising, and the rebrand is in the
+          look, not the structure. Sidebar, chat and right panel keep their places and their
+          resizing.
+        </p>
+
+        <div
+          class="screen u"
+          role="img"
+          aria-label="Understory's main window drawn with this book's rules"
+        >
+          <aside class="s-side">
+            <div class="s-brand">
+              <img src="mark.png" alt="" /><span
+                style="font: 500 14px var(--serif); color: var(--mid)"
+                >Understory</span
+              >
+            </div>
+            <div class="s-proj"><span class="s-fav">ec</span>engineering-calculator</div>
+            <div class="s-row l4">units-and-sums <i data-i="smoke"></i></div>
+            <div class="s-row l5 breathe" style="background: var(--lift)">
+              the-window <i data-i="eyes"></i>
+            </div>
+            <div class="s-proj"><span class="s-fav">tt</span>tide-tables</div>
+            <div class="s-row sel">harbour-data</div>
+            <div class="s-row l2">six-harbours</div>
+            <div class="s-proj l1">
+              <span class="s-fav" style="opacity: 0.5">fn</span>field-notes
+            </div>
+            <div class="s-row l1">old-notebooks <i data-i="reach"></i></div>
+            <div class="s-foot">
+              <span title="Settings"><i data-i="gear"></i></span
+              ><span title="Pull requests"><i data-i="merge"></i></span
+              ><span title="Issues"><i data-i="mushroom"></i></span
+              ><span title="Usage"><i data-i="rings"></i></span>
+            </div>
+          </aside>
+          <div class="s-main">
+            <div class="s-top">
+              <b>harbour-data</b><span title="Branch"><i data-i="twig"></i></span
+              ><span title="Terminal"><i data-i="terminal"></i></span
+              ><span title="Diff"><i data-i="diff"></i></span
+              ><span title="Open in"><i data-i="out"></i></span
+              ><span title="More"><i data-i="more"></i></span>
+            </div>
+            <div class="s-chat">
+              <div class="s-user">
+                Pull a year of tide readings for the six harbours and store them.
+              </div>
+              <div class="s-work">
+                <div><i data-i="globe"></i>fetched tidesandcurrents.noaa.gov, 6 stations</div>
+                <div><i data-i="page"></i>read src/store/readings.ts</div>
+                <div><i data-i="quill"></i>edited src/store/readings.ts +42 −6</div>
+                <div><i data-i="run"></i>ran npm test, 18 passed</div>
+              </div>
+              <div class="s-prose">
+                The year is stored, one row per reading, keyed by harbour and time. Two harbours
+                report every six minutes and four every hour, so I kept each at its own rate rather
+                than resampling.
+              </div>
+              <div class="s-ask breathe">
+                <i data-i="eyes"></i
+                ><span style="flex: 1">Push to <code>tides/store-year</code>?</span
+                ><span class="u-btn quiet u-ib" title="Deny"><i data-i="x"></i></span
+                ><span class="u-btn primary u-ib" title="Approve"><i data-i="check"></i></span>
+              </div>
+            </div>
+            <div class="s-comp">
+              <p>&nbsp;</p>
+              <div class="s-ctl">
+                <span title="Attach"><i data-i="attach"></i></span
+                ><span title="Model"><i data-i="spider"></i></span
+                ><span title="Effort"><i data-i="effort-high"></i></span
+                ><span title="Plan"><i data-i="plan"></i></span
+                ><span title="Voice"><i data-i="mic"></i></span
+                ><span class="send" title="Send"><i data-i="send"></i></span>
+              </div>
+            </div>
+          </div>
+          <aside class="s-right">
+            <div class="s-tabs">
+              <span class="on" title="Diff"><i data-i="diff"></i></span
+              ><span title="Preview"><i data-i="window"></i></span
+              ><span title="Files"><i data-i="folder"></i></span
+              ><span title="Details"><i data-i="page"></i></span>
+            </div>
+            <div class="s-diff">
+              <div>export function store(r) {</div>
+              <div class="d">- db.put(r)</div>
+              <div class="a">+ const key = `${r.harbour}:${r.at}`</div>
+              <div class="a">+ db.put(key, r)</div>
+              <div>}</div>
+            </div>
+            <div class="s-term">
+              <b>$</b> npm test<br />18 passed<br /><b>$</b>
+              <span style="color: var(--faint)">_</span>
+            </div>
+          </aside>
+        </div>
+        <p class="small" style="margin-top: 0.8rem">
+          A mock-up drawn with this book's CSS, using sample names. It shows a thread at work, an
+          approval waiting on the person, and the diff and terminal beside them. At 1000 px the
+          right panel folds away, and at 680 px only the chat remains, as on a phone.
+        </p>
+
+        <h3>Every surface</h3>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Surface</th>
+                <th>Where it lives</th>
+                <th>How it changes</th>
+              </tr>
+            </thead>
+            <tbody id="surfaces"></tbody>
+          </table>
+        </div>
+
+        <h3>The desktop shell</h3>
+        <p>
+          <span class="status made">Made</span>The app icon is the Recluse spider with a U on black,
+          in the three Icon Composer projects (dev, nightly and prod). The macOS menus, window
+          titles and DMG background say Understory.
+        </p>
+        <p>
+          <span class="status thought">Thought</span>The traffic lights sit over the sidebar's dark
+          seam with no title bar rule. The Dock shows only the count of agents waiting on the
+          person, and it never bounces. The About panel shows the spider and the fork notice.
+        </p>
+        <p>
+          <span class="status open">Open</span>Windows and Linux title bars, and the Windows taskbar
+          overlay, follow the same rule. They have not been looked at yet.
+        </p>
+
+        <h3>The two mobile clients</h3>
+        <p>
+          <span class="status thought">Thought</span><code>apps/mobile</code> and
+          <code>apps/mobile-nitro</code> take the same tokens through
+          <code>packages/shared/src/mobileTheme.ts</code>. Sheets have a 20 px top radius and fade
+          in, with no drawer slide beyond the system's own. Tab and toolbar icons come from this
+          set, exported as template images for Nitro's asset catalogue. The thread list shows state
+          by brightness, exactly as the sidebar does.
+        </p>
+        <p>
+          <span class="status thought">Thought</span>Push notifications are sent only when an agent
+          first needs the person. The badge counts waiting agents. Haptics answer only a press.
+        </p>
+      </section>
+
+      <section class="ch" id="build">
+        <header>
+          <i data-i="hammer"></i>
+          <h2>Building it: one new default theme, then the parts, in five stages</h2>
+        </header>
+        <p class="dek">
+          <span class="status thought">Thought</span>Understory's theme system already carries 61
+          colour roles to web, desktop and both mobile clients. The rebrand starts as one new
+          built-in theme, <code>understory</code>, made the default. The existing themes stay
+          selectable in Settings, Appearance, so the change can be reversed.
+        </p>
+
+        <h3>The theme's colour roles</h3>
+        <p>
+          <span class="status thought">Thought</span>These are values for
+          <code>THEME_COLOR_ROLES</code> in <code>packages/shared/src/themePalettes.ts</code>, for
+          the dark appearance. Every border role is transparent, because the gradients in
+          <code>index.css</code> do that work.
+        </p>
+        <p>
+          <button class="u-btn u copy" id="copy" type="button">
+            <i data-i="copy"></i><span>Copy as TypeScript</span>
+          </button>
+        </p>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Value</th>
+                <th>Used for</th>
+              </tr>
+            </thead>
+            <tbody id="roles"></tbody>
+          </table>
+        </div>
+
+        <h3>The stages</h3>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Work</th>
+                <th>Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Ground</td>
+                <td>
+                  Add the <code>understory</code> theme and its syntax colours. Make it the default
+                  on web, desktop and mobile. Set the serif and monospace stacks.
+                </td>
+                <td>
+                  Every settings page and the chat read correctly in a real client.
+                  <code>vp run check:changed</code> passes.
+                </td>
+              </tr>
+              <tr>
+                <td>2. No lines</td>
+                <td>
+                  Replace borders and <code>Separator</code> with the six gradients. Set the radius
+                  scale and <code>--control-radius</code> to 10 px. Retire the drawer slides.
+                </td>
+                <td>A browser pass shows no visible rule. Reduced motion has been checked.</td>
+              </tr>
+              <tr>
+                <td>3. Icons</td>
+                <td>
+                  Add the set as React components beside <code>Icons.tsx</code>, replace Lucide
+                  imports surface by surface, and export the set to <code>apps/mobile</code> and
+                  Nitro's asset catalogue.
+                </td>
+                <td>Each icon has a translated name. <code>vp run i18n:check</code> passes.</td>
+              </tr>
+              <tr>
+                <td>4. Calm</td>
+                <td>
+                  Retire toasts for the notice line. Rework
+                  <code>ThreadNotificationCoordinator</code> to the ladder, with the per-thread
+                  bell. Add breathing, remove <code>GitHubStarPrompt</code>, and turn the update
+                  pills into the sprout.
+                </td>
+                <td>
+                  A measured GPU check of breathing on a 120 Hz display. Drew signs off on the one
+                  animation.
+                </td>
+              </tr>
+              <tr>
+                <td>5. The wood</td>
+                <td>
+                  Add the Icon-only scenes to empty, loading, error, not-found and standalone pages,
+                  and the ten houses to environments.
+                </td>
+                <td>Integrated pass on web, desktop, iOS and Android with the Replay provider.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Animations to retire</h3>
+        <p>
+          <span class="status made">Made</span>These are declared in
+          <code>apps/web/src/index.css</code> today: <code>animate-skeleton</code> (2.4 s,
+          infinite), <code>animate-status-pulse</code> and <code>animate-status-ping</code> (2 s,
+          infinite), the three <code>stash-pulse</code> animations,
+          <code>animate-step-ping</code> and <code>animate-step-in</code>.
+          <span class="status thought">Thought</span>All of them go.
+          <code>animate-check-draw</code> stays, as a 140 ms answer.
+        </p>
+
+        <h3>Hit every surface</h3>
+        <p>
+          <span class="status thought">Thought</span>The AGENTS.md checklist, answered for this
+          change.
+        </p>
+        <ul>
+          <li>
+            <b>Entry points.</b> Chat, Settings, command palette and keybindings all take the new
+            parts. The command palette keeps its words, because it is where the names live.
+          </li>
+          <li>
+            <b>Clients.</b> Web, desktop, <code>apps/mobile</code> and
+            <code>apps/mobile-nitro</code>, through the shared theme.
+          </li>
+          <li><b>Providers.</b> No adapter change. Provider marks become monochrome.</li>
+          <li><b>Agents.</b> No change. Agent-facing text is untouched.</li>
+          <li>
+            <b>Contracts.</b> Adding a built-in theme id is a shared change in
+            <code>packages/shared</code>. The per-thread bell needs a thread setting in
+            <code>packages/contracts</code>.
+          </li>
+          <li>
+            <b>Reverse states.</b> The theme can be switched back. The bell can be rung and muted.
+            Sound can be turned on and off.
+          </li>
+          <li>
+            <b>Connection modes.</b> The out-of-reach state is drawn for local, relay and tunnel
+            alike.
+          </li>
+          <li>
+            <b>Languages.</b> Fewer words on screen, the same number of translated names. Every
+            icon's name stays in the catalogues.
+          </li>
+          <li>
+            <b>Docs.</b> <code>docs/user</code> screenshots and any text about toasts or
+            notifications need rewriting after stage 4.
+          </li>
+        </ul>
+
+        <h3>Left open</h3>
+        <p><span class="status open">Open</span>The sign-off for breathing, described in Calm.</p>
+        <p>
+          <span class="status open">Open</span>A daylight appearance. A light theme today is a
+          user's right in Settings. This book draws only the night. A daylight version would invert
+          the same rules: paper ground, soot ink and the same gradients.
+        </p>
+        <p>
+          <span class="status open">Open</span>Whether to bundle a serif on platforms without Iowan
+          Old Style.
+        </p>
+        <p>
+          <span class="status open">Open</span>A woodland creature for each provider, in place of
+          its mark.
+        </p>
+        <p><span class="status open">Open</span>The tone, if sound is turned on.</p>
+        <p>
+          <span class="status open">Open</span>The marketing site in <code>apps/marketing</code>,
+          which Understory does not build. It stays upstream's.
+        </p>
+      </section>
+
+      <div class="foot">
+        <img src="mark.png" alt="" />A design book for Understory, begun 6 December 2026. Every
+        statement is labelled Stated, Made, Thought or Open.<br />Nothing here has been built into
+        the app yet.
+      </div>
+    </main>
+
+    <script src="icons.js"></script>
+    <script src="book.js"></script>
+  </body>
+</html>
