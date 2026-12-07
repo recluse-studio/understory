@@ -94,7 +94,7 @@
     ["grip", "Drag", "GripVertical"],
     ["refresh", "Retry, refresh", "RefreshCw"],
     ["undo", "Undo", "Undo2"],
-    ["bell", "Tell me when done", "Bell"],
+    ["bell", "Notifications", "Bell"],
     ["eyes", "Waiting on you", "status dot"],
     ["smoke", "A long job runs", "Loader"],
     ["dust", "Failed", "CircleAlert"],
@@ -158,7 +158,7 @@
     ],
     [
       "badge",
-      "Retired for state. Where a count is the content, as in usage or a diff stat, it is plain monospace in mid ink.",
+      "Same places and counts. Drawn as mono text on a round lift capsule, its tone from brightness, never a colour fill.",
     ],
     [
       "button",
@@ -193,7 +193,7 @@
       "draft-input, textarea, input, input-group, number-field",
       "Lift fill, 10 px radius, 16 px text and no outline. The focus ring appears only for the keyboard.",
     ],
-    ["empty", "A scene from the wood and one action icon. No sentence."],
+    ["empty", "A scene from the wood above the existing words and actions."],
     [
       "group, label",
       "Labels in mid ink, only where a field cannot be named by its icon. Groups separate by space.",
@@ -212,19 +212,13 @@
     ["qr-code", "Bone modules on the ground, inside a 14 px lift well."],
     ["refresh-icon", "The refresh icon. It turns once when pressed and never spins in a loop."],
     ["scroll-area", "A 6 px round thumb in dim ink, fading in while scrolling."],
-    ["separator", "Retired. Space or one of the six gradients does its work."],
+    ["separator", "Same places. Drawn as a fade instead of a line."],
     [
       "sidebar",
       "Column seam gradient. Rows are 6 px round with fading selection, and state is shown by brightness.",
     ],
-    [
-      "skeleton",
-      "A still lift block with no shimmer. Shown only after 300 ms, so quick loads show nothing.",
-    ],
-    [
-      "spinner",
-      "Retired. A wait shows the hanging spiderling, or smoke on the thing that is working.",
-    ],
+    ["skeleton", "A still lift block with no shimmer, shown exactly when it is today."],
+    ["spinner", "Same places and timing. Drawn as the smoke icon fading slowly, never spinning."],
     [
       "standalone-page",
       "A scene from the wood above, then the serif title and one raised surface.",
@@ -235,7 +229,7 @@
     ],
     [
       "toast, anchoredCopyToast",
-      "Retired for the notice line, and for the check that appears in place on copy.",
+      "Same triggers, words and buttons. A round capsule with a horizontal fade that fades in place and never slides.",
     ],
     ["toggle, toggle-group", "A round segmented well. The chosen segment sits on rise."],
     ["wizard", "Steps as stones on a dotted path. The step reached is bone."],
@@ -249,7 +243,7 @@
     [
       "Sidebar",
       "Sidebar.tsx, sidebar/",
-      "Spider mark and the serif name at the top. Favicons are greyscale until hovered or selected. Thread state is shown by brightness and one icon. The utility row is icons only: gear, pull requests, issues, usage. The notice line sits at its foot.",
+      "Spider mark and the serif name at the top. Favicons are greyscale until hovered or selected. Thread state is shown by brightness and one icon. The utility row keeps its items, drawn with this set: gear, pull requests, issues, usage.",
     ],
     [
       "Workspace top bar",
@@ -279,7 +273,7 @@
     [
       "Banners",
       "ThreadErrorBanner.tsx, ProviderStatusBanner.tsx, ChatBannerLane.tsx",
-      "Banners become one still line above the composer, with dust or a thorn and the one action.",
+      "Same place, words and actions. A lift surface with dust or the thorn, no colour fill.",
     ],
     [
       "System dividers",
@@ -289,7 +283,7 @@
     [
       "Composer",
       "chat/ChatComposer.tsx, ComposerSurface.tsx",
-      "Raised surface at 18 px radius. Controls are icons only: attach, model, effort moon, plan, voice. Send is the bone circle and becomes stop while working. The placeholder is empty.",
+      "Raised surface at 18 px radius. Controls are icons only: attach, model, effort moon, plan, voice. Send is the bone circle and becomes stop while working, as today. The placeholder stays, in faint ink.",
     ],
     [
       "Code, tables, mermaid",
@@ -299,7 +293,7 @@
     [
       "Find bar, minimap",
       "ThreadFindBar.tsx, TimelineMinimap.tsx",
-      "Find is a round field at the top right. Matches use lilac. The minimap is faint ticks with no track.",
+      "Find is a round field where it is today. Matches use lilac. The minimap is faint ticks with no track.",
     ],
     [
       "Right panel",
@@ -356,11 +350,15 @@
       "routes/pair, connect, approve-agent, guest, welcome",
       "A scene from the wood, the serif title, then one raised surface.",
     ],
-    ["Onboarding", "onboarding/", "One clearing per step, with a stone path to show progress."],
+    [
+      "Onboarding",
+      "onboarding/",
+      "Each existing step drawn over a clearing. Its progress marker becomes stones on a dotted path.",
+    ],
     [
       "Voice",
       "VoiceInputPill.tsx, GlobalVoiceInputIndicator.tsx",
-      "The microphone, bright and still while listening. No pill.",
+      "The same pill as a lift capsule, the microphone bright and still.",
     ],
     [
       "Images and media",

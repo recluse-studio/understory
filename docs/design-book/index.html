@@ -93,6 +93,14 @@
           <span class="status stated">Stated</span>Earlier the same day: the icon is the Recluse
           spider with a U, and it must not imitate T3's logo.
         </p>
+        <p>
+          <span class="status stated">Stated</span>Only the aesthetic and the icon aesthetic are
+          used, and no other Woodland fidelities.
+        </p>
+        <p>
+          <span class="status stated">Stated</span>Just aesthetics: the app is not refeatured. Every
+          feature, setting, trigger and behaviour stays as it is.
+        </p>
 
         <h3>What was studied</h3>
         <div class="cols">
@@ -139,7 +147,7 @@
           <span class="status thought">Thought</span>The name already holds the idea. Agents do
           their work low down and out of the glare. The person stands above and looks in when they
           choose. The interface is that wood at night, drawn as line icons on black: Woodland's
-          Icon-only view made into an application.
+          Icon-only look applied to Understory.
         </p>
         <div class="cols3">
           <div class="law">
@@ -160,9 +168,9 @@
           <div class="law">
             <b>Words only where nothing else will do</b>
             <p>
-              Icons carry the actions, brightness carries the state, and the wood carries the empty
-              places. Words remain for names, for what the person and the agents say, for one status
-              line, and for settings.
+              Icons stand in for button labels, and those words move into tooltips and accessible
+              names. Brightness shows state. The wood is drawn into empty places. Messages, names,
+              notices and settings keep their words.
             </p>
           </div>
         </div>
@@ -177,307 +185,152 @@
       <section class="ch" id="calm">
         <header>
           <i data-i="bell"></i>
-          <h2>Calm: the screen offers, and the person decides what comes to the centre</h2>
+          <h2>Calm: every signal Understory already gives, drawn quietly</h2>
         </header>
         <p class="dek">
-          Woodland's research applies here unchanged. Weiser and Brown separate the centre of
-          attention from the periphery. Amber Case ranks signals from a status light to a pop-up.
-          Matthews, and Pousman and Stasko, set a ladder of how hard a signal pulls. Mark measured
-          the cost of an interruption, and McCrickard found that a half-second fade in place
-          intrudes least.
+          <span class="status thought">Thought</span>Because this is just aesthetics, calm is a look
+          and a way of moving, not a policy. Every signal keeps its trigger, its timing and its
+          words. Only how it appears and how it moves changes.
         </p>
         <p>
-          <span class="status made">Made</span>The sources and their summaries are on Woodland's
-          <code>calm.html</code> and in <code>woodland-graph/research/calm-computing.md</code>.
+          <span class="status made">Made</span>The visual rules come from Woodland's calm-computing
+          reading. Motion at the edge of sight distracts more than colour or shape (Bartram, Ware
+          and Calvert). A change that fades in place over half a second intrudes least, and a sudden
+          swap intrudes most (McCrickard). Cues seen directly beat symbols that must be read (Weiser
+          and Brown). The sources are on Woodland's <code>calm.html</code>.
         </p>
 
-        <h3>The ladder Understory uses</h3>
-        <div class="ladder" aria-label="Six rungs from looking when the person chooses to a demand">
-          <div style="background: #0e0e11">
-            <b class="r0">0</b><span class="r1">Looked at when the person chooses</span>
-          </div>
-          <div style="background: #121216">
-            <b class="r1">1</b><span class="r2">Changes too gently to notice</span>
-          </div>
-          <div style="background: #16161b">
-            <b class="r2">2</b><span class="r3">Aware, in place</span>
-          </div>
-          <div style="background: #1b1b21">
-            <b class="r3">3</b><span class="r4">Breathes: waiting on you</span>
-          </div>
-          <div style="background: #222228">
-            <b class="r4">4</b><span class="r4">Interrupts, once</span>
-          </div>
-          <div style="background: #2a1915">
-            <b class="r5">5</b><span style="color: #e8a493">Demands: the box</span>
-          </div>
-        </div>
-
-        <h3>Every event, and how hard it may pull</h3>
-        <p>
-          <span class="status thought">Thought</span>The more important the news, the higher the
-          rung, and never higher than that. The last column records what T3 Code does today, read
-          from the source, so the change is visible.
-        </p>
+        <h3>Every signal and its calm look</h3>
         <div class="scroll">
           <table class="stack">
             <thead>
               <tr>
-                <th>What happens</th>
-                <th>Rung</th>
-                <th>What the person sees or hears</th>
-                <th>Today</th>
+                <th>Signal</th>
+                <th>Where it lives</th>
+                <th>Its calm look</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><i data-i="quill"></i>An agent reads, edits, runs or searches</td>
-                <td class="rung r0">0</td>
+                <td><i data-i="smoke"></i>A thread is working</td>
+                <td><code>animate-status-pulse</code>, <code>animate-status-ping</code></td>
+                <td>The row at working brightness with a still smoke icon.</td>
+              </tr>
+              <tr>
+                <td><i data-i="eyes"></i>A thread waits on the person</td>
+                <td><code>ThreadStatusIndicators.tsx</code></td>
                 <td>
-                  Its work rows appear in the thread, dim, one icon and one line each. The thread
-                  row in the sidebar sits at working brightness.
+                  The row and its card breathe, once in about four seconds, with the eyes icon. The
+                  only thing that breathes.
                 </td>
-                <td>A pulsing status dot (<code>animate-status-pulse</code>)</td>
               </tr>
               <tr>
-                <td><i data-i="speech"></i>A reply streams in</td>
-                <td class="rung r0">0</td>
+                <td><i data-i="dust"></i>A thread or tool call failed</td>
+                <td><code>ThreadErrorBanner.tsx</code>, work rows</td>
+                <td>Dust, and the same words in ink on a lift line. No red panel.</td>
+              </tr>
+              <tr>
+                <td><i data-i="reach"></i>A machine is out of reach</td>
+                <td><code>ConnectionStatusDot.tsx</code></td>
+                <td>Its house, projects and threads drawn dim and still.</td>
+              </tr>
+              <tr>
+                <td><i data-i="sundial"></i>Something is loading</td>
+                <td><code>spinner.tsx</code>, <code>skeleton.tsx</code></td>
                 <td>
-                  Text arrives as it is written. No cursor blinks, and nothing fades per word.
+                  A still lift block, or the smoke icon fading slowly where the spinner was. Nothing
+                  spins or shimmers.
                 </td>
-                <td>Streaming markdown</td>
               </tr>
               <tr>
-                <td><i data-i="smoke"></i>A long command runs</td>
-                <td class="rung r1">1</td>
-                <td>A still smoke icon at the thread row and the work row.</td>
-                <td>A spinner</td>
-              </tr>
-              <tr>
-                <td><i data-i="check"></i>A turn finishes while the app is in front</td>
-                <td class="rung r1">1</td>
+                <td><i data-i="log"></i>Toasts, wherever they appear today</td>
+                <td><code>toast.tsx</code></td>
                 <td>
-                  The thread row settles from working to resting brightness over 600 ms. Nothing
-                  else happens.
+                  The same toast, words and buttons, as a round capsule with a horizontal fade. It
+                  fades in place over 600 ms and does not slide.
                 </td>
-                <td>Status change, sometimes a notice</td>
               </tr>
               <tr>
-                <td><i data-i="bell"></i>A turn finishes while the app is behind</td>
-                <td class="rung r0">0</td>
+                <td><i data-i="copy"></i>Copy confirmation</td>
+                <td><code>anchoredCopyToast.ts</code></td>
                 <td>
-                  Nothing, unless the person rang the bell on that thread. Then one quiet system
-                  notice is sent.
+                  The same confirmation as a small capsule beside the button, fading in place.
                 </td>
-                <td>A system notification, depending on settings</td>
               </tr>
               <tr>
+                <td><i data-i="thorn"></i>Banners and warnings</td>
                 <td>
-                  <i data-i="eyes"></i>An agent asks for approval, an answer or a plan decision
+                  <code>ProviderStatusBanner.tsx</code>, <code>SidebarHostPressureWarning.tsx</code>
                 </td>
-                <td class="rung r3">3</td>
                 <td>
-                  The question card and the thread row breathe, once in about four seconds. The eyes
-                  icon sits on the row.
+                  Same place and words. A lift surface with the thorn or dust icon. No colour fill.
                 </td>
-                <td>Status pill and pulse</td>
               </tr>
               <tr>
-                <td><i data-i="eyes"></i>The same, while the app is behind</td>
-                <td class="rung r4">4</td>
+                <td><i data-i="sprout"></i>Update pills</td>
                 <td>
-                  One quiet system notice, and a count of waiting agents on the Dock. No second
-                  notice is sent while that count rises.
+                  <code>SidebarUpdatePill.tsx</code>, <code>SidebarProviderUpdatePill.tsx</code>
                 </td>
-                <td>A notification per event</td>
+                <td>Same place and words, as a round lift capsule with the sprout, in mid ink.</td>
               </tr>
               <tr>
-                <td><i data-i="dust"></i>A tool call fails and the agent tries again</td>
-                <td class="rung r1">1</td>
-                <td>Dust once on the work row. Nothing else.</td>
-                <td>An error icon in the row</td>
-              </tr>
-              <tr>
-                <td><i data-i="dust"></i>A turn fails</td>
-                <td class="rung r2">2</td>
+                <td><i data-i="eyes"></i>Approvals, questions and plans</td>
                 <td>
-                  Dust on the thread row, and one still line in the thread that says what failed. No
-                  coloured banner.
+                  <code>TimelinePendingApprovalRow.tsx</code>, <code>ProposedPlanCard.tsx</code>
                 </td>
-                <td>Red error banner</td>
-              </tr>
-              <tr>
-                <td><i data-i="key"></i>A provider's sign-in has expired</td>
-                <td class="rung r2">2</td>
-                <td>One line above the composer with the single action that fixes it.</td>
-                <td>Provider status banner</td>
-              </tr>
-              <tr>
-                <td><i data-i="reach"></i>A machine goes out of reach</td>
-                <td class="rung r2">2</td>
                 <td>
-                  Its house, projects and threads go dim and still, kept as they stood. The rest of
-                  the app carries on.
+                  Raised surfaces at 14 px radius. Their actions show as icons, with the existing
+                  words in tooltips.
                 </td>
-                <td>Connection dot and toasts</td>
               </tr>
               <tr>
-                <td><i data-i="reach"></i>It comes back</td>
-                <td class="rung r1">1</td>
-                <td>Everything fades back to its own brightness.</td>
-                <td>Toast</td>
+                <td><i data-i="strike"></i>Confirm dialogs</td>
+                <td><code>alert-dialog.tsx</code></td>
+                <td>The box: rounded, raised, darkness beneath. Same question and same actions.</td>
               </tr>
               <tr>
-                <td><i data-i="thorn"></i>The host is under memory or CPU pressure</td>
-                <td class="rung r2">2</td>
-                <td>A thorn at the foot of the sidebar. The words are in its tooltip.</td>
-                <td>Warning card in the sidebar</td>
+                <td><i data-i="mic"></i>Voice input listening</td>
+                <td><code>VoiceInputPill.tsx</code></td>
+                <td>The same pill as a lift capsule, the microphone bright and still.</td>
               </tr>
               <tr>
-                <td><i data-i="sprout"></i>An app, server or provider update is ready</td>
-                <td class="rung r1">1</td>
-                <td>
-                  A small sprout beside the spider mark, or on the provider's row in Settings. It is
-                  never a pill and never a pop-up.
-                </td>
-                <td>Update pills and a launch notification</td>
-              </tr>
-              <tr>
-                <td><i data-i="copy"></i>Something is copied, pinned or saved</td>
-                <td class="rung r0">0</td>
-                <td>
-                  The icon the person pressed becomes a check for about a second, then fades back.
-                </td>
-                <td>Anchored copy toast</td>
-              </tr>
-              <tr>
-                <td><i data-i="log"></i>A thread is archived, snoozed or deleted</td>
-                <td class="rung r1">1</td>
-                <td>
-                  The row fades out. The notice line offers undo for eight seconds. Snoozed rows
-                  fade back when they wake.
-                </td>
-                <td>Undo notice and toasts</td>
-              </tr>
-              <tr>
-                <td><i data-i="folder"></i>A clone, setup script or worktree job finishes</td>
-                <td class="rung r1">1</td>
-                <td>The project or thread row settles. Nothing pops up.</td>
-                <td>Toast</td>
-              </tr>
-              <tr>
-                <td><i data-i="sundial"></i>A request is slow</td>
-                <td class="rung r0">0 then 2</td>
-                <td>
-                  Nothing for ten seconds. After that, one dim line appears in place where the wait
-                  is.
-                </td>
-                <td>Slow request toast</td>
-              </tr>
-              <tr>
-                <td><i data-i="keys"></i>The keybindings file has an error</td>
-                <td class="rung r2">2</td>
-                <td>A thorn on Settings, Keybindings, and one line in the notice line, once.</td>
-                <td>Toast</td>
-              </tr>
-              <tr>
-                <td><i data-i="mic"></i>Voice input is listening</td>
-                <td class="rung r2">2</td>
-                <td>
-                  The microphone stays bright and still while it listens. The person started it, so
-                  it does not breathe.
-                </td>
-                <td>Voice pill</td>
-              </tr>
-              <tr>
-                <td><i data-i="merge"></i>A pull request's checks change</td>
-                <td class="rung r1">1</td>
-                <td>The icon on the PR row changes, fading in place.</td>
-                <td>Status indicators</td>
-              </tr>
-              <tr>
-                <td><i data-i="spider"></i>The app asks for a GitHub star</td>
-                <td class="rung r0">never</td>
-                <td>Removed. This is an app asking for attention it does not need.</td>
+                <td><i data-i="spider"></i>The GitHub star prompt</td>
                 <td><code>GitHubStarPrompt.tsx</code></td>
+                <td>Unchanged in when it appears. Drawn as a quiet raised card.</td>
               </tr>
               <tr>
-                <td><i data-i="strike"></i>Something important is about to be deleted</td>
-                <td class="rung r5">5</td>
-                <td>
-                  The box: one sentence saying what goes, an x at the upper right and a check at the
-                  lower right.
-                </td>
-                <td>Alert dialog</td>
-              </tr>
-              <tr>
-                <td><i data-i="stop"></i>The app quits while agents are working</td>
-                <td class="rung r5">5</td>
-                <td>Hold to quit, as now, restyled as the box.</td>
+                <td><i data-i="stop"></i>Hold to quit</td>
                 <td><code>QuitHoldOverlay.tsx</code></td>
+                <td>The box over the hollow ground, filling with bone as the hold lasts.</td>
+              </tr>
+              <tr>
+                <td><i data-i="bell"></i>System notifications, Dock badge, sounds, push</td>
+                <td>The operating system</td>
+                <td>Unchanged. The operating system draws them; the spider is their icon.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3>The rules that follow</h3>
+        <h3>The rules of the look</h3>
         <p>
-          <span class="status thought">Thought</span
-          ><b>One thing breathes: what waits on the person.</b> Its brightness rises and falls once
-          in about four seconds. With reduced motion on, it holds still at the brighter level.
+          <span class="status thought">Thought</span><b>One thing breathes.</b> The look of "waiting
+          on the person" rises and falls once in about four seconds. It replaces today's pulse and
+          ping. With reduced motion on, it holds still at the brighter level.
         </p>
         <p>
-          <span class="status thought">Thought</span><b>No colour and no badge for state.</b> A
-          state is shown by brightness, one small line icon and one line of words. The Dock count is
-          the one number, and it counts only agents waiting on the person.
+          <span class="status thought">Thought</span><b>No colour for state.</b> A state is shown by
+          brightness and one small line icon. Counts and words stay as they are.
         </p>
         <p>
           <span class="status thought">Thought</span><b>Two speeds, both fades.</b> An answer to the
-          person's own action (a menu opening, a press) fades in 140 ms. A change the system makes
-          on its own fades in place over 600 ms. Nothing slides in, scales, bounces, blinks,
-          shimmers or spins.
+          person's own press fades in 140 ms. A change the app makes on its own fades in place over
+          600 ms. Nothing slides, scales, bounces, blinks, shimmers or spins.
         </p>
         <p>
-          <span class="status thought">Thought</span><b>Toasts are retired.</b> A single notice line
-          at the foot of the sidebar holds at most one sentence. It fades in, and fades out after
-          eight seconds. An error stays until the person has seen it.
+          <span class="status thought">Thought</span><b>Calm does not hide anything.</b> Every
+          element that is visible today stays visible; only its brightness, shape and motion change.
         </p>
-        <p>
-          <span class="status thought">Thought</span><b>A question waits for a pause.</b> While the
-          person is typing, nothing starts breathing. It begins two seconds after they stop.
-        </p>
-        <p>
-          <span class="status thought">Thought</span><b>In the background, one notice.</b> The app
-          sends one notice when an agent first needs the person. The Dock icon never bounces.
-          Nothing else sends a notice unless the person rings the bell on a thread to be told when
-          it finishes. That is Case's third case: something the person asked to be told of.
-        </p>
-        <p>
-          <span class="status thought">Thought</span
-          ><b>Sound is off unless the person turns it on.</b> Turned on, it is one short soft tone
-          played with the background notice, never alone and never twice.
-        </p>
-        <p>
-          <span class="status thought">Thought</span><b>Calm must not mean hidden.</b> Every state
-          can be read in full somewhere: in the thread, under Thread details, or in Settings,
-          Diagnostics. Every way in has a way out: snooze and wake, archive and restore, mute and
-          ring.
-        </p>
-        <p>
-          <span class="status thought">Thought</span><b>Mobile follows the same ladder.</b> Push
-          notifications are sent only for rung 4. A haptic tap answers only the person's own press.
-        </p>
-        <blockquote>
-          <span class="status open">Open</span>This needs a sign-off. AGENTS.md forbids continuously
-          repainting animations because they load the GPU on high-refresh displays. Breathing is the
-          one exception this book asks for. It animates opacity only, on one composited element,
-          only while something waits, and it pauses when the window is hidden. If the measured cost
-          is too high, the waiting state holds at the brighter level and does not move.
-          <footer>
-            AGENTS.md, Taste: "No continuously repainting animations; they peg the GPU on
-            high-refresh displays."
-          </footer>
-        </blockquote>
       </section>
 
       <section class="ch" id="ground">
@@ -778,8 +631,8 @@
               aria-label="A clearing ringed by firs, with a dim plus at its centre"
             ></svg>
             <figcaption>
-              A new thread. A clearing with a plus at its centre. The composer sits below it, and no
-              sentence is needed.
+              A new thread. A clearing with a plus at its centre, drawn above the view's existing
+              words and composer.
             </figcaption>
           </figure>
           <figure>
@@ -789,8 +642,8 @@
               aria-label="A wood with no houses and a bright plus in a dotted ring"
             ></svg>
             <figcaption>
-              No projects yet. The wood has no houses. The plus adds the first project. Replaces
-              <code>NoProjectsHero</code>.
+              No projects yet. The wood has no houses. Drawn into <code>NoProjectsHero</code>, which
+              keeps its words and its button.
             </figcaption>
           </figure>
           <figure>
@@ -811,8 +664,8 @@
               aria-label="A spiderling hanging still on a silk thread"
             ></svg>
             <figcaption>
-              Loading. A spiderling hangs still on its thread. Replaces
-              <code>LoadingScreen</code> and every spinner.
+              Loading. A spiderling hangs still on its thread. Drawn into
+              <code>LoadingScreen</code>.
             </figcaption>
           </figure>
           <figure>
@@ -822,8 +675,8 @@
               aria-label="A fallen log with dust beneath it"
             ></svg>
             <figcaption>
-              Something broke. A fallen log with dust, and the error's own words beneath. Replaces
-              <code>RenderErrorBoundary</code>'s panel.
+              Something broke. A fallen log with dust, and the error's own words beneath. Drawn into
+              <code>RenderErrorBoundary</code>'s panel, which keeps its actions.
             </figcaption>
           </figure>
           <figure>
@@ -864,20 +717,17 @@
         <h3>Machines are houses</h3>
         <p>
           <span class="status made">Made</span>Woodland gives each machine one of ten Nordic wood
-          buildings, each very distinct from the others.
-          <span class="status thought">Thought</span>Understory's environments already have an icon
-          (<code>EnvironmentMachineIcon</code>). Each environment takes one of these ten houses,
-          chosen in its settings, with the first unused house as the default.
+          buildings, each very distinct from the others. <span class="status thought">Thought</span
+          ><code>EnvironmentMachineIcon</code> is redrawn in this hand as a house. The ten are the
+          vocabulary for that one icon. <span class="status open">Open</span>Which house it draws.
         </p>
         <div class="houses" id="houses"></div>
 
         <h3>Movement in the wood</h3>
         <p>
           <span class="status made">Made</span>Woodland has 21 moving icons, one move per creature.
-          <span class="status thought">Thought</span>Understory plays a move once, when a state
-          changes, and then holds still. This follows the rule against continuous repainting and
-          Woodland's own rule that quiet means all is well. The spiderling drops once when a
-          subagent starts. Smoke rises once when a long command begins.
+          <span class="status thought">Thought</span>Understory adds no new animation. Where it
+          already animates an icon, that motion becomes Woodland's: one move or a fade, then still.
         </p>
       </section>
 
@@ -915,8 +765,7 @@
             </div>
             <p class="small">
               A lift fill with a 10 px radius and no outline. The focus ring appears only for the
-              keyboard. 16 px text so that phones do not zoom. A placeholder is used only when the
-              icon cannot say what goes in.
+              keyboard. 16 px text so that phones do not zoom. Placeholder text stays, in faint ink.
             </p>
           </div>
           <div class="panel">
@@ -964,8 +813,8 @@
             </div>
             <p class="small" style="margin-top: 1rem">
               The box, from Woodland: an x at the upper right closes it and changes nothing, and a
-              check at the lower right confirms. The check stays dim until everything needed is
-              chosen.
+              check at the lower right confirms. It asks the same question with the same actions as
+              today.
             </p>
           </div>
           <div class="panel">
@@ -1140,26 +989,18 @@
         </p>
         <p>
           <span class="status thought">Thought</span>The traffic lights sit over the sidebar's dark
-          seam with no title bar rule. The Dock shows only the count of agents waiting on the
-          person, and it never bounces. The About panel shows the spider and the fork notice.
-        </p>
-        <p>
-          <span class="status open">Open</span>Windows and Linux title bars, and the Windows taskbar
-          overlay, follow the same rule. They have not been looked at yet.
+          seam with no title bar rule. System notifications, the Dock badge and sounds behave as
+          they do today; macOS draws them, and the spider is the icon they carry.
         </p>
 
         <h3>The two mobile clients</h3>
         <p>
           <span class="status thought">Thought</span><code>apps/mobile</code> and
           <code>apps/mobile-nitro</code> take the same tokens through
-          <code>packages/shared/src/mobileTheme.ts</code>. Sheets have a 20 px top radius and fade
-          in, with no drawer slide beyond the system's own. Tab and toolbar icons come from this
-          set, exported as template images for Nitro's asset catalogue. The thread list shows state
-          by brightness, exactly as the sidebar does.
-        </p>
-        <p>
-          <span class="status thought">Thought</span>Push notifications are sent only when an agent
-          first needs the person. The badge counts waiting agents. Haptics answer only a press.
+          <code>packages/shared/src/mobileTheme.ts</code>. Sheets have a 20 px top radius. Tab and
+          toolbar icons come from this set, exported as template images for Nitro's asset catalogue.
+          The thread list shows each state it shows today, by brightness and icon. Push
+          notifications and haptics are unchanged.
         </p>
       </section>
 
@@ -1201,6 +1042,10 @@
         </div>
 
         <h3>The stages</h3>
+        <p>
+          <span class="status thought">Thought</span>Every stage changes appearance only. Nothing
+          gains or loses a feature, a setting, a trigger or a word of copy.
+        </p>
         <div class="scroll">
           <table class="stack">
             <thead>
@@ -1214,8 +1059,8 @@
               <tr>
                 <td>1. Ground</td>
                 <td>
-                  Add the <code>understory</code> theme and its syntax colours. Make it the default
-                  on web, desktop and mobile. Set the serif and monospace stacks.
+                  Add the <code>understory</code> theme and its syntax colours, and make it the
+                  default look on web, desktop and mobile. Set the serif and monospace stacks.
                 </td>
                 <td>
                   Every settings page and the chat read correctly in a real client.
@@ -1225,115 +1070,109 @@
               <tr>
                 <td>2. No lines</td>
                 <td>
-                  Replace borders and <code>Separator</code> with the six gradients. Set the radius
-                  scale and <code>--control-radius</code> to 10 px. Retire the drawer slides.
+                  Replace borders and the drawn line of <code>Separator</code> with the six
+                  gradients. Set the radius scale and <code>--control-radius</code> to 10 px.
                 </td>
-                <td>A browser pass shows no visible rule. Reduced motion has been checked.</td>
+                <td>A browser pass shows no visible rule.</td>
               </tr>
               <tr>
                 <td>3. Icons</td>
                 <td>
-                  Add the set as React components beside <code>Icons.tsx</code>, replace Lucide
-                  imports surface by surface, and export the set to <code>apps/mobile</code> and
-                  Nitro's asset catalogue.
+                  Add the set as React components beside <code>Icons.tsx</code> and swap Lucide
+                  icons for their counterparts, surface by surface, on web and both mobile clients.
+                  Each icon keeps the accessible name it has today.
                 </td>
-                <td>Each icon has a translated name. <code>vp run i18n:check</code> passes.</td>
+                <td><code>vp run i18n:check</code> passes with no new strings.</td>
               </tr>
               <tr>
-                <td>4. Calm</td>
+                <td>4. Motion</td>
                 <td>
-                  Retire toasts for the notice line. Rework
-                  <code>ThreadNotificationCoordinator</code> to the ladder, with the per-thread
-                  bell. Add breathing, remove <code>GitHubStarPrompt</code>, and turn the update
-                  pills into the sprout.
+                  Replace the pulse, ping, shimmer, spin and slide keyframes with the two fades and
+                  the one breath. Restyle toasts, banners, pills and cards without changing when or
+                  why they appear.
                 </td>
-                <td>
-                  A measured GPU check of breathing on a 120 Hz display. Drew signs off on the one
-                  animation.
-                </td>
+                <td>Reduced motion checked. A GPU check of the breath on a 120 Hz display.</td>
               </tr>
               <tr>
                 <td>5. The wood</td>
                 <td>
-                  Add the Icon-only scenes to empty, loading, error, not-found and standalone pages,
-                  and the ten houses to environments.
+                  Draw the Icon-only scenes into the existing empty, loading, error, not-found and
+                  standalone views, keeping their words and actions.
                 </td>
-                <td>Integrated pass on web, desktop, iOS and Android with the Replay provider.</td>
+                <td>
+                  One integrated pass on web, desktop, iOS and Android with the Replay provider.
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Animations to retire</h3>
+        <h3>Animations to change</h3>
         <p>
           <span class="status made">Made</span>These are declared in
           <code>apps/web/src/index.css</code> today: <code>animate-skeleton</code> (2.4 s,
           infinite), <code>animate-status-pulse</code> and <code>animate-status-ping</code> (2 s,
           infinite), the three <code>stash-pulse</code> animations,
           <code>animate-step-ping</code> and <code>animate-step-in</code>.
-          <span class="status thought">Thought</span>All of them go.
-          <code>animate-check-draw</code> stays, as a 140 ms answer.
+          <span class="status thought">Thought</span>Each keeps the moment it plays and changes its
+          look: the status pulse and ping become the one slow breath, the shimmer becomes a still
+          block, and the rest become fades. <code>animate-check-draw</code> stays as a 140 ms
+          answer.
         </p>
 
         <h3>Hit every surface</h3>
         <p>
-          <span class="status thought">Thought</span>The AGENTS.md checklist, answered for this
-          change.
+          <span class="status thought">Thought</span>The AGENTS.md checklist, answered for a change
+          of look.
         </p>
         <ul>
           <li>
             <b>Entry points.</b> Chat, Settings, command palette and keybindings all take the new
-            parts. The command palette keeps its words, because it is where the names live.
+            look. The command palette keeps its words.
           </li>
           <li>
             <b>Clients.</b> Web, desktop, <code>apps/mobile</code> and
-            <code>apps/mobile-nitro</code>, through the shared theme.
+            <code>apps/mobile-nitro</code>, through the shared theme and the icon set.
           </li>
-          <li><b>Providers.</b> No adapter change. Provider marks become monochrome.</li>
-          <li><b>Agents.</b> No change. Agent-facing text is untouched.</li>
+          <li><b>Providers.</b> No adapter change. Provider marks are drawn monochrome.</li>
           <li>
-            <b>Contracts.</b> Adding a built-in theme id is a shared change in
-            <code>packages/shared</code>. The per-thread bell needs a thread setting in
-            <code>packages/contracts</code>.
+            <b>Agents and contracts.</b> No change. The theme id lives in
+            <code>packages/shared</code>; nothing on the wire changes.
           </li>
           <li>
-            <b>Reverse states.</b> The theme can be switched back. The bell can be rung and muted.
-            Sound can be turned on and off.
+            <b>Reverse states.</b> The theme can be switched back in Settings, Appearance, as any
+            theme can today.
           </li>
           <li>
-            <b>Connection modes.</b> The out-of-reach state is drawn for local, relay and tunnel
-            alike.
+            <b>Connection modes.</b> The out-of-reach look is the same for local, relay and tunnel.
           </li>
           <li>
-            <b>Languages.</b> Fewer words on screen, the same number of translated names. Every
-            icon's name stays in the catalogues.
+            <b>Languages.</b> No copy changes. Icons that lose their visible label keep it as a
+            tooltip and accessible name, from the existing catalogue.
           </li>
-          <li>
-            <b>Docs.</b> <code>docs/user</code> screenshots and any text about toasts or
-            notifications need rewriting after stage 4.
-          </li>
+          <li><b>Docs.</b> Screenshots in <code>docs/user</code> need retaking.</li>
         </ul>
 
         <h3>Left open</h3>
-        <p><span class="status open">Open</span>The sign-off for breathing, described in Calm.</p>
         <p>
-          <span class="status open">Open</span>A daylight appearance. A light theme today is a
-          user's right in Settings. This book draws only the night. A daylight version would invert
-          the same rules: paper ground, soot ink and the same gradients.
+          <span class="status open">Open</span>The breath. AGENTS.md forbids continuously repainting
+          animations. The breath replaces the existing infinite pulse and ping, so it adds none, but
+          it should still be measured.
+        </p>
+        <p>
+          <span class="status open">Open</span>A daylight look. Light appearance stays available as
+          today; this book draws only the night. A daylight version would invert the same rules:
+          paper ground, soot ink, the same gradients.
         </p>
         <p>
           <span class="status open">Open</span>Whether to bundle a serif on platforms without Iowan
           Old Style.
         </p>
         <p>
-          <span class="status open">Open</span>A woodland creature for each provider, in place of
-          its mark.
+          <span class="status open">Open</span>Whether provider marks become woodland creature
+          icons, as a change of icon only.
         </p>
-        <p><span class="status open">Open</span>The tone, if sound is turned on.</p>
-        <p>
-          <span class="status open">Open</span>The marketing site in <code>apps/marketing</code>,
-          which Understory does not build. It stays upstream's.
-        </p>
+        <p><span class="status open">Open</span>Windows and Linux title bars.</p>
       </section>
 
       <div class="foot">
