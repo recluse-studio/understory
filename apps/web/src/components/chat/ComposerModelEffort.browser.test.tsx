@@ -12,7 +12,9 @@ import { page, userEvent } from "vite-plus/test/browser";
 import "~/index.css";
 
 import { render } from "../../../test/render";
+import { deriveProviderInstanceEntries } from "../../providerInstances";
 import { ComposerEffortColumn, describeComposerEffort } from "./ComposerModelEffort";
+import { ProviderModelPicker } from "./ProviderModelPicker";
 import type { TraitsSelectionInput } from "./TraitsPicker";
 
 // Shaped like Devin over ACP: its session mode comes first, and its reasoning id is its own.
@@ -123,4 +125,45 @@ it("draws an agent's reasoning as bars and keeps its mode out of the levels", as
     .element(screen.getByRole("button", { name: "Session Mode: Plan" }))
     .toBeInTheDocument();
   await expect.element(page.getByRole("menuitemradio")).not.toBeInTheDocument();
+});
+
+it("the composer's model picker is an icon that names its model in the tooltip", async () => {
+  const instanceId = ProviderInstanceId.make("codex");
+  await using screen = await render(
+    <div className="p-20">
+      <ProviderModelPicker
+        environmentId={null}
+        activeInstanceId={instanceId}
+        model="original"
+        lockedProvider={null}
+        isComposerOwned
+        instanceEntries={deriveProviderInstanceEntries([
+          {
+            instanceId,
+            driver: ProviderDriverKind.make("codex"),
+            enabled: true,
+            installed: true,
+            version: null,
+            status: "ready",
+            auth: { status: "authenticated" },
+            checkedAt: "2026-01-01T00:00:00.000Z",
+            models: [],
+            slashCommands: [],
+            skills: [],
+          },
+        ])}
+        modelOptionsByInstance={new Map([[instanceId, [{ slug: "original", name: "Original" }]]])}
+        onInstanceModelChange={() => undefined}
+      />
+    </div>,
+    { router: false }, // no routes involved
+  );
+  const trigger = screen.getByRole("button", { name: "Original" });
+  await expect.element(trigger).toBeVisible();
+  expect(trigger.element().textContent?.trim()).toBe("");
+
+  await userEvent.hover(trigger);
+  const tooltip = page.getByText("Original", { exact: true });
+  await expect.element(tooltip).toBeVisible();
+  expect(tooltip.element().closest('[data-slot="tooltip-popup"]')).not.toBeNull();
 });
