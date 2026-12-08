@@ -391,32 +391,32 @@ const GITHUB_ALERT_PRESENTATIONS: Record<
   note: {
     label: msg("Note"),
     Icon: InfoIcon,
-    borderClassName: "border-blue-500/70",
-    titleClassName: "text-blue-600 dark:text-blue-400",
+    borderClassName: "border-tone-progress/70",
+    titleClassName: "text-tone-progress",
   },
   tip: {
     label: msg("Tip"),
     Icon: LightbulbIcon,
-    borderClassName: "border-emerald-500/70",
-    titleClassName: "text-emerald-600 dark:text-emerald-400",
+    borderClassName: "border-tone-positive/70",
+    titleClassName: "text-tone-positive",
   },
   important: {
     label: msg("Important"),
     Icon: MessageSquareWarningIcon,
-    borderClassName: "border-purple-500/70",
-    titleClassName: "text-purple-600 dark:text-purple-400",
+    borderClassName: "border-tone-plan/70",
+    titleClassName: "text-tone-plan",
   },
   warning: {
     label: msg("Warning"),
     Icon: TriangleAlertIcon,
-    borderClassName: "border-amber-500/70",
-    titleClassName: "text-amber-600 dark:text-amber-500",
+    borderClassName: "border-tone-caution/70",
+    titleClassName: "text-tone-caution",
   },
   caution: {
     label: msg("Caution"),
     Icon: OctagonAlertIcon,
-    borderClassName: "border-red-500/70",
-    titleClassName: "text-red-600 dark:text-red-400",
+    borderClassName: "border-tone-negative/70",
+    titleClassName: "text-tone-negative",
   },
 };
 

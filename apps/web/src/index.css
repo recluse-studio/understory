@@ -284,6 +284,13 @@ html[data-theme-id="understory"] {
   --color-diff-addition-foreground: var(--diff-addition-foreground);
   --color-diff-deletion-foreground: var(--diff-deletion-foreground);
   --color-info-foreground: var(--info-foreground);
+  --color-tone-positive: var(--tone-positive);
+  --color-tone-caution: var(--tone-caution);
+  --color-tone-negative: var(--tone-negative);
+  --color-tone-progress: var(--tone-progress);
+  --color-tone-plan: var(--tone-plan);
+  --color-tone-request: var(--tone-request);
+  --color-tone-terminal: var(--tone-terminal);
   --color-info: var(--info);
   --color-guest: var(--guest);
   --color-guest-foreground: var(--guest-foreground);
@@ -1141,6 +1148,14 @@ html[data-theme-id="understory"] {
   --guest: var(--color-fuchsia-500);
   --guest-foreground: var(--color-fuchsia-600);
   --guest-surface: color-mix(in srgb, var(--guest) 14%, var(--message-surface));
+  /* State tones: status chips, PR state and callouts. Understory draws them as ink brightness. */
+  --tone-positive: var(--color-emerald-600);
+  --tone-caution: var(--color-amber-600);
+  --tone-negative: var(--color-red-600);
+  --tone-progress: var(--color-sky-600);
+  --tone-plan: var(--color-violet-600);
+  --tone-request: var(--color-indigo-600);
+  --tone-terminal: var(--color-teal-600);
   --success: var(--color-emerald-500);
   --success-foreground: var(--color-emerald-700);
   --warning: var(--color-amber-500);
@@ -1198,6 +1213,13 @@ html[data-theme-id="understory"] {
     --read-aloud-word: color-mix(in srgb, var(--info) 55%, transparent);
     --guest-foreground: var(--color-fuchsia-300);
     --success-foreground: var(--color-emerald-400);
+    --tone-positive: color-mix(in srgb, var(--color-emerald-300) 90%, transparent);
+    --tone-caution: color-mix(in srgb, var(--color-amber-300) 90%, transparent);
+    --tone-negative: color-mix(in srgb, var(--color-red-300) 90%, transparent);
+    --tone-progress: color-mix(in srgb, var(--color-sky-300) 80%, transparent);
+    --tone-plan: color-mix(in srgb, var(--color-violet-300) 90%, transparent);
+    --tone-request: color-mix(in srgb, var(--color-indigo-300) 90%, transparent);
+    --tone-terminal: color-mix(in srgb, var(--color-teal-300) 90%, transparent);
     --warning-foreground: var(--color-amber-400);
     --warning-surface: color-mix(in srgb, var(--warning) 16%, transparent);
     --update-foreground: var(--color-blue-400);
@@ -1370,6 +1392,33 @@ html[data-theme-id]:not([data-theme-id=""]) {
   --terminal-foreground: var(--app-theme-terminal-foreground);
   --terminal-cursor: var(--app-theme-terminal-cursor);
   --terminal-selection-background: var(--app-theme-terminal-selection-background);
+}
+
+/* After the theme mapping and above the dark variant, so the inks win. */
+html.dark[data-theme-id="understory"] {
+  /* No colour for state (design book): bone waits on you, ink works or failed, mid is done. */
+  --tone-caution: var(--app-theme-text);
+  --tone-plan: var(--app-theme-text);
+  --tone-request: var(--app-theme-text);
+  --tone-progress: var(--app-theme-secondary-foreground);
+  --tone-terminal: var(--app-theme-secondary-foreground);
+  --tone-negative: var(--app-theme-secondary-foreground);
+  --tone-positive: var(--app-theme-text-muted);
+  --info: var(--app-theme-secondary-foreground);
+  --info-foreground: var(--app-theme-secondary-foreground);
+  --success: var(--app-theme-text-muted);
+  --success-foreground: var(--app-theme-text-muted);
+  --guest: var(--app-theme-text);
+  --guest-foreground: var(--app-theme-text);
+  /* Warnings and errors are a still line with the thorn or dust in ink, on lift, never a coloured
+     panel. Ember stays only on destructive actions. */
+  --warning: var(--app-theme-secondary-foreground);
+  --warning-foreground: var(--app-theme-text);
+  --warning-surface: var(--app-theme-surface-raised);
+  --error: var(--app-theme-secondary-foreground);
+  --error-foreground: var(--app-theme-secondary-foreground);
+  --error-surface: var(--app-theme-surface-raised);
+  --destructive: var(--app-theme-error);
 }
 
 /* Theme-token dependency probes are restored synchronously, before paint. Keep

@@ -38,4 +38,20 @@ describe("Understory look", () => {
     );
     expect(moving).toEqual([]);
   });
+
+  it("no hue classes outside content", () => {
+    // Colour that is the content itself: workflow lanes and telemetry chart series.
+    const content = new Set([
+      "workflows/WorkflowRunFeed.tsx",
+      "settings/ResourceTelemetryDiagnostics.tsx",
+    ]);
+    const hue =
+      /\b(?:text|bg|border|ring|fill|stroke|from|via|to|outline|decoration|divide|accent|caret|shadow)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d/;
+    const components = new URL("./components/", import.meta.url);
+    const coloured = NodeFS.readdirSync(components, { recursive: true })
+      .map(String)
+      .filter((path) => /\.tsx?$/.test(path) && !/\.test\.tsx?$/.test(path) && !content.has(path))
+      .filter((path) => hue.test(NodeFS.readFileSync(new URL(path, components), "utf8")));
+    expect(coloured).toEqual([]);
+  });
 });
