@@ -136,7 +136,7 @@ describe("resolveThreadStatusPill", () => {
       expect(resolveThreadListStatus(thread)).toBe(status);
       expect(resolveThreadStatusPill({ thread })).toMatchObject({
         label,
-        pulse: status === "working",
+        breathe: false,
       });
       expect(thread.runtime.status).toBe("running");
     },
@@ -177,7 +177,7 @@ describe("resolveThreadStatusPill", () => {
           },
         },
       }),
-    ).toMatchObject({ label: "Plan Ready", pulse: false });
+    ).toMatchObject({ label: "Plan Ready", breathe: false });
   });
 
   it("shows completed when there is an unseen completion and no active blocker", () => {
@@ -195,7 +195,7 @@ describe("resolveThreadStatusPill", () => {
           },
         },
       }),
-    ).toMatchObject({ label: "Completed", pulse: false });
+    ).toMatchObject({ label: "Completed", breathe: false });
   });
 
   it("shows failed, not completed, when the unseen run failed", () => {
@@ -213,7 +213,7 @@ describe("resolveThreadStatusPill", () => {
     };
     expect(resolveThreadStatusPill({ thread: failed })).toMatchObject({
       label: "Failed",
-      pulse: false,
+      breathe: false,
     });
     // The failure sends the thread to the inbox, so its pill must not say it is still waiting.
     const watching = {

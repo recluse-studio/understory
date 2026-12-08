@@ -25,4 +25,17 @@ describe("Understory look", () => {
     expect(declaration("--font-prose")).toMatch(/^"Iowan Old Style", /);
     expect(rule(".chat-markdown")).toContain("font-family: var(--font-prose)");
   });
+
+  it("calm motion", () => {
+    expect(indexCss.split("\n").filter((line) => /\binfinite\b/.test(line))).toEqual([]);
+    const sources = NodeFS.readdirSync(new URL("./", import.meta.url), { recursive: true })
+      .map(String)
+      .filter((path) => /\.tsx?$/.test(path) && !/\.test\.tsx?$/.test(path));
+    const moving = sources.filter((path) =>
+      /animate-(spin|ping|pulse)\b/.test(
+        NodeFS.readFileSync(new URL(path, import.meta.url), "utf8"),
+      ),
+    );
+    expect(moving).toEqual([]);
+  });
 });

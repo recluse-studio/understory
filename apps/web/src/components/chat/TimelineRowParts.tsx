@@ -42,7 +42,7 @@ export function TimelineRowTimestamp({
   );
 }
 
-export function ActivityShimmerOverlay({
+export function ActivityOverlay({
   children,
   className,
 }: {
@@ -52,13 +52,13 @@ export function ActivityShimmerOverlay({
   return (
     <span
       aria-hidden
-      className="live-activity-focus pointer-events-none absolute inset-y-0 select-none"
+      data-activity-overlay
+      className={cn(
+        "pointer-events-none absolute inset-0 block select-none text-foreground",
+        className,
+      )}
     >
-      <span className="live-activity-focus-counter block">
-        <span className={cn("live-activity-focus-aligned block text-foreground", className)}>
-          {children}
-        </span>
-      </span>
+      {children}
     </span>
   );
 }

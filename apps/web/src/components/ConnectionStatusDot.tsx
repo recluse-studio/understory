@@ -35,12 +35,7 @@ export function ConnectionStatusDot({
   const dotContent = (
     <>
       {pingClassName ? (
-        <span
-          className={cn(
-            "absolute inline-flex h-full w-full motion-safe:animate-status-ping rounded-full",
-            pingClassName,
-          )}
-        />
+        <span className={cn("absolute inline-flex h-full w-full rounded-full", pingClassName)} />
       ) : null}
       <span className={cn("relative inline-flex size-2 rounded-full", dotClassName)} />
     </>

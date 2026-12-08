@@ -1,11 +1,10 @@
 import { useGT } from "gt-react";
 import { LoaderCircleIcon } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { observeVisibleAnimation } from "~/lib/visibleAnimation";
 import { cn } from "~/lib/utils";
 
 // No default size: inside a Button the parent's svg rule sizes the glyph.
-const spinnerVariants = cva("motion-safe:visible-animate-spin", {
+const spinnerVariants = cva("motion-safe:animate-settle", {
   variants: {
     size: {
       xs: "size-3",
@@ -31,7 +30,6 @@ function Spinner({
   return (
     <LoaderCircleIcon
       aria-label={gt`Loading`}
-      ref={observeVisibleAnimation}
       className={cn(spinnerVariants({ size, tone }), className)}
       role="status"
       {...props}
