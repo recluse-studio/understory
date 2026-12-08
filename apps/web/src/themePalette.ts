@@ -484,18 +484,16 @@ function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
 
 export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors {
   if (appearance === "dark") {
-    return (standardDarkThemeColors ??= decodeThemeColors({
-      ...T3_CODE_DARK_THEME_COLORS,
-      canvas: "#000000",
-    }));
+    return (standardDarkThemeColors ??= decodeThemeColors(T3_CODE_DARK_THEME_COLORS));
   }
   return (standardLightThemeColors ??= decodeThemeColors(T3_CODE_LIGHT_THEME_COLORS));
 }
 
 // index.css paints the light bubble a step darker than the shared palette mobile uses.
+// Dark is painted from the shared palette itself (see applyThemePalette).
 const STANDARD_WEB_PAINTED_COLORS: Record<ThemeAppearance, Partial<ThemeColors>> = {
   light: { messageSurface: "#ebebed" },
-  dark: { canvas: "#000000", messageSurface: "#1e1e1e" },
+  dark: {},
 };
 
 /** The standard theme as index.css paints it, for solves that measure the page. */
@@ -1753,6 +1751,7 @@ export function getThemeColorVariable(role: ThemeColorRole): string {
 }
 
 export const THEME_PREVIEW_ID = "__preview";
+const STANDARD_DARK_THEME_ID = "understory";
 
 /** Callers must restore the stored theme with refreshTheme when the draft closes. */
 export function applyThemeColorPreview(
@@ -1794,6 +1793,17 @@ export function applyThemePalette(theme: ThemePreference, appearance?: ThemeAppe
     root.dataset.themeId = palette.id;
     const mode = appearance ?? legacyThemeMode(theme) ?? palette.appearance;
     const colors = getThemeColorsForMode(palette, mode) ?? palette.colors;
+    for (const [role, value] of Object.entries(colors) as Array<[ThemeColorRole, string]>) {
+      root.style.setProperty(APP_THEME_VARIABLES[role], value);
+    }
+    applyContextChipVariables(root, colors);
+    return;
+  }
+
+  // The standard dark theme is Understory, painted from the shared palette like any theme.
+  if (appearance === "dark") {
+    root.dataset.themeId = STANDARD_DARK_THEME_ID;
+    const colors = getStandardThemeColors("dark");
     for (const [role, value] of Object.entries(colors) as Array<[ThemeColorRole, string]>) {
       root.style.setProperty(APP_THEME_VARIABLES[role], value);
     }

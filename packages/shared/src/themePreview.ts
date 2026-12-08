@@ -14,9 +14,9 @@ export const STANDARD_THEME_PREVIEW_COLORS: Readonly<Record<ThemeAppearance, The
       messageAction: "#4f46e5",
     },
     dark: {
-      canvas: "#0a0a0a",
-      accent: "#1c1c1f",
-      messageAction: "#8b9cff",
+      canvas: "#0b0b0e",
+      accent: "#1d1d23",
+      messageAction: "#ecebe6",
     },
   };
 
