@@ -4,13 +4,18 @@ import { useResolveClassNames } from "uniwind";
 
 import { BottomSheetContext } from "./BottomSheetContext";
 import type { PaneSheetProps } from "./PaneSheet.types";
+import { SHEET_CORNER_RADIUS } from "../../native/sheet-surface";
 export type { PaneSheetProps } from "./PaneSheet.types";
 
 /** A native sheet holding a pane that draws its own bar, which runs up under the drawn grabber. */
 export function PaneSheet({ children, ...props }: PaneSheetProps) {
   const containerStyle = useResolveClassNames("bg-header");
   return (
-    <FormSheet {...props} preferredCornerRadius={28} nativeContainerStyle={containerStyle}>
+    <FormSheet
+      {...props}
+      preferredCornerRadius={SHEET_CORNER_RADIUS}
+      nativeContainerStyle={containerStyle}
+    >
       <BottomSheetContext value>
         {/* Android FormSheet does not bound flex children. */}
         <View collapsable={false} className="absolute inset-0 bg-header pt-3">

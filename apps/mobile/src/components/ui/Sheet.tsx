@@ -5,7 +5,7 @@ import { FormSheet, ScreenStack } from "react-native-screens";
 import { useResolveClassNames } from "uniwind";
 
 import { nativeHeaderScrollEdgeEffects } from "../../native/StackHeader";
-import { formSheetDetents } from "../../native/sheet-surface";
+import { formSheetDetents, SHEET_CORNER_RADIUS } from "../../native/sheet-surface";
 import { NativeHeader, NativeScreen } from "../../native/ThemedScreenStack";
 
 const HEADER_SCROLL_EDGE_EFFECTS = nativeHeaderScrollEdgeEffects(Platform.OS, Platform.Version);
@@ -28,6 +28,7 @@ export function Sheet(props: SheetProps) {
       isOpen={isOpen}
       detents={formSheetDetents(0.5, 0.9)}
       prefersGrabberVisible
+      preferredCornerRadius={SHEET_CORNER_RADIUS}
       preventNativeDismiss={props.dismissDisabled}
       // The header holds the close button, so the Duo needs no rail inside this sheet.
       prefersHorizontalBars

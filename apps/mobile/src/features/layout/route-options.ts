@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 
 import { GLASS_HEADER_OPTIONS, type AppScreenOptions } from "../../native/glass-header-options";
-import { formSheetDetents } from "../../native/sheet-surface";
+import { formSheetDetents, SHEET_CORNER_RADIUS } from "../../native/sheet-surface";
 
 /**
  * Route presets for the root stack. A route says what it is (a page, a sheet, a modal); the
@@ -119,7 +119,7 @@ export function sheetRoute(options: SheetRouteOptions): AppScreenOptions {
     sheetGrabberVisible: true,
     sheetAllowedDetents:
       Platform.OS === "android" && options.androidFit ? "fitToContents" : sheetDetents(options),
-    ...(Platform.OS === "android" ? { sheetCornerRadius: 28 } : undefined),
+    sheetCornerRadius: SHEET_CORNER_RADIUS,
     ...(options.spansRail ? { nativeContentInsetHorizontally: false } : undefined),
   } as AppScreenOptions;
 }

@@ -18,6 +18,7 @@ import { ScreenContent } from "../../components/ui/ScreenContent";
 import { SheetHeader } from "../../components/ui/SheetHeader";
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { NativeStackScreenOptions } from "../../native/StackHeader";
+import { SHEET_CORNER_RADIUS } from "../../native/sheet-surface";
 import { useEnvironmentQuery } from "../../state/query";
 import { threadHandoffEnvironment } from "../../state/threadHandoff";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -164,7 +165,7 @@ export function ThreadHandoffSheet({ route }: StaticScreenProps<HandoffTarget>) 
 
   return (
     <View collapsable={false} className="flex-1 bg-header">
-      <NativeStackScreenOptions options={{ sheetCornerRadius: 28 }} />
+      <NativeStackScreenOptions options={{ sheetCornerRadius: SHEET_CORNER_RADIUS }} />
       <AppBar sheet title={m(TITLE)} hideBottomBorder onBack={close} />
       <ScreenContent>{content}</ScreenContent>
     </View>

@@ -13,6 +13,7 @@ import {
 } from "../read-aloud/readAloudFollow";
 import { resolveWorktreeSetupAnchorIndex } from "./worktree-setup-state";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
+import { proseFontFamily } from "@t3tools/shared/understoryMobile";
 import { Sheet } from "../../components/ui/Sheet";
 import { ListActionRow } from "../../components/ui/ListActionRow";
 import { ListSection } from "../../components/ui/ListSection";
@@ -1695,6 +1696,8 @@ function useMarkdownStyles(): MarkdownStyleSets {
   const markdownUserFenceBg = theme["--color-md-user-fence-bg"];
   const regularFontFamily = fontFamilies.regular;
   const boldFontFamily = fontFamilies.bold;
+  // Agent prose is set in the serif; the user's own messages keep the interface font.
+  const proseFamily = proseFontFamily(Platform.OS);
 
   return {
     user: {
@@ -1737,9 +1740,9 @@ function useMarkdownStyles(): MarkdownStyleSets {
         fontSize: nativeMarkdownTypography.fontSize,
         lineHeight: nativeMarkdownTypography.lineHeight,
         headingFontSizes: nativeMarkdownTypography.headingFontSizes,
-        fontFamily: regularFontFamily,
-        headingFontFamily: boldFontFamily,
-        boldFontFamily,
+        fontFamily: proseFamily,
+        headingFontFamily: proseFamily,
+        boldFontFamily: proseFamily,
         monoFontFamily,
       },
     },

@@ -9,8 +9,9 @@ import {
   themeAccentWithContrast,
   themeColorWithContrast,
 } from "@t3tools/shared/mobileTheme";
-
+import { proseFontFamily } from "@t3tools/shared/understoryMobile";
 import { msg } from "gt-i18n";
+import { Platform } from "nitro-ui-core";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 import { DEFAULT_BASE_FONT_SIZE, resolveMarkdownFontSizes } from "../../state/preferences.logic.ts";
@@ -135,11 +136,13 @@ function buildStyleJson(
     typography?.appearance.baseFontSize ?? DEFAULT_BASE_FONT_SIZE,
     typography?.appearance.isCodeFontSizeCustom ? typography.appearance.codeFontSize : null,
   );
-  const uiFamily = typography?.nativeUiFonts.regular ?? SYSTEM;
-  const uiBoldFamily = typography?.nativeUiFonts.bold ?? "";
   const monoFamily = typography?.nativeMonoFont ?? MONOSPACE;
   const v = theme.variables;
   const bubble = variant === "userBubble";
+  // Agent prose is set in the serif; the user's own bubble keeps the interface font.
+  const prose = bubble ? null : proseFontFamily(Platform.OS);
+  const uiFamily = prose ?? typography?.nativeUiFonts.regular ?? SYSTEM;
+  const uiBoldFamily = prose ?? typography?.nativeUiFonts.bold ?? "";
   const surface = hex(theme, v[bubble ? "--color-user-bubble" : "--color-screen"]);
   const on = (color: string) => flattenThemeColor(color, surface);
   const bodyColor = on(v[bubble ? "--color-user-bubble-foreground" : "--color-md-body"]);

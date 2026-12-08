@@ -1,7 +1,7 @@
 // @effect-diagnostics nodeBuiltinImport:off - a one-off generator script, not app code.
 // Writes the custom glyphs src/ui/Icon.tsx draws in place of SF Symbols as bundled SVGs (React
-// Nitro has no runtime SVG), from the same artwork apps/mobile uses: the Tabler icons its iOS
-// AppSymbol swaps in, its BrowserAppIcon, and the Pierre file icons of its file tree and file
+// Nitro has no runtime SVG), from the same artwork apps/mobile uses: the design book and Tabler
+// icons its iOS AppSymbol swaps in, its BrowserAppIcon, and the Pierre file icons of its file tree and file
 // links (apps/mobile/scripts/sync-pierre-file-icons.mjs, here as vectors). Run after one changes:
 //   vp run app-icons
 import * as NodeCrypto from "node:crypto";
@@ -9,6 +9,9 @@ import * as NodeFS from "node:fs";
 import * as NodeModule from "node:module";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
+
+import { UNDERSTORY_ICONS } from "@t3tools/shared/understoryIcons";
+import { UNDERSTORY_APP_SYMBOLS } from "@t3tools/shared/understoryMobile";
 
 const mobile = NodePath.join(import.meta.dirname, "../../mobile");
 const requireFromMobile = NodeModule.createRequire(NodePath.join(mobile, "package.json"));
@@ -133,9 +136,28 @@ const writeGlyph = (name: string, file: string, svg: string) => {
   }
   glyphEntries.push(`  ${JSON.stringify(name)}: ${identifier},`);
 };
+// The design book's shapes for the glyphs apps/mobile's iOS AppSymbol draws from the book.
+const bookSvg = (icon: keyof typeof UNDERSTORY_ICONS) =>
+  strokeSvg(
+    UNDERSTORY_ICONS[icon].map(([tag, attributes]): SvgNode => [
+      tag,
+      Object.fromEntries(
+        Object.entries(attributes).map(([name, value]) => [
+          name,
+          value === "currentColor" ? "#000000" : value,
+        ]),
+      ),
+    ]),
+    1.5,
+  );
 for (const [name, component] of Object.entries(TABLER_GLYPHS).toSorted(([a], [b]) =>
   a.localeCompare(b),
 )) {
+  const book = UNDERSTORY_APP_SYMBOLS[name as keyof typeof UNDERSTORY_APP_SYMBOLS];
+  if (book) {
+    writeGlyph(name, `understory-${book}`, bookSvg(book));
+    continue;
+  }
   const file = component
     .replace(/^Icon/, "")
     .replace(/(?<=[a-z])(?=[A-Z])/g, "-")
