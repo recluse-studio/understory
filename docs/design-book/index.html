@@ -10,7 +10,6 @@
     <a class="skip" href="#look">Skip to the book</a>
 
     <div class="hero">
-      <svg class="wood" id="wood" aria-hidden="true"></svg>
       <div class="title">
         <img src="mark.png" alt="The Recluse spider with a U" />
         <h1>Understory</h1>
@@ -40,9 +39,6 @@
         </li>
         <li>
           <a href="#icons"><i data-i="spider"></i>Icons</a>
-        </li>
-        <li>
-          <a href="#wood-ch"><i data-i="fir"></i>The wood</a>
         </li>
         <li>
           <a href="#parts"><i data-i="grip"></i>Parts</a>
@@ -248,15 +244,13 @@
               <div class="was"><span class="t-spin"></span></div>
               <div class="arrow"><i data-i="forward"></i></div>
               <div class="now">
-                <svg
-                  data-scene="hanging"
-                  class="tiny-scene"
-                  role="img"
-                  aria-label="A spiderling hanging still"
-                ></svg>
+                <div style="display: grid; gap: 7px; width: 150px">
+                  <div class="u-skel" style="background: var(--lift2)"></div>
+                  <div class="u-skel" style="background: var(--lift2); width: 70%"></div>
+                </div>
               </div>
             </div>
-            <figcaption>A spinner becomes a spiderling hanging still.</figcaption>
+            <figcaption>A spinner becomes a still block.</figcaption>
           </figure>
           <figure class="pair">
             <div class="ba">
@@ -435,7 +429,7 @@
                   <span class="ln w6"></span><span class="ln w4"></span><span class="ln w5"></span>
                 </div>
                 <div class="t main empty">
-                  <svg data-scene="clearing" role="img" aria-label="A clearing with a plus"></svg>
+                  <p class="mempty">Send a message to start the conversation.</p>
                   <div class="mcomp"><span class="ln w3"></span><span class="send"></span></div>
                 </div>
               </div>
@@ -752,81 +746,6 @@
         <p class="cap">W: Woodland's own. Beneath each: the Lucide icon it replaces.</p>
       </section>
 
-      <section class="ch wide" id="wood-ch">
-        <header>
-          <i data-i="fir"></i>
-          <h2>The wood, wherever a view is empty</h2>
-        </header>
-        <div class="scenes">
-          <figure>
-            <svg
-              data-scene="clearing"
-              role="img"
-              aria-label="A clearing ringed by firs, with a dim plus at its centre"
-            ></svg>
-            <figcaption>A new thread</figcaption>
-          </figure>
-          <figure>
-            <svg
-              data-scene="bare"
-              role="img"
-              aria-label="A wood with no houses and a bright plus in a dotted ring"
-            ></svg>
-            <figcaption>No projects yet</figcaption>
-          </figure>
-          <figure>
-            <svg
-              data-scene="reach"
-              role="img"
-              aria-label="Two houses joined by a dotted path with a spiderling between them"
-            ></svg>
-            <figcaption>Pairing and connecting</figcaption>
-          </figure>
-          <figure>
-            <svg
-              data-scene="hanging"
-              role="img"
-              aria-label="A spiderling hanging still on a silk thread"
-            ></svg>
-            <figcaption>Loading</figcaption>
-          </figure>
-          <figure>
-            <svg
-              data-scene="fallen"
-              role="img"
-              aria-label="A fallen log with dust beneath it"
-            ></svg>
-            <figcaption>Something broke</figcaption>
-          </figure>
-          <figure>
-            <svg data-scene="lost" role="img" aria-label="A dotted path that ends in mist"></svg>
-            <figcaption>Not found</figcaption>
-          </figure>
-          <figure>
-            <svg
-              data-scene="away"
-              role="img"
-              aria-label="A dim turf house with its agent, still"
-            ></svg>
-            <figcaption>A machine out of reach</figcaption>
-          </figure>
-          <figure>
-            <svg
-              data-scene="waiting"
-              role="img"
-              aria-label="A mead hall with eyes beside it, breathing"
-            ></svg>
-            <figcaption>Waiting on you: it breathes</figcaption>
-          </figure>
-          <figure>
-            <svg data-scene="archive" role="img" aria-label="Two logs with a mushroom"></svg>
-            <figcaption>Nothing archived</figcaption>
-          </figure>
-        </div>
-        <h3>Machines are houses</h3>
-        <div class="houses" id="houses"></div>
-      </section>
-
       <section class="ch wide" id="parts">
         <header>
           <i data-i="grip"></i>
@@ -985,8 +904,8 @@
               <b>Words only where nothing else will do</b>
               <p>
                 Icons stand in for button labels, and those words move into tooltips and accessible
-                names. Brightness shows state. The wood is drawn into empty places. Messages, names,
-                notices and settings keep their words.
+                names. Brightness shows state. Messages, names, notices and settings keep their
+                words.
               </p>
             </div>
           </div>
@@ -1082,7 +1001,7 @@
                 <tr>
                   <td><i data-i="reach"></i>A machine is out of reach</td>
                   <td><code>ConnectionStatusDot.tsx</code></td>
-                  <td>Its house, projects and threads drawn dim and still.</td>
+                  <td>Its projects and threads drawn dim and still.</td>
                 </tr>
                 <tr>
                   <td><i data-i="sundial"></i>Something is loading</td>
@@ -1278,16 +1197,6 @@
                   </td>
                   <td>Reduced motion checked. A GPU check of the breath on a 120 Hz display.</td>
                 </tr>
-                <tr>
-                  <td>5. The wood</td>
-                  <td>
-                    Draw the Icon-only scenes into the existing empty, loading, error, not-found and
-                    standalone views, keeping their words and actions.
-                  </td>
-                  <td>
-                    One integrated pass on web, desktop, iOS and Android with the Replay provider.
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -1357,10 +1266,6 @@
             <span class="status open">Open</span>Whether to bundle a serif on platforms without
             Iowan Old Style.
           </p>
-          <p>
-            <span class="status open">Open</span>Whether provider marks become woodland creature
-            icons, as a change of icon only.
-          </p>
           <p><span class="status open">Open</span>Windows and Linux title bars.</p>
           <p>
             <span class="status open">Open</span>The exact opacity of the tiles. 88 percent is a
@@ -1382,10 +1287,8 @@
             <div class="panel">
               <p>
                 <span class="status made">Made</span><b>Woodland's design book.</b> Its Calm
-                computing page holds the attention ladder and its rules. Its Fidelities page defines
-                Icon-only: a black pane, icon trees and dotted paths. Its Icons page fixes the hand:
-                24 by 24, one line 1.5 wide, round ends, bone on black. The book uses no dividing
-                lines.
+                computing page holds the attention ladder and its rules. Its Icons page fixes the
+                hand used for the icon set: 24 by 24, one line 1.5 wide, round ends, bone on black.
               </p>
               <p class="small">
                 <code>/Volumes/LaCie/drewwiberg-lacie/jeffries/design-site/</code>

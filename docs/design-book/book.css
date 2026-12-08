@@ -1897,3 +1897,14 @@ details.ref[open] summary::before {
 .st .u-skel {
   background: var(--lift2);
 }
+.mini .mempty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font: 10.5px var(--mono);
+  color: var(--dim);
+}
+.hero {
+  height: clamp(300px, 46vh, 440px);
+}

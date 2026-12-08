@@ -33,7 +33,6 @@
     ["moss", "#7fb58a", "added lines"],
     ["ember", "#c8553d", "removed, delete"],
     ["lilac", "#b5a3e0", "search match"],
-    ["lantern", "#e0a242", "the hut window"],
   ]);
 
   // The icon sheet: name, what it means in Understory, what it replaces
@@ -126,22 +125,6 @@
     )
     .join("");
 
-  const HOUSES = [
-    "stave-church",
-    "longhouse",
-    "storehouse",
-    "turf-house",
-    "boathouse",
-    "watchtower",
-    "mead-hall",
-    "smithy",
-    "belfry",
-    "windmill",
-  ];
-  $("#houses").innerHTML = HOUSES.map(
-    (n) => `<figure>${ico(n)}<figcaption>${n}</figcaption></figure>`,
-  ).join("");
-
   // Every part in apps/web/src/components/ui
   const PARTS = [
     [
@@ -193,7 +176,7 @@
       "draft-input, textarea, input, input-group, number-field",
       "Lift fill, 10 px radius, 16 px text and no outline. The focus ring appears only for the keyboard.",
     ],
-    ["empty", "A scene from the wood above the existing words and actions."],
+    ["empty", "The existing words and actions, on the ground. Nothing is drawn behind them."],
     [
       "group, label",
       "Labels in mid ink, only where a field cannot be named by its icon. Groups separate by space.",
@@ -219,10 +202,7 @@
     ],
     ["skeleton", "A still lift block with no shimmer, shown exactly when it is today."],
     ["spinner", "Same places and timing. Drawn as the smoke icon fading slowly, never spinning."],
-    [
-      "standalone-page",
-      "A scene from the wood above, then the serif title and one raised surface.",
-    ],
+    ["standalone-page", "The serif title, then one raised surface."],
     [
       "table",
       "Rows on shade with rounded ends and 4 px of space between them. No rules. Numbers align right.",
@@ -232,7 +212,7 @@
       "Same triggers, words and buttons. A round capsule with a horizontal fade that fades in place and never slides.",
     ],
     ["toggle, toggle-group", "A round segmented well. The chosen segment sits on rise."],
-    ["wizard", "Steps as stones on a dotted path. The step reached is bone."],
+    ["wizard", "Steps keep their marker. The step reached is bone, the rest dim."],
   ];
   $("#parts-table").innerHTML = PARTS.map(
     ([p, r]) => `<tr><td><code>${p}</code></td><td>${r}</td></tr>`,
@@ -343,17 +323,17 @@
     [
       "Workflows and scheduled tasks",
       "workflows/, settings scheduled-tasks",
-      "The web icon and the sundial. Each step is a stone on a dotted path.",
+      "The web icon and the sundial. Steps keep their existing layout.",
     ],
     [
       "Standalone pages",
       "routes/pair, connect, approve-agent, guest, welcome",
-      "A scene from the wood, the serif title, then one raised surface.",
+      "The serif title, then one raised surface.",
     ],
     [
       "Onboarding",
       "onboarding/",
-      "Each existing step drawn over a clearing. Its progress marker becomes stones on a dotted path.",
+      "Each existing step on the ground, its progress marker in bone and dim.",
     ],
     [
       "Voice",
@@ -470,20 +450,10 @@
     }, 1400);
   });
 
-  // Icons by name, the wood, the scenes
+  // Icons by name
   document.querySelectorAll("i[data-i]").forEach((el) => {
     el.outerHTML = ico(el.dataset.i);
   });
-  document.querySelectorAll("svg[data-scene]").forEach(drawScene);
-  const wood = $("#wood");
-  const grow = () => growWood(wood, 404, { clear: Math.min(wood.clientWidth * 0.3, 230) });
-  grow();
-  let wt;
-  const woodObserver = new ResizeObserver(() => {
-    clearTimeout(wt);
-    wt = setTimeout(grow, 150);
-  });
-  woodObserver.observe(wood);
 
   // Labels for stacked tables on phones
   document.querySelectorAll("table.stack").forEach((t) => {
