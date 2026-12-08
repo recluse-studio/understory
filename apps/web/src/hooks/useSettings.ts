@@ -435,11 +435,15 @@ export function useEnvironmentIdentificationMode(): EnvironmentIdentificationMod
   );
   const activeTheme = resolveThemeHalf(theme, themeHalves, resolvedTheme);
   const activeThemeDefinition = getThemeDefinition(activeTheme);
+  // The standard dark theme is Understory, which draws no sidebar artwork.
+  const understory = activeThemeDefinition === null && resolvedTheme === "dark";
   return resolveEnvironmentIdentificationMode({
     mode,
     settingsHydrated,
-    paletteThemeActive: previewSidebarArtwork !== null || activeThemeDefinition !== null,
-    paletteThemeAllowsArtwork: previewSidebarArtwork ?? themeAllowsSidebarArtwork(activeTheme),
+    paletteThemeActive:
+      previewSidebarArtwork !== null || activeThemeDefinition !== null || understory,
+    paletteThemeAllowsArtwork:
+      previewSidebarArtwork ?? (!understory && themeAllowsSidebarArtwork(activeTheme)),
   });
 }
 

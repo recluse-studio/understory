@@ -32,7 +32,18 @@ export type ProjectFaviconProject = Pick<
   EnvironmentProject,
   "environmentId" | "workspaceRoot" | "title" | "faviconPath" | "projectIcon"
 >;
-export function ProjectFavicon(input: {
+type ProjectFaviconProps = Parameters<typeof ProjectFaviconContent>[0];
+
+// Understory greys project icons until their row is hovered or chosen; index.css finds them here.
+export function ProjectFavicon(input: ProjectFaviconProps) {
+  return (
+    <span data-project-icon className="contents">
+      <ProjectFaviconContent {...input} />
+    </span>
+  );
+}
+
+function ProjectFaviconContent(input: {
   project: ProjectFaviconProject;
   className?: string | undefined;
   fallbackIcon?: ComponentType<{ className?: string }> | undefined;
@@ -81,7 +92,7 @@ export function ProjectFavicon(input: {
   return <AutomaticProjectFavicon {...input} />;
 }
 
-function AutomaticProjectFavicon(input: Parameters<typeof ProjectFavicon>[0]) {
+function AutomaticProjectFavicon(input: ProjectFaviconProps) {
   const { project } = input;
   const target = {
     environmentId: project.environmentId,
@@ -96,7 +107,7 @@ function AutomaticProjectFavicon(input: Parameters<typeof ProjectFavicon>[0]) {
     const [nextProject, ...laterProjects] = input.fallbackProjects ?? [];
     if (nextProject) {
       return (
-        <ProjectFavicon
+        <ProjectFaviconContent
           project={nextProject}
           className={input.className}
           fallbackIcon={input.fallbackIcon}

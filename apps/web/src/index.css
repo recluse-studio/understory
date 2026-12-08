@@ -293,6 +293,9 @@ html[data-theme-id="understory"] {
   --color-tone-terminal: var(--tone-terminal);
   --color-stop: var(--stop);
   --color-stop-foreground: var(--stop-foreground);
+  --color-send: var(--send);
+  --color-send-foreground: var(--send-foreground);
+  --color-send-hover: var(--send-hover);
   --color-info: var(--info);
   --color-guest: var(--guest);
   --color-guest-foreground: var(--guest-foreground);
@@ -1161,6 +1164,9 @@ html[data-theme-id="understory"] {
   /* The composer's stop button; Understory draws it as the bone circle send becomes. */
   --stop: var(--destructive);
   --stop-foreground: var(--color-white);
+  --send: var(--message-action);
+  --send-foreground: var(--message-action-foreground);
+  --send-hover: var(--message-action-hover);
   --success: var(--color-emerald-500);
   --success-foreground: var(--color-emerald-700);
   --warning: var(--color-amber-500);
@@ -1426,6 +1432,62 @@ html.dark[data-theme-id="understory"] {
   --destructive: var(--app-theme-error);
   --stop: var(--app-theme-text);
   --stop-foreground: var(--app-theme-canvas);
+  --send: var(--app-theme-text);
+  --send-foreground: var(--app-theme-canvas);
+  --send-hover: color-mix(in srgb, var(--app-theme-text) 88%, var(--app-theme-canvas));
+}
+
+/* Understory chrome: controls are lift wells with no outline and chosen is bone; inputs are lift
+   at 10 px; project icons stay grey until their row is hovered or chosen. */
+html.dark[data-theme-id="understory"] {
+  & [data-slot="switch"][data-checked] {
+    background-color: var(--app-theme-text);
+  }
+  & [data-slot="switch"][data-checked] [data-slot="switch-thumb"] {
+    background-color: var(--app-theme-canvas);
+  }
+  & :is([data-slot="checkbox"], [data-slot="radio"]) {
+    border-color: transparent;
+    background-color: var(--app-theme-surface-raised);
+    box-shadow: none;
+    &::before {
+      box-shadow: none;
+    }
+  }
+  & :is([data-slot="checkbox-indicator"], [data-slot="radio-indicator"])[data-checked] {
+    background-color: var(--app-theme-text);
+    color: var(--app-theme-canvas);
+  }
+  & [data-slot="radio-indicator"]::before {
+    background-color: var(--app-theme-canvas);
+  }
+  & [data-slot="input-control"] {
+    border-color: transparent;
+    border-radius: 10px;
+    background-color: var(--app-theme-surface-raised);
+    box-shadow: none;
+    &::before {
+      border-radius: 10px;
+      box-shadow: none;
+    }
+  }
+  & [data-project-icon] > * {
+    filter: grayscale(1);
+    transition: filter 140ms ease;
+  }
+  &
+    :is(
+      .group\/sidebar-row:hover,
+      a:hover,
+      button:hover,
+      [aria-current]:not([aria-current="false"]),
+      [aria-selected="true"],
+      [data-highlighted]
+    )
+    [data-project-icon]
+    > * {
+    filter: none;
+  }
 }
 
 /* Theme-token dependency probes are restored synchronously, before paint. Keep
