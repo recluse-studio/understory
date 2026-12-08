@@ -423,13 +423,15 @@ function Sidebar({
             variant === "floating" || variant === "inset"
               ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
               : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            "[[data-layout=tiled]_&]:inset-y-(--tile-gap) [[data-layout=tiled]_&]:h-auto [[data-layout=tiled]_&]:border-0!",
+            "[[data-layout=tiled]_&]:group-data-[state=expanded]:group-data-[side=left]:left-(--tile-gap) [[data-layout=tiled]_&]:group-data-[state=expanded]:w-[calc(var(--sidebar-width)-var(--tile-gap))]",
             className,
           )}
           data-slot="sidebar-container"
           {...props}
         >
           <div
-            className="flex h-full w-full flex-col bg-sidebar surface-grain group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-sm/5"
+            className="flex h-full w-full flex-col bg-sidebar surface-grain [[data-layout=tiled]_&]:overflow-hidden [[data-layout=tiled]_&]:rounded-(--tile-radius) group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-sm/5"
             data-sidebar="sidebar"
             data-slot="sidebar-inner"
           >
@@ -779,6 +781,8 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
       className={cn(
         "relative flex min-w-0 w-full flex-1 flex-col bg-background surface-grain",
         "md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ms-2 md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ms-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm/5",
+        // A tiled inset whose children are tiles themselves ([data-tiles]) paints no ground.
+        "md:[[data-layout=tiled]_&]:m-(--tile-gap) md:[[data-layout=tiled]_&]:h-[calc(100dvh-2*var(--tile-gap))] md:[[data-layout=tiled]_&]:overflow-hidden md:[[data-layout=tiled]_&]:rounded-(--tile-radius) md:[[data-layout=tiled]_&]:has-[[data-tiles]]:bg-transparent",
         className,
       )}
       data-slot="sidebar-inset"

@@ -193,7 +193,7 @@ function PreviewPanelShellFrame(
           ? maximized
             ? // Maximizing meets the sidebar border or window edge; omit the duplicate border.
               "flex-1"
-            : "shrink-0 border-l border-border"
+            : "shrink-0 border-l border-border md:[[data-layout=tiled]_&]:overflow-hidden md:[[data-layout=tiled]_&]:rounded-(--tile-radius) md:[[data-layout=tiled]_&]:border-l-0"
           : "w-full",
         collapsible &&
           "[[data-panel-animations=true]_&]:transition-[width] [[data-panel-animations=true]_&]:duration-(--panel-animation-duration) [[data-panel-animations=true]_&]:ease-out",

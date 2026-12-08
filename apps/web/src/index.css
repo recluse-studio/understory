@@ -124,6 +124,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
      previewMiniPlayerLayout.ts), then dialogs and popovers (50 and up), including the
      thread details card when it opens as a popover and the composer suggestion menu. */
   --z-sheet: 46;
+  /* Understory's tiled layout: panes are rounded tiles with a small gap between them. */
+  --tile-gap: 3px;
+  --tile-radius: 10px;
+  /* Separators are a fade, faint in the middle and gone at the ends, not a ruled line. */
+  --separator: color-mix(in srgb, var(--foreground) 14%, transparent);
   --glass-blur: 12px;
   --glass-opacity: 80%;
   --glass-saturation: 1.14;
