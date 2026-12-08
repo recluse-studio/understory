@@ -183,10 +183,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
    the variables and Settings -> Appearance can override them at runtime. The
    default stacks are mirrored in `appearanceFonts.ts`. */
 @theme {
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  /* Understory: the interface is set in the monospace, prose in the serif. */
+  --font-sans: "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --font-mono:
     ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-prose: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
 @theme inline {
@@ -1905,7 +1906,9 @@ body {
 }
 
 pre,
-code {
+code,
+kbd,
+samp {
   font-family: var(--font-mono);
 }
 
@@ -1997,6 +2000,10 @@ code {
 }
 
 /* Chat markdown rendering */
+
+.chat-markdown {
+  font-family: var(--font-prose);
+}
 
 .chat-markdown > :first-child {
   margin-top: 0;
