@@ -11,6 +11,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
+      // Matches apps/desktop/src/window/windowSurface.ts: macOS and Windows windows show their OS material.
+      if (window.desktopBridge && /^(Mac|Win)/.test(navigator.platform)) {
+        document.documentElement.dataset.windowSurface = "material";
+      }
+    </script>
+    <script>
       (() => {
         const LIGHT_BACKGROUND = "#ffffff";
         const DARK_BACKGROUND = "#0b0b0e";

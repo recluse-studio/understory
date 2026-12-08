@@ -13,6 +13,14 @@
 @custom-variant light (&:not(.dark, .dark *));
 /* Window Controls Overlay: active when Electron exposes native titlebar control geometry. */
 @custom-variant wco (&:is(.wco, .wco *));
+/* Tiles on a desktop window whose OS material shows through (see index.html). */
+@custom-variant material {
+  @media (min-width: 48rem) and (prefers-reduced-transparency: no-preference) {
+    html[data-window-surface="material"] [data-layout="tiled"] & {
+      @slot;
+    }
+  }
+}
 
 /* Secondary hovering pointers reveal sidebar actions on touch-primary devices. */
 @custom-variant any-hover {
@@ -125,6 +133,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
      thread details card when it opens as a popover and the composer suggestion menu. */
   --z-sheet: 46;
   /* Understory's tiled layout: panes are rounded tiles with a small gap between them. */
+  --tile-ground: var(--app-chrome-background);
   --tile-gap: 3px;
   --tile-radius: 10px;
   /* Separators are a fade, faint in the middle and gone at the ends, not a ruled line. */
@@ -169,6 +178,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     --glass-blur: 16px;
     --glass-saturation: 1.08;
   }
+}
+
+/* The book's hollow ground shows in the gaps between tiles. */
+html[data-theme-id="understory"] {
+  --tile-ground: var(--app-theme-terminal-background);
 }
 
 .wco {
@@ -819,6 +833,19 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   html,
   body {
     background-color: var(--app-chrome-background);
+  }
+  @media (min-width: 48rem) {
+    [data-slot="sidebar-wrapper"][data-layout="tiled"] {
+      background-color: var(--tile-ground);
+    }
+  }
+  /* !important beats the inline colour useTheme paints on html and body. */
+  @media (min-width: 48rem) and (prefers-reduced-transparency: no-preference) {
+    html[data-window-surface="material"]:has([data-layout="tiled"]),
+    html[data-window-surface="material"]:has([data-layout="tiled"]) body,
+    html[data-window-surface="material"] [data-slot="sidebar-wrapper"][data-layout="tiled"] {
+      background-color: transparent !important;
+    }
   }
   body {
     @apply text-foreground relative;
@@ -1566,6 +1593,13 @@ html[data-theme-token-probe] *::after {
 html[data-theme-id] [data-chat-header] {
   background-color: var(--toolbar-background);
   color: var(--contrast-toolbar-foreground);
+}
+
+/* Unlayered like the rule above, so the material variant can't reach it. */
+@media (min-width: 48rem) and (prefers-reduced-transparency: no-preference) {
+  html[data-window-surface="material"] [data-layout="tiled"] [data-chat-header] {
+    background-color: color-mix(in oklab, var(--toolbar-background) 88%, transparent);
+  }
 }
 
 html[data-theme-id] [data-chat-header] [data-slot="button"],

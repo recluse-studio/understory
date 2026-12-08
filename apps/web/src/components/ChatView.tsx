@@ -3910,7 +3910,7 @@ export default function ChatView(props: ChatViewProps) {
           className={cn(
             "relative flex min-h-0 min-w-0 flex-1",
             !embedded &&
-              "md:[[data-layout=tiled]_&]:overflow-hidden md:[[data-layout=tiled]_&]:rounded-b-(--tile-radius) md:[[data-layout=tiled]_&]:bg-background",
+              "md:[[data-layout=tiled]_&]:overflow-hidden md:[[data-layout=tiled]_&]:rounded-b-(--tile-radius) md:[[data-layout=tiled]_&]:bg-background material:bg-background/88",
           )}
         >
           <ThreadFindCanvas
@@ -3957,7 +3957,7 @@ export default function ChatView(props: ChatViewProps) {
             />
             <div
               {...conversationArea}
-              className="relative flex min-h-0 flex-1 flex-col bg-background"
+              className="relative flex min-h-0 flex-1 flex-col bg-background material:bg-transparent"
             >
               <WorkspaceMutationIdContext value={workspaceMutationId}>
                 <ThreadTimeline
