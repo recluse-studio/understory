@@ -291,6 +291,8 @@ html[data-theme-id="understory"] {
   --color-tone-plan: var(--tone-plan);
   --color-tone-request: var(--tone-request);
   --color-tone-terminal: var(--tone-terminal);
+  --color-stop: var(--stop);
+  --color-stop-foreground: var(--stop-foreground);
   --color-info: var(--info);
   --color-guest: var(--guest);
   --color-guest-foreground: var(--guest-foreground);
@@ -1156,6 +1158,9 @@ html[data-theme-id="understory"] {
   --tone-plan: var(--color-violet-600);
   --tone-request: var(--color-indigo-600);
   --tone-terminal: var(--color-teal-600);
+  /* The composer's stop button; Understory draws it as the bone circle send becomes. */
+  --stop: var(--destructive);
+  --stop-foreground: var(--color-white);
   --success: var(--color-emerald-500);
   --success-foreground: var(--color-emerald-700);
   --warning: var(--color-amber-500);
@@ -1419,6 +1424,8 @@ html.dark[data-theme-id="understory"] {
   --error-foreground: var(--app-theme-secondary-foreground);
   --error-surface: var(--app-theme-surface-raised);
   --destructive: var(--app-theme-error);
+  --stop: var(--app-theme-text);
+  --stop-foreground: var(--app-theme-canvas);
 }
 
 /* Theme-token dependency probes are restored synchronously, before paint. Keep
