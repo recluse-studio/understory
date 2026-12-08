@@ -38,6 +38,7 @@ import {
   type ThreadId,
 } from "@t3tools/contracts";
 import { getTerminalLabel } from "@t3tools/shared/terminalLabelsCopy";
+import { UNDERSTORY_TERMINAL_PALETTE } from "@t3tools/shared/terminalOutput";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
 import {
@@ -298,6 +299,8 @@ const TERMINAL_PALETTES = {
   ].map(hexToGhosttyColor),
 };
 
+const UNDERSTORY_TERMINAL_GHOSTTY_PALETTE = UNDERSTORY_TERMINAL_PALETTE.map(hexToGhosttyColor);
+
 // Read visibility when WASM finishes loading, not when setup starts.
 function withLiveVisibility(
   visibleRef: { readonly current: boolean },
@@ -401,7 +404,10 @@ export function terminalThemeFromApp(mountElement?: HTMLElement | null): Ghostty
       terminalCursor,
       isDark ? { r: 180, g: 203, b: 255 } : { r: 38, g: 56, b: 78 },
     ),
-    palette: TERMINAL_PALETTES[isDark ? "dark" : "light"],
+    palette:
+      isDark && document.documentElement.dataset.themeId === "understory"
+        ? UNDERSTORY_TERMINAL_GHOSTTY_PALETTE
+        : TERMINAL_PALETTES[isDark ? "dark" : "light"],
     selectionBackground: terminalSelection,
   };
 }

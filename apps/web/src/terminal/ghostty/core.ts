@@ -504,10 +504,10 @@ export class GhosttyTerminalCore {
     );
   }
 
-  // Sets blink on startup and DECSCUSR reset; explicit DECSCUSR or DEC mode 12 still wins.
+  // Steady on startup and DECSCUSR reset; explicit DECSCUSR or DEC mode 12 still wins.
   private applyDefaultCursorBlink(): void {
     const blink = this.runtime.alloc(1);
-    this.runtime.bytes(blink, 1)[0] = 1;
+    this.runtime.bytes(blink, 1)[0] = 0;
     this.runtime.call(
       "ghostty_terminal_set",
       this.terminal,

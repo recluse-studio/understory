@@ -1490,6 +1490,52 @@ html.dark[data-theme-id="understory"] {
   }
 }
 
+/* Understory content: code and tables sit in shade wells at 10 px with no rules; diffs tint added
+   and removed lines moss and ember at 9 %, unless the reader chose blue/orange. */
+html.dark[data-theme-id="understory"] {
+  & :is(.chat-markdown, .composer-tiptap) .chat-markdown-codeblock {
+    border-color: transparent;
+    border-radius: 10px;
+  }
+  & .chat-markdown table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  & .chat-markdown :is(thead th, tbody td) {
+    border-bottom: 0;
+  }
+  & .chat-markdown thead th {
+    color: var(--app-theme-text-muted);
+    font-weight: 500;
+  }
+  & .chat-markdown :is(th, td):first-child {
+    padding-inline-start: 0.75rem;
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+  }
+  & .chat-markdown :is(th, td):last-child {
+    padding-inline-end: 0.75rem;
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+  }
+  & .chat-markdown tbody tr:nth-child(odd) td {
+    background-color: var(--app-theme-surface);
+  }
+  & .diff-render-surface diffs-container {
+    border-radius: 10px;
+  }
+  &:not([data-diff-color-scheme="blue-orange"]) {
+    --diff-addition: #7fb58a;
+    --diff-deletion: #c8553d;
+    --diff-addition-foreground: #7fb58a;
+    --diff-deletion-foreground: #e8a493;
+    --diffs-addition-color-override: #7fb58a;
+    --diffs-deletion-color-override: #c8553d;
+    /* Read by the diff surface's shadow CSS (lib/diffRendering.ts): 91 % ground is a 9 % tint. */
+    --diff-row-ground: 91%;
+  }
+}
+
 /* Theme-token dependency probes are restored synchronously, before paint. Keep
    transitions from observing the temporary sentinel color in between. */
 html[data-theme-token-probe],
@@ -1960,6 +2006,15 @@ samp {
   --pele-border: color-mix(in srgb, var(--foreground) 28%, transparent);
   --pele-accent: var(--primary);
   --pele-critical: var(--destructive);
+}
+
+/* Understory diagrams are bone lines on shade, with lift for filled nodes. */
+html.dark[data-theme-id="understory"] .pele {
+  --pele-line: var(--app-theme-text);
+  --pele-border: var(--app-theme-text);
+  --pele-surface: var(--app-theme-surface-raised);
+  --pele-surface-alt: var(--app-theme-surface-overlay);
+  --pele-accent: var(--app-theme-text);
 }
 
 /* Window drag region (frameless titlebar) */

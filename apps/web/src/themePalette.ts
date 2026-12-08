@@ -24,6 +24,7 @@ import {
   type ThemeDefinition,
   type ThemeSyntax,
   type ThemeVariants,
+  UNDERSTORY_DARK_SYNTAX,
 } from "@t3tools/shared/themePalettes";
 import {
   CONTEXT_CHIP_ACCENTS,
@@ -1752,6 +1753,7 @@ export function getThemeColorVariable(role: ThemeColorRole): string {
 
 export const THEME_PREVIEW_ID = "__preview";
 const STANDARD_DARK_THEME_ID = "understory";
+const STANDARD_DARK_SYNTAX: ThemeDefinition["syntax"] = { dark: UNDERSTORY_DARK_SYNTAX };
 
 /** Callers must restore the stored theme with refreshTheme when the draft closes. */
 export function applyThemeColorPreview(
@@ -1803,6 +1805,7 @@ export function applyThemePalette(theme: ThemePreference, appearance?: ThemeAppe
   // The standard dark theme is Understory, painted from the shared palette like any theme.
   if (appearance === "dark") {
     root.dataset.themeId = STANDARD_DARK_THEME_ID;
+    setAppliedThemeSyntax(STANDARD_DARK_SYNTAX);
     const colors = getStandardThemeColors("dark");
     for (const [role, value] of Object.entries(colors) as Array<[ThemeColorRole, string]>) {
       root.style.setProperty(APP_THEME_VARIABLES[role], value);

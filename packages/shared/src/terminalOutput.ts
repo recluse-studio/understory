@@ -1047,6 +1047,27 @@ export const TERMINAL_PALETTES = {
   ],
 } as const;
 
+// Understory (design book): ANSI pulled toward the palette. Black is rise, red ember, green moss,
+// magenta lilac, white ink and bright white bone; the rest are quieted to sit beside them.
+export const UNDERSTORY_TERMINAL_PALETTE = [
+  "#26262d",
+  "#c8553d",
+  "#7fb58a",
+  "#b8a77a",
+  "#8a9bb8",
+  "#b5a3e0",
+  "#8fb3ad",
+  "#c9c7c1",
+  "#7d7b78",
+  "#d9826d",
+  "#9cc9a5",
+  "#d4c597",
+  "#a9b8d1",
+  "#cbbdf0",
+  "#a9cbc5",
+  "#ecebe6",
+] as const;
+
 function xtermColor(index: number, palette: ReadonlyArray<string>): string {
   if (index < 16) return palette[index]!;
   if (index >= 232) {

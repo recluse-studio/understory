@@ -426,7 +426,7 @@ export const DIFF_SURFACE_THEME_UNSAFE_CSS = `
 
   --diffs-bg-addition-override: light-dark(
     color-mix(in srgb, var(--code-background) calc(50% - var(--appearance-contrast-boost, 0%) / 4), var(--diff-addition)),
-    color-mix(in srgb, var(--code-background) calc(70% - var(--appearance-contrast-boost, 0%) / 4), var(--diff-addition))
+    color-mix(in srgb, var(--code-background) calc(var(--diff-row-ground, 70%) - var(--appearance-contrast-boost, 0%) / 4), var(--diff-addition))
   );
   --diffs-bg-addition-number-override: light-dark(
     color-mix(in srgb, var(--code-background) calc(35% - var(--appearance-contrast-boost, 0%) / 4), var(--diff-addition)),
@@ -442,7 +442,7 @@ export const DIFF_SURFACE_THEME_UNSAFE_CSS = `
 
   --diffs-bg-deletion-override: light-dark(
     color-mix(in srgb, var(--code-background) calc(50% - var(--appearance-contrast-boost, 0%) / 4), var(--diff-deletion)),
-    color-mix(in srgb, var(--code-background) calc(70% - var(--appearance-contrast-boost, 0%) / 4), var(--diff-deletion))
+    color-mix(in srgb, var(--code-background) calc(var(--diff-row-ground, 70%) - var(--appearance-contrast-boost, 0%) / 4), var(--diff-deletion))
   );
   --diffs-bg-deletion-number-override: light-dark(
     color-mix(in srgb, var(--code-background) calc(35% - var(--appearance-contrast-boost, 0%) / 4), var(--diff-deletion)),

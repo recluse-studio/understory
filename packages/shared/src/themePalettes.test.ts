@@ -2,7 +2,11 @@
 import * as NodeFS from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 
-import { T3_CODE_DARK_THEME_COLORS, THEME_COLOR_ROLES } from "./themePalettes.ts";
+import {
+  T3_CODE_DARK_THEME_COLORS,
+  THEME_COLOR_ROLES,
+  UNDERSTORY_DARK_SYNTAX,
+} from "./themePalettes.ts";
 
 // The design book's ROLES table is the authority for the default dark palette.
 const bookRoles = (): Record<string, string> => {
@@ -61,5 +65,14 @@ describe("default dark theme", () => {
       (role) => !CONTENT_ROLES.has(role) && chroma(actual[role]!) >= 0.05,
     );
     expect(saturated).toEqual([]);
+  });
+});
+
+describe("Understory syntax", () => {
+  it("draws keywords in bone, strings in moss, numbers in lilac and comments in italic", () => {
+    expect(UNDERSTORY_DARK_SYNTAX.keyword?.color).toBe("#ecebe6");
+    expect(UNDERSTORY_DARK_SYNTAX.string?.color).toBe("#7fb58a");
+    expect(UNDERSTORY_DARK_SYNTAX.number?.color).toBe("#b5a3e0");
+    expect(UNDERSTORY_DARK_SYNTAX.comment?.font_style).toBe("italic");
   });
 });

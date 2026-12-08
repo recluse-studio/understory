@@ -102,6 +102,27 @@ export type ThemeSyntax = Readonly<
     Readonly<{ color?: string; font_style?: "italic" | "normal"; font_weight?: 400 | 700 }>
   >
 >;
+// Understory code (design book): ink text, bone keywords, moss strings, lilac numbers, dim italic
+// comments. Tokens not listed fall back to the ink foreground.
+export const UNDERSTORY_DARK_SYNTAX: ThemeSyntax = {
+  foreground: { color: "#c9c7c1" },
+  keyword: { color: "#ecebe6" },
+  boolean: { color: "#ecebe6" },
+  tag: { color: "#ecebe6" },
+  "markup.heading": { color: "#ecebe6", font_weight: 700 },
+  string: { color: "#7fb58a" },
+  "string.escape": { color: "#7fb58a" },
+  "string.regex": { color: "#7fb58a" },
+  number: { color: "#b5a3e0" },
+  constant: { color: "#b5a3e0" },
+  comment: { color: "#7d7b78", font_style: "italic" },
+  "comment.doc": { color: "#7d7b78", font_style: "italic" },
+  punctuation: { color: "#9a9893" },
+  operator: { color: "#9a9893" },
+  "diff.plus": { color: "#7fb58a" },
+  "diff.minus": { color: "#c8553d" },
+};
+
 export type ThemeDefinition = Readonly<{
   id: string;
   label: string;

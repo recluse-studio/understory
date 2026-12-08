@@ -1,10 +1,15 @@
 import type { CommandOutputView } from "@t3tools/client-runtime/state/command-output";
 import type { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts";
-import { TERMINAL_PALETTES, terminalOutputSpans } from "@t3tools/shared/terminalOutput";
+import {
+  TERMINAL_PALETTES,
+  terminalOutputSpans,
+  UNDERSTORY_TERMINAL_PALETTE,
+} from "@t3tools/shared/terminalOutput";
 import { T, Var } from "gt-react";
 import { useLayoutEffect, useRef } from "react";
 
 import { useTheme } from "../../hooks/useTheme";
+import { getThemeDefinition, resolveThemeHalf } from "../../themePalette";
 import { useServerConfigs } from "../../state/entities";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
@@ -39,7 +44,10 @@ export function CommandOutputPanel(props: {
   const scrollRef = useRef<HTMLDivElement>(null);
   const followRef = useRef(true);
   const text = data?.output.text ?? "";
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme, theme, themeHalves } = useTheme();
+  const understory =
+    resolvedTheme === "dark" &&
+    getThemeDefinition(resolveThemeHalf(theme, themeHalves, resolvedTheme)) === null;
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pins the output scroller's scrollTop to the bottom after each commit while the user follows
   useLayoutEffect(() => {
@@ -71,7 +79,10 @@ export function CommandOutputPanel(props: {
     );
   }
   // Parse after all hooks to preserve the text/theme compiler cache.
-  const spans = terminalOutputSpans(text, TERMINAL_PALETTES[resolvedTheme]);
+  const spans = terminalOutputSpans(
+    text,
+    understory ? UNDERSTORY_TERMINAL_PALETTE : TERMINAL_PALETTES[resolvedTheme],
+  );
   return (
     <div
       ref={scrollRef}
