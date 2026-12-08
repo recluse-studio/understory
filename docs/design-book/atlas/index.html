@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Understory Atlas</title>
+    <link rel="stylesheet" href="../book.css" />
+    <style>
+      .atlas-top {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 3.2rem 1.5rem 1rem;
+      }
+      .atlas-top h1 {
+        margin: 0 0 0.3rem;
+        font: 500 clamp(2rem, 5vw, 2.8rem) / 1.1 var(--serif);
+        color: var(--bone);
+        letter-spacing: -0.02em;
+      }
+      .atlas-top p {
+        margin: 0.2rem 0;
+        color: var(--mid);
+        max-width: 62ch;
+      }
+      .atlas-top .at-back {
+        font: 13px var(--mono);
+        color: var(--dim);
+      }
+      .atlas-nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: linear-gradient(var(--ground) 70%, transparent);
+        padding: 0.7rem 1.5rem 1.2rem;
+      }
+      .atlas-nav ul {
+        list-style: none;
+        margin: 0 auto;
+        padding: 0;
+        max-width: 1180px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .atlas-nav a {
+        display: block;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        background: var(--shade);
+        font: 13px var(--mono);
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .atlas-nav a:hover {
+        background: var(--lift);
+        color: var(--bone);
+      }
+      .at-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 1rem;
+      }
+      .at-group {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 1.5rem 1.5rem 2rem;
+      }
+      .at-group > h2 {
+        margin: 0 0 0.2rem;
+        font: 500 1.6rem var(--serif);
+        color: var(--bone);
+      }
+      .at-group > p {
+        margin: 0 0 1.4rem;
+        color: var(--dim);
+        font-size: 0.95rem;
+      }
+      .at-entry {
+        margin: 0 0 2.6rem;
+      }
+      .at-entry-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.4rem 0.9rem;
+        margin-bottom: 0.6rem;
+      }
+      .at-entry-head h3 {
+        margin: 0;
+        font: 500 1.15rem var(--serif);
+        color: var(--bone);
+      }
+      .at-entry-head code {
+        font: 12px var(--mono);
+        color: var(--dim);
+      }
+      .at-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .at-phone .at-pair {
+        grid-template-columns: repeat(2, minmax(0, 300px));
+      }
+      .at-pair figure {
+        margin: 0;
+      }
+      .at-pair a {
+        display: block;
+        border-radius: var(--r-m);
+        overflow: hidden;
+        background: var(--hollow);
+      }
+      .at-pair img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .at-pair figcaption {
+        font: 12px var(--mono);
+        color: var(--dim);
+        padding: 0.35rem 0.1rem 0;
+      }
+      .at-pair figure:last-child figcaption {
+        color: var(--ink);
+      }
+      .at-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-top: 0.55rem;
+      }
+      .at-chip {
+        font: 12px var(--mono);
+        color: var(--mid);
+        background: var(--shade);
+        border-radius: 999px;
+        padding: 0.15rem 0.6rem;
+      }
+      .at-note {
+        font-size: 0.95rem;
+        color: var(--mid);
+        margin: 0.5rem 0 0;
+        max-width: 70ch;
+      }
+      .at-fine {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem 4rem;
+        color: var(--dim);
+        font-size: 0.95rem;
+      }
+      .at-fine li {
+        margin: 0.3rem 0;
+      }
+      @media (max-width: 720px) {
+        .at-pair,
+        .at-phone .at-pair {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="atlas-top">
+      <a class="at-back" href="../index.html">← Understory design book</a>
+      <h1>Atlas</h1>
+      <p>
+        Every screen of the app as it looks today, beside the same screen with Understory's look
+        applied. Nothing on a screen moves or changes what it does. Only the look changes.
+      </p>
+      <p>
+        The Understory images come from a preview stylesheet,
+        <a href="skin.css">skin.css</a>, laid over the real app. They show the direction, not
+        finished work. Click an image to see it full size.
+      </p>
+      <div class="at-legend" id="legend"></div>
+    </div>
+
+    <nav class="atlas-nav" aria-label="Groups"><ul id="nav"></ul></nav>
+
+    <main id="atlas"></main>
+
+    <div class="at-fine">
+      <h2 style="font: 500 1.3rem var(--serif); color: var(--bone)">Not shown</h2>
+      <ul>
+        <li>
+          The native iOS and Android apps. The phone-width pages below are the web app in a narrow
+          window.
+        </li>
+        <li>Connect and Approve agent: signed out, both open Pair, which is shown.</li>
+        <li>
+          Settings → Beta, Integrations, Secrets and Storage: these addresses open Labs, Browser,
+          General and Maintenance, which are shown.
+        </li>
+        <li>
+          The terminal draws its own text, so the preview stylesheet can't reach it. Its prompt is
+          masked in both images.
+        </li>
+        <li>
+          Private details are hidden: the machine is called studio-mac, account emails are blurred,
+          and the list of MCP servers on the Tools page is blurred.
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      const RULES = {
+        tiles: "Rounded tiles, 3 px gaps",
+        glass: "Translucent ground",
+        ink: "Ink, not colour",
+        serif: "Serif for prose",
+        icons: "Icons, words in tooltips",
+        bright: "Brightness shows state",
+        calm: "Still, no spinner",
+        gradient: "Gradients, not lines",
+      };
+      const S = (id, name, route, rules, note) => ({ id, name, route, rules, note });
+      const GROUPS = [
+        {
+          key: "main",
+          title: "Main views",
+          intro: "The window you live in: the sidebar and the conversation.",
+          items: [
+            S(
+              "home",
+              "New thread",
+              "/",
+              ["tiles", "glass", "icons", "ink"],
+              "The project's open-in menu was open when this was taken.",
+            ),
+            S("thread", "Thread, finished turn", "/$thread", ["serif", "tiles", "bright", "icons"]),
+            S("thread-approval", "Thread, waiting for approval", "/$thread", [
+              "bright",
+              "calm",
+              "ink",
+            ]),
+            S("thread-question", "Thread, agent asks a question", "/$thread", [
+              "bright",
+              "serif",
+              "ink",
+            ]),
+            S("thread-plan", "Thread, to-do list", "/$thread", ["serif", "ink", "gradient"]),
+            S("thread-command", "Thread, command output", "/$thread", ["serif", "tiles", "ink"]),
+            S("new-thread", "New thread, project picker", "sidebar ✎", ["icons", "glass", "ink"]),
+            S("issues", "Issues", "/issues", ["tiles", "ink", "icons"]),
+            S("pull-requests", "Pull requests", "/pull-requests", ["tiles", "ink", "icons"]),
+            S("usage", "Usage", "/usage", ["tiles", "ink", "gradient"]),
+            S("workflows", "Workflows", "/workflows", ["tiles", "ink"]),
+          ],
+        },
+        {
+          key: "panels",
+          title: "Panels and overlays",
+          intro: "What opens beside or over the conversation.",
+          items: [
+            S("palette", "Command palette", "⌘K", ["glass", "icons", "ink"]),
+            S("thread-menu", "Thread menu", "right-click a thread", ["glass", "icons", "ink"]),
+            S("panel-surfaces", "Side panel, choose a surface", "right panel", [
+              "tiles",
+              "icons",
+              "gradient",
+            ]),
+            S("panel-diff", "Side panel, diff", "right panel → Diff", ["tiles", "ink", "gradient"]),
+            S(
+              "panel-terminal",
+              "Terminal",
+              "bottom panel",
+              ["tiles", "gradient"],
+              "The terminal draws its own text, so only the panel around it changes here.",
+            ),
+          ],
+        },
+        {
+          key: "settings",
+          title: "Settings",
+          intro: "All 24 Settings pages. Switches, cards and lists take the same tiles and ink.",
+          items: [
+            ["general", "General"],
+            ["appearance", "Appearance"],
+            ["chat", "Chat"],
+            ["diffs", "Diffs & pull requests"],
+            ["keybindings", "Keybindings"],
+            ["voice", "Voice"],
+            ["snap-shot", "SnapShots"],
+            ["providers", "Providers"],
+            ["threads", "Threads"],
+            ["browser", "Browser"],
+            ["devices", "Devices"],
+            ["scheduled-tasks", "Scheduled tasks"],
+            ["projects", "Projects"],
+            ["source-control", "Source control & issues"],
+            ["worktrees", "Worktrees"],
+            ["connections", "Environments"],
+            ["access", "Sharing & access"],
+            ["maintenance", "Maintenance"],
+            ["about", "About"],
+            ["archived", "Archive"],
+            ["diagnostics", "Diagnostics"],
+            ["labs", "Labs"],
+            ["open-source-licenses", "Open source licenses"],
+            ["tools", "Tools"],
+          ].map(([k, n]) =>
+            S("settings-" + k, n, "/settings/" + k, ["tiles", "ink", "bright", "icons"]),
+          ),
+        },
+        {
+          key: "dialogs",
+          title: "Dialogs",
+          intro: "Dialogs sit on the dimmed window as one more rounded tile.",
+          items: [
+            S("dialog-add-provider", "Add provider", "Settings → Providers", [
+              "glass",
+              "ink",
+              "bright",
+            ]),
+            S("dialog-add-environment", "Add environment", "Settings → Environments", [
+              "glass",
+              "ink",
+            ]),
+            S("dialog-add-keybinding", "Add keybinding", "Settings → Keybindings", [
+              "glass",
+              "ink",
+            ]),
+            S("dialog-add-project", "Add project", "sidebar folder", ["glass", "icons", "ink"]),
+            S("dialog-delete-thread", "Delete thread", "thread menu → Delete", ["glass", "ink"]),
+            S("dialog-model-picker", "Model picker", "composer", ["glass", "icons", "ink"]),
+          ],
+        },
+        {
+          key: "standalone",
+          title: "Standalone pages",
+          intro: "Pages that open on their own, outside the main window.",
+          items: [
+            S("welcome", "Welcome", "/welcome", ["ink", "bright", "gradient"]),
+            S("pair", "Pair", "/pair", ["ink", "tiles"]),
+            S("connect-agent", "Agent sign-in", "/connect-agent", ["ink", "tiles"]),
+            S("guest", "Guest link", "/guest", ["ink"]),
+          ],
+        },
+        {
+          key: "phone",
+          title: "Phone width",
+          intro:
+            "The web app at 390 px. The background is solid here, not translucent: a phone has nothing behind the window to show through.",
+          phone: true,
+          items: [
+            S("phone-home", "New thread", "/", ["icons", "ink"]),
+            S("phone-sidebar", "Sidebar", "sidebar", ["ink", "bright", "icons"]),
+            S("phone-thread", "Thread", "/$thread", ["serif", "ink"]),
+            S("phone-settings", "Settings", "/settings/general", ["ink", "tiles"]),
+          ],
+        },
+      ];
+
+      const esc = (s) =>
+        s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const chip = (k) => `<span class="at-chip">${esc(RULES[k])}</span>`;
+      const img = (id, side, label, name) =>
+        `<figure><a href="img/${id}-${side}.webp"><img src="img/${id}-${side}.webp" alt="${esc(name)}, ${label}" loading="lazy" decoding="async"></a><figcaption>${label}</figcaption></figure>`;
+
+      document.getElementById("legend").innerHTML = Object.keys(RULES).map(chip).join("");
+      document.getElementById("nav").innerHTML = GROUPS.map(
+        (g) => `<li><a href="#${g.key}">${esc(g.title)}</a></li>`,
+      ).join("");
+      document.getElementById("atlas").innerHTML = GROUPS.map(
+        (g) => `
+        <section class="at-group${g.phone ? " at-phone" : ""}" id="${g.key}">
+          <h2>${esc(g.title)}</h2>
+          <p>${esc(g.intro)}</p>
+          ${g.items
+            .map(
+              (s) => `
+            <article class="at-entry" id="${s.id}">
+              <div class="at-entry-head"><h3>${esc(s.name)}</h3><code>${esc(s.route)}</code></div>
+              <div class="at-pair">${img(s.id, "today", "Today", s.name)}${img(s.id, "understory", "Understory", s.name)}</div>
+              <div class="at-chips">${s.rules.map(chip).join("")}</div>
+              ${s.note ? `<p class="at-note">${esc(s.note)}</p>` : ""}
+            </article>`,
+            )
+            .join("")}
+        </section>`,
+      ).join("");
+    </script>
+  </body>
+</html>

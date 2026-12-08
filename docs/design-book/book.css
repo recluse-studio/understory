@@ -1,9 +1,9 @@
-/* VOICE   calm and exact, a studio's working book in Woodland's own hand
-   IDEA    the night wood beneath the canopy, drawn as line icons on black
-   PICTURE a grown icon wood with the spider mark in its clearing
+/* VOICE   calm and exact, a studio's working book
+   IDEA    Understory with the Recluse look: line icons on black
+   PICTURE the spider mark, then the app redrawn
    COLOUR  black ground, bone ink, greys for depth; colour only where it is the content
    TYPE    Iowan Old Style for prose, the system monospace for the interface
-   LAYOUT  one column of chapters under a full-width wood; mock-ups run the full width
+   LAYOUT  one column of chapters under a short head; mock-ups run the full width
    No dividing lines anywhere: things separate by space and by light falling off. */
 
 :root {
@@ -84,18 +84,12 @@ img {
   border-radius: var(--r-s);
 }
 
-/* The wood at the head of the book */
+/* The head of the book */
 .hero {
   position: relative;
   height: clamp(420px, 62vh, 620px);
   background: radial-gradient(70% 80% at 50% 48%, #121217, var(--ground) 70%);
   overflow: hidden;
-}
-.hero svg.wood {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 .hero .title {
   position: absolute;
@@ -511,46 +505,6 @@ figcaption {
 .ico {
   display: inline-block;
   flex: none;
-}
-
-/* Scenes from the wood */
-.scenes {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-}
-.scenes figure {
-  margin: 0;
-}
-.scenes svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 5 / 3;
-  border-radius: var(--r-l);
-  background: radial-gradient(80% 90% at 50% 50%, #101014, var(--hollow));
-}
-.houses {
-  display: grid;
-  gap: 0.5rem;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-@media (max-width: 600px) {
-  .houses {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.houses figure {
-  margin: 0;
-  text-align: center;
-  padding: 0.9rem 0.3rem 0.6rem;
-  border-radius: var(--r-m);
-  background: var(--shade);
-  color: var(--bone);
-}
-.houses .ico {
-  width: 36px;
-  height: 36px;
 }
 
 /* The interface in miniature: the rules of the book applied to Understory */
@@ -1195,7 +1149,6 @@ pre {
   margin-top: 0;
 }
 figure figcaption,
-.scenes figcaption,
 .grads figcaption,
 .motion figcaption {
   font: 12.5px/1.45 var(--mono);
