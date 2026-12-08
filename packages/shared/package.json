@@ -52,6 +52,10 @@
       "types": "./src/themePalettes.ts",
       "import": "./src/themePalettes.ts"
     },
+    "./understoryIcons": {
+      "types": "./src/understoryIcons.ts",
+      "import": "./src/understoryIcons.ts"
+    },
     "./themeCss": {
       "types": "./src/themeCss.ts",
       "import": "./src/themeCss.ts"

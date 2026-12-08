@@ -477,6 +477,13 @@ export default defineConfig(({ command, mode }) => {
     resolve: {
       tsconfigPaths: true,
       dedupe: ["react", "react-dom"],
+      // Exact match only: the shim itself reaches the stock package by its file path.
+      alias: [
+        {
+          find: /^lucide-react$/,
+          replacement: `${import.meta.dirname}/src/understory/lucide.ts`,
+        },
+      ],
     },
     experimental: {
       bundledDev,
