@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { T3Wordmark } from "../T3Wordmark";
+import { UndrstryWordmark } from "../UndrstryWordmark";
 
 export function StandalonePage({ children }: { readonly children: ReactNode }) {
   return (
@@ -24,7 +24,7 @@ export function StandalonePageHeader({
     <>
       <div className="flex items-baseline justify-between gap-3 text-muted-foreground">
         <span className="flex items-center gap-1.5" role="img" aria-label="Understory">
-          <T3Wordmark className="size-5 shrink-0 text-foreground" aria-hidden />
+          <UndrstryWordmark className="size-5 shrink-0 text-foreground" aria-hidden />
           <span className="font-prose text-lg font-medium tracking-tight">Understory</span>
         </span>
         {context ? <span className="text-sm">{context}</span> : null}

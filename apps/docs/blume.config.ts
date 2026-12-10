@@ -33,17 +33,17 @@ export default defineConfig({
   title: "Understory Docs",
   description:
     "How to install, use, and run Understory, the open-source control plane for coding agents.",
-  logo: { image: "/logo.svg", text: "Code", href: "https://t3.codes" },
-  github: { owner: "pingdotgg", repo: "t3code", dir: "apps/docs" },
+  logo: { image: "/logo.svg", text: "Code", href: "https://undrstry.codes" },
+  github: { owner: "pingdotgg", repo: "undrstrycode", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
   content: { root: DOCS_ROOT },
   navigation: {
     sidebar: sidebarFromReadme(),
-    actions: [{ href: "https://t3.codes/download", label: "Download" }],
+    actions: [{ href: "https://undrstry.codes/download", label: "Download" }],
   },
   feedback: false,
   // apps/marketing serves the site-wide robots.txt.
   seo: { robots: false },
-  // Served from apps/marketing's output at t3.codes/docs.
-  deployment: { site: "https://t3.codes", base: "/docs" },
+  // Served from apps/marketing's output at undrstry.codes/docs.
+  deployment: { site: "https://undrstry.codes", base: "/docs" },
 });

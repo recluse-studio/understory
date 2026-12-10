@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "undrstryvoice"],
+  "apple": {
+    "moduleName": "UndrstryVoice"
+  },
+  "android": {
+    "namespace": ["app", "undrstryvoice"],
+    "cxxLibName": "UndrstryVoice"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

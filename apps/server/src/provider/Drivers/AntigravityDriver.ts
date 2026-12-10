@@ -1,4 +1,4 @@
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@undrstrytools/provider-core/server/McpProviderSessions";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   AntigravitySettings,
@@ -8,7 +8,7 @@ import {
   RuntimeMode,
   type ServerProvider,
   settingsSecretLiteral,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import {
   createProviderVersionAdvisory,
   homebrewOwnershipFromCommandPath,
@@ -17,17 +17,17 @@ import {
   makeProviderMaintenanceCapabilities,
   normalizeCommandPath,
   type ProviderMaintenanceCapabilities,
-} from "@t3tools/provider-core/server/maintenanceResolver";
-import type { ProviderMaintenanceManagedAction } from "@t3tools/provider-core/server/maintenance";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@undrstrytools/provider-core/server/maintenanceResolver";
+import type { ProviderMaintenanceManagedAction } from "@undrstrytools/provider-core/server/maintenance";
+import { writeFileStringAtomically } from "@undrstrytools/shared/atomicWrite";
+import * as HostProcess from "@undrstrytools/shared/HostProcess";
 import {
   NodeRuntimeUnavailableError,
   nodeRuntimeUnavailableMessage,
   resolveNodeExecutable,
   resolveSelfInvocation,
-} from "@t3tools/shared/nodeRuntime";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
+} from "@undrstrytools/shared/nodeRuntime";
+import { resolveSpawnCommand } from "@undrstrytools/shared/shell";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -45,7 +45,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as AcpErrors from "effect-acp/errors";
 
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+import * as ProviderHost from "@undrstrytools/provider-core/server/ProviderHost";
 import {
   isAntigravityTextGenerationAvailable,
   makeAntigravityTextGeneration,
@@ -67,45 +67,45 @@ import {
 } from "../antigravityAuthSupport.ts";
 import {
   antigravityModelOptions,
-  antigravityServesT3Code,
+  antigravityServesUndrstryCode,
   antigravitySessionMode,
   legacyAntigravityFamily,
   makeAntigravityAcpRuntime,
   OPEN_MODEL_ACCESS_RELEASE,
   type AntigravityAcpRuntimeInput,
 } from "../acp/AntigravityAcpSupport.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
-import type { ServerProviderDraft } from "@t3tools/provider-core/server/snapshotProbe";
+import type * as AcpSessionRuntime from "@undrstrytools/provider-acp/server/AcpSessionRuntime";
+import type { ServerProviderDraft } from "@undrstrytools/provider-core/server/snapshotProbe";
 import {
   removeAntigravitySessionFiles,
   retireAntigravityRuntimeTempDirs,
 } from "../acp/AntigravitySessionFiles.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@undrstrytools/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@undrstrytools/provider-core/server/ProviderContinuationRequests";
 import {
   makeAntigravityAdapterV2,
   type AntigravityAdapterV2RuntimeInput,
 } from "../../orchestration-v2/Adapters/AntigravityAdapterV2.ts";
-import { makeAcpNativeLoggerFactory } from "@t3tools/provider-acp/server/nativeLogging";
+import { makeAcpNativeLoggerFactory } from "@undrstrytools/provider-acp/server/nativeLogging";
 import { ProviderDriverError } from "../Errors.ts";
 import {
   AntigravityProbeIncompatibility,
   makeAntigravityProvider,
 } from "../AntigravityProvider.ts";
 import { makeAntigravityUsageProbe } from "../antigravityUsageLimits.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import * as ModelCatalog from "@t3tools/provider-core/server/ModelCatalog";
+import * as ProviderEventLoggers from "@undrstrytools/provider-core/server/ProviderEventLoggers";
+import * as ModelCatalog from "@undrstrytools/provider-core/server/ModelCatalog";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@t3tools/provider-core/server/driver";
+} from "@undrstrytools/provider-core/server/driver";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@t3tools/provider-core/server/instanceEnvironment";
-import { DeferringFailedCheck } from "@t3tools/provider-core/server/managedProvider";
-import { withInstanceIdentity } from "@t3tools/provider-core/server/instanceIdentity";
+} from "@undrstrytools/provider-core/server/instanceEnvironment";
+import { DeferringFailedCheck } from "@undrstrytools/provider-core/server/managedProvider";
+import { withInstanceIdentity } from "@undrstrytools/provider-core/server/instanceIdentity";
 import { readProviderStatusCache, resolveProviderStatusCachePath } from "../providerStatusCache.ts";
 import { discoverAntigravitySkills, resolveAntigravityUserHome } from "./AntigravitySkills.ts";
 
@@ -313,7 +313,7 @@ function antigravityManagedMaintenanceCapabilities(
   };
 }
 
-// Route advisories by whichever runtime T3 resolves: standalone PATH `agy` updates via
+// Route advisories by whichever runtime Undrstry resolves: standalone PATH `agy` updates via
 // `agy update`, other PATH installs stay manual-only, and managed installs use the installer.
 function withVersionAdvisory(input: {
   readonly snapshot: ServerProvider;
@@ -446,7 +446,7 @@ export const AntigravityDriver: ProviderDriver<
     );
     const profileDirectory = directories.profile;
     // Only a session reports whether agy offers Auto, so keep the last answer across restarts.
-    const runtimeModesPath = path.join(profileDirectory, "t3-runtime-modes.json");
+    const runtimeModesPath = path.join(profileDirectory, "undrstry-runtime-modes.json");
     const rememberedRuntimeModes = yield* fileSystem.readFileString(runtimeModesPath).pipe(
       Effect.map((contents) =>
         decodeRememberedRuntimeModes(contents).pipe(
@@ -682,7 +682,7 @@ export const AntigravityDriver: ProviderDriver<
         action,
       });
       if (refused) return refused;
-      if (!antigravityServesT3Code(version)) {
+      if (!antigravityServesUndrstryCode(version)) {
         return new ProviderSetupError({
           instanceId,
           operation: "runtime",
@@ -780,7 +780,7 @@ export const AntigravityDriver: ProviderDriver<
       input: Pick<AntigravityAcpRuntimeInput, "onAuthorizationUrl">,
     ) {
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "t3-antigravity-setup-" })
+        .makeTempDirectoryScoped({ prefix: "undrstry-antigravity-setup-" })
         .pipe(
           Effect.mapError(
             () =>
@@ -820,14 +820,14 @@ export const AntigravityDriver: ProviderDriver<
       };
     });
 
-    // The agy CLI ignores T3's browser helper during ACP `authenticate`, so Google sign-in runs its
+    // The agy CLI ignores Undrstry's browser helper during ACP `authenticate`, so Google sign-in runs its
     // remote-friendly `--login`, which stores the sign-in where the ACP process reads it.
     const codeLogin = Effect.fn("AntigravityDriver.codeLogin")(function* (input: {
       readonly onAuthorizationUrl: (url: string) => Effect.Effect<void, AcpErrors.AcpError>;
     }) {
       if (auth.authMethod !== "oauth-personal") return undefined;
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "t3-antigravity-login-" })
+        .makeTempDirectoryScoped({ prefix: "undrstry-antigravity-login-" })
         .pipe(
           Effect.mapError(
             () =>

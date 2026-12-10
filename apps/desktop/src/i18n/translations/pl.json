@@ -1,6 +1,6 @@
 {
   "c41453bbab04066f": "Nie udało się uruchomić Understory",
-  "eb7a98801da6a8d7": "Ten katalog domowy T3 jest niedostępny",
+  "874a1888e3428979": "Ten katalog domowy Undrstry jest niedostępny",
   "0d4569fb5cff90e0": "Sprawdzanie, czy jest nowsza wersja…",
   "be924a534cb8ecc5": ["Wersja ", ["version"], " jest dostępna. Może zawierać poprawkę."],
   "72dea87608e4858d": ["Zaktualizuj do wersji ", ["version"]],
@@ -39,38 +39,38 @@
   "f50ac3b50b1b2c4c": "Przy tym uruchomieniu Understory użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
   "5409f6e5a53dcc73": "Przechodzimy na backend Windows, aby Understory mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
-  "ac3f85fa5770808e": "Inny serwer Understory, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym T3 usługi. Następnie otwórz Understory ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem.",
-  "165c0e795b34861e": [
-    "Usługa w tle Understory korzysta z tego katalogu domowego T3 (PID ",
+  "30df6bb1685c7b7b": "Inny serwer Understory, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `undrstry update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `undrstry service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `undrstry service install` z aktualnego interfejsu CLI. Użyj `npx undrstry@latest`, jeśli polecenie `undrstry` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym Undrstry usługi. Następnie otwórz Understory ponownie. Możesz też ustawić oddzielne UNDRSTRYCODE_HOME i sparować się z uruchomionym serwerem.",
+  "c811175d06c8f47e": [
+    "Usługa w tle Understory korzysta z tego katalogu domowego Undrstry (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", wersja ",
     ["version"],
-    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz Understory ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `undrstry service uninstall`, przekazując `--base-dir` z tym katalogiem domowym Undrstry, a następnie otwórz Understory ponownie. Możesz też ustawić oddzielne UNDRSTRYCODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "23f16f6c604155e7": [
-    "Usługa w tle Understory korzysta z tego katalogu domowego T3 (PID ",
+  "a9e321fcecfea7b2": [
+    "Usługa w tle Understory korzysta z tego katalogu domowego Undrstry (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz Understory ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `undrstry service uninstall`, przekazując `--base-dir` z tym katalogiem domowym Undrstry, a następnie otwórz Understory ponownie. Możesz też ustawić oddzielne UNDRSTRYCODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "67b20fbf5ff00f60": [
-    "Inny serwer Understory (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
+  "8715285490f8fbc4": [
+    "Inny serwer Understory (na przykład `undrstry serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego Undrstry (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", wersja ",
     ["version"],
-    "). Jeśli aplikacja Understory na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Understory ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Jeśli aplikacja Understory na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Understory ponownie. Możesz też ustawić oddzielne UNDRSTRYCODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "e89d79c8eb59ec7a": [
-    "Inny serwer Understory (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
+  "65058f1af6944235": [
+    "Inny serwer Understory (na przykład `undrstry serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego Undrstry (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Jeśli aplikacja Understory na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Understory ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Jeśli aplikacja Understory na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Understory ponownie. Możesz też ustawić oddzielne UNDRSTRYCODE_HOME i sparować się z uruchomionym serwerem."
   ],
   "90ccaf218f2b1927": "Skonfiguruj nagrywanie ekranu",
   "bec9cd92b8557fb9": "Skonfiguruj dostępność",

@@ -1,16 +1,16 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { connectionCatalogDisplayUrl } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { connectionCatalogDisplayUrl } from "@undrstrytools/client-runtime/connection";
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
+} from "@undrstrytools/client-runtime/secret-request";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@undrstrytools/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@undrstrytools/client-runtime/state/server";
 import {
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
@@ -25,10 +25,10 @@ import {
   type EnvironmentSpeechModel,
   type SecretProviderId,
   type SettingsSecretValue,
-} from "@t3tools/contracts";
-import { formatBytes } from "@t3tools/shared/formatBytes";
-import { speechModelDownloadPercent } from "@t3tools/shared/speech";
-import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
+} from "@undrstrytools/contracts";
+import { formatBytes } from "@undrstrytools/shared/formatBytes";
+import { speechModelDownloadPercent } from "@undrstrytools/shared/speech";
+import { cloudSpeechDisclosure } from "@undrstrytools/shared/speechCopy";
 import { AsyncResult } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 import { msg, part, plural, type Msg } from "gt-i18n";
@@ -38,7 +38,7 @@ import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navi
 import { Text, TextInput, View } from "nitro-ui-renderer";
 
 import { useMessages } from "../../i18n/messages.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { undrstryPlatform } from "../../platform/native.ts";
 import type { SettingsRoutes } from "../../routes.ts";
 import { environmentPresentations } from "../../state/environments.ts";
 import { preferencesAtom, readPreferences, savePreferences } from "../../state/preferences.ts";
@@ -528,7 +528,7 @@ export function VoiceScreen() {
                   .requestMicrophonePermission()
                   .then(() => setPermission(readMicPermission()));
               } else {
-                t3Platform().openAppSettings();
+                undrstryPlatform().openAppSettings();
               }
             }}
           />

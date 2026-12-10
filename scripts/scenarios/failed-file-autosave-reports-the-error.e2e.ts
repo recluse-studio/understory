@@ -3,13 +3,13 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./t3.ts";
+import { runPromise, test, WEB } from "./undrstry.ts";
 
 test(
   "The workspace editor tells the user when it cannot save their edit",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("demo", { "notes.txt": "Original notes" });
+  async ({ undrstry, app, browser, screen }) => {
+    const project = await undrstry.project("demo", { "notes.txt": "Original notes" });
     const path = `${project}/notes.txt`;
     const chmod = (mode: number) =>
       runPromise(Effect.flatMap(FileSystem.FileSystem, (fs) => fs.chmod(path, mode)));
@@ -35,7 +35,7 @@ test(
       };
     });
 
-    await t3.open();
+    await undrstry.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("notes.txt");

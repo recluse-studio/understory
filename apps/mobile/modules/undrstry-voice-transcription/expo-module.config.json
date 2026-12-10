@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["UndrstryVoiceTranscriptionModule"],
+    "podspecPath": "ios/UndrstryVoiceTranscription.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.undrstryvoicetranscription.UndrstryVoiceTranscriptionModule"]
+  }
+}

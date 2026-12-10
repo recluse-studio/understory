@@ -1,4 +1,4 @@
-import { T3ReviewDiffView } from "app-t3reviewdiff";
+import { UndrstryReviewDiffView } from "app-undrstryreviewdiff";
 import { type Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { registerView, type SharedViewProps, viewPropsSetters } from "nitro-ui-renderer";
 
@@ -35,58 +35,62 @@ interface NativeProps extends SharedViewProps {
 
 declare module "nitro-ui-renderer" {
   interface ViewDefinitionMap {
-    T3ReviewDiffView: { view: T3ReviewDiffView; props: NativeProps };
+    UndrstryReviewDiffView: { view: UndrstryReviewDiffView; props: NativeProps };
   }
 }
 
-const NativeReviewDiff = registerView("T3ReviewDiffView", () => new T3ReviewDiffView(), {
-  ...viewPropsSetters,
-  contentInsetTop: (view, value) => {
-    view.contentInsetTop = value ?? 0;
+const NativeReviewDiff = registerView(
+  "UndrstryReviewDiffView",
+  () => new UndrstryReviewDiffView(),
+  {
+    ...viewPropsSetters,
+    contentInsetTop: (view, value) => {
+      view.contentInsetTop = value ?? 0;
+    },
+    contentInsetBottom: (view, value) => {
+      view.contentInsetBottom = value ?? 0;
+    },
+    tokensResetKey: (view, value) => {
+      view.tokensResetKey = value ?? "";
+    },
+    collapsedFileIdsJson: (view, value) => {
+      view.collapsedFileIdsJson = value ?? "[]";
+    },
+    viewedFileIdsJson: (view, value) => {
+      view.viewedFileIdsJson = value ?? "[]";
+    },
+    selectedRowIdsJson: (view, value) => {
+      view.selectedRowIdsJson = value ?? "[]";
+    },
+    collapsedCommentIdsJson: (view, value) => {
+      view.collapsedCommentIdsJson = value ?? "[]";
+    },
+    appearanceScheme: (view, value) => {
+      view.appearanceScheme = value ?? "light";
+    },
+    themeJson: (view, value) => {
+      view.themeJson = value ?? "";
+    },
+    styleJson: (view, value) => {
+      view.styleJson = value ?? "";
+    },
+    rowHeight: (view, value) => {
+      view.rowHeight = value ?? NATIVE_REVIEW_DIFF_ROW_HEIGHT;
+    },
+    contentWidth: (view, value) => {
+      view.contentWidth = value ?? NATIVE_REVIEW_DIFF_CONTENT_WIDTH;
+    },
+    initialFileId: (view, value) => {
+      view.initialFileId = value ?? "";
+    },
+    initialRowIndex: (view, value) => {
+      view.initialRowIndex = value ?? -1;
+    },
+    refreshing: (view, value) => {
+      view.refreshing = value ?? false;
+    },
   },
-  contentInsetBottom: (view, value) => {
-    view.contentInsetBottom = value ?? 0;
-  },
-  tokensResetKey: (view, value) => {
-    view.tokensResetKey = value ?? "";
-  },
-  collapsedFileIdsJson: (view, value) => {
-    view.collapsedFileIdsJson = value ?? "[]";
-  },
-  viewedFileIdsJson: (view, value) => {
-    view.viewedFileIdsJson = value ?? "[]";
-  },
-  selectedRowIdsJson: (view, value) => {
-    view.selectedRowIdsJson = value ?? "[]";
-  },
-  collapsedCommentIdsJson: (view, value) => {
-    view.collapsedCommentIdsJson = value ?? "[]";
-  },
-  appearanceScheme: (view, value) => {
-    view.appearanceScheme = value ?? "light";
-  },
-  themeJson: (view, value) => {
-    view.themeJson = value ?? "";
-  },
-  styleJson: (view, value) => {
-    view.styleJson = value ?? "";
-  },
-  rowHeight: (view, value) => {
-    view.rowHeight = value ?? NATIVE_REVIEW_DIFF_ROW_HEIGHT;
-  },
-  contentWidth: (view, value) => {
-    view.contentWidth = value ?? NATIVE_REVIEW_DIFF_CONTENT_WIDTH;
-  },
-  initialFileId: (view, value) => {
-    view.initialFileId = value ?? "";
-  },
-  initialRowIndex: (view, value) => {
-    view.initialRowIndex = value ?? -1;
-  },
-  refreshing: (view, value) => {
-    view.refreshing = value ?? false;
-  },
-});
+);
 
 export interface ReviewDiffHandle {
   readonly scrollToFile: (fileId: string) => void;
@@ -131,7 +135,7 @@ export function ReviewDiffView(
   const codeMetrics = resolveCodeSurfaceMetrics(typography.appearance.codeFontSize);
   const dark = theme.appearance === "dark";
   const insets = useSafeArea("bottom", "top");
-  const [view, setView] = useState<T3ReviewDiffView | null>(null);
+  const [view, setView] = useState<UndrstryReviewDiffView | null>(null);
   const events = useRef<ReviewDiffEvents>(props);
   // Native events read the latest handlers.
   useEffect(() => {
@@ -177,7 +181,7 @@ export function ReviewDiffView(
     highlightingEvents.current = highlighting;
   });
   // Stable, so a re-render does not detach and re-attach the view's listeners.
-  const [attach] = useState(() => (native: T3ReviewDiffView | null) => {
+  const [attach] = useState(() => (native: UndrstryReviewDiffView | null) => {
     if (native === null) return;
     setView(native);
     native.setOnVisibleFileChange((fileId) =>

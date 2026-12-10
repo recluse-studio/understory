@@ -3,16 +3,16 @@ import {
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   runAtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
+} from "@undrstrytools/client-runtime/state/runtime";
+import { deriveThreadTitleSeed } from "@undrstrytools/client-runtime/operations";
 import {
   type CodexFeedbackSubmission,
   submitCodexFeedback,
-} from "@t3tools/client-runtime/state/threads";
+} from "@undrstrytools/client-runtime/state/threads";
 import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
-} from "@t3tools/client-runtime/unconfirmed-side-chat-fork";
+} from "@undrstrytools/client-runtime/unconfirmed-side-chat-fork";
 import {
   type ChatAttachment,
   CommandId,
@@ -22,15 +22,15 @@ import {
   type RuntimeMode,
   type ScopedThreadRef,
   ThreadId,
-} from "@t3tools/contracts";
-import { orchestrationV2WorktreePending } from "@t3tools/shared/orchestrationV2ThreadError";
-import { hasProviderUsageLimits } from "@t3tools/shared/usageLimits";
+} from "@undrstrytools/contracts";
+import { orchestrationV2WorktreePending } from "@undrstrytools/shared/orchestrationV2ThreadError";
+import { hasProviderUsageLimits } from "@undrstrytools/shared/usageLimits";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 
 import { useThreadPicks } from "../modelPicker/ModelPicker.tsx";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
-import { randomUUID, t3Platform } from "../../platform/native.ts";
+import { randomUUID, undrstryPlatform } from "../../platform/native.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import {
   environmentThreadDetails,
@@ -120,9 +120,9 @@ function waitForThreadShell(ref: ScopedThreadRef): Promise<boolean> {
 }
 
 const unconfirmedForks = makeUnconfirmedSideChatForks(() => ({
-  getItem: (key) => t3Platform().getSecureItem(key) ?? null,
-  setItem: (key, value) => t3Platform().setSecureItem(key, value),
-  removeItem: (key) => t3Platform().removeSecureItem(key),
+  getItem: (key) => undrstryPlatform().getSecureItem(key) ?? null,
+  setItem: (key, value) => undrstryPlatform().setSecureItem(key, value),
+  removeItem: (key) => undrstryPlatform().removeSecureItem(key),
 }));
 
 /**

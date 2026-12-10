@@ -6,22 +6,22 @@ import {
   connectionRouteId,
   connectionRouteLabelText,
   connectionRoutes,
-} from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+} from "@undrstrytools/client-runtime/connection";
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
-import { serverUpdateFailureText } from "@t3tools/client-runtime/state/server";
+} from "@undrstrytools/client-runtime/state/runtime";
+import { managedUpdatesDenial } from "@undrstrytools/client-runtime/contract-labels";
+import { serverUpdateFailureText } from "@undrstrytools/client-runtime/state/server";
 import {
   AuthEnvironmentMaintainScope,
   AuthOrchestrationReadScope,
   AuthProvidersManageScope,
   type EnvironmentId,
   type ServerProvider,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";
@@ -161,7 +161,7 @@ function supportsEnvironmentUpdate(capabilities: {
   );
 }
 
-/** The T3 Code version on the environment, a release check and the update itself. */
+/** The Understory version on the environment, a release check and the update itself. */
 export function ServerUpdateSection(props: {
   readonly environmentId: EnvironmentId;
   readonly connected: boolean;

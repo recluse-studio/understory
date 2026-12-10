@@ -1,9 +1,12 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { visibleLinkedThreads } from "@t3tools/client-runtime/state/threads";
+import { visibleLinkedThreads } from "@undrstrytools/client-runtime/state/threads";
 import { AsyncResult } from "effect/reactivity";
 import { useGT, select } from "gt-react-native";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import {
+  settlePromise,
+  squashAtomCommandFailure,
+} from "@undrstrytools/client-runtime/state/runtime";
 import * as Dialog from "../../components/ui/Dialog";
 import {
   StackActions,
@@ -11,18 +14,18 @@ import {
   useNavigationState,
   useRoute,
 } from "@react-navigation/native";
-import { threadPullRequestLinkMode } from "@t3tools/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@undrstrytools/client-runtime/thread-pull-request-compatibility";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   ThreadId,
   type PullRequestDetail,
   type PullRequestLinkedThreadsResult,
-} from "@t3tools/contracts";
-import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@undrstrytools/contracts";
+import { formatComposerContextReference } from "@undrstrytools/shared/composerContextReferences";
+import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { normalizeThreadPullRequestKey } from "@t3tools/client-runtime/thread-pull-requests";
+import { normalizeThreadPullRequestKey } from "@undrstrytools/client-runtime/thread-pull-requests";
 import { useRef, useState } from "react";
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { uuidv4 } from "../../lib/uuid";
@@ -47,7 +50,7 @@ import {
   pullRequestAgentPrompt,
   pullRequestComposerContext,
   type PullRequestAgentTask,
-} from "@t3tools/client-runtime/pull-request-agent-tasks";
+} from "@undrstrytools/client-runtime/pull-request-agent-tasks";
 import { m } from "../../i18n/messages";
 
 type LinkedThread = PullRequestLinkedThreadsResult["threads"][number];

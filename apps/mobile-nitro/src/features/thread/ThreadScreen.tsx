@@ -2,20 +2,20 @@ import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import {
   resolveThreadWorkingStartedAt,
   threadRuntimeCanArchive,
-} from "@t3tools/client-runtime/state/models";
+} from "@undrstrytools/client-runtime/state/models";
 import {
   threadCanStartHandoff,
   threadHandoffClosesComposer,
-} from "@t3tools/client-runtime/state/peerLinks";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { resolveProjectDisplayTitle } from "@t3tools/client-runtime/state/project-grouping";
+} from "@undrstrytools/client-runtime/state/peerLinks";
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
+import { resolveProjectDisplayTitle } from "@undrstrytools/client-runtime/state/project-grouping";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+} from "@undrstrytools/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@undrstrytools/client-runtime/state/shell";
 import {
   deriveProviderSubagentStatus,
   deriveRunlessWorkStartedAt,
@@ -24,9 +24,9 @@ import {
   deriveThreadStructureRuntime,
   formatModelSelectionEffort,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
-import { threadErrorText } from "@t3tools/client-runtime/state/threads";
-import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+} from "@undrstrytools/client-runtime/state/thread-execution";
+import { threadErrorText } from "@undrstrytools/client-runtime/state/threads";
+import { workspacePreparationRetryRunIds } from "@undrstrytools/client-runtime/state/turn-item-presentation";
 import {
   buildThreadFeed,
   createThreadFeedCache,
@@ -37,15 +37,15 @@ import {
   type ThreadFeedEntry,
   type WorkRowCopyCoordinator,
   threadFeedRunIsUnsettled,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@undrstrytools/client-runtime/work-log/thread-feed";
 import {
   AuthOrchestrationOperateScope,
   isProviderNativeSubagentThread,
   type RunId,
   type ScopedThreadRef,
   type ThreadGuestMessage,
-} from "@t3tools/contracts";
-import { formatModelSlugName } from "@t3tools/shared/model";
+} from "@undrstrytools/contracts";
+import { formatModelSlugName } from "@undrstrytools/shared/model";
 import * as DateTime from "effect/DateTime";
 import { msg, part, plural } from "gt-i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -74,7 +74,7 @@ import { orchestrationEnvironment } from "../../state/orchestration.ts";
 import { useCanMoveThreads } from "../../state/peerLinks.ts";
 import { useServerBrowserEnabled, useThreadServerBrowserTabCount } from "../../state/preview.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { isScratchProject } from "@undrstrytools/client-runtime/state/projects";
 import { preferencesAtom, readPreferences, savePreferences } from "../../state/preferences.ts";
 import {
   readEnvironmentScope,

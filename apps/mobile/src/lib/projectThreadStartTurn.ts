@@ -8,13 +8,13 @@ import {
   type ProjectId,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import {
   deriveThreadTitleSeed,
   threadTitleTextFromPrompt,
-} from "@t3tools/client-runtime/operations";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import { trimCutPrefix } from "@t3tools/shared/String";
+} from "@undrstrytools/client-runtime/operations";
+import { splitsSurrogatePair } from "@undrstrytools/shared/assistantCitations";
+import { trimCutPrefix } from "@undrstrytools/shared/String";
 import { msg, plural, part } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

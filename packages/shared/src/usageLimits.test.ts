@@ -5,7 +5,7 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   UsageLimitSourceId,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,15 +1,15 @@
 import { msg } from "gt-react";
-import { trimMessageText } from "@t3tools/shared/model";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { trimMessageText } from "@undrstrytools/shared/model";
+import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import {
   makeQueuedRunEditStore,
   makeQueuedRunsAtom,
-} from "@t3tools/client-runtime/queued-run-edit";
-import type { ComposerDispatchMode } from "@t3tools/client-runtime/state/composer-dispatch";
-import type { ThreadStructure } from "@t3tools/client-runtime/state/shell";
-import { deriveThreadQueueWorkflowState } from "@t3tools/client-runtime/state/thread-workflows";
+} from "@undrstrytools/client-runtime/queued-run-edit";
+import type { ComposerDispatchMode } from "@undrstrytools/client-runtime/state/composer-dispatch";
+import type { ThreadStructure } from "@undrstrytools/client-runtime/state/shell";
+import { deriveThreadQueueWorkflowState } from "@undrstrytools/client-runtime/state/thread-workflows";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type ChatAttachment,
@@ -25,13 +25,13 @@ import {
   type ScopedThreadRef,
   type ThreadContextRecord,
   type ThreadId,
-} from "@t3tools/contracts";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@undrstrytools/contracts";
+import { scopedThreadKey } from "@undrstrytools/client-runtime/environment";
 import {
   restoreAttachmentOnlyBootstrapPrompt,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
-import { restoreTrailingTokenSpace } from "@t3tools/shared/composerInlineTokens";
+} from "@undrstrytools/shared/composerContextReferences";
+import { restoreTrailingTokenSpace } from "@undrstrytools/shared/composerInlineTokens";
 import { Atom } from "effect/reactivity";
 import type { RefObject } from "react";
 import { useAssetUrls } from "../../assets/assetUrls";

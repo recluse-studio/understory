@@ -1,12 +1,12 @@
 import {
-  T3_PROJECT_FILE_NAME,
+  UNDRSTRY_PROJECT_FILE_NAME,
   VcsProcessTimeoutError,
   type WorktreeSubmodules,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { resolveProjectFileBackedSetting } from "@t3tools/shared/projectSettings";
-import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
+} from "@undrstrytools/contracts";
+import * as HostProcess from "@undrstrytools/shared/HostProcess";
+import * as KeyedLock from "@undrstrytools/shared/KeyedLock";
+import { resolveProjectFileBackedSetting } from "@undrstrytools/shared/projectSettings";
+import { parseUndrstryProjectFile } from "@undrstrytools/shared/undrstryProjectFile";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -159,7 +159,7 @@ export class HandoffGit extends Context.Service<
       readonly branch: string | null;
       readonly tip: string;
       readonly snapshot: string;
-      /** Project's saved worktreeSubmodules setting; null falls back to repoRoot's HEAD:t3.json. */
+      /** Project's saved worktreeSubmodules setting; null falls back to repoRoot's HEAD:undrstry.json. */
       readonly submodules?: WorktreeSubmodules | null | undefined;
       /** True when the move arrived over a non-full-access peer link. */
       readonly fenced?: boolean | undefined;
@@ -169,13 +169,13 @@ export class HandoffGit extends Context.Service<
       HandoffGitError
     >;
   }
->()("t3/peer/handoff/HandoffGit") {}
+>()("undrstry/peer/handoff/HandoffGit") {}
 
 const IDENTITY = {
   GIT_AUTHOR_NAME: "Understory",
-  GIT_AUTHOR_EMAIL: "t3code@users.noreply.github.com",
+  GIT_AUTHOR_EMAIL: "undrstrycode@users.noreply.github.com",
   GIT_COMMITTER_NAME: "Understory",
-  GIT_COMMITTER_EMAIL: "t3code@users.noreply.github.com",
+  GIT_COMMITTER_EMAIL: "undrstrycode@users.noreply.github.com",
 };
 
 interface SubmoduleDeclaration {
@@ -325,7 +325,8 @@ const withGitConfigs = (
   return env;
 };
 
-const handoffRef = (handoffId: string, name: string) => `refs/t3code/handoff/${handoffId}/${name}`;
+const handoffRef = (handoffId: string, name: string) =>
+  `refs/undrstrycode/handoff/${handoffId}/${name}`;
 
 /**
  * The checkout holds what another machine sent, and a repository can keep its hooks in the
@@ -333,7 +334,7 @@ const handoffRef = (handoffId: string, name: string) => `refs/t3code/handoff/${h
  */
 const NO_HOOKS_ARGS = ["-c", "core.hooksPath=/dev/null", "-c", "submodule.recurse=false"];
 
-const SUBMODULE_PROBE_BRANCH = "t3-handoff-init";
+const SUBMODULE_PROBE_BRANCH = "undrstry-handoff-init";
 
 /** Git 2.55+ event-level switches that shut off hooks even from unseen conditional includes. */
 const HOOK_EVENT_DISABLES: ReadonlyArray<readonly [string, string]> = [
@@ -934,7 +935,7 @@ const make = Effect.gen(function* () {
       [["core.hooksPath", "/dev/null"], ...HOOK_EVENT_DISABLES, ...packHookDisables],
       hostPlatform,
     );
-    const indexPath = path.join(gitDir, `t3-handoff-index-${input.handoffId}`);
+    const indexPath = path.join(gitDir, `undrstry-handoff-index-${input.handoffId}`);
     // The working tree as a commit on top of the tip, in a private index so
     // the user's staging is untouched. Ignored files stay behind.
     const snapshot = yield* Effect.gen(function* () {
@@ -1153,12 +1154,12 @@ const make = Effect.gen(function* () {
         savedSetting != null
           ? null
           : // Read repoRoot's own HEAD so incoming bundle content cannot override destination policy.
-            yield* git(repoRoot, ["show", `HEAD:${T3_PROJECT_FILE_NAME}`], {
+            yield* git(repoRoot, ["show", `HEAD:${UNDRSTRY_PROJECT_FILE_NAME}`], {
               allowNonZeroExit: true,
             }).pipe(
               Effect.map((result) =>
                 result.exitCode === 0 && !result.stdoutTruncated
-                  ? parseT3ProjectFile(result.stdout)
+                  ? parseUndrstryProjectFile(result.stdout)
                   : null,
               ),
               Effect.orElseSucceed(() => null),

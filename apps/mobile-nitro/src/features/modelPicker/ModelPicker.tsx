@@ -1,6 +1,6 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { rankModelPickerSearch } from "@t3tools/client-runtime/model-search";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { rankModelPickerSearch } from "@undrstrytools/client-runtime/model-search";
+import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import {
   DEFAULT_SERVER_SETTINGS,
   managedRuntimeModeDenial,
@@ -10,15 +10,15 @@ import {
   type ProviderOptionDescriptor,
   type RuntimeMode,
   type ThreadId,
-} from "@t3tools/contracts";
-import { getProviderOptionCurrentValue } from "@t3tools/shared/model";
-import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
+} from "@undrstrytools/contracts";
+import { getProviderOptionCurrentValue } from "@undrstrytools/shared/model";
+import { themeColorWithAlpha } from "@undrstrytools/shared/mobileTheme";
 import {
   modelFavoriteChanges,
   resolveModelFavoriteSlug,
   resolveModelPreferences,
-} from "@t3tools/shared/serverSettings";
-import { T3UIKit } from "app-t3uikit";
+} from "@undrstrytools/shared/serverSettings";
+import { UndrstryUIKit } from "app-undrstryuikit";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import {
@@ -1031,8 +1031,8 @@ function ModelPickerContent() {
   );
 }
 
-let native: T3UIKit | undefined;
-const uikit = () => (native ??= new T3UIKit());
+let native: UndrstryUIKit | undefined;
+const uikit = () => (native ??= new UndrstryUIKit());
 let sheet: ViewController | undefined;
 
 function presentModelSheet(target: PickerTarget): void {

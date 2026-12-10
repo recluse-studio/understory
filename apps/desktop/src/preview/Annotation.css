@@ -1,56 +1,56 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--t3-font-sans);
-  --font-mono: var(--t3-font-mono);
-  --color-background: var(--t3-background);
-  --color-foreground: var(--t3-foreground);
-  --color-popover: var(--t3-popover);
-  --color-popover-foreground: var(--t3-popover-foreground);
-  --color-primary: var(--t3-primary);
-  --color-primary-foreground: var(--t3-primary-foreground);
-  --color-muted: var(--t3-muted);
-  --color-muted-foreground: var(--t3-muted-foreground);
-  --color-accent: var(--t3-accent);
-  --color-accent-foreground: var(--t3-accent-foreground);
-  --color-border: var(--t3-border);
-  --color-input: var(--t3-input);
-  --color-ring: var(--t3-ring);
-  --radius-sm: calc(var(--t3-radius) - 4px);
-  --radius-md: calc(var(--t3-radius) - 2px);
-  --radius-lg: var(--t3-radius);
-  --radius-xl: calc(var(--t3-radius) + 4px);
-  --radius-2xl: calc(var(--t3-radius) + 8px);
+  --font-sans: var(--undrstry-font-sans);
+  --font-mono: var(--undrstry-font-mono);
+  --color-background: var(--undrstry-background);
+  --color-foreground: var(--undrstry-foreground);
+  --color-popover: var(--undrstry-popover);
+  --color-popover-foreground: var(--undrstry-popover-foreground);
+  --color-primary: var(--undrstry-primary);
+  --color-primary-foreground: var(--undrstry-primary-foreground);
+  --color-muted: var(--undrstry-muted);
+  --color-muted-foreground: var(--undrstry-muted-foreground);
+  --color-accent: var(--undrstry-accent);
+  --color-accent-foreground: var(--undrstry-accent-foreground);
+  --color-border: var(--undrstry-border);
+  --color-input: var(--undrstry-input);
+  --color-ring: var(--undrstry-ring);
+  --radius-sm: calc(var(--undrstry-radius) - 4px);
+  --radius-md: calc(var(--undrstry-radius) - 2px);
+  --radius-lg: var(--undrstry-radius);
+  --radius-xl: calc(var(--undrstry-radius) + 4px);
+  --radius-2xl: calc(var(--undrstry-radius) + 8px);
 }
 
 :host {
-  --t3-font-sans:
+  --undrstry-font-sans:
     "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
     sans-serif;
-  --t3-font-mono:
+  --undrstry-font-mono:
     "SF Mono", "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace;
-  --t3-radius: 0.625rem;
-  --t3-background: white;
-  --t3-foreground: oklch(0.269 0 0);
-  --t3-popover: white;
-  --t3-popover-foreground: oklch(0.269 0 0);
-  --t3-primary: oklch(0.488 0.217 264);
-  --t3-primary-foreground: white;
-  --t3-destructive: oklch(0.577 0.245 27.325);
-  --t3-muted: rgb(0 0 0 / 4%);
-  --t3-muted-foreground: oklch(0.556 0 0);
-  --t3-accent: rgb(0 0 0 / 4%);
-  --t3-accent-foreground: oklch(0.269 0 0);
-  --t3-border: rgb(0 0 0 / 8%);
-  --t3-input: rgb(0 0 0 / 10%);
-  --t3-ring: oklch(0.488 0.217 264);
-  color: var(--t3-foreground);
-  font-family: var(--t3-font-sans);
+  --undrstry-radius: 0.625rem;
+  --undrstry-background: white;
+  --undrstry-foreground: oklch(0.269 0 0);
+  --undrstry-popover: white;
+  --undrstry-popover-foreground: oklch(0.269 0 0);
+  --undrstry-primary: oklch(0.488 0.217 264);
+  --undrstry-primary-foreground: white;
+  --undrstry-destructive: oklch(0.577 0.245 27.325);
+  --undrstry-muted: rgb(0 0 0 / 4%);
+  --undrstry-muted-foreground: oklch(0.556 0 0);
+  --undrstry-accent: rgb(0 0 0 / 4%);
+  --undrstry-accent-foreground: oklch(0.269 0 0);
+  --undrstry-border: rgb(0 0 0 / 8%);
+  --undrstry-input: rgb(0 0 0 / 10%);
+  --undrstry-ring: oklch(0.488 0.217 264);
+  color: var(--undrstry-foreground);
+  font-family: var(--undrstry-font-sans);
 }
 
 * {
   box-sizing: border-box;
-  border-color: var(--t3-border);
+  border-color: var(--undrstry-border);
 }
 
 button,
@@ -64,7 +64,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--t3-ring) 72%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--undrstry-ring) 72%, transparent);
   outline-offset: -2px;
 }
 

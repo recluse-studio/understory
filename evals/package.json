@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/evals",
+  "name": "@undrstrytools/evals",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,9 +17,9 @@
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/provider-core": "workspace:*",
-    "@t3tools/shared": "workspace:*",
+    "@undrstrytools/contracts": "workspace:*",
+    "@undrstrytools/provider-core": "workspace:*",
+    "@undrstrytools/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

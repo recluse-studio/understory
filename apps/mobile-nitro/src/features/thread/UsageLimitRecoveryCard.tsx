@@ -1,20 +1,23 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { limitRecoveryOwnsSnooze } from "@t3tools/client-runtime/state/thread-execution";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
+import {
+  runAtomCommand,
+  squashAtomCommandFailure,
+} from "@undrstrytools/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
+import { limitRecoveryOwnsSnooze } from "@undrstrytools/client-runtime/state/thread-execution";
+import type { EnvironmentId } from "@undrstrytools/contracts";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_USAGE_URL,
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@t3tools/shared/usageLimits";
+} from "@undrstrytools/shared/usageLimits";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
-import { copyText, t3Platform } from "../../platform/native.ts";
+import { copyText, undrstryPlatform } from "../../platform/native.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { useDeadlinePassed } from "../../state/threadList.ts";
 import { threadEnvironment } from "../../state/threads.ts";
@@ -132,7 +135,7 @@ export function UsageLimitRecoveryCard(props: {
         run: () => {
           setError(null);
           setActionPending(true);
-          void t3Platform()
+          void undrstryPlatform()
             .openURL(CHATGPT_USAGE_URL)
             .then((opened) => {
               if (!opened)

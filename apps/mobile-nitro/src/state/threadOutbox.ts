@@ -1,14 +1,14 @@
 // @effect-diagnostics globalTimers:off - The retry backoff runs outside an Effect runtime.
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { asLaunchingThread } from "@t3tools/client-runtime/state/thread-inbox";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
+import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
+import { asLaunchingThread } from "@undrstrytools/client-runtime/state/thread-inbox";
+import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import {
   pendingThreadCreationShell,
   resolveThreadOutboxDeliveryAction,
   shouldRetryThreadOutboxDelivery,
   threadOutboxRetryDelayMs,
-} from "@t3tools/client-runtime/state/thread-outbox";
+} from "@undrstrytools/client-runtime/state/thread-outbox";
 import {
   AuthOrchestrationOperateScope,
   CommandId,
@@ -20,9 +20,9 @@ import {
   ProviderInteractionMode,
   RuntimeMode,
   ThreadId,
-} from "@t3tools/contracts";
-import { restoreAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
-import { buildTemporaryWorktreeBranchName } from "@t3tools/shared/git";
+} from "@undrstrytools/contracts";
+import { restoreAttachmentOnlyBootstrapPrompt } from "@undrstrytools/shared/composerContextReferences";
+import { buildTemporaryWorktreeBranchName } from "@undrstrytools/shared/git";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -30,7 +30,7 @@ import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 
 import { m as mNow } from "../i18n/messages.ts";
-import { t3Platform } from "../platform/native.ts";
+import { undrstryPlatform } from "../platform/native.ts";
 import { discardAttachmentFiles, uploadAttachmentsForSend } from "./composerAttachments.ts";
 import { environmentShell } from "./environments.ts";
 import { appAtomRegistry } from "./registry.ts";
@@ -200,7 +200,7 @@ function setOutbox(chats: ReadonlyArray<QueuedNewChat>): Promise<void> {
   appAtomRegistry.set(threadOutboxAtom, chats);
   writes = writes
     .catch(() => undefined)
-    .then(() => t3Platform().writeCacheFile(OUTBOX_FILE, encodeFile({ chats })));
+    .then(() => undrstryPlatform().writeCacheFile(OUTBOX_FILE, encodeFile({ chats })));
   return writes;
 }
 
@@ -253,7 +253,7 @@ function fail(chat: QueuedNewChat, message: string) {
 }
 
 const randomHex = (byteLength: number) =>
-  Array.from(new Uint8Array(t3Platform().randomBytes(byteLength)), (byte) =>
+  Array.from(new Uint8Array(undrstryPlatform().randomBytes(byteLength)), (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
 
@@ -405,7 +405,7 @@ let started: Promise<void> | undefined;
 
 /** Reads the saved outbox and sends whatever can go. Call once at app start. */
 export function startThreadOutbox(): Promise<void> {
-  started ??= t3Platform()
+  started ??= undrstryPlatform()
     .readCacheFile(OUTBOX_FILE)
     .catch(() => undefined)
     .then((raw) => {

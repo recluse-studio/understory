@@ -5,7 +5,7 @@ import {
   DesktopPendingSnapShot,
   type ClientSettings,
   type DesktopSnapShotEvent,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -490,7 +490,7 @@ const layerTest = (
             platform,
             displayName: "Understory (Dev)",
             stateDir: "/state",
-            linuxDesktopEntryName: "com.t3tools.T3Code.desktop",
+            linuxDesktopEntryName: "com.undrstrytools.UndrstryCode.desktop",
             appRoot: "/repo",
             linuxApplicationsDir: "/test-data/applications",
           } as DesktopEnvironment.DesktopEnvironment["Service"]),
@@ -1185,7 +1185,7 @@ it.each([["darwin", "", "value", 650]] as const)(
 it.each([["com.google.Chrome", "Google Chrome – Profile"]])(
   "reads macOS %s page context with an accessibility title suffix",
   async (bundleId, suffix) => {
-    const title = "Issues · pingdotgg/t3code";
+    const title = "Issues · pingdotgg/undrstrycode";
     const bounds = { x: 0, y: 33, width: 1470, height: 857 };
     const window = {
       role: "window",

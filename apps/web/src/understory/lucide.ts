@@ -1,6 +1,6 @@
 // Served for "lucide-react" by the alias in vite.config.ts. Icons the design book replaces are drawn
 // from its set; every other Lucide icon passes through unchanged. Exports cover each Lucide alias.
-import { UNDERSTORY_ICONS, type UnderstoryIconName } from "@t3tools/shared/understoryIcons";
+import { UNDERSTORY_ICONS, type UnderstoryIconName } from "@undrstrytools/shared/understoryIcons";
 import { createLucideIcon, type IconNode } from "lucide-react/dist/esm/lucide-react.js";
 
 export * from "lucide-react/dist/esm/lucide-react.js";

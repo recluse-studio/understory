@@ -3,38 +3,38 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 
-import { T3_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { UNDRSTRY_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./undrstry.ts";
 
 test(
   "A queued message starts after checkpoint storage gives up",
   WEB,
-  async ({ t3, app, screen }) => {
+  async ({ undrstry, app, screen }) => {
     const updateRuntimeMode = (mode: "approval-required" | "full-access") =>
       runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(T3_HOME, app.baseUrl);
+          const client = yield* rpcClient(UNDRSTRY_HOME, app.baseUrl);
           yield* client["server.updateSettings"]({ patch: { defaultRuntimeMode: mode } });
         }).pipe(Effect.scoped),
       );
     await updateRuntimeMode("approval-required");
     try {
-      const project = await t3.project("checkpoint-storage-failure");
-      const thread = await t3.thread({
+      const project = await undrstry.project("checkpoint-storage-failure");
+      const thread = await undrstry.thread({
         project,
         title: "Follow-up after a checkpoint failure",
         messages: ["Change the file"],
         model: "approval",
       });
       await runPromise(
-        makeState(T3_HOME).cli(["thread", "send", thread.threadId, "Review the change"]),
+        makeState(UNDRSTRY_HOME).cli(["thread", "send", thread.threadId, "Review the change"]),
       );
-      await t3.open(thread);
+      await undrstry.open(thread);
       const queued = screen.getByRole("button", "Edit queued message");
       await queued.waitFor();
 
       const databasePath = await runPromise(
-        Effect.map(Path.Path, (path) => path.join(T3_HOME, "userdata", "statev2.sqlite")),
+        Effect.map(Path.Path, (path) => path.join(UNDRSTRY_HOME, "userdata", "statev2.sqlite")),
       );
       using db = new NodeSqlite.DatabaseSync(databasePath);
       db.exec(`

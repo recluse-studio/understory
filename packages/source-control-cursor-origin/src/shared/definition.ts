@@ -1,11 +1,11 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@undrstrytools/contracts";
 import {
   defineSourceControl,
   isChangeRequestInProjectRepository,
   isChangeRequestOnProjectHost,
   type ParsedChangeRequestUrl,
   projectChangeRequestHost,
-} from "@t3tools/source-control-core/shared/definition";
+} from "@undrstrytools/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 /** Origin's git host; its browser pages live under `cursor.com/codebase` instead. */

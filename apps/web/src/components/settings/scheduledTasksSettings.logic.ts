@@ -1,7 +1,7 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { isWebhookDedupeTemplate } from "@t3tools/contracts";
-import { filterSearchableThreads } from "@t3tools/client-runtime/state/thread-search";
+import { isWebhookDedupeTemplate } from "@undrstrytools/contracts";
+import { filterSearchableThreads } from "@undrstrytools/client-runtime/state/thread-search";
 import {
   EnvironmentId,
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
@@ -17,23 +17,23 @@ import {
   type ProviderInteractionMode,
   type ServerSettings,
   type ThreadId,
-} from "@t3tools/contracts";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+} from "@undrstrytools/contracts";
+import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/models";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
   webhookFilterDrafts,
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
-} from "@t3tools/client-runtime/scheduled-task-webhook";
-import { scheduleTimeZoneLabel } from "@t3tools/client-runtime/scheduled-task-time-zone";
-import type { TimestampFormat } from "@t3tools/contracts/settings";
+} from "@undrstrytools/client-runtime/scheduled-task-webhook";
+import { scheduleTimeZoneLabel } from "@undrstrytools/client-runtime/scheduled-task-time-zone";
+import type { TimestampFormat } from "@undrstrytools/contracts/settings";
 import { msg, type Msg } from "gt-react";
 
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@t3tools/shared/projectSettings";
+} from "@undrstrytools/shared/projectSettings";
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { formatDateTimeTimestamp, formatTimeOfDay } from "../../timestampFormat";

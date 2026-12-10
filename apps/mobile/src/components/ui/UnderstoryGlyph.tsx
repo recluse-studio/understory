@@ -1,4 +1,4 @@
-import { UNDERSTORY_ICONS, type UnderstoryIconName } from "@t3tools/shared/understoryIcons";
+import { UNDERSTORY_ICONS, type UnderstoryIconName } from "@undrstrytools/shared/understoryIcons";
 import type { ColorValue, StyleProp, ViewStyle } from "react-native";
 import Svg, { Circle, Ellipse, Path, Rect } from "react-native-svg";
 

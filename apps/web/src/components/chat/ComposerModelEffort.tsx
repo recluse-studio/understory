@@ -3,10 +3,10 @@ import {
   getDescriptorStringValue,
   isReasoningControl,
   selectableProviderOptionChoices,
-} from "@t3tools/client-runtime/model-traits";
-import type { ProviderOptionDescriptor, RuntimeMode } from "@t3tools/contracts";
-import type { EffortDisplay } from "@t3tools/contracts/settings";
-import { getProviderOptionCurrentLabel } from "@t3tools/shared/model";
+} from "@undrstrytools/client-runtime/model-traits";
+import type { ProviderOptionDescriptor, RuntimeMode } from "@undrstrytools/contracts";
+import type { EffortDisplay } from "@undrstrytools/contracts/settings";
+import { getProviderOptionCurrentLabel } from "@undrstrytools/shared/model";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon, ChevronRightIcon, ChevronUpIcon, WorkflowIcon } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, use, useRef, useState } from "react";

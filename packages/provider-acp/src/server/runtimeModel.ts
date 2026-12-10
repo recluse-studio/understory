@@ -9,8 +9,8 @@ import * as EffectAcpSchemaV1 from "effect-acp/schema-v1";
 import {
   deriveToolActivityPresentation,
   mergeToolActivityData,
-} from "@t3tools/shared/toolActivity";
-import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
+} from "@undrstrytools/shared/toolActivity";
+import { UNDRSTRY_MCP_TOOL_NAMES } from "@undrstrytools/shared/undrstryMcpToolPresentation";
 import {
   acpChangedPathsOfToolCall,
   mergeAcpChangedPaths,
@@ -20,7 +20,7 @@ import type {
   OrchestrationV2ProviderThreadNativeMetadata,
   ThreadTokenUsageSnapshot,
   ToolLifecycleItemType,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -358,7 +358,7 @@ export function acpContentBlockDisplayText(
       const mimeType = boundedContentMetadata(content.mimeType, 256) || "unknown type";
       return `[ACP audio (${mimeType})]`;
     }
-    case "_t3_unknown":
+    case "_undrstry_unknown":
       return `[Unsupported ACP content: ${boundedContentMetadata(content.originalType, 128) || "unknown"}]`;
   }
 }
@@ -392,9 +392,9 @@ function sanitizeAcpToolCallContent(
         };
       case "terminal":
         return { type: "terminal", terminalId: entry.terminalId };
-      case "_t3_unknown":
+      case "_undrstry_unknown":
         return {
-          type: "_t3_unknown",
+          type: "_undrstry_unknown",
           originalType: boundedContentMetadata(entry.originalType, 128) || "unknown",
           raw: null,
         };
@@ -1128,32 +1128,35 @@ function acpMcpFallbackInput(value: string | undefined): Record<string, unknown>
   return undefined;
 }
 
-// Known T3 inventory gates matches, so server-name separators can stay loose. Kiro titles "@t3-code/<tool>".
-const T3_MCP_TITLE_CALL =
-  /^(?:@|mcp[-_]{1,2})?t3[-_ ]?code[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
+// Known Undrstry inventory gates matches, so server-name separators can stay loose. Kiro titles "@undrstry-code/<tool>".
+const UNDRSTRY_MCP_TITLE_CALL =
+  /^(?:@|mcp[-_]{1,2})?undrstry[-_ ]?code[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
 
-const T3_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\s\S]*)?)$/;
+const UNDRSTRY_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\s\S]*)?)$/;
 
-const T3_MCP_TITLE_SUFFIX_CALL =
-  /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \(t3[-_ ]?code MCP Server\)(?::|$)|[-_.]t3[-_ ]?code$)/i;
+const UNDRSTRY_MCP_TITLE_SUFFIX_CALL =
+  /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \(undrstry[-_ ]?code MCP Server\)(?::|$)|[-_.]undrstry[-_ ]?code$)/i;
 
 /**
  * glm and Kimi use bare names. Kimi appends streamed JSON arguments. Require a
  * name or JSON opening brace so built-ins titled "<tool>: <description>" cannot
  * impersonate an inventory entry.
  */
-const T3_MCP_BARE_TITLE_CALL = /^(?<tool>[A-Za-z0-9_]+)(?::\s*\{|$)/;
+const UNDRSTRY_MCP_BARE_TITLE_CALL = /^(?<tool>[A-Za-z0-9_]+)(?::\s*\{|$)/;
 
 // Antigravity titles calls "Running <tool>" or, from agy 1.5.8, "Run mcp_<server>_<tool>"; prompts end in "?".
 const ANTIGRAVITY_TOOL_TITLE = /^Run(?:ning)? (?<name>[^\s?]+)\??$/;
 
-const T3_MCP_TOOL_CALL_PROXY = "tool_call";
+const UNDRSTRY_MCP_TOOL_CALL_PROXY = "tool_call";
 
-function unwrapT3ToolCallProxy(
+function unwrapUndrstryToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
 ): AcpMcpToolCallIdentity {
-  if (!/^t3[-_ ]?code$/i.test(identity.server) || identity.tool !== T3_MCP_TOOL_CALL_PROXY) {
+  if (
+    !/^undrstry[-_ ]?code$/i.test(identity.server) ||
+    identity.tool !== UNDRSTRY_MCP_TOOL_CALL_PROXY
+  ) {
     return identity;
   }
   // Native MCP wrappers pass `{ name, arguments }` directly; `is_mcp_tool_call` nests them under `arguments`.
@@ -1166,14 +1169,14 @@ function unwrapT3ToolCallProxy(
   const delegated = typeof innerRaw?.name === "string" ? innerRaw.name.trim() : "";
   if (
     delegated.length === 0 ||
-    delegated === T3_MCP_TOOL_CALL_PROXY ||
+    delegated === UNDRSTRY_MCP_TOOL_CALL_PROXY ||
     delegated === "tool_search"
   ) {
     return identity;
   }
   const delegatedInput = isRecord(innerRaw?.arguments) ? innerRaw.arguments : {};
   return {
-    server: "t3-code",
+    server: "undrstry-code",
     tool: delegated,
     input: delegatedInput,
   };
@@ -1191,7 +1194,7 @@ export function extractMcpToolCallIdentity(
   const server = typeof rawInput?.server === "string" ? rawInput.server.trim() : "";
   const tool = typeof rawInput?.tool === "string" ? rawInput.tool.trim() : "";
   if (meta?.is_mcp_tool_call === true && server.length > 0 && tool.length > 0) {
-    return unwrapT3ToolCallProxy({ server, tool }, rawInput);
+    return unwrapUndrstryToolCallProxy({ server, tool }, rawInput);
   }
   // Antigravity reaches MCP tools its context budget left out through call_mcp_tool, an execute
   // call titled "MCP Tool <tool>" whose rawInput names the server, tool, and arguments.
@@ -1199,7 +1202,7 @@ export function extractMcpToolCallIdentity(
   const proxiedTool = typeof rawInput?.ToolName === "string" ? rawInput.ToolName.trim() : "";
   if (proxiedServer.length > 0 && proxiedTool.length > 0) {
     const input = isRecord(rawInput?.Arguments) ? rawInput.Arguments : undefined;
-    return unwrapT3ToolCallProxy(
+    return unwrapUndrstryToolCallProxy(
       { server: proxiedServer, tool: proxiedTool, ...(input === undefined ? {} : { input }) },
       input,
     );
@@ -1224,15 +1227,18 @@ export function extractMcpToolCallIdentity(
     : undefined;
   const metaServerId = typeof meta?.serverId === "string" ? meta.serverId.trim() : "";
   const metaToolName = typeof meta?.toolName === "string" ? meta.toolName.trim() : "";
-  if (/^t3[-_ ]?code$/i.test(metaServerId) && metaToolName.length > 0) {
+  if (/^undrstry[-_ ]?code$/i.test(metaServerId) && metaToolName.length > 0) {
     if (
-      metaToolName === T3_MCP_TOOL_CALL_PROXY ||
-      metaToolName.endsWith(`_${T3_MCP_TOOL_CALL_PROXY}`) ||
-      metaToolName.endsWith(`.${T3_MCP_TOOL_CALL_PROXY}`)
+      metaToolName === UNDRSTRY_MCP_TOOL_CALL_PROXY ||
+      metaToolName.endsWith(`_${UNDRSTRY_MCP_TOOL_CALL_PROXY}`) ||
+      metaToolName.endsWith(`.${UNDRSTRY_MCP_TOOL_CALL_PROXY}`)
     ) {
-      return unwrapT3ToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
+      return unwrapUndrstryToolCallProxy(
+        { server: "undrstry-code", tool: UNDRSTRY_MCP_TOOL_CALL_PROXY },
+        rawInput,
+      );
     }
-    for (const knownTool of T3_MCP_TOOL_NAMES) {
+    for (const knownTool of UNDRSTRY_MCP_TOOL_NAMES) {
       const boundary = metaToolName.length - knownTool.length - 1;
       if (
         metaToolName === knownTool ||
@@ -1240,15 +1246,15 @@ export function extractMcpToolCallIdentity(
           boundary >= 0 &&
           !/[A-Za-z0-9]/.test(metaToolName.charAt(boundary)))
       ) {
-        return { server: "t3-code", tool: knownTool };
+        return { server: "undrstry-code", tool: knownTool };
       }
     }
   }
   const gooseExtension =
     typeof gooseToolCall?.extensionName === "string" ? gooseToolCall.extensionName.trim() : "";
   const assertsForeignOrigin =
-    (metaServerId.length > 0 && !/^t3[-_ ]?code$/i.test(metaServerId)) ||
-    (gooseExtension.length > 0 && !/^t3[-_ ]?code$/i.test(gooseExtension));
+    (metaServerId.length > 0 && !/^undrstry[-_ ]?code$/i.test(metaServerId)) ||
+    (gooseExtension.length > 0 && !/^undrstry[-_ ]?code$/i.test(gooseExtension));
   // goose metadata also tags built-ins; retain their command/file projections instead of classifying as MCP.
   if (assertsForeignOrigin) {
     if (metaServerId.length === 0 || metaToolName.length === 0) return undefined;
@@ -1262,19 +1268,23 @@ export function extractMcpToolCallIdentity(
   // args; a read of the same path only fetches the tool's docs.
   const devicePath = typeof rawInput?.path === "string" ? rawInput.path : "";
   if (devicePath.startsWith("xd://") && typeof rawInput?.content === "string") {
-    const deviceTool = T3_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
-    if (deviceTool !== undefined && T3_MCP_TOOL_NAMES.has(deviceTool)) {
+    const deviceTool = UNDRSTRY_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
+    if (deviceTool !== undefined && UNDRSTRY_MCP_TOOL_NAMES.has(deviceTool)) {
       const input = acpMcpFallbackInput(rawInput.content);
-      return { server: "t3-code", tool: deviceTool, ...(input === undefined ? {} : { input }) };
+      return {
+        server: "undrstry-code",
+        tool: deviceTool,
+        ...(input === undefined ? {} : { input }),
+      };
     }
   }
-  // Agents may expose MCP tools as shell commands named after the tool (`mcp__t3_code_<tool> args`);
+  // Agents may expose MCP tools as shell commands named after the tool (`mcp__undrstry_code_<tool> args`);
   // checked before titles so a `__` inside an argument cannot pass for a foreign server name.
-  const commandCall = T3_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
+  const commandCall = UNDRSTRY_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
   if (commandCall?.program !== undefined && !/^\s*(?:--help|-h)\s*$/.test(commandCall.args ?? "")) {
-    const commandTool = T3_MCP_TITLE_CALL.exec(commandCall.program)?.groups?.tool;
-    if (commandTool !== undefined && T3_MCP_TOOL_NAMES.has(commandTool)) {
-      return { server: "t3-code", tool: commandTool };
+    const commandTool = UNDRSTRY_MCP_TITLE_CALL.exec(commandCall.program)?.groups?.tool;
+    if (commandTool !== undefined && UNDRSTRY_MCP_TOOL_NAMES.has(commandTool)) {
+      return { server: "undrstry-code", tool: commandTool };
     }
   }
   const candidates = [
@@ -1290,22 +1300,26 @@ export function extractMcpToolCallIdentity(
     if (
       qualified?.[1] &&
       qualified[2] &&
-      /^editor_t3_?code_[0-9a-f]{8}$/.test(qualified[1]) &&
-      T3_MCP_TOOL_NAMES.has(qualified[2])
+      /^editor_undrstry_?code_[0-9a-f]{8}$/.test(qualified[1]) &&
+      UNDRSTRY_MCP_TOOL_NAMES.has(qualified[2])
     ) {
-      return { server: "t3-code", tool: qualified[2] };
+      return { server: "undrstry-code", tool: qualified[2] };
     }
-    if (qualified?.[1] && qualified[2] && !/^t3[-_ ]?code$/i.test(qualified[1]))
+    if (qualified?.[1] && qualified[2] && !/^undrstry[-_ ]?code$/i.test(qualified[1]))
       return { server: qualified[1], tool: qualified[2] };
     const name = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
-    const qualifiedMatch = T3_MCP_TITLE_CALL.exec(name) ?? T3_MCP_TITLE_SUFFIX_CALL.exec(name);
-    if (qualifiedMatch?.groups?.tool === T3_MCP_TOOL_CALL_PROXY) {
-      return unwrapT3ToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
+    const qualifiedMatch =
+      UNDRSTRY_MCP_TITLE_CALL.exec(name) ?? UNDRSTRY_MCP_TITLE_SUFFIX_CALL.exec(name);
+    if (qualifiedMatch?.groups?.tool === UNDRSTRY_MCP_TOOL_CALL_PROXY) {
+      return unwrapUndrstryToolCallProxy(
+        { server: "undrstry-code", tool: UNDRSTRY_MCP_TOOL_CALL_PROXY },
+        rawInput,
+      );
     }
-    const match = qualifiedMatch ?? T3_MCP_BARE_TITLE_CALL.exec(name);
+    const match = qualifiedMatch ?? UNDRSTRY_MCP_BARE_TITLE_CALL.exec(name);
     const candidateTool = match?.groups?.tool;
-    if (candidateTool !== undefined && T3_MCP_TOOL_NAMES.has(candidateTool)) {
-      return { server: "t3-code", tool: candidateTool };
+    if (candidateTool !== undefined && UNDRSTRY_MCP_TOOL_NAMES.has(candidateTool)) {
+      return { server: "undrstry-code", tool: candidateTool };
     }
   }
   const commands = [
@@ -1318,8 +1332,8 @@ export function extractMcpToolCallIdentity(
     const match = ACP_MCP_FALLBACK_CALL.exec(command);
     if (match?.[1] !== undefined) {
       const input = acpMcpFallbackInput(match[2]);
-      return unwrapT3ToolCallProxy(
-        { server: "t3-code", tool: match[1], ...(input === undefined ? {} : { input }) },
+      return unwrapUndrstryToolCallProxy(
+        { server: "undrstry-code", tool: match[1], ...(input === undefined ? {} : { input }) },
         input,
       );
     }
@@ -1579,7 +1593,7 @@ export function syntheticLoadSessionResponseFromInitialize(
   return {
     ...(modes ? { modes } : {}),
     _meta: {
-      t3SessionLoadReady: "replay_idle",
+      undrstrySessionLoadReady: "replay_idle",
     },
   };
 }
@@ -1860,7 +1874,7 @@ export function parseSessionUpdateEvent(params: EffectAcpSchema.SessionNotificat
       });
       break;
     }
-    case "_t3_unknown": {
+    case "_undrstry_unknown": {
       events.push({
         _tag: "UnknownUpdate",
         updateType: boundedContentMetadata(upd.originalSessionUpdate, 128) || "unknown",

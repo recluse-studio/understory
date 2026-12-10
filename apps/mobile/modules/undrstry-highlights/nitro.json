@@ -1,0 +1,20 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["undrstryhighlights"],
+  "ios": {
+    "iosModuleName": "UndrstryHighlightsNative"
+  },
+  "android": {
+    "androidNamespace": ["undrstryhighlights"],
+    "androidCxxLibName": "undrstryhighlights"
+  },
+  "autolinking": {
+    "UndrstryHighlights": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridUndrstryHighlights"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules", "Vendor"]
+}

@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "undrstryhighlights"],
+  "apple": {
+    "moduleName": "UndrstryHighlights"
+  },
+  "android": {
+    "namespace": ["app", "undrstryhighlights"],
+    "cxxLibName": "UndrstryHighlights"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/lexer"]
+}

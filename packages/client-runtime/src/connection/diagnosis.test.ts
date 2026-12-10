@@ -1,7 +1,7 @@
 import {
   RelayEnvironmentEndpointUnavailableError,
   type RelayProtectedError,
-} from "@t3tools/contracts/relay";
+} from "@undrstrytools/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 
 import { presentConnectionDiagnosis } from "./diagnosis.ts";
@@ -62,7 +62,7 @@ describe("presentConnectionDiagnosis", () => {
     ]);
   });
 
-  it("stops at T3 Connect when this device cannot reach the relay", () => {
+  it("stops at Undrstry Connect when this device cannot reach the relay", () => {
     const failure = mapManagedRelayError(
       new ManagedRelayRequestFailedError({
         action: "connect relay environment",
@@ -70,7 +70,7 @@ describe("presentConnectionDiagnosis", () => {
         cause: new TypeError("Failed to fetch"),
       }),
     );
-    expect(diagnose(backoff(failure))?.headline).toBe("This device can't reach T3 Connect");
+    expect(diagnose(backoff(failure))?.headline).toBe("This device can't reach Undrstry Connect");
     expect(results(backoff(failure))).toEqual([
       "device:ok",
       "relay:failed",

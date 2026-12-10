@@ -1,4 +1,4 @@
-import type { RelayAgentActivityAggregateState } from "@t3tools/contracts/relay";
+import type { RelayAgentActivityAggregateState } from "@undrstrytools/contracts/relay";
 import { msg, part, plural } from "gt-i18n";
 
 import { m, type MessageResolver } from "../i18n/messages.ts";
@@ -138,9 +138,9 @@ export function buildAgentActivityWidgetPayload(
         title: "Understory",
         subtitle:
           source.kind === "signed-out"
-            ? resolve(msg`Sign in to ${{ product: "T3 Connect" }} to see agents`)
+            ? resolve(msg`Sign in to ${{ product: "Undrstry Connect" }} to see agents`)
             : source.kind === "unavailable"
-              ? resolve(msg`Couldn't reach ${{ product: "T3 Connect" }}`)
+              ? resolve(msg`Couldn't reach ${{ product: "Undrstry Connect" }}`)
               : source.kind === "loading"
                 ? resolve(msg("Loading agents…"))
                 : resolve(msg("No active agents")),

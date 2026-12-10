@@ -2,7 +2,7 @@ import IconGitMerge from "@tabler/icons-react-native/IconGitMerge";
 import IconGitPullRequestClosed from "@tabler/icons-react-native/IconGitPullRequestClosed";
 import IconGitPullRequestDraft from "@tabler/icons-react-native/IconGitPullRequestDraft";
 import type { SFSymbol } from "expo-symbols";
-import { UNDERSTORY_APP_SYMBOLS } from "@t3tools/shared/understoryMobile";
+import { UNDERSTORY_APP_SYMBOLS } from "@undrstrytools/shared/understoryMobile";
 import { SymbolView as ExpoSymbolView } from "expo-symbols";
 import { withUniwind } from "uniwind";
 import type { AppSymbolViewProps } from "./AppSymbol.android";

@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import { offersLinkedEnvironments } from "@undrstrytools/client-runtime/link-request";
+import { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import {
   flattenThemeColor,
   isDarkThemeColor,
   themeAccentWithContrast,
-} from "@t3tools/shared/mobileTheme";
-import { threadLinkRefs } from "@t3tools/shared/threadLinks";
+} from "@undrstrytools/shared/mobileTheme";
+import { threadLinkRefs } from "@undrstrytools/shared/threadLinks";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useMemo } from "react";
@@ -27,7 +27,7 @@ import {
   type ThreadLinkTitle,
 } from "./threadLinkChips.logic.ts";
 
-export { hasThreadLinks } from "@t3tools/shared/threadLinks";
+export { hasThreadLinks } from "@undrstrytools/shared/threadLinks";
 
 const chipColors = new WeakMap<Theme, Map<string, string>>();
 

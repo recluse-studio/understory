@@ -2,9 +2,9 @@ import {
   ProjectId,
   type ThreadPullRequestLink,
   type ThreadPullRequestSnapshot,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
-import { threadSearchPullRequests } from "@t3tools/shared/threadPullRequests";
+import { threadSearchPullRequests } from "@undrstrytools/shared/threadPullRequests";
 
 import {
   applyThreadPullRequestLinkUpdate,
@@ -50,9 +50,9 @@ function link(
 ): ThreadPullRequestLink {
   return {
     host: "github.com",
-    repository: "pingdotgg/t3code",
+    repository: "pingdotgg/undrstrycode",
     number,
-    url: `https://github.com/pingdotgg/t3code/pull/${number}`,
+    url: `https://github.com/pingdotgg/undrstrycode/pull/${number}`,
     source: "manual",
     linkedAt: `2026-01-01T00:00:${String(number).padStart(2, "0")}.000Z`,
     snapshot: null,
@@ -69,11 +69,11 @@ describe("applyThreadPullRequestLinkUpdate", () => {
         repository,
         url: `https://source.tanstack.com/@${repository}/pull/49038`,
       });
-    const companion = source("pingdotgg/t3code.private");
-    expect(threadPullRequestKeysEqual(companion, source("pingdotgg/t3code"))).toBe(true);
-    const updated = { ...source("pingdotgg/t3code"), snapshot: snapshot() };
+    const companion = source("pingdotgg/undrstrycode.private");
+    expect(threadPullRequestKeysEqual(companion, source("pingdotgg/undrstrycode"))).toBe(true);
+    const updated = { ...source("pingdotgg/undrstrycode"), snapshot: snapshot() };
     const thread = {
-      pullRequests: [link(1), companion, source("pingdotgg/t3code")],
+      pullRequests: [link(1), companion, source("pingdotgg/undrstrycode")],
     } as unknown as Parameters<typeof applyThreadPullRequestLinkUpdate>[0];
     expect(applyThreadPullRequestLinkUpdate(thread, updated).pullRequests).toEqual([
       link(1),
@@ -97,7 +97,7 @@ describe("resolveThreadCurrentPullRequest", () => {
       kind: "native" as const,
       id: "s1",
       number: 1,
-      url: "https://github.com/pingdotgg/t3code/stacks/1",
+      url: "https://github.com/pingdotgg/undrstrycode/stacks/1",
       base: "main",
       layers: [
         { number: 10, headBranch: "a", state: "open" as const },
@@ -134,7 +134,7 @@ describe("resolveThreadPullRequestChains", () => {
       kind: "native" as const,
       id: "s1",
       number: 1,
-      url: "https://github.com/pingdotgg/t3code/stacks/1",
+      url: "https://github.com/pingdotgg/undrstrycode/stacks/1",
       base: "main",
       layers: [
         { number: 5, headBranch: "a", state: "merged" as const },
@@ -199,9 +199,9 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "PingDotGG/T3Code",
+    repository: "PingDotGG/UndrstryCode",
     number: 42,
-    url: "https://github.com/pingdotgg/t3code/pull/42",
+    url: "https://github.com/pingdotgg/undrstrycode/pull/42",
   };
 
   it("drops a branch PR that duplicates a titled link", () => {
@@ -219,7 +219,10 @@ describe("threadSearchPullRequests", () => {
       {
         number: 42,
         title: "Fix login crash",
-        references: ["pingdotgg/t3code#42", "https://github.com/pingdotgg/t3code/pull/42"],
+        references: [
+          "pingdotgg/undrstrycode#42",
+          "https://github.com/pingdotgg/undrstrycode/pull/42",
+        ],
       },
     ]);
   });
@@ -247,8 +250,8 @@ describe("threadPullRequestSearchTerms", () => {
       ],
     });
     expect(terms).toContain("#12");
-    expect(terms).toContain("pingdotgg/t3code#12");
-    expect(terms).toContain("https://github.com/pingdotgg/t3code/pull/12");
+    expect(terms).toContain("pingdotgg/undrstrycode#12");
+    expect(terms).toContain("https://github.com/pingdotgg/undrstrycode/pull/12");
     expect(terms).toContain("Fix login");
     expect(terms).toContain("#34");
     expect(terms.join(" ")).not.toContain("56");

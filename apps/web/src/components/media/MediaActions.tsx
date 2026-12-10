@@ -1,16 +1,19 @@
-import { GENERIC_MIME_TYPES, imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { GENERIC_MIME_TYPES, imageMimeTypeFromBytes } from "@undrstrytools/shared/image";
+import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@t3tools/client-runtime/media-actions";
+} from "@undrstrytools/client-runtime/media-actions";
 import {
   mediaReferenceFileName,
   type MediaReference,
-} from "@t3tools/client-runtime/media-reference";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@undrstrytools/client-runtime/media-reference";
+import { resolveAssetUrl } from "@undrstrytools/client-runtime/state/assets";
+import {
+  settlePromise,
+  squashAtomCommandFailure,
+} from "@undrstrytools/client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   type AssetResource,
@@ -19,7 +22,7 @@ import {
   sessionGrantsScope,
   type SessionGrantInput,
   type ContextMenuSource,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useRef, useState, type ReactElement } from "react";

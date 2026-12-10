@@ -10,17 +10,20 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { ne } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
-import { DEFAULT_MANAGED_TUNNEL_LIMIT, type RelayT3ChatPlan } from "@t3tools/contracts/relay";
+import {
+  DEFAULT_MANAGED_TUNNEL_LIMIT,
+  type RelayUndrstryChatPlan,
+} from "@undrstrytools/contracts/relay";
 
 import * as RelayDb from "../db.ts";
 import { relayManagedEndpointAllocations } from "../persistence/schema.ts";
-import * as T3ChatAccounts from "../t3chat/T3ChatAccounts.ts";
+import * as UndrstryChatAccounts from "../undrstrychat/UndrstryChatAccounts.ts";
 import * as ManagedTunnelLimits from "./ManagedTunnelLimits.ts";
 
 const BACKFILL_MIGRATION = "20261028062605_backfill_withdrawn_tunnel_allocations";
 
 class FakeTransaction extends Context.Service<FakeTransaction, { holdsLock: boolean }>()(
-  "t3code-relay/environments/ManagedTunnelLimits.test/FakeTransaction",
+  "undrstrycode-relay/environments/ManagedTunnelLimits.test/FakeTransaction",
 ) {}
 
 interface FakeDbInput {
@@ -82,14 +85,14 @@ function makeFakeDb(input: FakeDbInput) {
   } as unknown as RelayDb.RelayDb["Service"];
 }
 
-const t3ChatLayer = (plan: RelayT3ChatPlan | "lookup-fails", lookups?: Array<string>) =>
-  Layer.mock(T3ChatAccounts.T3ChatAccounts, {
+const undrstryChatLayer = (plan: RelayUndrstryChatPlan | "lookup-fails", lookups?: Array<string>) =>
+  Layer.mock(UndrstryChatAccounts.UndrstryChatAccounts, {
     available: true,
     getLink: ({ userId }) => {
       lookups?.push(userId);
       return plan === "lookup-fails"
         ? Effect.fail(
-            new T3ChatAccounts.T3ChatRequestFailed({
+            new UndrstryChatAccounts.UndrstryChatRequestFailed({
               operation: "get-link",
               cause: new Error("down"),
             }),
@@ -101,7 +104,7 @@ const t3ChatLayer = (plan: RelayT3ChatPlan | "lookup-fails", lookups?: Array<str
 const reserve = (
   input: Omit<FakeDbInput, "otherSlots"> & {
     readonly activeTunnels: number;
-    readonly plan: RelayT3ChatPlan | "lookup-fails";
+    readonly plan: RelayUndrstryChatPlan | "lookup-fails";
     readonly lookups?: Array<string>;
   },
 ) =>
@@ -117,7 +120,7 @@ const reserve = (
             makeFakeDb({ ...input, otherSlots: () => input.activeTunnels }),
           ),
         ),
-        Layer.provide(t3ChatLayer(input.plan, input.lookups)),
+        Layer.provide(undrstryChatLayer(input.plan, input.lookups)),
       ),
     ),
   );
@@ -138,7 +141,7 @@ const getOverride = (override?: number) =>
             }),
           ),
         ),
-        Layer.provide(t3ChatLayer("free")),
+        Layer.provide(undrstryChatLayer("free")),
       ),
     ),
   );
@@ -175,7 +178,7 @@ describe("ManagedTunnelLimits", () => {
           Layer.provide(
             Layer.succeed(RelayDb.RelayDb, makeFakeDb({ otherSlots: () => reserved.length })),
           ),
-          Layer.provide(t3ChatLayer("free")),
+          Layer.provide(undrstryChatLayer("free")),
         ),
       ),
     );
@@ -370,7 +373,7 @@ describe("ManagedTunnelLimits", () => {
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 
-  it.effect("raises the cap to the linked T3 Chat plan's limit", () =>
+  it.effect("raises the cap to the linked Undrstry Chat plan's limit", () =>
     Effect.gen(function* () {
       for (const [plan, limit] of [
         ["pro", 10],

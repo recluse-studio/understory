@@ -1,0 +1,4 @@
+interface:
+  display_name: "Undrstry App Testing"
+  short_description: "Test web and desktop in Undrstry's Browser panel"
+  default_prompt: "Use $test-undrstry-app to verify the affected web or desktop flow through Undrstry's Browser panel."

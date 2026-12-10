@@ -1,21 +1,21 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
-import { queuedRunEditBlockedReason } from "@t3tools/client-runtime/queued-run-edit";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
-import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
+import { collectComposerModelMentions } from "@undrstrytools/client-runtime/composer-model-mentions";
+import { queuedRunEditBlockedReason } from "@undrstrytools/client-runtime/queued-run-edit";
+import { resolveUserMessagePresentation } from "@undrstrytools/client-runtime/user-message";
+import type { EnvironmentId, RunId, ThreadId } from "@undrstrytools/contracts";
+import { assistantCitationsToPlainText } from "@undrstrytools/shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
+} from "@undrstrytools/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerFileLinksToPlainText,
   restoreTrailingTokenSpace,
-} from "@t3tools/shared/composerInlineTokens";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
-import { T3UIKit } from "app-t3uikit";
+} from "@undrstrytools/shared/composerInlineTokens";
+import { markdownMathRanges } from "@undrstrytools/shared/markdownMath";
+import { UndrstryUIKit } from "app-undrstryuikit";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";
 import { msg, plural, part } from "gt-i18n";
@@ -212,7 +212,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                 }}
               >
                 <View layout={{ flex: 1, gap: 2 }}>
-                  {attribution === "t3code" ? (
+                  {attribution === "undrstrycode" ? (
                     <Text fontSize={11} fontWeight="medium" color={theme.muted}>
                       {m(msg("Sent by Understory"))}
                     </Text>
@@ -306,8 +306,8 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
   );
 }
 
-let native: T3UIKit | undefined;
-const uikit = () => (native ??= new T3UIKit());
+let native: UndrstryUIKit | undefined;
+const uikit = () => (native ??= new UndrstryUIKit());
 let sheet: ViewController | undefined;
 
 /** Opens the native "Queued" sheet for a thread. Its React root is created once and reused. */

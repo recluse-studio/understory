@@ -1,0 +1,20 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["UndrstryNativeControlsModule", "UndrstryKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "UndrstryWorkspaceOrientationSubscriber",
+      "UndrstryMenuDismissTouchGateSubscriber",
+      "UndrstryBackgroundGraceSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.undrstrynativecontrols.UndrstryNativeControlsModule",
+      "expo.modules.undrstrynativecontrols.UndrstryWorkspaceNavigationModule",
+      "expo.modules.undrstrynativecontrols.UndrstryKeyboardCommandsModule",
+      "expo.modules.undrstrynativecontrols.UndrstryFoldPostureModule",
+      "expo.modules.undrstrynativecontrols.UndrstrySecretInputModule"
+    ]
+  }
+}

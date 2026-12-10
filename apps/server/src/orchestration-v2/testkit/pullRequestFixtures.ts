@@ -6,7 +6,7 @@ import type {
   ThreadId,
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import * as DateTime from "effect/DateTime";
 
 export interface PullRequestTestThread {

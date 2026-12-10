@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
-import type { RelayAgentActivityAggregateState } from "@t3tools/contracts/relay";
+import { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
+import type { RelayAgentActivityAggregateState } from "@undrstrytools/contracts/relay";
 import { describe, expect, it } from "vite-plus/test";
 import {
   AGENT_ACTIVITY_WIDGET_STALE_AFTER_MS,
@@ -23,7 +23,7 @@ describe("agentActivityWidget", () => {
     const now = Date.parse("2026-12-01T10:00:00.000Z");
     const signedOut = buildAgentActivityWidgetPayload({ kind: "signed-out" }, now);
     expect(signedOut.props.activities).toEqual([]);
-    expect(signedOut.props.subtitle).toContain("T3 Connect");
+    expect(signedOut.props.subtitle).toContain("Undrstry Connect");
     expect(signedOut.expiries).toEqual([]);
 
     const loading = buildAgentActivityWidgetPayload({ kind: "loading" }, now);
@@ -39,7 +39,7 @@ describe("agentActivityWidget", () => {
           {
             environmentId: EnvironmentId.make("env-1"),
             threadId: ThreadId.make("thread-1"),
-            projectTitle: "t3code",
+            projectTitle: "undrstrycode",
             threadTitle: "Build widgets",
             modelTitle: "Claude",
             phase: "running",
@@ -66,7 +66,7 @@ describe("agentActivityWidget", () => {
           {
             environmentId: EnvironmentId.make("env-1"),
             threadId: ThreadId.make("thread-1"),
-            projectTitle: "t3code",
+            projectTitle: "undrstrycode",
             threadTitle: "Shipped",
             modelTitle: "Claude",
             phase: "completed",

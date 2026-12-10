@@ -37,7 +37,7 @@
     ["organization"],
     " nie zezwalają na łączenie się z innych urządzeń."
   ],
-  "9f63780fba436eaf": ["Zasady ", ["organization"], " nie zezwalają na T3 Connect."],
+  "8844c15c57652e51": ["Zasady ", ["organization"], " nie zezwalają na Undrstry Connect."],
   "ce3cd163937e0408": ["Zasady ", ["organization"], " nie zezwalają na zadania webhook."],
   "dd55ffa14363ed2b": [
     "Zasady ",
@@ -503,6 +503,30 @@
     " na hoście serwera albo zapisz tutaj token."
   ],
   "98ab3de98919a4ea": ["Nie udało się zweryfikować ", ["provider"], ". ", ["detail"]],
+  "5887433c45d03e78": "Skopiowano wątek",
+  "f8dd92a3549f906f": "Nie udało się skopiować wątku",
+  "86dc00963b0c0848": "Skopiowano link do pull requesta",
+  "b081c01918943e5b": "Nie udało się skopiować linku do pull requesta",
+  "54c7a415088f5c81": "Tytuł wątku",
+  "cfa883244b228f98": "Ikona projektu",
+  "146f0153eea600a0": "Nazwa projektu",
+  "276c164b589875ce": "Środowisko",
+  "5ddfcfbf50681002": "Gałąź i worktree",
+  "5f4b5c713e83e97f": "Uruchomione terminale",
+  "cf8ae88059c0f90f": "Pull request",
+  "aa9d6b9fc5e5238a": "Powiązane zgłoszenia",
+  "f6ee86dff72ea9ff": "Dostawca",
+  "bbb06b41a032f146": "Działające podagenty",
+  "62d0b7045746d0a3": "Czas i status",
+  "064952735a6b1186": "Odstęp",
+  "671bbeb40c37e051": "Dodaj dynamiczne przepływy pracy do aplikacji mobilnej",
+  "2e109cbe2e177777": "Krótkie pytanie o pasek boczny",
+  "a8c4fb20a2f35c12": "Napraw niestabilny test wdrożenia",
+  "d55514f06c3526dd": "Zmień nazwy sekcji ustawień",
+  "5a71c832489d5820": "Przyspiesz pamięć podręczną kompilacji",
+  "b069ded57ef01684": "Przejrzyj teksty wprowadzenia",
+  "01f591cca48d38b4": "Przenieś edytor na nowe API",
+  "10205cfa484b5416": "Sprawdź, dlaczego pasek boczny skacze przy zmianie rozmiaru okna w widoku podzielonym",
   "449bdf8b5897d197": [
     [
       "count",
@@ -3279,37 +3303,13 @@
       }
     ]
   ],
-  "5887433c45d03e78": "Skopiowano wątek",
-  "f8dd92a3549f906f": "Nie udało się skopiować wątku",
-  "86dc00963b0c0848": "Skopiowano link do pull requesta",
-  "b081c01918943e5b": "Nie udało się skopiować linku do pull requesta",
-  "54c7a415088f5c81": "Tytuł wątku",
-  "cfa883244b228f98": "Ikona projektu",
-  "146f0153eea600a0": "Nazwa projektu",
-  "276c164b589875ce": "Środowisko",
-  "5ddfcfbf50681002": "Gałąź i worktree",
-  "5f4b5c713e83e97f": "Uruchomione terminale",
-  "cf8ae88059c0f90f": "Pull request",
-  "aa9d6b9fc5e5238a": "Powiązane zgłoszenia",
-  "f6ee86dff72ea9ff": "Dostawca",
-  "bbb06b41a032f146": "Działające podagenty",
-  "62d0b7045746d0a3": "Czas i status",
-  "064952735a6b1186": "Odstęp",
-  "671bbeb40c37e051": "Dodaj dynamiczne przepływy pracy do aplikacji mobilnej",
-  "2e109cbe2e177777": "Krótkie pytanie o pasek boczny",
-  "a8c4fb20a2f35c12": "Napraw niestabilny test wdrożenia",
-  "d55514f06c3526dd": "Zmień nazwy sekcji ustawień",
-  "5a71c832489d5820": "Przyspiesz pamięć podręczną kompilacji",
-  "b069ded57ef01684": "Przejrzyj teksty wprowadzenia",
-  "01f591cca48d38b4": "Przenieś edytor na nowe API",
-  "10205cfa484b5416": "Sprawdź, dlaczego pasek boczny skacze przy zmianie rozmiaru okna w widoku podzielonym",
   "df4fdf30955a7955": "Kompaktowanie przed wygaśnięciem cache…",
   "01072a167f10eb08": "Kompaktowanie…",
   "cd7b04b6cf312a8e": "Automatycznie skompaktowano przed wygaśnięciem cache",
   "29996e99c60908c9": "Kontekst skompaktowano przed wysłaniem",
-  "b4dc01021faf4127": "Powiąż to środowisko z T3 Connect, aby uzyskać publiczny adres URL.",
-  "c197c95f5ed66584": "Tylko ten komputer może wywołać ten adres. Powiąż środowisko z T3 Connect, aby uzyskać publiczny adres URL.",
-  "656bc2938fa43ab7": "Działa wszędzie tam, gdzie dostępny jest adres tego środowiska, na przykład przez Tailscale lub własne proxy. Powiąż środowisko z T3 Connect, aby uzyskać publiczny adres URL.",
+  "5360178a92845dc6": "Powiąż to środowisko z Undrstry Connect, aby uzyskać publiczny adres URL.",
+  "d5bfe007d08cdf29": "Tylko ten komputer może wywołać ten adres. Powiąż środowisko z Undrstry Connect, aby uzyskać publiczny adres URL.",
+  "112438f0a69b1d15": "Działa wszędzie tam, gdzie dostępny jest adres tego środowiska, na przykład przez Tailscale lub własne proxy. Powiąż środowisko z Undrstry Connect, aby uzyskać publiczny adres URL.",
   "50bf2c8a1914d74d": "Nie jest już zarejestrowane na tym serwerze",
   "ff740b9a85183f7a": "Uruchamia się w ramach innych przepływów pracy",
   "3a22d6e521b377c5": "Uruchomione ręcznie",
@@ -3347,7 +3347,7 @@
   ],
   "f2364cf2e915fb11": "Nie udało się utworzyć dowodu autoryzacji websocket.",
   "fa218ed09d743bea": "Twoje logowanie do chmury się zmieniło. Zaloguj się ponownie, aby autoryzować środowisko.",
-  "b333695edbedd54d": "Oczekiwanie na załadowanie logowania T3 Connect.",
+  "22659efe0cf53e03": "Oczekiwanie na załadowanie logowania Undrstry Connect.",
   "84d2e00915e85ac4": "Nie udało się utworzyć dowodu autoryzacji środowiska.",
   "bb92b468263bf828": "Nie udało się załadować klucza autoryzacji środowiska.",
   "10a08bee0ec77b65": "Minął limit czasu podczas odnawiania poświadczenia środowiska.",
@@ -3362,14 +3362,14 @@
     ", aby się połączyć."
   ],
   "061db4286660c980": "To urządzenie jest offline",
-  "7ada273df5553bca": "To urządzenie nadal ładuje logowanie T3 Connect",
+  "987ce93b89da8e74": "To urządzenie nadal ładuje logowanie Undrstry Connect",
   "bc1e9f13486ec3a5": [["host"], " czeka na zatwierdzenie tego urządzenia"],
   "351cf2d490af629b": [["host"], " ma starszą wersję Understory"],
   "1264a8595d7f54c0": "Zegar tego urządzenia jest źle ustawiony",
-  "7f1fbbeca06af652": [["host"], " nie jest powiązany z Twoim kontem T3 Connect"],
-  "a74cb03733de05dd": "T3 Connect zwróciło błąd",
+  "7a1491dfa488f7e6": [["host"], " nie jest powiązany z Twoim kontem Undrstry Connect"],
+  "aa7e8e5de584603e": "Undrstry Connect zwróciło błąd",
   "9cb566bb725d2984": ["Tunel hosta ", ["host"], " jest jeszcze konfigurowany"],
-  "57dea97fc7fb406f": ["T3 Connect nie jest włączone na ", ["host"]],
+  "30aafb3578b6310b": ["Undrstry Connect nie jest włączone na ", ["host"]],
   "ec84381209552a7a": ["Tunel hosta ", ["host"], " jest offline"],
   "f66cc871988d76aa": ["Tunel działa, ale Understory na ", ["host"], " nie odpowiedział"],
   "02ba548fec4ef0ca": ["Understory na ", ["host"], " wysłał nieoczekiwaną odpowiedź"],
@@ -3378,16 +3378,16 @@
   "89afd6fd3f7e1da0": ["Tunel hosta ", ["host"], " odmówił połączenia"],
   "b55a208cde6310e5": [["host"], " nie odpowiedział na czas"],
   "0e7c41f9168ff3d4": "To urządzenie nie mogło przygotować połączenia",
-  "232d79ff914c910d": "T3 Connect nie zaakceptowało logowania tego urządzenia",
-  "c987a6d0235cc6c4": "To urządzenie nie może połączyć się z T3 Connect",
+  "4183253a47eb2511": "Undrstry Connect nie zaakceptowało logowania tego urządzenia",
+  "5f4abf4018dd7be6": "To urządzenie nie może połączyć się z Undrstry Connect",
   "8f820ec6dbabefd2": ["To urządzenie nie może połączyć się z tunelem hosta ", ["host"]],
-  "5ec39810fe974f5c": ["T3 Connect nie mogło połączyć się z tunelem hosta ", ["host"]],
+  "e6121fd34d11de03": ["Undrstry Connect nie mogło połączyć się z tunelem hosta ", ["host"]],
   "ad6e1f236b2fac0d": ["Understory na ", ["host"], " nie zaakceptował tego urządzenia"],
   "17541f16a3471850": ["Understory na ", ["host"], " nie odpowiedział"],
-  "bb54c41bcdcd711b": [
+  "6b95a30bb982a4c1": [
     "Na ",
     ["host"],
-    " sprawdź Ustawienia > Udostępnianie i dostęp albo uruchom `t3 connect status`."
+    " sprawdź Ustawienia > Udostępnianie i dostęp albo uruchom `undrstry connect status`."
   ],
   "7e61f0064b12b735": "Połącz to urządzenie z internetem. Understory połączy się ponownie samodzielnie.",
   "fbb74f97fa1dcad2": "Odczekaj chwilę. Understory spróbuje ponownie samodzielnie.",
@@ -3404,8 +3404,8 @@
     ["host"],
     " otwórz Ustawienia > Udostępnianie i dostęp i zatwierdź to urządzenie."
   ],
-  "f3e316ff9ac84c8f": [
-    "Albo uruchom `t3 auth connect-device approve ",
+  "2b7c5bae3336629f": [
+    "Albo uruchom `undrstry auth connect-device approve ",
     ["code"],
     "` na ",
     ["host"],
@@ -3417,11 +3417,11 @@
     ["host"],
     ", a następnie spróbuj ponownie."
   ],
-  "959db46811a67482": "Sprawdź, czy to urządzenie jest zalogowane na to samo konto T3 Connect co host.",
-  "08623649139481e8": [
+  "0b4ef36ca6063da8": "Sprawdź, czy to urządzenie jest zalogowane na to samo konto Undrstry Connect co host.",
+  "89159581ed31448c": [
     "Na ",
     ["host"],
-    " otwórz Ustawienia > Udostępnianie i dostęp i włącz T3 Connect."
+    " otwórz Ustawienia > Udostępnianie i dostęp i włącz Undrstry Connect."
   ],
   "f38b9b2a7700e55b": "Odczekaj minutę. Understory spróbuje ponownie samodzielnie.",
   "b6ac7e5a6bf37543": "Odczekaj kilka minut. Understory spróbuje ponownie samodzielnie.",
@@ -3440,9 +3440,9 @@
     ["host"],
     " z tego urządzenia i dodaj go ponownie."
   ],
-  "a300aff809415eee": "Wyloguj się z T3 Connect i zaloguj ponownie.",
+  "abf285720e033ad2": "Wyloguj się z Undrstry Connect i zaloguj ponownie.",
   "e074b845dd506894": "Sprawdź połączenie z internetem na tym urządzeniu.",
-  "886730f4461ac81a": "VPN, zapora sieciowa lub blokada reklam na tym urządzeniu może blokować T3 Connect.",
+  "3aca7cee67179d39": "VPN, zapora sieciowa lub blokada reklam na tym urządzeniu może blokować Undrstry Connect.",
   "78e71c35396e1200": "VPN, zapora sieciowa lub filtr DNS na tym urządzeniu może blokować tunel.",
   "1a91e028fcc66d25": "Spróbuj innej sieci lub dodaj bezpośrednią trasę, na przykład adres Tailscale.",
   "a13e24621d73dee1": [
@@ -3576,7 +3576,7 @@
   "4f334daae8d6f5fd": "Ta przeglądarka nie może odbierać strumienia WebRTC tego urządzenia.",
   "f1b60a28c714227b": "Ta przeglądarka nie może dekodować strumienia Android (WebCodecs niedostępne).",
   "65dacd78e64ee408": "Ta przeglądarka nie może dekodować strumienia tego urządzenia (WebCodecs niedostępne).",
-  "d3136d981487784d": "Twoje DNS lub zapora sieciowa może blokować T3 Connect. Spróbuj innej sieci, na przykład innego Wi-Fi lub danych komórkowych.",
+  "635bbd6b6b5e2dba": "Twoje DNS lub zapora sieciowa może blokować Undrstry Connect. Spróbuj innej sieci, na przykład innego Wi-Fi lub danych komórkowych.",
   "6fe2a1d2cdd2b639": "Może być przeciążony, uśpiony lub poza siecią.",
   "94bf1f38fc8b649e": [["host"], " nie potwierdził wiadomości w ciągu 60 sekund."],
   "43f8b64a91308514": "Adres URL gita",
@@ -3613,9 +3613,9 @@
   "c0f95819f7b40c4a": "Relay odrzuciło uwierzytelnione żądanie.",
   "d97bd3895f42af39": "Relay odrzuciło wygasły dowód powiązania środowiska.",
   "ef1c3cc4ca798ef0": ["Relay odrzuciło dowód powiązania środowiska (", ["reason"], ")."],
-  "f1d9007e232392b0": "Relay nie ma aktywnego powiązania dla tego środowiska. Jeśli zostało wyrejestrowane z T3 Connect, powiąż je ponownie na tej maszynie.",
-  "8589743dd6d95593": "Tunel T3 Connect tego środowiska jest nadal konfigurowany.",
-  "7ce2293d65777d54": "To środowisko jest powiązane tylko do publikowania aktywności agenta, więc nie może przyjmować połączeń. Na tym komputerze otwórz Ustawienia > Udostępnianie i dostęp i włącz T3 Connect.",
+  "01d538b1099545ae": "Relay nie ma aktywnego powiązania dla tego środowiska. Jeśli zostało wyrejestrowane z Undrstry Connect, powiąż je ponownie na tej maszynie.",
+  "31d7ca13c2b21048": "Tunel Undrstry Connect tego środowiska jest nadal konfigurowany.",
+  "5729287bec0ca2e1": "To środowisko jest powiązane tylko do publikowania aktywności agenta, więc nie może przyjmować połączeń. Na tym komputerze otwórz Ustawienia > Udostępnianie i dostęp i włącz Undrstry Connect.",
   "0185144978496216": ["Relay odrzuciło żądanie połączenia ze środowiskiem (", ["reason"], ")."],
   "7862e9408c2e2094": "Relay odrzuciło żądanie połączenia ze środowiskiem.",
   "a7ae4d73f8f95762": [
@@ -3637,10 +3637,10 @@
     ["reason"],
     ")."
   ],
-  "9d908d3bc33e3492": [
+  "ada3a348ff661f12": [
     "Relay odmówiło powiązania: to konto ma już maksimum ",
     ["maxTunnels"],
-    " zarządzanych tuneli. Usuń powiązanie jakiegoś środowiska albo powiąż płatne konto T3 Chat w ustawieniach konta T3 Connect w wersji webowej lub desktopowej. Pro podnosi domyślny limit do ",
+    " zarządzanych tuneli. Usuń powiązanie jakiegoś środowiska albo powiąż płatne konto Undrstry Chat w ustawieniach konta Undrstry Connect w wersji webowej lub desktopowej. Pro podnosi domyślny limit do ",
     ["pro"],
     ", a Premier do ",
     ["premier"],
@@ -3661,7 +3661,7 @@
   "95690dfe04bff138": ["Relay napotkało błąd wewnętrzny (", ["reason"], ")."],
   "451052f59781a678": "Relay przekroczyło limit czasu, zanim zakończyło żądanie (HTTP 504). Spróbuj ponownie za kilka minut. Jeśli nadal się nie udaje, skopiuj Trace ID podczas zgłaszania.",
   "cd1b7f7fe4209f60": ["Relay zwróciło nieoczekiwany HTTP ", ["status"], "."],
-  "dea6480640b4502c": "Było offline przez dłuższy czas, więc jego tunel T3 Connect został usunięty. Uruchom Understory na tym komputerze i zaktualizuj go do najnowszej wersji, aby połączyć się ponownie.",
+  "8e1b24df051d4196": "Było offline przez dłuższy czas, więc jego tunel Undrstry Connect został usunięty. Uruchom Understory na tym komputerze i zaktualizuj go do najnowszej wersji, aby połączyć się ponownie.",
   "2047a3b7ca77f365": "Nie udało się załadować klucza dowodu DPoP relay.",
   "9516251633488486": "Wymiana tokena dostępu DPoP relay przekroczyła limit czasu.",
   "1860144bdea16f13": "Wyświetlanie listy środowisk relay przekroczyło limit czasu.",
@@ -3675,9 +3675,9 @@
   "fb761922741fe1c4": "Wyrejestrowanie urządzenia mobilnego z relay przekroczyło limit czasu.",
   "3f2f592f75954336": "Rejestracja Live Activity w relay przekroczyła limit czasu.",
   "0cf612f686bb2491": "Pobieranie migawki aktywności agenta z relay przekroczyło limit czasu.",
-  "aac81e62cf8cd19b": "Wyszukiwanie powiązania T3 Chat w relay przekroczyło limit czasu.",
-  "fd16edb8e14be650": "Żądanie powiązania T3 Chat w relay przekroczyło limit czasu.",
-  "3757a7e7e6614061": "Usuwanie powiązania T3 Chat z relay przekroczyło limit czasu.",
+  "89714c203e9aeb45": "Wyszukiwanie powiązania Undrstry Chat w relay przekroczyło limit czasu.",
+  "53d1f9f744bd1ce8": "Żądanie powiązania Undrstry Chat w relay przekroczyło limit czasu.",
+  "8fe2d4b13768e30d": "Usuwanie powiązania Undrstry Chat z relay przekroczyło limit czasu.",
   "ee5ae0984a30bebf": "Przekroczono czas wczytywania żądań komputerów.",
   "d9496b9763a7f3b3": "Przekroczono czas dodawania komputera.",
   "54466884913fc9fd": "Przekroczono czas odrzucania komputera.",
@@ -3706,12 +3706,12 @@
   "ec24a20f52d9a3a9": "Nie udało się zarejestrować Live Activity w relay:",
   "3b970dd08cd01ad7": "Nie udało się odczytać migawki aktywności agenta z relay.",
   "07e22f29bc10acdc": "Nie udało się odczytać migawki aktywności agenta z relay:",
-  "63e5559bcec057a3": "Nie udało się odczytać powiązanego konta T3 Chat.",
-  "023665709a4a8cce": "Nie udało się odczytać powiązanego konta T3 Chat:",
-  "95d4efeeb910db27": "Nie udało się rozpocząć powiązania T3 Chat.",
-  "2a84feba2a5a0f50": "Nie udało się rozpocząć powiązania T3 Chat:",
-  "2574c185a04794cc": "Nie udało się usunąć powiązania konta T3 Chat.",
-  "9aede2e3f482a399": "Nie udało się usunąć powiązania konta T3 Chat:",
+  "8810afc7ad7c9ef3": "Nie udało się odczytać powiązanego konta Undrstry Chat.",
+  "8af2bae9a7db1d0c": "Nie udało się odczytać powiązanego konta Undrstry Chat:",
+  "c9f1ecab28aeccf9": "Nie udało się rozpocząć powiązania Undrstry Chat.",
+  "1ecdd14bc994ae78": "Nie udało się rozpocząć powiązania Undrstry Chat:",
+  "27bab4e6f8978546": "Nie udało się usunąć powiązania konta Undrstry Chat.",
+  "b3fc0a0cd08aaf13": "Nie udało się usunąć powiązania konta Undrstry Chat:",
   "3fee85a44fb6e14e": "Nie udało się wczytać żądań komputerów.",
   "56aab9a5adf8bd92": "Nie udało się wczytać żądań komputerów:",
   "64d07c90396d11ae": "Nie udało się dodać komputera.",
@@ -3721,15 +3721,15 @@
   "732a89aba392f0e2": "Relay przyznało nieoczekiwane zakresy tokena dostępu DPoP.",
   "5f452876d6f22e93": "Nie udało się utworzyć dowodu DPoP tokena relay.",
   "5ccb5d6ac62fb4c4": "Nie udało się utworzyć dowodu DPoP żądania relay.",
-  "6901989f53524711": "Nie udało się uzyskać tokena sesji T3 Connect.",
-  "33a1468c910c1c59": "Przekroczono limit czasu podczas uzyskiwania tokena sesji T3 Connect.",
-  "8d8c6560ae7c6983": "Token sesji T3 Connect jest niedostępny.",
-  "5dcd1920bf4390e5": "Zaloguj się do T3 Connect przed wyrejestrowaniem środowiska.",
-  "90eecee7de5a621f": "Zaloguj się do T3 Connect przed powiązaniem T3 Chat.",
-  "165d0f587b040a74": "Zaloguj się do T3 Connect przed usunięciem powiązania T3 Chat.",
-  "92ec6fee3f2afee1": "Zaloguj się do T3 Connect, zanim dodasz lub odrzucisz komputer.",
-  "4ab74e5b04bcbbdb": "Zaloguj się do T3 Connect przed załadowaniem danych relay.",
-  "f50c2c167df8c59e": "Nie udało się załadować danych T3 Connect.",
+  "19aee32b89e39d57": "Nie udało się uzyskać tokena sesji Undrstry Connect.",
+  "4b42936137673a3d": "Przekroczono limit czasu podczas uzyskiwania tokena sesji Undrstry Connect.",
+  "5c0c8d18c5228225": "Token sesji Undrstry Connect jest niedostępny.",
+  "c4a0ccd450b33ff4": "Zaloguj się do Undrstry Connect przed wyrejestrowaniem środowiska.",
+  "bc918ba77abb76d5": "Zaloguj się do Undrstry Connect przed powiązaniem Undrstry Chat.",
+  "2f992f0d4cf5c8a0": "Zaloguj się do Undrstry Connect przed usunięciem powiązania Undrstry Chat.",
+  "ce3db280c8174c79": "Zaloguj się do Undrstry Connect, zanim dodasz lub odrzucisz komputer.",
+  "e1a606489c5512c9": "Zaloguj się do Undrstry Connect przed załadowaniem danych relay.",
+  "b53d625edc7ef91e": "Nie udało się załadować danych Undrstry Connect.",
   "3d04fa76db44a4c8": ["To połączenie wymaga ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " nie jest połączony."],
   "0521142bfed308ba": [
@@ -3786,7 +3786,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' przekracza limit załącznika ", ["size"], "."],
-  "7a852a806bf97a90": "Nie udało się dotrzeć do tego środowiska przez T3 Connect z tego konta.",
+  "bac7b98e7a2b23f7": "Nie udało się dotrzeć do tego środowiska przez Undrstry Connect z tego konta.",
   "2cab5cc58b8bf952": "Wersje narzędzi urządzenia nie zostały sprawdzone.",
   "faf9a54c3da0cfa0": "Hub urządzeń",
   "dd60f32ec278b01d": "Narzędzia agenta",
@@ -3812,7 +3812,7 @@
   "805d4132c9755233": "Wersje nie zostały sprawdzone. Połącz hosta ponownie i sprawdź wersje.",
   "ee8f10f9673d9aa2": "Aktualizacja oczekuje. Wymagane narzędzia zainstalują się automatycznie przy następnym użyciu. Host musi mieć dostęp do sieci; starsza instalacja nie jest używana jako rozwiązanie zastępcze.",
   "97ecf466ac79272d": "Wymagane narzędzia instalują się automatycznie w razie potrzeby. Sprawdzanie wersji niczego nie instaluje ani nie uruchamia.",
-  "60c79acceb3edd74": "Serwer T3 tego środowiska sam wybiera wersje narzędzi urządzenia dla siebie i swoich hostów SSH. Zaktualizuj ten serwer, aby otrzymać nowsze wersje narzędzi; aktualizacja samej przeglądarki lub aplikacji mobilnej nie aktualizuje zdalnego serwera.",
+  "60c79acceb3edd74": "Serwer Undrstry tego środowiska sam wybiera wersje narzędzi urządzenia dla siebie i swoich hostów SSH. Zaktualizuj ten serwer, aby otrzymać nowsze wersje narzędzi; aktualizacja samej przeglądarki lub aplikacji mobilnej nie aktualizuje zdalnego serwera.",
   "eb6ece736b73c30b": "Brak podpisującego DPoP do autoryzacji żądania środowiska.",
   "1cc3606699b32265": "Nie udało się utworzyć dowodu autoryzacji żądania środowiska.",
   "80f2e896f90df81a": "Środowisko nie jest połączone.",
@@ -4086,20 +4086,20 @@
   "bc5b3e98befaf0e5": ["Środowisko ", ["environmentId"], " jest offline."],
   "a73d2c3ed489108b": ["Środowisko ", ["environmentId"], " jest zablokowane."],
   "c1600e511e771dce": ["Środowisko ", ["environmentId"], " nie jest połączone."],
-  "90164b8a5bf68c9f": [
-    "Nie udało się potwierdzić, że serwer wznowił działanie na t3@",
+  "49e4ea0e40df2e6e": [
+    "Nie udało się potwierdzić, że serwer wznowił działanie na undrstry@",
     ["version"],
     ". Połącz się ponownie, aby sprawdzić wynik aktualizacji."
   ],
-  "0c081aa150cccda2": [
-    "Aktualizacja t3@",
+  "8feccd0064f7ec92": [
+    "Aktualizacja undrstry@",
     ["version"],
     " zakończyła się, zanim serwer przyjął restart."
   ],
   "a21dc78925a16ea3": "Aplikacja desktopowa wznowiła działanie bez instalowania przygotowanej aktualizacji.",
-  "a39fc2719a7760d6": ["Aktualizacja t3@", ["version"], " została zcommitowana."],
-  "94a4108f41bb9fa7": ["Aktualizacja t3@", ["version"], " została wycofana."],
-  "b0e78051d0f50f7d": ["Aktualizacja t3@", ["version"], " nie powiodła się."],
+  "e8fa5621b5eb3b77": ["Aktualizacja undrstry@", ["version"], " została zcommitowana."],
+  "9e3a78ef82c79b6a": ["Aktualizacja undrstry@", ["version"], " została wycofana."],
+  "d99855ea8b924cb1": ["Aktualizacja undrstry@", ["version"], " nie powiodła się."],
   "271334d88b8554f9": "Aktualizacja serwera nie powiodła się.",
   "65a0c52354e19a48": [
     "To wydanie (",
@@ -4730,6 +4730,62 @@
       }
     ]
   ],
+  "946012c2d263ccd3": "Myślenie",
+  "e9425ec49c42b470": "Myśl",
+  "547f96861c267f10": "Odczytano plik",
+  "7e2c9d593ebbeb07": [["path"], " +", ["count"], " więcej"],
+  "571efb12978c1c17": ["Kontekst skompaktowany po ", ["age"], " bezczynności"],
+  "c2c58c0234355f79": "Subagent",
+  "812f4df4864ba0f4": "Polecenie",
+  "2f7cc468e7ae06d8": ["Zmieniono ", ["fileName"]],
+  "d4471bc42477dbff": "Przeszukano internet",
+  "9e804a6f336ca577": "Poproszono o zatwierdzenie",
+  "07f0df035a3cea89": "Poproszono o odpowiedź",
+  "8ddb4a77c3d05bb4": "Zapisano checkpoint",
+  "e2927f34730718d0": "Zażądano przerwania",
+  "bd4f319919f61b8c": "Uruchomienie przerwane",
+  "499d4cb718be8538": "Osiągnięto limit użycia",
+  "257edec5a125ff6e": "Błąd dostawcy",
+  "dd4c9171aa1932db": "Kontekst przekazany",
+  "93518930036bf744": "Wątek sforkowany",
+  "680804065f42e3a9": "Utworzono wątek",
+  "8768639ebb39fbe4": "Opinia dla zespołu Undrstry",
+  "fd895c390f33d87d": "Przenieś ten wątek",
+  "804788512db53b4b": ["Podłącz ", ["target"]],
+  "3731506899160dae": "Wywołanie narzędzia",
+  "16f96e4020f1904a": "Proponowany plan",
+  "91fd96002f12aebc": "Plan zaktualizowany",
+  "dcd6d2153897f9d9": "Wiadomość użytkownika",
+  "f43267cdde770d6a": "Wiadomość asystenta",
+  "9e04b82c3fc2dbe5": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " zmienione pliki"],
+        "many": [["count"], " zmienionych plików"],
+        "one": [["count"], " zmieniony plik"],
+        "other": [["count"], " zmienionych plików"]
+      }
+    ]
+  ],
+  "1b8bff3c6b607a41": [["completed"], "/", ["total"], " ukończonych"],
+  "765df8cc0e8f9ddd": "Zmiana pliku",
+  "91c3bfc16eff1f65": "Przeszukiwanie plików",
+  "eb3d2650a8b6632a": "Wyszukiwanie w sieci",
+  "1f04bb13e0cc55da": "Narzędzie",
+  "58f82f7100dc158f": ["Zatrzymałeś po ", ["duration"]],
+  "78c7ab410041fdc3": "Zatrzymałeś tę odpowiedź",
+  "5adf4a9b90f2f182": ["Działał przez ", ["duration"]],
+  "29b81a372276b911": "Działał",
+  "dcfb78b72269e855": ["Kontynuował przez ", ["duration"]],
+  "01d648b9b0fedad7": "Kontynuował",
+  "5ede12d8455e7071": "Wcześniejsza praca",
+  "01a5a4203bb508e0": ["Uruchamianie ", ["program"]],
+  "d0afd5296ea5b685": ["Niepowodzenie ", ["program"]],
+  "fa8fc2599c4baea4": ["Odrzucono ", ["program"]],
+  "9381c8db61c7b0d4": ["Zatrzymano ", ["program"]],
+  "2916e741be39d31d": ["Uruchomiono ", ["program"]],
   "e8f8c6d9d4065968": [
     [
       "status",
@@ -5174,12 +5230,12 @@
       "status",
       "select",
       {
-        "completed": "Utworzono wątki T3",
-        "declined": "Odrzucono tworzenie wątków T3",
-        "failed": "Nie udało się utworzyć wątków T3",
-        "inProgress": "Tworzenie wątków T3",
-        "other": "Tworzenie wątków T3",
-        "stopped": "Zatrzymano tworzenie wątków T3"
+        "completed": "Utworzono wątki Undrstry",
+        "declined": "Odrzucono tworzenie wątków Undrstry",
+        "failed": "Nie udało się utworzyć wątków Undrstry",
+        "inProgress": "Tworzenie wątków Undrstry",
+        "other": "Tworzenie wątków Undrstry",
+        "stopped": "Zatrzymano tworzenie wątków Undrstry"
       }
     ]
   ],
@@ -5188,12 +5244,12 @@
       "status",
       "select",
       {
-        "completed": "Uruchomiono wątek T3",
-        "declined": "Odrzucono uruchomienie wątku T3",
-        "failed": "Nie udało się uruchomić wątku T3",
-        "inProgress": "Uruchamianie wątku T3",
-        "other": "Uruchamianie wątku T3",
-        "stopped": "Zatrzymano uruchamianie wątku T3"
+        "completed": "Uruchomiono wątek Undrstry",
+        "declined": "Odrzucono uruchomienie wątku Undrstry",
+        "failed": "Nie udało się uruchomić wątku Undrstry",
+        "inProgress": "Uruchamianie wątku Undrstry",
+        "other": "Uruchamianie wątku Undrstry",
+        "stopped": "Zatrzymano uruchamianie wątku Undrstry"
       }
     ]
   ],
@@ -5202,12 +5258,12 @@
       "status",
       "select",
       {
-        "completed": "Wyświetlono listę wątków T3",
-        "declined": "Odrzucono wyświetlanie listy wątków T3",
-        "failed": "Nie udało się wyświetlić listy wątków T3",
-        "inProgress": "Wyświetlanie listy wątków T3",
-        "other": "Wyświetlanie listy wątków T3",
-        "stopped": "Zatrzymano wyświetlanie listy wątków T3"
+        "completed": "Wyświetlono listę wątków Undrstry",
+        "declined": "Odrzucono wyświetlanie listy wątków Undrstry",
+        "failed": "Nie udało się wyświetlić listy wątków Undrstry",
+        "inProgress": "Wyświetlanie listy wątków Undrstry",
+        "other": "Wyświetlanie listy wątków Undrstry",
+        "stopped": "Zatrzymano wyświetlanie listy wątków Undrstry"
       }
     ]
   ],
@@ -5216,12 +5272,12 @@
       "status",
       "select",
       {
-        "completed": "Przeczytano wątek T3",
-        "declined": "Odrzucono czytanie wątku T3",
-        "failed": "Nie udało się przeczytać wątku T3",
-        "inProgress": "Czytanie wątku T3",
-        "other": "Czytanie wątku T3",
-        "stopped": "Zatrzymano czytanie wątku T3"
+        "completed": "Przeczytano wątek Undrstry",
+        "declined": "Odrzucono czytanie wątku Undrstry",
+        "failed": "Nie udało się przeczytać wątku Undrstry",
+        "inProgress": "Czytanie wątku Undrstry",
+        "other": "Czytanie wątku Undrstry",
+        "stopped": "Zatrzymano czytanie wątku Undrstry"
       }
     ]
   ],
@@ -5230,12 +5286,12 @@
       "status",
       "select",
       {
-        "completed": "Wysłano do wątku T3",
-        "declined": "Odrzucono wysyłanie do wątku T3",
-        "failed": "Nie udało się wysłać do wątku T3",
-        "inProgress": "Wysyłanie do wątku T3",
-        "other": "Wysyłanie do wątku T3",
-        "stopped": "Zatrzymano wysyłanie do wątku T3"
+        "completed": "Wysłano do wątku Undrstry",
+        "declined": "Odrzucono wysyłanie do wątku Undrstry",
+        "failed": "Nie udało się wysłać do wątku Undrstry",
+        "inProgress": "Wysyłanie do wątku Undrstry",
+        "other": "Wysyłanie do wątku Undrstry",
+        "stopped": "Zatrzymano wysyłanie do wątku Undrstry"
       }
     ]
   ],
@@ -5244,12 +5300,12 @@
       "status",
       "select",
       {
-        "completed": "Oczekiwano na wątek T3",
-        "declined": "Odrzucono oczekiwanie na wątek T3",
-        "failed": "Nie udało się doczekać na wątek T3",
-        "inProgress": "Oczekiwanie na wątek T3",
-        "other": "Oczekiwanie na wątek T3",
-        "stopped": "Zatrzymano oczekiwanie na wątek T3"
+        "completed": "Oczekiwano na wątek Undrstry",
+        "declined": "Odrzucono oczekiwanie na wątek Undrstry",
+        "failed": "Nie udało się doczekać na wątek Undrstry",
+        "inProgress": "Oczekiwanie na wątek Undrstry",
+        "other": "Oczekiwanie na wątek Undrstry",
+        "stopped": "Zatrzymano oczekiwanie na wątek Undrstry"
       }
     ]
   ],
@@ -5286,12 +5342,12 @@
       "status",
       "select",
       {
-        "completed": "Zażądano przerwania wątku T3",
-        "declined": "Odrzucono przerywanie wątku T3",
-        "failed": "Nie udało się przerwać wątku T3",
-        "inProgress": "Przerywanie wątku T3",
-        "other": "Przerywanie wątku T3",
-        "stopped": "Zatrzymano przerywanie wątku T3"
+        "completed": "Zażądano przerwania wątku Undrstry",
+        "declined": "Odrzucono przerywanie wątku Undrstry",
+        "failed": "Nie udało się przerwać wątku Undrstry",
+        "inProgress": "Przerywanie wątku Undrstry",
+        "other": "Przerywanie wątku Undrstry",
+        "stopped": "Zatrzymano przerywanie wątku Undrstry"
       }
     ]
   ],
@@ -5944,12 +6000,12 @@
       "status",
       "select",
       {
-        "completed": "Zaktualizowano metadane wątku T3",
-        "declined": "Odrzucono aktualizowanie metadanych wątku T3",
-        "failed": "Nie udało się zaktualizować metadanych wątku T3",
-        "inProgress": "Aktualizowanie metadanych wątku T3",
-        "other": "Aktualizowanie metadanych wątku T3",
-        "stopped": "Zatrzymano aktualizowanie metadanych wątku T3"
+        "completed": "Zaktualizowano metadane wątku Undrstry",
+        "declined": "Odrzucono aktualizowanie metadanych wątku Undrstry",
+        "failed": "Nie udało się zaktualizować metadanych wątku Undrstry",
+        "inProgress": "Aktualizowanie metadanych wątku Undrstry",
+        "other": "Aktualizowanie metadanych wątku Undrstry",
+        "stopped": "Zatrzymano aktualizowanie metadanych wątku Undrstry"
       }
     ]
   ],
@@ -6317,62 +6373,6 @@
       }
     ]
   ],
-  "946012c2d263ccd3": "Myślenie",
-  "e9425ec49c42b470": "Myśl",
-  "547f96861c267f10": "Odczytano plik",
-  "7e2c9d593ebbeb07": [["path"], " +", ["count"], " więcej"],
-  "571efb12978c1c17": ["Kontekst skompaktowany po ", ["age"], " bezczynności"],
-  "c2c58c0234355f79": "Subagent",
-  "812f4df4864ba0f4": "Polecenie",
-  "2f7cc468e7ae06d8": ["Zmieniono ", ["fileName"]],
-  "d4471bc42477dbff": "Przeszukano internet",
-  "9e804a6f336ca577": "Poproszono o zatwierdzenie",
-  "07f0df035a3cea89": "Poproszono o odpowiedź",
-  "8ddb4a77c3d05bb4": "Zapisano checkpoint",
-  "e2927f34730718d0": "Zażądano przerwania",
-  "bd4f319919f61b8c": "Uruchomienie przerwane",
-  "499d4cb718be8538": "Osiągnięto limit użycia",
-  "257edec5a125ff6e": "Błąd dostawcy",
-  "dd4c9171aa1932db": "Kontekst przekazany",
-  "93518930036bf744": "Wątek sforkowany",
-  "680804065f42e3a9": "Utworzono wątek",
-  "40a7e6fe2f6fce24": "Opinia dla zespołu T3",
-  "fd895c390f33d87d": "Przenieś ten wątek",
-  "804788512db53b4b": ["Podłącz ", ["target"]],
-  "3731506899160dae": "Wywołanie narzędzia",
-  "16f96e4020f1904a": "Proponowany plan",
-  "91fd96002f12aebc": "Plan zaktualizowany",
-  "dcd6d2153897f9d9": "Wiadomość użytkownika",
-  "f43267cdde770d6a": "Wiadomość asystenta",
-  "9e04b82c3fc2dbe5": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " zmienione pliki"],
-        "many": [["count"], " zmienionych plików"],
-        "one": [["count"], " zmieniony plik"],
-        "other": [["count"], " zmienionych plików"]
-      }
-    ]
-  ],
-  "1b8bff3c6b607a41": [["completed"], "/", ["total"], " ukończonych"],
-  "765df8cc0e8f9ddd": "Zmiana pliku",
-  "91c3bfc16eff1f65": "Przeszukiwanie plików",
-  "eb3d2650a8b6632a": "Wyszukiwanie w sieci",
-  "1f04bb13e0cc55da": "Narzędzie",
-  "58f82f7100dc158f": ["Zatrzymałeś po ", ["duration"]],
-  "78c7ab410041fdc3": "Zatrzymałeś tę odpowiedź",
-  "5adf4a9b90f2f182": ["Działał przez ", ["duration"]],
-  "29b81a372276b911": "Działał",
-  "dcfb78b72269e855": ["Kontynuował przez ", ["duration"]],
-  "01d648b9b0fedad7": "Kontynuował",
-  "5ede12d8455e7071": "Wcześniejsza praca",
-  "01a5a4203bb508e0": ["Uruchamianie ", ["program"]],
-  "d0afd5296ea5b685": ["Niepowodzenie ", ["program"]],
-  "fa8fc2599c4baea4": ["Odrzucono ", ["program"]],
-  "9381c8db61c7b0d4": ["Zatrzymano ", ["program"]],
-  "2916e741be39d31d": ["Uruchomiono ", ["program"]],
   "49b406b255637447": "Podgląd ograniczony do plików poniżej 50 MB.",
   "ad271893f311ae30": "To archiwum zawiera więcej niż 2048 wpisów.",
   "81cddad25a0e45f4": "Ścieżka w archiwum jest za długa do podglądu.",
@@ -6415,9 +6415,9 @@
   "db5c97ba37b447fc": "Wyświetlanie Relay",
   "ab1791be94df42b5": "Sprawdzanie łączności zarządzanego Relay.",
   "c4753af3e09f2b90": "Zarządzanie Relay",
-  "33b60e0f1fb5dd0a": "Aktualizowanie preferencji Relay lub odwiązywanie T3 Connect.",
+  "66432da93e4b7f8d": "Aktualizowanie preferencji Relay lub odwiązywanie Undrstry Connect.",
   "131302c65dab486f": "Konfigurowanie Relay (administrator)",
-  "e1b7c11173f4c01a": "Konfigurowanie lub zastępowanie T3 Connect, w tym zaufanego wystawcy poświadczeń parowania.",
+  "128fdbfeb70833ac": "Konfigurowanie lub zastępowanie Undrstry Connect, w tym zaufanego wystawcy poświadczeń parowania.",
   "b71c623f6b725126": "Połącz się z tym środowiskiem, aby wyświetlić uprawnienia tej sesji.",
   "e15223b5e89cdd51": "To środowisko nie zaakceptowało Twojej sesji. Połącz się ponownie i spróbuj jeszcze raz.",
   "599f8a0035749616": "Nie udało się zweryfikować Twoich uprawnień. Ponawianie automatyczne.",
@@ -6455,7 +6455,7 @@
   "920d071ec7e7018e": [
     "Po zatrzymaniu ",
     ["environment"],
-    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. T3 żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
+    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. Undrstry żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
   ],
   "3dddfb8a85fbfab9": [
     "Po zatrzymaniu ",
@@ -6464,6 +6464,30 @@
     ["provider"],
     "."
   ],
+  "0a88f7770070aeed": ["Terminal ", ["number"]],
+  "c6fd2848c9e031cd": ["Wpis licencji ", ["number"], " nie jest obiektem."],
+  "2b05c9878fcc5d2a": ["Wpis licencji ", ["number"], " ma nieprawidłowy kształt."],
+  "16cb762620e33d30": "Manifest licencji open-source ma nieobsługiwany format.",
+  "8fbd7d4dc64e6ae8": ["Manifest licencji open-source zawiera duplikat wpisu: ", ["key"]],
+  "7c987398bdf3c14d": "Zasoby",
+  "06377b5d61f6e8ce": "Aplikacja desktopowa",
+  "b9581c6450f30308": "Narzędzia urządzeń",
+  "e7de4d2221b810ec": "Mobilne",
+  "c147bd28217fd690": "Serwer",
+  "b45f9c97ff41e89b": "Web",
+  "754ba940c1d26125": "Wątek jest już niedostępny",
+  "fa3ff3772d3cb1ba": "Wątek na innym komputerze",
+  "2a69e5a7c987613a": "Sterowanie komputerem",
+  "cade4b3919fbf44c": "Uruchom JavaScript",
+  "406c5498b85143cb": ["Umiejętność: ", ["name"]],
+  "0a8819ea096ec814": ["Przeszukano ", ["query"], " w ", ["target"]],
+  "e7b09b2e4c6c3bf5": ["Przeszukano pliki ", ["glob"], " w ", ["target"]],
+  "dc0e44a1bcde38ca": ["Przeszukano pliki ", ["glob"]],
+  "2decd7b55c7e3ff2": ["Przeszukano ", ["query"]],
+  "e5019e8ccbb2fe6d": ["Przeszukano w ", ["target"]],
+  "68a6002c522ab033": ["Odczytano plik +", ["count"], " więcej"],
+  "27b24e3e8eaada60": ["Odczytano ", ["path"], " +", ["count"], " więcej"],
+  "1eda8f0046341481": ["Odczytano ", ["path"]],
   "dd12e4956281f080": "Powiąż pull request",
   "ed7f90b692b42cde": "Powiąż pull requesty",
   "766eecc1c2a407e8": "Odwiąż pull request",
@@ -6500,15 +6524,15 @@
   "40c8e225eed10ca7": "Zaktualizuj zaplanowane zadanie",
   "0e50139ae52e8574": "Usuń zaplanowane zadanie",
   "426e688beafeafb5": "Poproś o sekret",
-  "d54f279008674899": "Utwórz wątki T3",
-  "d4fba15ca53db13e": "Uruchom wątek T3",
-  "13a55bb32f04ec7e": "Wyświetl listę wątków T3",
-  "ca8e8e4cbdab18da": "Przeczytaj wątek T3",
-  "dc28707f698b6ed8": "Wyślij do wątku T3",
-  "e38de3e44cecb71b": "Zaczekaj na wątek T3",
+  "d54f279008674899": "Utwórz wątki Undrstry",
+  "d4fba15ca53db13e": "Uruchom wątek Undrstry",
+  "13a55bb32f04ec7e": "Wyświetl listę wątków Undrstry",
+  "ca8e8e4cbdab18da": "Przeczytaj wątek Undrstry",
+  "dc28707f698b6ed8": "Wyślij do wątku Undrstry",
+  "e38de3e44cecb71b": "Zaczekaj na wątek Undrstry",
   "6c0f36e93d8e8707": "Zatrzymaj przepływ pracy",
   "ad9eee7524568002": "Zaktualizuj oczekiwania w tle",
-  "b5ef4170f5907af9": "Przerwij wątek T3",
+  "b5ef4170f5907af9": "Przerwij wątek Undrstry",
   "c2df5bdda884d8bc": "Przekaż wątek do worktree git",
   "d27ed5407327d529": "Pobierz stan worktree wątku",
   "fc504215ae399b8d": "Pobierz stan przeglądarki podglądu",
@@ -6555,7 +6579,7 @@
   "b8f026420851a65e": "Przeszukaj treść wątku",
   "5f92fd5ae0997594": "Przeczytaj transfery wątków",
   "51dba0dc3fafe4af": "Zorganizuj wątek",
-  "bdc0cb9cdef77119": "Zaktualizuj metadane wątku T3",
+  "bdc0cb9cdef77119": "Zaktualizuj metadane wątku Undrstry",
   "bfe15d7f26aa7012": "Wyświetl listę gałęzi workspace",
   "509b376752a0aaac": "Wyświetl listę kart podglądu",
   "289a225a6b746ff3": "Zamknij kartę podglądu",
@@ -6582,30 +6606,6 @@
   "80aef62df7099103": "Wyświetl podgląd strony HTML",
   "adc1435d48c7bf60": "Wyrenderuj stronę HTML",
   "badd5d18a9ce67c5": "Wyślij wiadomość",
-  "0a88f7770070aeed": ["Terminal ", ["number"]],
-  "c6fd2848c9e031cd": ["Wpis licencji ", ["number"], " nie jest obiektem."],
-  "2b05c9878fcc5d2a": ["Wpis licencji ", ["number"], " ma nieprawidłowy kształt."],
-  "16cb762620e33d30": "Manifest licencji open-source ma nieobsługiwany format.",
-  "8fbd7d4dc64e6ae8": ["Manifest licencji open-source zawiera duplikat wpisu: ", ["key"]],
-  "7c987398bdf3c14d": "Zasoby",
-  "06377b5d61f6e8ce": "Aplikacja desktopowa",
-  "b9581c6450f30308": "Narzędzia urządzeń",
-  "e7de4d2221b810ec": "Mobilne",
-  "c147bd28217fd690": "Serwer",
-  "b45f9c97ff41e89b": "Web",
-  "754ba940c1d26125": "Wątek jest już niedostępny",
-  "fa3ff3772d3cb1ba": "Wątek na innym komputerze",
-  "2a69e5a7c987613a": "Sterowanie komputerem",
-  "cade4b3919fbf44c": "Uruchom JavaScript",
-  "406c5498b85143cb": ["Umiejętność: ", ["name"]],
-  "0a8819ea096ec814": ["Przeszukano ", ["query"], " w ", ["target"]],
-  "e7b09b2e4c6c3bf5": ["Przeszukano pliki ", ["glob"], " w ", ["target"]],
-  "dc0e44a1bcde38ca": ["Przeszukano pliki ", ["glob"]],
-  "2decd7b55c7e3ff2": ["Przeszukano ", ["query"]],
-  "e5019e8ccbb2fe6d": ["Przeszukano w ", ["target"]],
-  "68a6002c522ab033": ["Odczytano plik +", ["count"], " więcej"],
-  "27b24e3e8eaada60": ["Odczytano ", ["path"], " +", ["count"], " więcej"],
-  "1eda8f0046341481": ["Odczytano ", ["path"]],
   "730cbd27813906fc": [
     [
       "count",
@@ -7004,7 +7004,7 @@
     ["port"],
     " działa na innym komputerze, a przekierowanie portów nie jest dla niego teraz dostępne."
   ],
-  "fe1dd442722d35a9": "Nie udało się odczytać stanu linku T3 Connect.",
+  "7562337516e006c4": "Nie udało się odczytać stanu linku Undrstry Connect.",
   "1bd3d2043eeca3bf": "Nie udało się otworzyć magazynu kluczy DPoP.",
   "2921b05cd53a6a10": "Nie udało się odczytać klucza DPoP.",
   "5794512fbf5eb6cb": "Nie udało się zapisać klucza DPoP.",
@@ -7035,32 +7035,32 @@
   "81f6e90eef5f263d": ["Nie udało się uzyskać połączenia ze środowiskiem: ", ["detail"]],
   "6c350cb3d31f0b1f": "Nie udało się odczytać stanu linku chmury środowiska.",
   "e7ed649228ac3e85": ["Nie udało się odczytać stanu linku chmury środowiska: ", ["detail"]],
-  "f99a177868fc0817": "Nie udało się sprawdzić T3 Connect.",
-  "06a651fec1e45057": ["Nie udało się sprawdzić T3 Connect: ", ["detail"]],
+  "a20b329120801779": "Nie udało się sprawdzić Undrstry Connect.",
+  "7716ba5af4554952": ["Nie udało się sprawdzić Undrstry Connect: ", ["detail"]],
   "b2c710b504122c28": "Nie udało się zaktualizować preferencji chmury środowiska.",
   "8a14edbbeff4ced8": ["Nie udało się zaktualizować preferencji chmury środowiska: ", ["detail"]],
   "fdbd1c065b321168": "Nie udało się odwiązać środowiska od chmury.",
   "c95c7a4b64686703": ["Nie udało się odwiązać środowiska od chmury: ", ["detail"]],
-  "df6ab8940d546eec": "Rozłączono lokalnie, ale T3 Connect nie potwierdziło usunięcia tego środowiska",
+  "977237b7931cb7a0": "Rozłączono lokalnie, ale Undrstry Connect nie potwierdziło usunięcia tego środowiska",
   "49976d69bc531856": ["Nie skonfigurowano ", ["name"], "."],
   "8644905e6409f91f": [["url"], ": niepowodzenie"],
   "f8df23da823ee450": "Nie udało się uzyskać dowodu linku środowiska.",
   "0bb9f236205a2fd7": ["Nie udało się uzyskać dowodu linku środowiska: ", ["detail"]],
   "e2899c8054fbb173": "Nie udało się skonfigurować dostępu relay środowiska.",
   "c378c8beacc25fb8": ["Nie udało się skonfigurować dostępu relay środowiska: ", ["detail"]],
-  "e8ff40bafb2c5f3f": "Upłynął limit czasu T3 Connect. Spróbuj ponownie.",
-  "a5caf3bdb8b7f889": "Nie udało się uzyskać połączenia z T3 Connect. Sprawdź sieć.",
-  "f8dffda1d3226be0": "T3 Connect jest niedostępne. Spróbuj ponownie.",
-  "23b3f2a1a09d7f81": "Nie udało się zaktualizować dostępu T3 Connect.",
+  "de0bb92cad0f2bc5": "Upłynął limit czasu Undrstry Connect. Spróbuj ponownie.",
+  "b92d11c07452f9a7": "Nie udało się uzyskać połączenia z Undrstry Connect. Sprawdź sieć.",
+  "6b9d0f7a65a71340": "Undrstry Connect jest niedostępne. Spróbuj ponownie.",
+  "a8e5cfcdd32f2aec": "Nie udało się zaktualizować dostępu Undrstry Connect.",
   "385a9f8ad88f5675": [["message"], " Trace ID: ", ["traceId"]],
-  "ebd5f3f3d85b74f5": "Nie udało się zaktualizować T3 Connect",
+  "5ad1ffc182b42c5d": "Nie udało się zaktualizować Undrstry Connect",
   "2ca15ba9ec14d00b": "Skopiuj Trace ID",
   "a5f88f29cfa6eec8": "Najpierw wybierz środowisko.",
-  "1bd57949b37ef271": "To połączenie wymaga uprawnienia do wyświetlania i zarządzania ustawieniami T3 Connect.",
-  "5bc460c4c96a778f": "Poczekaj, aż będzie można odczytać bieżące ustawienia T3 Connect.",
-  "835eef455a42162d": "Rozłączono tutaj, ale T3 Connect nadal je wyświetla. Usuń je w sekcji Konto.",
-  "05b23bfec4b2894d": "Zaloguj się do T3 Connect przed włączeniem tego.",
-  "36d30c17a8318d98": "To połączenie wymaga uprawnienia konfiguracji relay, aby skonfigurować T3 Connect.",
+  "036069e7b38b63e6": "To połączenie wymaga uprawnienia do wyświetlania i zarządzania ustawieniami Undrstry Connect.",
+  "6f88f7d5729fa94f": "Poczekaj, aż będzie można odczytać bieżące ustawienia Undrstry Connect.",
+  "682ac0bea0573867": "Rozłączono tutaj, ale Undrstry Connect nadal je wyświetla. Usuń je w sekcji Konto.",
+  "9d913fdb7f7978f5": "Zaloguj się do Undrstry Connect przed włączeniem tego.",
+  "df24d9e36d6faf55": "To połączenie wymaga uprawnienia konfiguracji relay, aby skonfigurować Undrstry Connect.",
   "4dab407e4b5bb516": "Wybierz folder na drugim komputerze.",
   "36ece9a6a959f73c": "Nie udało się rozpocząć klonowania.",
   "26ae99e654c28a70": "Ten komputer",
@@ -8108,19 +8108,19 @@
   "bc8ab792af1d656f": "Uruchom na swoim komputerze:",
   "0ba14e4e920cfa00": "Albo pobierz aplikację desktopową",
   "0e79b7a6508a6286": "Potem",
-  "363b9991fa23d36b": [
+  "67838f6da9ed194b": [
     "Pomiń instalację, jeśli masz już ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "undrstry"
     },
     ". Jeśli",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "undrstry"
     },
     " nie zostanie znalezione po instalacji, dodaj folder wskazany przez instalator do PATH."
   ],
@@ -8203,7 +8203,7 @@
   "6e30afb274560bad": [["action"], " (", ["shortcut"], ")"],
   "f1dbe77128fab63a": ["Nie udało się zaimportować ", ["name"], "."],
   "4cd9e3c9e76dcc21": "Nie udało się zaimportować działania.",
-  "3988622e7c9694b3": "Importuj",
+  "42e21842a6015567": "Importuj",
   "3245c3d5a462059a": ["Edytuj ", ["name"]],
   "4c40c9be772c27e6": "Dodaj skrypt projektu",
   "f551cf1d56d50a62": "Dodaj działanie",
@@ -8576,7 +8576,7 @@
   "ec8df24926ead85a": ["Aktualizacja ", ["serverLabel"], " nie powiodła się"],
   "29a18fcd5f9d57b0": [["serverLabel"], " zaktualizowany"],
   "4b827101f8a6eebf": ["Aplikacja desktopowa ponownie uruchomiona na ", ["version"], "."],
-  "a3bb3a0a88263cca": ["Połączono ponownie z t3@", ["version"], "."],
+  "8e3f499392f2ff55": ["Połączono ponownie z undrstry@", ["version"], "."],
   "90d7f42565532a9d": "Clipboard API jest niedostępne podczas kopiowania polecenia aktualizacji.",
   "a44c52a5872e5f6a": "Nie udało się skopiować polecenia aktualizacji do schowka.",
   "d301890d58e8e79d": "Clipboard API jest niedostępne podczas kopiowania polecenia ponownego uruchomienia.",
@@ -8589,19 +8589,19 @@
   "4b615738deb70c94": "Zaktualizuj wszystkie",
   "fcd997c4fbc229c5": "Polecenie aktualizacji skopiowane",
   "8b21f11b7c0996f8": "Polecenie ponownego uruchomienia skopiowane",
-  "9aebed060b7e8b35": [
+  "bbe88584ebee11e5": [
     "Uruchom `",
     ["command"],
     "` na ",
     ["serverLabel"],
-    ", a następnie uruchom ponownie t3 z Twoimi zwykłymi opcjami."
+    ", a następnie uruchom ponownie undrstry z Twoimi zwykłymi opcjami."
   ],
-  "966bdcf0e0beaf09": [
-    "Zatrzymaj t3 na ",
+  "50dcbf5e156d5a27": [
+    "Zatrzymaj undrstry na ",
     ["serverLabel"],
     ", a następnie uruchom ponownie z `",
     ["command"],
-    "` używając tego samego podpolecenia i opcji. To nie aktualizuje zainstalowanego polecenia t3."
+    "` używając tego samego podpolecenia i opcji. To nie aktualizuje zainstalowanego polecenia undrstry."
   ],
   "bb3c0629dd10fa7b": "Nie udało się skopiować polecenia aktualizacji",
   "959ba2717c9c35e0": [
@@ -9313,7 +9313,7 @@
   "f49a87f1d9610d58": "Uruchamia się podczas uruchamiania wątku worktree i przy przywracaniu jego folderu",
   "98afc858aabb8604": "Uruchamia się podczas usuwania worktree wątku",
   "7e8476e7306acabe": "Pozwolić temu projektowi uruchamiać jego własne polecenia worktree?",
-  "eb50e9faa38ad9eb": [
+  "557c3392300f36cd": [
     {
       "i": 1,
       "v": "v"
@@ -9322,7 +9322,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3.json"
+      "c": "undrstry.json"
     },
     ". Działają one na maszynie tego środowiska z Twoimi uprawnieniami, poza piaskownicą agenta. O każdej zmianie ich tekstu zostaniesz zapytany ponownie."
   ],
@@ -9585,14 +9585,14 @@
     ["serverVersion"],
     ", ale ten desktop to ",
     ["appVersion"],
-    " i tamten serwer nie mógł przyjąć parowania. Uruchom ponownie serwer T3 na ",
+    " i tamten serwer nie mógł przyjąć parowania. Uruchom ponownie serwer Undrstry na ",
     ["label"],
     ", aby działał w wersji ",
     ["appVersion"],
     ", a następnie ponów."
   ],
-  "c491de1edb2de01a": "Zaloguj się do T3 Connect, aby połączyć to środowisko.",
-  "1ffd2114f5398807": "Sesja T3 Connect jest niedostępna.",
+  "f295db0d08733b54": "Zaloguj się do Undrstry Connect, aby połączyć to środowisko.",
+  "6933d84914bf3f33": "Sesja Undrstry Connect jest niedostępna.",
   "584160a2f4e6cbc8": ["Nie udało się wczytać podstawowego poświadczenia desktopa: ", ["cause"]],
   "a35015b99f6767d7": "Środowiska SSH są dostępne tylko w aplikacji desktopowej.",
   "56bf3393b6277ba5": ["Nie udało się rozłączyć środowiska SSH: ", ["cause"]],
@@ -10098,8 +10098,8 @@
   "1b97c33e42a717f1": "Środowisko szkicu jest niedostępne do czyszczenia transkrypcji.",
   "1db011556ef33d67": "Oryginalna transkrypcja została dodana.",
   "6efe47ed9a984825": "Czyszczenie transkrypcji nie powiodło się",
-  "148bdf408bc16284": "Polecenie t3 jest niedostępne.",
-  "1fd1fd941607f813": "Nie udało się wczytać stanu polecenia t3.",
+  "5d858080f667ea4b": "Polecenie undrstry jest niedostępne.",
+  "6370035070374f87": "Nie udało się wczytać stanu polecenia undrstry.",
   "9b0bc9933df21dd0": "Dostęp sieciowy desktopa jest niedostępny.",
   "cd762e21e23327b2": "Nie udało się wczytać stanu eksponowania serwera desktopa.",
   "fdc822182cb2f080": "Nie udało się wczytać rozgłaszanych punktów końcowych desktopa.",
@@ -10148,12 +10148,12 @@
   "47ab21883dc618d5": "Otwórz tę stronę w osobnym oknie",
   "9da717fbc5b08a6d": "Dla Twojego bezpieczeństwa logowania agentów nie mogą być zatwierdzane wewnątrz innej strony.",
   "292e4d639a9c548c": "Nie udało się wczytać logowania",
-  "a8a2b3f10923f3d5": "Logowanie T3 Connect nie zostało wczytane. Sprawdź połączenie, a następnie spróbuj ponownie.",
+  "4062b3985c5340e0": "Logowanie Undrstry Connect nie zostało wczytane. Sprawdź połączenie, a następnie spróbuj ponownie.",
   "8083855caa76e0e9": "Logowanie agenta",
-  "d932b7ebd3eaf0d5": "Łączenie z T3 Connect",
+  "06f9d38e6ce8b545": "Łączenie z Undrstry Connect",
   "c676da8becd21c5a": "Chwila, Twoje konto się wczytuje.",
   "d6c43dfe20214413": "Zaloguj się, aby zatwierdzić",
-  "28febb238a1a8954": "Zaloguj się do T3 Connect kontem, z którym powiązane jest to środowisko.",
+  "4a5752c63472ca2f": "Zaloguj się do Undrstry Connect kontem, z którym powiązane jest to środowisko.",
   "f1002e7e5d33605c": "Użyj zamiast tego kodu logowania",
   "5913b58cf86d9b58": "Użyj innego konta",
   "cbb0ab0547a749c5": "Tylko odczyt",
@@ -10240,13 +10240,13 @@
   ],
   "c54cc9c75db9dc58": "Zatwierdzaj tylko logowanie, które właśnie rozpocząłeś.",
   "e9f4b93c4ec30453": "Kod logowania",
-  "9d72f3f109e2876b": [
+  "28a666104c1e359d": [
     "Uzyskaj go w opcji Użyj Understory w innej aplikacji (MCP), w Ustawienia → Udostępnianie i dostęp albo po wykonaniu",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "undrstry auth pairing create"
     },
     " na tym komputerze."
   ],
@@ -10773,7 +10773,7 @@
   "2b36dc7c5be8ad4e": "Następne multimedia",
   "49e543f73bb88d18": "Połącz ponownie z tym środowiskiem i otwórz multimedia ponownie.",
   "d6b607cda6d4b09c": "Środowisko zwróciło nieprawidłowy adres URL multimediów.",
-  "4e0710d19dfc2e7e": "Wysłać ten raport zespołowi T3?",
+  "84121b72628cf534": "Wysłać ten raport zespołowi Undrstry?",
   "87d0ae0723ba75d1": "To wszystko, co opuszcza Twój komputer. Nic nie zostanie wysłane, dopóki nie naciśniesz Wyślij.",
   "bf19826f81484328": "Dołącz rozmowę",
   "ddb7e6f8ce99e657": "Tylko ktoś, kto może uruchamiać agentów na tym komputerze, może go wysłać lub odrzucić.",
@@ -12751,11 +12751,11 @@
   "5f22769ea6e0ca23": "Klienci mobilni",
   "e3fdf96d0915cc82": "Urządzenia mobilne, które otrzymują powiadomienia z Twoich środowisk.",
   "fe4e834cd36123fe": "Brak klientów mobilnych",
-  "506f91e374113403": "Zainstaluj Understory na telefonie i zaloguj się do T3 Connect, aby otrzymywać powiadomienia push i Live Activities.",
+  "4341c4fb859615c5": "Zainstaluj Understory na telefonie i zaloguj się do Undrstry Connect, aby otrzymywać powiadomienia push i Live Activities.",
   "de111af2fe5653a6": "Nie udało się wczytać klientów mobilnych",
-  "789f6d23627d33da": "Ustawienia T3 Connect",
-  "095fd3460c161958": "Nie ma go już na Twoim koncie T3 Connect.",
-  "fba00de8e861f8c1": "Ustawienia T3 Connect",
+  "7316fed016143682": "Ustawienia Undrstry Connect",
+  "28b47da3d227ffe5": "Nie ma go już na Twoim koncie Undrstry Connect.",
+  "dfc53af94d340902": "Ustawienia Undrstry Connect",
   "9bcc27e193d36027": [
     "Usunąć ",
     {
@@ -12765,17 +12765,16 @@
     " z tego urządzenia?"
   ],
   "e4881cc289fa945c": "To usuwa tutaj jego parowanie, poświadczenia i zbuforowane wątki.",
-  "eb464eca3db75e1b": [
-    "Pozostaje na Twoim koncie T3 Connect i zachowuje swoje miejsce hosta. Wyrejestruj go w",
-    " ",
+  "c009de66d8e9d412": [
+    "Pozostaje na Twoim koncie Undrstry Connect i zachowuje swoje miejsce hosta. Wyrejestruj go w ",
     {
       "i": 1,
       "v": "v"
     },
     " aby go zwolnić."
   ],
-  "2addce828118b02b": [
-    "To nie zmienia Twojego konta T3 Connect. Aby wyrejestrować go tam, użyj",
+  "dadb712aa4676faf": [
+    "To nie zmienia Twojego konta Undrstry Connect. Aby wyrejestrować go tam, użyj",
     " ",
     {
       "i": 1,
@@ -12784,19 +12783,19 @@
     "."
   ],
   "3bd17825c03a079e": "Usuń z tego urządzenia",
-  "16a86ee8ddca9ea4": [
-    "Powiąż płatne konto T3 Chat, aby mieć więcej tuneli T3 Connect: do ",
+  "8a66ed7c6adbf440": [
+    "Powiąż płatne konto Undrstry Chat, aby mieć więcej tuneli Undrstry Connect: do ",
     ["pro"],
     " z Pro, ",
     ["premier"],
     " z Premier."
   ],
   "b585750ca136f35d": "Niepowiązane",
-  "9a17753b519411c1": "Powiązanie potwierdzisz na t3.chat.",
+  "3b9eb49f4c07c089": "Powiązanie potwierdzisz na undrstry.chat.",
   "1cfb37b6d2f91c9e": "Odwiązywanie…",
   "924e0352121dc0b3": "Odwiąż",
   "e544353b2d8a5979": "Otwieranie…",
-  "7a4db055ee56bc24": "Powiąż T3 Chat",
+  "574b3954ce965f5c": "Powiąż Undrstry Chat",
   "047c980f665d118c": [
     "Premier · do ",
     {
@@ -12805,7 +12804,7 @@
     },
     " tuneli"
   ],
-  "4b8588ed7561704f": [
+  "b1c5a13087d7858d": [
     "Pro · do ",
     {
       "i": 1,
@@ -12816,7 +12815,7 @@
     {
       "t": "a",
       "i": 2,
-      "c": "Ulepsz w T3 Chat"
+      "c": "Ulepsz w Undrstry Chat"
     },
     " ",
     "do Premier za ",
@@ -12826,29 +12825,29 @@
     },
     "."
   ],
-  "b50f44cd6c5c9bfa": [
+  "7c72858863b07903": [
     {
       "t": "a",
       "i": 1,
-      "c": "Ulepsz w T3 Chat"
+      "c": "Ulepsz w Undrstry Chat"
     },
     " ",
     "po więcej tuneli"
   ],
-  "c62b030942233a2e": "Nie udało się wczytać powiązania T3 Chat",
-  "2b1386a3500f4e07": "Ten serwer T3 Connect nie obsługuje powiązania z T3 Chat.",
-  "ac298836b1483a1a": [
+  "832e5f2b559be000": "Nie udało się wczytać powiązania Undrstry Chat",
+  "08590c592007b24b": "Ten serwer Undrstry Connect nie obsługuje powiązania z Undrstry Chat.",
+  "2cdd5a8a87f85d75": [
     "Potwierdź na",
     " ",
     {
       "t": "a",
       "i": 1,
-      "c": "t3.chat"
+      "c": "undrstry.chat"
     },
     ", a potem wybierz Odśwież."
   ],
-  "cf09d31e268af127": "Ponów T3 Connect",
-  "6fa695d3a822bb9e": "Zaloguj się do T3 Connect",
+  "62b6385edd010238": "Ponów Undrstry Connect",
+  "04be0578583fb0ad": "Zaloguj się do Undrstry Connect",
   "e6c774f715d65012": "Data powiązania niedostępna",
   "94faa9bf76c95da8": ["Powiązano ", ["date"]],
   "d72c13c30407b66f": "Zarządzany tunel",
@@ -12857,7 +12856,7 @@
   "531e92cd18322177": "Wyrejestrowywanie…",
   "69ab232e17f6e4b2": "Wyrejestruj",
   "5edb5dd2581f34f0": "Serwer wyrejestrowany",
-  "e9942aa9c39c7e16": "Dostęp T3 Connect został cofnięty, a miejsce hosta jest teraz dostępne.",
+  "5dbd9202de514c2a": "Dostęp Undrstry Connect został cofnięty, a miejsce hosta jest teraz dostępne.",
   "899d14ca4313cbfc": "Nie udało się wyrejestrować serwera.",
   "c99e8d1021a90ea8": "Nie udało się wyrejestrować serwera",
   "e8205a3b0f0edb04": "Środowiska zarejestrowane na Twoim koncie. Połączenia na tym urządzeniu zarządzane są w Ustawieniach.",
@@ -12871,25 +12870,25 @@
     },
     "” zostanie usunięte z tego konta."
   ],
-  "f5dfd8cd69fc27fd": "Dostęp T3 Connect zostanie cofnięty, każdy zarządzany tunel zostanie usunięty, a miejsce hosta stanie się dostępne. Lokalne połączenia na Twoich urządzeniach nie zostaną zmienione.",
-  "7364ee75aca1673d": "Ulepsz w T3 Chat",
-  "aba7671e39196e96": "Nie udało się wczytać środowisk T3 Connect",
+  "9409b2aafb65d8a9": "Dostęp Undrstry Connect zostanie cofnięty, każdy zarządzany tunel zostanie usunięty, a miejsce hosta stanie się dostępne. Lokalne połączenia na Twoich urządzeniach nie zostaną zmienione.",
+  "432a808d35a6bb3b": "Ulepsz w Undrstry Chat",
+  "0ce2eee6f995ad77": "Nie udało się wczytać środowisk Undrstry Connect",
   "6e9c36110fff2893": "Wczytywanie środowisk…",
-  "9a436356fa2081b5": "Brak środowisk T3 Connect",
-  "a781423e2493c002": "Powiąż środowisko z jego lokalnych Ustawień, aby było dostępne przez T3 Connect.",
+  "17da7ec6394efba2": "Brak środowisk Undrstry Connect",
+  "b5379f57bfc15257": "Powiąż środowisko z jego lokalnych Ustawień, aby było dostępne przez Undrstry Connect.",
   "48beca36dbecf6fa": "Nie udało się rozpocząć powiązania",
-  "242daa80a976a113": "Nie udało się odwiązać T3 Chat",
-  "afae21a9147c094f": "Trasa T3 Connect dodana",
+  "43c859d1dfbe6b7a": "Nie udało się odwiązać Undrstry Chat",
+  "156aecdb383e261f": "Trasa Undrstry Connect dodana",
   "3012aa4f77a3c1cb": "Środowisko dodane",
-  "156c6b6e6375a621": [
+  "f939b04c00859142": [
     ["environment"],
-    " przechodzi na T3 Connect, gdy jego pozostałe trasy są nieosiągalne."
+    " przechodzi na Undrstry Connect, gdy jego pozostałe trasy są nieosiągalne."
   ],
-  "a6a6f858f8f062a2": ["Łączenie z ", ["environment"], " przez T3 Connect."],
-  "a66adbf37d8ff53b": "Nie udało się połączyć środowiska T3 Connect.",
+  "c6614bf45b4ab365": ["Łączenie z ", ["environment"], " przez Undrstry Connect."],
+  "5123bc34a109b6a1": "Nie udało się połączyć środowiska Undrstry Connect.",
   "2b8428279389cdb2": "Nie udało się połączyć środowiska",
   "a96f5ab812199261": "Wygląda na to, że jesteś offline.",
-  "8085d385a04ac120": "Zapisano bez T3 Connect",
+  "f076e07bab274929": "Zapisano bez Undrstry Connect",
   "3f8d665962f5a2a4": "Nie dodano",
   "129078f5268de503": "Relay online",
   "05ef30f104d234b1": "Relay offline",
@@ -12904,24 +12903,24 @@
   "c246e33dafd359cc": "Dodaj",
   "6e9c8c936d00accd": "Prośba o autoryzację",
   "574d77de110f6229": "Ten link połączenia jest niekompletny",
-  "44a4ac4b96c80f53": "W tym linku brakuje prośby o autoryzację. Uruchom ponownie \\`t3 connect\\` w terminalu i otwórz świeżo wypisany adres URL.",
+  "a64013f4ac81d65e": "W tym linku brakuje prośby o autoryzację. Uruchom ponownie \\`undrstry connect\\` w terminalu i otwórz świeżo wypisany adres URL.",
   "07f8d431b51259fc": "Autoryzacja w przeglądarce",
   "4875506ed308b0d1": "Łączenie Twojego terminala",
-  "1bde34f41322fad2": "Przekierowanie, aby autoryzować T3 Connect dla Twojego CLI…",
-  "b46b0a7d4c171cdd": "Zaloguj się, aby kontynuować autoryzację T3 Connect dla Twojego CLI.",
+  "a1b26b804728deea": "Przekierowanie, aby autoryzować Undrstry Connect dla Twojego CLI…",
+  "a276effd72b2e237": "Zaloguj się, aby kontynuować autoryzację Undrstry Connect dla Twojego CLI.",
   "b3a5fbbe45a4bf16": "Publikuj",
   "08f25beb431e8577": "Połącz urządzenia",
-  "b0ad338a0a19ec63": "T3 Connect włączone",
-  "550072068803281e": "To środowisko jest dostępne dla Twoich pozostałych urządzeń przez T3 Connect.",
+  "38d114f425922e79": "Undrstry Connect włączone",
+  "d5288cdc455cc7d0": "To środowisko jest dostępne dla Twoich pozostałych urządzeń przez Undrstry Connect.",
   "383fb443fa6bb964": "To środowisko publikuje aktywność agenta do Twoich klientów mobilnych.",
-  "0dfb79192e603a95": "Skonfiguruj T3 Connect",
+  "43ed5b14a0e897ec": "Skonfiguruj Undrstry Connect",
   "087be4f220cd9c0d": "Włączanie…",
   "f60a8d6d329437a6": "Publikuj to środowisko",
-  "f2b1b2f5a90c10f5": "Udostępnij to środowisko pozostałym urządzeniom przez T3 Connect.",
+  "54e020c3d931eafb": "Udostępnij to środowisko pozostałym urządzeniom przez Undrstry Connect.",
   "33a5b339776a29de": "Publikuj aktywność agenta",
   "61b9f342dda10bd9": "Wysyłaj aktywność z tego środowiska do klientów mobilnych dla powiadomień push i Live Activities.",
   "597e777d938cc3f1": "Wymagaj zatwierdzenia nowych urządzeń",
-  "24cb12984b89efcc": "Urządzenia, które logują się na Twoje konto T3 Connect, czekają, aż ktoś już połączony tutaj je zatwierdzi.",
+  "0e7dd9a809d12808": "Urządzenia, które logują się na Twoje konto Undrstry Connect, czekają, aż ktoś już połączony tutaj je zatwierdzi.",
   "830c0d59f168e295": "Połącz swoje urządzenia w siatkę. Opublikuj to środowisko i podłącz pozostałe, wszystko w jednym miejscu.",
   "caaf2ca5395728f5": "Nie pokazuj tego ponownie",
   "fb4516dffeebe159": "Gotowe",
@@ -12974,8 +12973,8 @@
   "cc1b93a186ef9ecd": "Walidowanie pliku wykonywalnego",
   "3d8d39f959fa89d0": "Aktywowanie instalacji",
   "3b60fb128c3c1e17": "Zainstalować klienta relay?",
-  "cb183bafa059fdf3": "Understory przygotowuje to środowisko do bezpiecznego dostępu przez T3 Connect.",
-  "3ae8ae2e80777b8c": "Understory potrzebuje klienta relay, aby udostępnić to środowisko przez T3 Connect.",
+  "95319bfb5bb86c16": "Understory przygotowuje to środowisko do bezpiecznego dostępu przez Undrstry Connect.",
+  "923754c4d2c0492a": "Understory potrzebuje klienta relay, aby udostępnić to środowisko przez Undrstry Connect.",
   "6ea64dac7a097177": [["step"], " z ", ["total"]],
   "8ad71d41ce8a808e": "Postęp instalacji klienta relay",
   "6ebaf31996c721d1": "Trzymaj Understory otwarte podczas instalacji klienta relay.",
@@ -12990,27 +12989,27 @@
     " lokalnie."
   ],
   "f042fc0f38af7e57": "Pobierz i zainstaluj",
-  "07aba5247a9f1d38": [
-    "Powiąż T3 Chat Pro, aby mieć do ",
+  "94d33f0d2f76e62c": [
+    "Powiąż Undrstry Chat Pro, aby mieć do ",
     ["pro"],
     " tuneli, albo Premier, aby mieć do ",
     ["premier"],
     "."
   ],
-  "7904c3b668421c07": [
-    "Ulepsz do T3 Chat Pro, aby mieć do ",
+  "4fef7e8a30da157a": [
+    "Ulepsz do Undrstry Chat Pro, aby mieć do ",
     ["pro"],
     " tuneli, albo do Premier, aby mieć do ",
     ["premier"],
     "."
   ],
-  "7fec460e56c58317": ["Ulepsz do T3 Chat Premier, aby mieć do ", ["premier"], " tuneli."],
+  "55e83f716c94bdba": ["Ulepsz do Undrstry Chat Premier, aby mieć do ", ["premier"], " tuneli."],
   "72ed38b42795f9db": [["used"], " z ", ["limit"], " tuneli w użyciu"],
-  "40dbbd6107c419b3": "Tunele T3 Connect w użyciu",
-  "be7772d0ebb06b2d": "Przejdź na Tailscale albo zdobądź więcej tuneli, powiązując swoją subskrypcję T3 Chat (przepraszamy!)",
-  "a774184c3c531c9b": "Przejdź na Tailscale albo zdobądź więcej tuneli, ulepszając swoją subskrypcję T3 Chat (przepraszamy!)",
+  "43cb73e57085f1d8": "Tunele Undrstry Connect w użyciu",
+  "7c2e48a5c25068fe": "Przejdź na Tailscale albo zdobądź więcej tuneli, powiązując swoją subskrypcję Undrstry Chat (przepraszamy!)",
+  "5180eec11618418f": "Przejdź na Tailscale albo zdobądź więcej tuneli, ulepszając swoją subskrypcję Undrstry Chat (przepraszamy!)",
   "a9a310f1ecb28055": "Przejdź na Tailscale albo wyrejestruj środowisko, z którego już nie korzystasz (przepraszamy!)",
-  "2e8204f5adb9ab51": "Powiąż T3 Chat",
+  "d70768f85f582986": "Powiąż Undrstry Chat",
   "15d0b952ce2b6cf7": "Zarządzaj tunelami",
   "2851d4a61427a90d": "Skończyły Ci się tunele (kosztują nas pieniądze).",
   "923433741e1c10a2": "Połączono",
@@ -13988,7 +13987,7 @@
   "e97ae06dbdd1bb66": "Dostęp",
   "11940688ec3a7047": "Połącz",
   "f5ccb1b5c018dcf4": "Najpierw połącz się ze środowiskiem.",
-  "035b7343f23df8b2": "T3 Connect nie jest dostępne w tej kompilacji.",
+  "2229a5a37c6194f1": "Undrstry Connect nie jest dostępne w tej kompilacji.",
   "3086b6040d9dca6a": "Co może aplikacja?",
   "b3ef59c48894e675": ["Co może ", ["app"], "?"],
   "d3be0244005cb3ff": "Uruchamia polecenia i edytuje pliki bez pytania",
@@ -13998,16 +13997,16 @@
     "."
   ],
   "cf4ca2ac7999d102": ["To urządzenie nie może tego przyznać w ", ["environment"], "."],
-  "c93c25f45e6809ae": ["T3 Connect w ", ["environment"], " jest offline"],
-  "9a99e1e22d33fb41": ["Nie można sprawdzić T3 Connect w ", ["environment"]],
-  "e1c4765720caf75a": "Zaloguj się do T3 Connect",
+  "b3c8fc4afdf72bbb": ["Undrstry Connect w ", ["environment"], " jest offline"],
+  "f2d5f809fd3efd53": ["Nie można sprawdzić Undrstry Connect w ", ["environment"]],
+  "d822df6dd18e64cc": "Zaloguj się do Undrstry Connect",
   "4f22714726648d59": [
     "Aplikacje takie jak Poke i Claude działają w chmurze. Potrzebują publicznego adresu, aby dotrzeć do ",
     ["environment"],
     "."
   ],
-  "411a35d2618dc960": [
-    "T3 Connect przydziela ",
+  "dd029aeeceecfec1": [
+    "Undrstry Connect przydziela ",
     ["environment"],
     " ten adres. Każda aplikacja nadal wymaga Twojej zgody."
   ],
@@ -14015,7 +14014,7 @@
   "f631bd1c561e1616": ["Zaktualizuj Understory w ", ["environment"]],
   "77270e69fabec88c": ["To urządzenie wymaga uprawnienia Podgląd relay w ", ["environment"], "."],
   "a9698336bd4db2c3": ["Poprawka: ", ["fix"]],
-  "36416b5a3acb3ea3": ["Włącz T3 Connect dla ", ["environment"]],
+  "1e963bbd7d44af1e": ["Włącz Undrstry Connect dla ", ["environment"]],
   "764176096fdf8d5b": [
     ["environment"],
     " otrzymuje publiczny adres https, bez konfiguracji routera."
@@ -14023,11 +14022,11 @@
   "8997cba2abc2b94f": "Mogą go używać tylko aplikacje, które zatwierdzisz. Możesz go wyłączyć w Ustawieniach.",
   "e0ba31a8b02bd1a8": "Włącz",
   "92fb7ae87f357ba8": "Zarządzaj tunelami",
-  "f035d15b725e7af5": "Gdy aplikacja otworzy stronę logowania, wybierz, co może robić, i zatwierdź kontem T3 Connect.",
-  "815797a8ec35954c": [
+  "ecd59024144a6d6e": "Gdy aplikacja otworzy stronę logowania, wybierz, co może robić, i zatwierdź kontem Undrstry Connect.",
+  "f855261855d33a97": [
     "Gdy ",
     ["app"],
-    " otworzy stronę logowania, wybierz, co może robić, i zatwierdź kontem T3 Connect."
+    " otworzy stronę logowania, wybierz, co może robić, i zatwierdź kontem Undrstry Connect."
   ],
   "c9891dc3d7c338f5": "Adres URL",
   "1f2cb8dd96ddd135": "Wiadomość",
@@ -14048,8 +14047,8 @@
   "a25aa3b0fd78e5ae": ["Kopiuj ", ["label"]],
   "af036929f69c9eca": ["Powiązane: ", ["environments"]],
   "9ec433045537acfc": "Sprawdź ponownie",
-  "88f60e3d23ebcdd8": "Sprawdzanie T3 Connect…",
-  "5492129175e04f8d": "Konto T3 Connect wykorzystało już wszystkie tunele.",
+  "b69e12c95ce1036f": "Sprawdzanie Undrstry Connect…",
+  "413839b02db3e79d": "Konto Undrstry Connect wykorzystało już wszystkie tunele.",
   "7873ff83f48d550f": [
     "Zrestartuj Understory w ",
     {
@@ -14092,15 +14091,15 @@
   "6241613a3f318352": "Otwórz Control UI, następnie + i Plugins, i wybierz Add MCP server.",
   "32d4f2bfe10b233d": "Wklej adres URL i wybierz Streamable HTTP oraz OAuth.",
   "5788fa069068d1f3": "Wybierz dla niego Sign in w Settings → MCP.",
-  "b1452506ac0b94fd": "Dodaj t3code pod mcp_servers w ~/.hermes/config.yaml, z adresem URL i auth: oauth.",
-  "42134b796d771b20": "Uruchom hermes mcp login t3code.",
+  "4d8ee821cfb9cb16": "Dodaj undrstrycode pod mcp_servers w ~/.hermes/config.yaml, z adresem URL i auth: oauth.",
+  "4a50e4df4208982a": "Uruchom hermes mcp login undrstrycode.",
   "6ab787ab74ebe25a": "Na zdalnym hoście wklej ostateczny adres URL, gdy zostaniesz o to poproszony.",
   "e6f1128f8a926ccc": "Dodaj zdalny serwer MCP z OAuth.",
   "40c30cb1f107e528": ["Skopiuj adres URL i otwórz ", ["app"]],
   "aad799ddb3be5d22": "Skopiowano adres URL",
   "066001599b487d19": ["Skopiuj wiadomość i otwórz ", ["app"]],
   "f4b1dbf0f214c2f8": "Skopiowano wiadomość",
-  "1049e069e412a33c": "Nie udało się połączyć z T3 Connect.",
+  "ab63ec4c6587eb8f": "Nie udało się połączyć z Undrstry Connect.",
   "78a3e2dfa09aa9e0": "Te multimedia są niedostępne. Spróbuj ponownie otworzyć podgląd.",
   "8d312dd412580772": "Połącz się ponownie z tym środowiskiem i spróbuj ponownie.",
   "8a46b319e4725444": "Kopiowanie obrazów jest niedostępne. Użyj bezpiecznego połączenia przeglądarki lub zapisz obraz.",
@@ -14312,8 +14311,8 @@
   "7f07dbeb56cf7789": ["Nie udało się ponownie sprawdzić projektów. ", ["error"]],
   "37594e7aadec2c39": "Telefon",
   "d251d50e70737155": "Aplikacja Understory na iPhone'a i Androida",
-  "d555ef79e7e50037": "Sprawdź T3 Connect",
-  "13cf23e550bff7c3": "T3 Connect jest włączone, ale aplikacja nie może uzyskać dostępu do tego komputera.",
+  "2d252ce3e2b6990e": "Sprawdź Undrstry Connect",
+  "47c64c0badbc1730": "Undrstry Connect jest włączone, ale aplikacja nie może uzyskać dostępu do tego komputera.",
   "2a87380f9cfca8b4": "Zalogowano. Udostępnij ten komputer, aby aplikacja miała do niego dostęp.",
   "cbd74fb932556cd7": "Sprawdź polecenie, a następnie naciśnij Enter, aby je uruchomić.",
   "e0d076c5eb27f9e9": "Nie udało się otworzyć terminala konfiguracji.",
@@ -14446,10 +14445,10 @@
   ],
   "7f1ef0931e1f99b6": "Korzystaj z Understory na telefonie",
   "37c66042ce1906da": "Zeskanuj telefonem, aby pobrać aplikację.",
-  "1b4364ef89b07f35": "Nie udało się sprawdzić T3 Connect.",
+  "d96fbbcba5473d85": "Nie udało się sprawdzić Undrstry Connect.",
   "7b10d40dd15938e5": "Twój telefon ma dostęp do tego komputera. Zaloguj się do aplikacji tym samym kontem.",
-  "8330812e7b81f020": "T3 Connect jest włączone dla tego komputera. Zaloguj się do aplikacji tym samym kontem.",
-  "b625d6ba3be34a56": "Zaloguj się do T3 Connect tutaj, a następnie w aplikacji tym samym kontem.",
+  "62da2a62008ec1a6": "Undrstry Connect jest włączone dla tego komputera. Zaloguj się do aplikacji tym samym kontem.",
+  "525d0e4eb6df5728": "Zaloguj się do Undrstry Connect tutaj, a następnie w aplikacji tym samym kontem.",
   "fc05a3512bf05489": "Sprawdzanie…",
   "8ea6b18a95b11d41": [
     "Uruchom",
@@ -14466,7 +14465,7 @@
     "w tym terminalu."
   ],
   "9d9b9624c7bd95df": "Inne foldery",
-  "cf0f6af764c149e2": [
+  "5f516be17d4930a2": [
     "Dodano do ",
     {
       "i": 1,
@@ -14477,16 +14476,16 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "undrstry"
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "ed670d2de1856fa4": [
     "Używaj ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "undrstry"
     },
     " z dowolnego terminala. Dodaje jedną linię do",
     " ",
@@ -17022,7 +17021,7 @@
   "20f3cb39c1f669d7": "Nie udało się wyłączyć dostawcy ACP",
   "47d6ece51d3ebbb2": "Nie udało się wylogować z agenta ACP",
   "d625821545e3ae43": "Sesje natywne",
-  "7b2c794bf86118f4": "Wznawiaj rozmowy agenta jako wątki T3.",
+  "7b2c794bf86118f4": "Wznawiaj rozmowy agenta jako wątki Undrstry.",
   "e516960215bf709e": "Dodaj projekt przed importowaniem sesji.",
   "8b3cdd5bc557db66": "Wylogowywanie",
   "5271f62a8c9e39ef": "Wyloguj się",
@@ -17077,18 +17076,18 @@
   "5cfe84c84ebab779": ["Połącz z ", ["environment"]],
   "92d06a062c5b5236": "Dodaj środowisko",
   "57523972fdd8efe5": "Sparuj ten komputer ponownie przez inny adres, na przykład jego nazwę Tailscale. Dołączy do istniejących tras zamiast dodawać drugi komputer.",
-  "063bcb497a48e505": [
+  "020ef7a15b24e192": [
     "Utwórz kod parowania na ",
     ["environment"],
-    ", w jego Ustawienia → Udostępnianie i dostęp albo poleceniem `t3 auth pairing create`, i wprowadź go tutaj."
+    ", w jego Ustawienia → Udostępnianie i dostęp albo poleceniem `undrstry auth pairing create`, i wprowadź go tutaj."
   ],
   "b8202934a70c3f04": "Sparuj inne środowisko z tym klientem.",
   "6376c778fad07067": "Wprowadź host backendu i kod parowania.",
   "b9ef8b708adba03c": "Użyj lokalnej konfiguracji SSH, agenta i tuneli dla backendu.",
   "e147ee6a5a38e6cd": "Host",
   "5e11277c0af743da": "Wklej tutaj pełny adres URL parowania, aby wypełnić oba pola automatycznie.",
-  "4573320c3e8ab4b7": "Ten komputer jest na Twoim koncie T3 Connect. Użyj go jako trasy zapasowej.",
-  "7a790e431eace2aa": "Dodaj T3 Connect",
+  "0cdf3e107474dad8": "Ten komputer jest na Twoim koncie Undrstry Connect. Użyj go jako trasy zapasowej.",
+  "f33cb3575f41c125": "Dodaj Undrstry Connect",
   "5cb52026e1ff75f1": "Host SSH lub alias",
   "41f365a84e96f8ec": "Wczytywanie hostów…",
   "1c39480bc32ff60c": [
@@ -17370,7 +17369,7 @@
   "5247ed94e26abd56": "Przywróć domyślne nazywanie gałęzi",
   "9a835a956650e76e": "Nazywanie gałęzi worktreea",
   "74676ac4a7cd9524": "Prefiks gałęzi",
-  "19d337d9daa26d6c": "Na przykład t3 albo t3/ daje t3/add-search. Zostaw puste, aby nie używać prefiksu.",
+  "d242ad02d3d1a4c1": "Na przykład undrstry albo undrstry/ daje undrstry/add-search. Zostaw puste, aby nie używać prefiksu.",
   "d6f4fc131b68cf58": "Przywróć domyślny prefiks gałęzi",
   "b61b6fd318d4cd4c": "Bez prefiksu",
   "ea59a37d51ad7dd7": "Instrukcje nazywania gałęzi",
@@ -17623,15 +17622,15 @@
       "v": "v"
     }
   ],
-  "e2965944edd98775": "Nie udało się zainstalować t3",
-  "53d25c6a8148e181": "Nie udało się usunąć t3",
-  "c5e4d388ae5d901d": "Nie udało się dodać t3 do PATH",
-  "a02fab63f74d9d25": [
-    "Inne t3 w ",
+  "242bc39404cfe615": "Nie udało się zainstalować undrstry",
+  "e05b193aec61ad78": "Nie udało się usunąć undrstry",
+  "dc6affb5bc71b3cb": "Nie udało się dodać undrstry do PATH",
+  "f88f0411d208e999": [
+    "Inne undrstry w ",
     ["path"],
     " uruchamia się pierwsze w nowym terminalu. Usuń je, aby korzystać z wersji Understory."
   ],
-  "58be596cc61151cb": "Uruchamiaj CLI Understory jako `t3` z dowolnego terminala.",
+  "817ad77d0df44dd3": "Uruchamiaj CLI Understory jako `undrstry` z dowolnego terminala.",
   "497204e7b2dfae2d": [
     "Zainstalowano w ",
     ["path"],
@@ -17649,13 +17648,13 @@
     ["path"],
     ", ale ten katalog nie jest jeszcze w Twoim PATH."
   ],
-  "06d1d1d6663b2bf2": [
+  "517201228620401b": [
     "Zainstalowano w ",
     ["path"],
-    ", ale ten katalog nie jest jeszcze w Twoim PATH. Dodaj jego folder do PATH, aby uruchamiać `t3`."
+    ", ale ten katalog nie jest jeszcze w Twoim PATH. Dodaj jego folder do PATH, aby uruchamiać `undrstry`."
   ],
-  "9fcba6ab75be131d": "Usuń",
-  "5a7141d30e272792": "Zainstaluj",
+  "0a09376dbfbd31da": "Usuń",
+  "387376642eb12220": "Zainstaluj",
   "73076e4b1abe7154": "Model OpenRouter",
   "3dd684fce2f7fd48": "Wyszukaj modele transkrypcji",
   "d6a83a50104ff552": "Nie udało się zapisać tej zmiany. Sprawdź połączenie i spróbuj ponownie.",
@@ -17797,12 +17796,12 @@
   "90f46dbf8782cfde": "Połącz",
   "2c2103f711ffceb5": "Wypróbuj logowanie w przeglądarce",
   "f2400365e53495c3": "Inne sposoby połączenia",
-  "461ff86852e762ee": "Użyj T3 na komputerze do automatycznego powrotu",
+  "461ff86852e762ee": "Użyj Undrstry na komputerze do automatycznego powrotu",
   "ee07cdc25d1562d0": "Zaktualizuj Codex",
   "c4e68ca143d1cb28": "Zmień konto",
   "d356add77d113720": "Rozłącz",
   "ad6392ce4488c5dc": "Użyj istniejącego CLI",
-  "a7c971fa72a5be93": "Urządzenia T3 Connect",
+  "ae98b3ca64c250d1": "Urządzenia Undrstry Connect",
   "9cadf972da80c2d7": ["Unieważnić ", ["name"], "?"],
   "495adccdce09ec07": "Nie udało się unieważnić urządzenia",
   "485d8d60c22f0aaa": [
@@ -17833,7 +17832,7 @@
       "v": "v"
     }
   ],
-  "220872060b083701": "Żadne urządzenie nie połączyło się jeszcze przez T3 Connect.",
+  "25cb9c4e41d31a28": "Żadne urządzenie nie połączyło się jeszcze przez Undrstry Connect.",
   "4de11659532e840c": "Niepowodzenie",
   "1bd6cbce8aeaade3": "Nie sprawdzono",
   "7c40c7c6662797ee": "API schowka jest niedostępne podczas kopiowania diagnostyki połączenia.",
@@ -17971,7 +17970,7 @@
   "320abbac2c297ca3": "Włączyć dostęp do sieci?",
   "e3f8e8aa11137a18": "Wyłączyć dostęp do sieci?",
   "ec244dd3779d3b47": "Pozwól swoim innym urządzeniom łączyć się z Understory przez sieć. Sparuj urządzenia, aby nadać im dostęp. Understory uruchomi się ponownie.",
-  "905165daaae9c64f": "Urządzenia połączone przez sieć lokalną zostaną rozłączone. Istniejące tunele, takie jak T3 Connect czy Tailscale HTTPS, będą nadal działać. Understory uruchomi się ponownie.",
+  "eb75d9419d1a70cb": "Urządzenia połączone przez sieć lokalną zostaną rozłączone. Istniejące tunele, takie jak Undrstry Connect czy Tailscale HTTPS, będą nadal działać. Understory uruchomi się ponownie.",
   "cbe80eca0e698d0a": "Uruchom ponownie i włącz",
   "2628614d596fcd69": "Uruchom ponownie i wyłącz",
   "a2d5eb6f5a1d67ea": "Wyłączyć WSL i przełączyć z powrotem na Windows?",
@@ -18208,7 +18207,7 @@
   "d489f6ab9a0ef0cd": "Historia zasobów",
   "2f19f17367b3ab23": "Odśwież historię zasobów",
   "cb4cf9fd738f6d4d": "Czas CPU",
-  "eb93f3d1d6ac3d00": "Przybliżony aktywny czas CPU głównego procesu serwera T3 i jego procesów potomnych w wybranym oknie. Rośnie tylko wtedy, gdy próbkowane procesy używają CPU, a starsze próbki wychodzą wraz z przesuwaniem okna.",
+  "eb93f3d1d6ac3d00": "Przybliżony aktywny czas CPU głównego procesu serwera Undrstry i jego procesów potomnych w wybranym oknie. Rośnie tylko wtedy, gdy próbkowane procesy używają CPU, a starsze próbki wychodzą wraz z przesuwaniem okna.",
   "683c45c1912cd9de": "Próbki",
   "c3b9d0afcb711282": "Próbki procesów trzymane w pamięci przez serwer. Serwer zbiera próbki tylko podczas otwartej diagnostyki, a dane resetują się po ponownym uruchomieniu serwera.",
   "6fc1033f8bf7f4ed": "Interwał",
@@ -18436,9 +18435,9 @@
       }
     ]
   ],
-  "63227b6956602b1e": [
+  "e6182337ac9c18c3": [
     ["label"],
-    ", na Twoim koncie T3 Connect, niedodany do tej aplikacji. ",
+    ", na Twoim koncie Undrstry Connect, niedodany do tej aplikacji. ",
     ["status"]
   ],
   "386326d53cb75a3d": [["status"], ". Powiązania nieznane"],
@@ -18947,18 +18946,18 @@
   "30744965b7824336": "Wyłączone",
   "67b629d0f2dcabdb": "Kiedy o to poproszę",
   "7649181bd2173f19": "Automatyczne",
-  "a0027242afc82925": "Agenci nie wysyłają zespołowi T3 żadnych informacji zwrotnych.",
-  "d933ce4736452cc4": "Gdy o to poprosisz, agenci pokazują Ci krótki raport o Understory i wysyłają go zespołowi T3, jeśli wyrazisz zgodę.",
-  "1d8a280acc9f9b13": "Agenci zgłaszają też samodzielnie napotkane problemy z Understory, na przykład narzędzie T3, które zawiodło.",
+  "c6ca29695367b1ee": "Agenci nie wysyłają zespołowi Undrstry żadnych informacji zwrotnych.",
+  "d4b6961b6baa7f32": "Gdy o to poprosisz, agenci pokazują Ci krótki raport o Understory i wysyłają go zespołowi Undrstry, jeśli wyrazisz zgodę.",
+  "1d8a280acc9f9b13": "Agenci zgłaszają też samodzielnie napotkane problemy z Understory, na przykład narzędzie Undrstry, które zawiodło.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Grupuj wątki panelu bocznego w foldery projektów. Przypięte wątki zostają na górze, a Uśpione i Dokończone pod folderami.",
   "ccc1e5c173b087a2": "Nieciekawy panel boczny (grupowanie po projekcie)",
   "d15c3375b72fa1de": "Pokazuj wątki w folderach w dwóch wierszach: tytuł, a pod nim elementy, które umieścisz na karcie wątku na pasku bocznym w sekcji Wygląd.",
   "6601877529f4e924": "Wiersze folderów w dwóch liniach",
-  "53d1365efb943e75": "Udostępnij wątek gościowi, który ogląda go na żywo w przeglądarce i wysyła wiadomości przez Ciebie zatwierdzane. Zaloguj się do T3 Connect, aby korzystać z linków gości.",
+  "8f6f6bdb6e55f1bf": "Udostępnij wątek gościowi, który ogląda go na żywo w przeglądarce i wysyła wiadomości przez Ciebie zatwierdzane. Zaloguj się do Undrstry Connect, aby korzystać z linków gości.",
   "8d64869059ad6f90": "Linki dla gości",
   "1c1929d5704758d3": "Powiązane środowiska",
-  "612cd1682e2c6ea7": "Uruchamiaj wieloetapowe przepływy pracy z plików w folderze workflows w katalogu domowym T3 tego serwera. Otwieraj je z palety poleceń. Gdy wyłączone, nic w tym folderze się nie uruchamia; uruchomienia czekają, aż zostanie włączone ponownie.",
+  "e7ae398528c06412": "Uruchamiaj wieloetapowe przepływy pracy z plików w folderze workflows w katalogu domowym Undrstry tego serwera. Otwieraj je z palety poleceń. Gdy wyłączone, nic w tym folderze się nie uruchamia; uruchomienia czekają, aż zostanie włączone ponownie.",
   "b43641ed4dc3539a": "Przepływy pracy",
   "1740c3938dd7faa9": "Ile pominiętych uruchomień każdy workflow przechowuje w swojej historii. Starsze pominięte uruchomienia są usuwane, a uruchomienia, które coś zrobiły, są zawsze przechowywane.",
   "a8db80235fa5f820": "Przywróć domyślną liczbę przechowywanych pominiętych uruchomień",
@@ -18969,19 +18968,19 @@
   "cbeb998c6e8822c6": "Agenci łączą się z serwerami HTTP MCP przez Understory, który się na nich loguje i trzyma logowanie poza konfiguracją agenta. Serwery zalogowane gdzie indziej logują się tu ponownie. Otwarte wątki przełączają się po ponownym uruchomieniu agenta.",
   "889c35cc22f62748": "Brama MCP",
   "a9a30551ce8c448f": "Hosty urządzeń Simlock",
-  "852caba091be79ab": "Na Macu nowe worktree są klonowane z checkoutu przechowywanego w folderze katalogu domowego T3, zamiast zapisywać każdy plik po kolei. Gdy nie jest to możliwe, używany jest zwykły checkout gita. Wyłączenie usuwa ten cache.",
+  "8dadced0d5328808": "Na Macu nowe worktree są klonowane z checkoutu przechowywanego w folderze katalogu domowego Undrstry, zamiast zapisywać każdy plik po kolei. Gdy nie jest to możliwe, używany jest zwykły checkout gita. Wyłączenie usuwa ten cache.",
   "eaa192350a5a77de": "Szybki checkout worktree",
   "c883c4e2a030429c": "Wybrane komputery używają różnych trybów informacji zwrotnej agentów.",
   "81db114dcfa23e26": "Informacje zwrotne agentów",
-  "ec7623deed751c05": [
-    "Udostępnij wątek gościowi, który ogląda go na żywo w przeglądarce i wysyła wiadomości przez Ciebie zatwierdzane. Wymaga T3 Connect: zaloguj się i powiąż ten komputer w",
+  "eb68b741efa8a131": [
+    "Share a thread with a guest who watches it live in a browser and sends messages you approve. Needs Undrstry Connect, set up in",
     " ",
     {
       "t": "Link",
       "i": 1,
-      "c": "Udostępnianie i dostęp"
+      "c": "Sharing & access"
     },
-    ". Wyłączenie kończy wszystkie linki gości."
+    ". Turning it off stops every guest link."
   ],
   "bff0033ea41eb38e": [
     "Pozwól agentom tutaj pracować na Twoich innych komputerach i odwrotnie. Włącz to osobno na każdym komputerze, po czym powiąż je w",
@@ -19121,7 +19120,7 @@
     ["target"],
     " z pełnym dostępem, więc to on dostaje kod parowania. Brak kodu do wklejenia."
   ],
-  "d7417ba9f3a49bf5": "Tam w sekcji Udostępnianie i dostęp, albo t3 pair",
+  "8ceda6c6a4ea8442": "Tam w sekcji Udostępnianie i dostęp, albo undrstry pair",
   "6cb06b0b48367329": ["Powiąż także ", ["target"], " z powrotem z ", ["source"]],
   "0af6c0790a164197": [
     "Agenci na ",
@@ -19138,8 +19137,8 @@
     " również się zakończy, jeśli odpowiada."
   ],
   "0c2beb684fd0c722": [["label"], " nie odpowiedział"],
-  "17acf807aa38a29a": [
-    "Odwołaj \"T3 Code · …\" w Udostępnianiu i dostępie ",
+  "e00b0424f4595c56": [
+    "Odwołaj \"Understory · …\" w Udostępnianiu i dostępie ",
     ["label"],
     "'s, aby tam też zakończyć sesję."
   ],
@@ -19330,10 +19329,10 @@
   "1b183aaa62d2de13": "Polecenia uruchamiane w checkoucie tego projektu lub jego worktree, z opcjonalnymi skrótami.",
   "ad1f1aefc728e522": "Różne akcje między checkoutami",
   "05cca2c86b13b183": "Zawęż powyższy wybór do jednego checkoutu, aby edytować jego listę. Dodanie akcji tutaj dodaje ją do każdego wybranego checkoutu.",
-  "90e03ca401b2b7cc": "t3.json jest nieprawidłowy",
-  "29095c755b4a1320": "W tym checkoucie istnieje t3.json, ale nie daje się sparsować, więc każda zadeklarowana w nim akcja i ikona jest ignorowana. Sprawdź składnię JSON i wartości ikon.",
+  "e1ff1cf5b8a7f730": "undrstry.json jest nieprawidłowy",
+  "19f3eeb75e6a1d52": "W tym checkoucie istnieje undrstry.json, ale nie daje się sparsować, więc każda zadeklarowana w nim akcja i ikona jest ignorowana. Sprawdź składnię JSON i wartości ikon.",
   "df4cf566c6d08a4b": "Zaimportuj skrypty",
-  "2aaeffe4fe3d29d7": "Zaimportuj z t3.json",
+  "07c99ce3c37aeba7": "Zaimportuj z undrstry.json",
   "84f1752d64c3152e": "Dodaj akcje zadeklarowane przez ten checkout bez ich wcześniejszej edycji.",
   "3b893da0373ab50e": "Dodaj akcję",
   "7802c1a28d81ded4": "Ten dostawca nie jest dostępny w tym środowisku.",
@@ -19350,7 +19349,7 @@
   "0f9de8001f153304": "Automatycznie (mieszane)",
   "3ce0179b0a9e5c69": "Brak dostępnych dostawców",
   "aee9e20e0eff89be": "Gdzie zaczynają się nowe wątki w tym projekcie.",
-  "fe36b9c792852ca1": "Gdzie zaczynają się nowe wątki. Projekty i ich t3.json mogą to nadpisać.",
+  "ddec86d91920c0ca": "Gdzie zaczynają się nowe wątki. Projekty i ich undrstry.json mogą to nadpisać.",
   "7e8a1d4610743a59": "Resetuj domyślny workspace do wartości domyślnej",
   "8a0d63098b57730b": "Domyślny workspace",
   "8c7ad7f810c97e18": "Niedostępny",
@@ -19381,7 +19380,7 @@
   "2d16a9e7dc76fa4f": "Domyślna metoda scalania pull requestów",
   "6654edf7c3238f59": "Ostatnio wybrane",
   "79f4de2e5f7f5a95": "Jak nowe worktree w tym projekcie wypełniają submoduły gita.",
-  "f57d3bd76279358a": "Jak nowe worktree wypełniają submoduły gita. Projekty i ich t3.json mogą to nadpisać.",
+  "c20f207495b5df71": "Jak nowe worktree wypełniają submoduły gita. Projekty i ich undrstry.json mogą to nadpisać.",
   "cd0d6666e9f8a577": "Resetuj submoduły worktree do wartości domyślnej",
   "c6cf90f7bf8cd51f": "Submoduły worktree",
   "2c2b437431e4cd1d": "Brak dostępnych dostawców",
@@ -19493,12 +19492,12 @@
   "010aab97503c9cb2": "Nie udało się cofnąć zatwierdzenia",
   "4a9a62174b3b0632": ["Cofnij zatwierdzenie polecenia ", ["kind"]],
   "6bf1a44aeca7a170": ["Zatwierdź polecenie ", ["kind"]],
-  "f206891e124c77b0": [
+  "97b8cf8214a03f5b": [
     "Projekt konfiguruje wątki worktree w pliku ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3.json"
+      "c": "undrstry.json"
     },
     " własnymi poleceniami. Działają one na maszynie tego środowiska z Twoimi uprawnieniami i wyłącznie po zatwierdzeniu tutaj: polecenie, którego tekst się zmieni, wymaga ponownego zatwierdzenia."
   ],
@@ -20049,7 +20048,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Electron utility",
   "3cbac41eddac50a5": "Monitor",
-  "e1f3f4898b0f0091": "Proces T3",
+  "e1f3f4898b0f0091": "Proces Undrstry",
   "addc78bb457301d6": "Bajty pamięci masowej",
   "dbcb24b060cb8669": "Bajty logiczne",
   "002cdca641ce0cb6": "Wszystkie bajty we/wy",
@@ -20191,7 +20190,7 @@
   "cd6fd6913adfa373": "Liczba",
   "4d05417a58dd4fc2": "Nie zarejestrowano jeszcze żadnego instrumentowanego we/wy aplikacji.",
   "ca04162de1fbce83": "Odśwież migawkę telemetrii",
-  "295f0f1a5a2b8f51": "Ślad systemu T3",
+  "295f0f1a5a2b8f51": "Ślad systemu Undrstry",
   "68adbf70a881158a": "Dynamiczne natywne liczniki dla serwera, dostawców, terminali, procesów aplikacji komputerowej i samego monitora.",
   "d8aa38c63052c605": "Ponów monitor",
   "1486685f8451aff4": "Stan hosta",
@@ -20208,8 +20207,8 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Bajty logiczne według operacji",
-  "1c62cb917451bbda": "Natywne liczniki wskazują, który proces odczytuje lub zapisuje. Te liczniki na poziomie aplikacji wskazują znane operacje T3, dzięki czemu skoki procesów można powiązać z konkretnymi ścieżkami trwałości i logowania.",
-  "e3349eb2353ee27c": "Zatwierdzanie nowych urządzeń jest wyłączone, więc odwołane urządzenie zalogowane do Twojego konta T3 Connect może połączyć się ponownie samodzielnie.",
+  "1c62cb917451bbda": "Natywne liczniki wskazują, który proces odczytuje lub zapisuje. Te liczniki na poziomie aplikacji wskazują znane operacje Undrstry, dzięki czemu skoki procesów można powiązać z konkretnymi ścieżkami trwałości i logowania.",
+  "9c2f0e4a7f352f74": "Zatwierdzanie nowych urządzeń jest wyłączone, więc odwołane urządzenie zalogowane do Twojego konta Undrstry Connect może połączyć się ponownie samodzielnie.",
   "080160002915c666": "Wymagaj zatwierdzenia nowych urządzeń",
   "73dd0f86f5363431": "Urządzenie musi zostać tu zatwierdzone, zanim będzie mogło połączyć się ponownie.",
   "7df42b68a7c35187": ["Ponowne łączenie: ", ["error"]],
@@ -20217,7 +20216,10 @@
   "217b8df0fc8e3f8c": "Schowek jest niedostępny podczas kopiowania adresu URL MCP.",
   "1cd9f4b9279781b9": "Nie udało się skopiować adresu URL MCP do schowka.",
   "874677ba5dd6e121": "Skopiowano adres URL MCP",
-  "1c2db511899e1153": ["Dodaj go do agenta, np. claude mcp add --transport http t3 ", ["url"]],
+  "91a2d1bbbcffdd7d": [
+    "Dodaj go do agenta, np. claude mcp add --transport http undrstry ",
+    ["url"]
+  ],
   "2fb402f2177b704f": "Nie udało się skopiować adresu URL MCP",
   "98bf1d8f67015315": "Nie udało się skopiować Trace ID",
   "5e7f506d8ccf54bb": "Ponowne uruchamianie",
@@ -20251,45 +20253,45 @@
     "Tunel połączony. Przekaż ten URL hostowanemu agentowi, np. ChatGPT: ",
     ["url"]
   ],
-  "eda6494582f84615": [
-    "T3 Connect jest teraz nieosiągalny, więc hostowany agent będzie mógł użyć tego URL, gdy tunel zostanie przywrócony: ",
+  "a321913072c21876": [
+    "Undrstry Connect jest teraz nieosiągalny, więc hostowany agent będzie mógł użyć tego URL, gdy tunel zostanie przywrócony: ",
     ["url"]
   ],
   "1172f362d3063199": ["Przekaż ten URL hostowanemu agentowi, np. ChatGPT: ", ["url"]],
   "f43cde9caafdd870": ["Przekaż ten URL agentowi działającemu na tym komputerze: ", ["url"]],
   "b1c1013f48732aec": ["Przekaż ten URL agentowi, który ma dostęp do tego środowiska: ", ["url"]],
-  "b8f44a763ace96d3": "Włącz T3 Connect",
-  "fc5549cab6822df0": "Twoja sesja nie ma uprawnień do zarządzania dostępem T3 Connect.",
-  "9b086ada248a0cfa": "T3 Connect powiązane",
-  "74d6d38817869b6c": "Tunel T3 Connect wyłączony",
-  "7ef07a30b9120e57": "T3 Connect niepowiązane",
-  "9ce3c5d5f38998ec": "To środowisko jest dostępne przez T3 Connect.",
+  "cabda59b8fa8ac6e": "Włącz Undrstry Connect",
+  "abccbe4891b10d75": "Twoja sesja nie ma uprawnień do zarządzania dostępem Undrstry Connect.",
+  "dd7dc2e5f58fd85b": "Undrstry Connect powiązane",
+  "51957e6121a287e1": "Tunel Undrstry Connect wyłączony",
+  "7ffedf5e434c2f89": "Undrstry Connect niepowiązane",
+  "2d1981c325c5fc18": "To środowisko jest dostępne przez Undrstry Connect.",
   "5fe066e3511629ad": "Zarządzany tunel został usunięty. Publikowanie aktywności agenta pozostaje włączone.",
-  "6268eb400821094a": "To środowisko nie jest już dostępne przez T3 Connect.",
+  "e06fd376eb3194c0": "To środowisko nie jest już dostępne przez Undrstry Connect.",
   "5039c51daa949346": "Aktywność agenta włączona",
   "bb7518996f4e5b4a": "Aktywność agenta wyłączona",
   "1dd3bbf9648270cd": "To środowisko przestanie publikować aktywność agenta.",
   "9e1e1979787e6e67": "Webhooki wstrzymywane w trybie offline",
   "2cab47bc07d1607d": "Webhooki już niewstrzymywane",
-  "f871334ad1caf132": "T3 Connect przechowuje żądania webhooków do 24 godzin, gdy to środowisko jest offline.",
+  "f020f1c3368f56fd": "Undrstry Connect przechowuje żądania webhooków do 24 godzin, gdy to środowisko jest offline.",
   "286fdd2dd3d73246": "Żądania do środowiska offline kończą się teraz niepowodzeniem. Wszystko, co już wstrzymano, zostanie dostarczone.",
-  "edb54d5ea6d50d9e": "Zaloguj się, aby to środowisko było dostępne dla Twoich innych urządzeń przez T3 Connect.",
-  "4f96b56e5ee2e4dc": "To środowisko zostało usunięte z T3 Connect. Włącz je, aby powiązać ponownie.",
-  "ab9e1df2e5b6ad0b": "T3 Connect jest włączone, ale inne urządzenia nie mogą uzyskać dostępu do tego środowiska.",
-  "62af7bbbac72b205": "T3 Connect jest włączone. Dostępność nie została jeszcze sprawdzona.",
-  "fecead165d17a845": "T3 Connect jest poza synchronizacją. To środowisko jest powiązane tylko w celu publikowania aktywności agenta, więc inne urządzenia nie mogą się połączyć. Włącz T3 Connect, aby to naprawić.",
-  "96c9afd98d0a44c0": "To środowisko zostało usunięte z T3 Connect. Uruchom `t3 connect link` na hoście, aby powiązać je ponownie.",
-  "85f719b0056852db": "Uruchom `t3 connect link` na hoście, a następnie uruchom tam ponownie Understory.",
+  "db8d8d43bc7bb3ae": "Zaloguj się, aby to środowisko było dostępne dla Twoich innych urządzeń przez Undrstry Connect.",
+  "7be612cea67e2fec": "To środowisko zostało usunięte z Undrstry Connect. Włącz je, aby powiązać ponownie.",
+  "5c6196fae607cbbd": "Undrstry Connect jest włączone, ale inne urządzenia nie mogą uzyskać dostępu do tego środowiska.",
+  "a72789d979c20b15": "Undrstry Connect jest włączone. Dostępność nie została jeszcze sprawdzona.",
+  "d2ba87d61be2ac7d": "Undrstry Connect jest poza synchronizacją. To środowisko jest powiązane tylko w celu publikowania aktywności agenta, więc inne urządzenia nie mogą się połączyć. Włącz Undrstry Connect, aby to naprawić.",
+  "1897797263c1fd2c": "To środowisko zostało usunięte z Undrstry Connect. Uruchom `undrstry connect link` na hoście, aby powiązać je ponownie.",
+  "74bba825884aee63": "Uruchom `undrstry connect link` na hoście, a następnie uruchom tam ponownie Understory.",
   "6e2e0ba1e1976ebf": "Zaloguj się, aby wysyłać aktywność do powiadomień mobilnych i Live Activities.",
-  "ca17332d83eb1bd3": "Wysyła aktywność do powiadomień mobilnych i Live Activities bez T3 Connect.",
+  "b22676257f76a7a6": "Wysyła aktywność do powiadomień mobilnych i Live Activities bez Undrstry Connect.",
   "d7034d415686736e": "Publikuj aktywność agenta do klientów mobilnych",
-  "27a7289166eacd48": "Przechowuj żądania webhooków do 24 godzin, gdy to środowisko jest offline, a następnie je dostarczaj. Wyłączone: T3 Connect tylko przekazuje żądania i nic nie przechowuje.",
+  "aeaec301fa2a2084": "Przechowuj żądania webhooków do 24 godzin, gdy to środowisko jest offline, a następnie je dostarczaj. Wyłączone: Undrstry Connect tylko przekazuje żądania i nic nie przechowuje.",
   "5f669fd5872b89f4": "Wstrzymuj żądania webhooków, gdy to środowisko jest offline",
-  "3d1d92c9a884cd2a": "Wymagaj zatwierdzenia nowych urządzeń T3 Connect",
+  "648b8050633270ce": "Wymagaj zatwierdzenia nowych urządzeń Undrstry Connect",
   "3bcb3fc1a1c35db7": "Twoja sesja nie ma uprawnień do zarządzania dostępem.",
-  "02e1b594e2acb6ed": "T3 Connect",
+  "f72a9abfdb1dd2fd": "Undrstry Connect",
   "74e07ef595e2da40": "Aby edytować te ustawienia, sparuj to połączenie z uprawnieniami View relay i Manage relay.",
-  "381a8aa201ad37bb": "Kliknij „Dodaj środowisko”, aby sparować inne środowisko, albo połącz je z T3 Connect.",
+  "fc240ddfa8b83269": "Kliknij „Dodaj środowisko”, aby sparować inne środowisko, albo połącz je z Undrstry Connect.",
   "65bd4de1da736b95": "Kliknij „Dodaj środowisko”, aby sparować inne środowisko.",
   "579a261154e2db62": "Skopiuj adres URL MCP",
   "4a1e6124e121d54f": "Skopiuj Trace ID",
@@ -21758,7 +21760,7 @@
   "4d6851557ad60082": "Niezacommitowane zmiany",
   "768b9a26068535b1": "Edytowane pliki śledzone",
   "80efb3b748eec039": [["counts"], " na każdym komputerze"],
-  "a075d846d0c9faef": "Folder, w którym tworzone są nowe worktree, na dowolnym dysku, np. D:\\worktrees lub ~/worktrees. Istniejące worktree zostają tam, gdzie są. Zostaw puste, aby użyć katalogu domowego T3.",
+  "f803feac2425410b": "Folder, w którym tworzone są nowe worktree, na dowolnym dysku, np. D:\\worktrees lub ~/worktrees. Istniejące worktree zostają tam, gdzie są. Zostaw puste, aby użyć katalogu domowego Undrstry.",
   "d8db23c37e3b4683": "Zresetuj lokalizację worktree do domyślnej",
   "06488e13efb35ebc": "Lokalizacja worktree",
   "95e2dbc011342486": ["Zmniejsz ", ["label"]],
@@ -22707,7 +22709,7 @@
   "ef28651b439c7ef2": "Zapisane na tym urządzeniu. Wybierz Wszystkie projekty, aby to zmienić.",
   "4bec371d2bc40155": "Mieszane na wybranych środowiskach",
   "3e5dfaef8d5cc08a": "Nadpisane dla tego projektu",
-  "d8e7674da43f3186": "Dziedziczone z pliku t3.json repozytorium",
+  "3ddbf954e2471a50": "Dziedziczone z pliku undrstry.json repozytorium",
   "c4477849dc0359c1": "Dziedziczone ze środowiska",
   "84fa83b8efce4497": ["Dziedziczone z ", ["environment"]],
   "c57cf74f4032f4ac": "Ustawione w środowisku",
@@ -22785,7 +22787,7 @@
   "87826b0c9c56666e": "ukryj wywołania narzędzi komendy edycje wyszukiwania dziennik pracy aktywność cichy czat zen tylko ostateczne odpowiedzi",
   "c5fe746ec731243f": "dostępność a11y czytnik ekranu nvda jaws voiceover orca narrator mowa ogłaszaj czytaj na głos wiadomości aktywność kroki",
   "6a6e92b79568d715": "dostępność a11y czytnik ekranu nvda jaws voiceover orca narrator tytuł okna tytuł karty alt tab pasek zadań status wątku kolejność praca zatwierdzenie",
-  "88a0f175a2ee5030": "beta udostępnianie gość zaproszenie link współpracownik oglądaj t3 connect tunel",
+  "e01720febd7b892a": "beta udostępnianie gość zaproszenie link współpracownik oglądaj undrstry connect tunel",
   "5100b41c18d510a4": "beta link inna maszyna vps peer agenci praca tam deleguj",
   "250a9fc4b7e8bbda": "beta przepływ pracy trwałe uruchomienia automatyzacja kroki harmonogram webhook folder",
   "ad9c3407cab83d7a": "workflow przepływ pracy historia retencja usuwanie stare pominięte uruchomienia webhook",
@@ -22838,7 +22840,7 @@
   "97da9f198299a802": "zrównoważony wydajność oszczędzanie baterii zaawansowane git fetch dostawca zdrowie odśwież host zasilanie monitor bezczynność zasady",
   "2daed4667c7dad3b": "domyślny obszar roboczy tryb szkic lokalny worktree",
   "bc2c491bd598d957": "Submoduły",
-  "8eebb69fcd317398": "git submoduł init rekurencyjny najwyższy poziom brak worktree t3.json",
+  "ef83d51bc9a0ca49": "git submoduł init rekurencyjny najwyższy poziom brak worktree undrstry.json",
   "1e665270ce85b8a5": "Zaczynaj od zdalnego",
   "67470327cb21eb7f": "nowe worktree start zdalne origin najnowsze pobrane gałąź lokalna",
   "00c6864b8b2efc98": "Nowe projekty zaczynają się w",
@@ -22852,7 +22854,7 @@
   "d503b7b5c884e329": "generowane tytuły wątków prompt własny styl nazewnictwo zmień nazwę wygeneruj ponownie",
   "4a586e2689f2d497": "o programie sprawdź aktualizacje pobierz zainstaluj uaktualnij wydanie",
   "44d8a71d6a8af6ff": "kanał wydań stable najnowszy nightly przedpremierowy",
-  "57e546f4a6e5972e": "komenda t3",
+  "8f9f405b8b81d126": "komenda undrstry",
   "53950e7deed2d40e": "cli terminal shell ścieżka instalacja wiersz poleceń",
   "91b2507cf21becbe": "Aplikacja mobilna",
   "9fd00997254ee3c0": "telefon tablet iPhone iPad iOS Android App Store Google Play QR",
@@ -22862,7 +22864,7 @@
   "0c46d104588a93ed": "telemetria analityka dane użycia śledzenie kwestie prawne rezygnacja",
   "4a235d1b7925d25e": "OTel OTLP telemetria eksport punkty końcowe logi trace'y metryki Grafana",
   "ed563ada609c0b4a": "logi trace'y procesy historia zasobów awarie spany cpu pamięć",
-  "6d39b0ef101b8992": "zgłoś błąd problem zespół t3 wyślij opinię agenci narzędzia automatycznie kiedy poproszę",
+  "bc3a41edc1a52165": "zgłoś błąd problem zespół undrstry wyślij opinię agenci narzędzia automatycznie kiedy poproszę",
   "5201b8c26ff58c79": "skróty klawiszowe skróty komendy powiązania json",
   "fd99201d73f2bd1d": "okno przechwytywanie zrzut ekranu",
   "e3a45cb8f4591ace": "Dołącz tekst aplikacji",
@@ -22912,7 +22914,7 @@
   "6dcb9d27a381bc78": "pull request pr prowadzony przegląd przewodnik oprowadzanie beta eksperymentalne",
   "e8e2f9a0ecbe0493": "pull request pr prowadzony przegląd przewodnik skrót opiekun",
   "2188f8c4a49df39f": "pull request pr prowadzony przegląd przewodnik preferencje gust prompt własne",
-  "461a015c5a76d153": "komendy skrypty konfiguracja uruchom serwer dev checkout worktree t3.json import",
+  "44919db968198ea9": "komendy skrypty konfiguracja uruchom serwer dev checkout worktree undrstry.json import",
   "fa837fdbe5649031": "śledzone foldery multi repo obszar roboczy code-workspace przeskanuj ponownie dodaj folder",
   "56530cce23d87a06": "Ikona środowiska",
   "1101a5eddb2993e3": "maszyna glif panel boczny mac mini studio laptop pulpit serwer chmura vm",
@@ -22921,18 +22923,18 @@
   "9664d6196205ab00": "eksponuj backend zdalne parowanie lokalna maszyna interfejsy host restart",
   "e40a92cba662a890": "serve magicdns punkt końcowy zdalny bezpieczna sieć",
   "da569a02e37e8e7a": "windows subsystem linux dystrybucja drugi serwer projekty stop windows backend restart tylko wsl",
-  "8e35418e7d8df684": "zarządzany tunel chmura inne urządzenia zdalne tunele limit t3 chat",
+  "af7891307addfbc8": "zarządzany tunel chmura inne urządzenia zdalne tunele limit undrstry chat",
   "cbd886a9eb4918dc": "URL MCP",
   "7d0153532b939385": "zewnętrzni agenci chatgpt claude codex hostowany bot oauth serwer adres kopiuj",
-  "837fdf5088c8882a": "t3 connect urządzenia zatwierdź odrzuć zaufanie cofnij kod parowania bezpieczeństwo konto",
+  "ae4ab7fb4a23db0d": "undrstry connect urządzenia zatwierdź odrzuć zaufanie cofnij kod parowania bezpieczeństwo konto",
   "8ff171e5aaff7018": "Przechowuj webhooki w trybie offline",
-  "60669bf712200346": "webhook automatyzacje offline kolejka skrzynka t3 connect",
+  "89a2271a6a4df5e0": "webhook automatyzacje offline kolejka skrzynka undrstry connect",
   "2871d7ead7da3488": "mobilne powiadomienia push aktywności na żywo chmura tunel",
   "918229b38ab2c831": "Tunel podglądu",
   "f3ad6fb1c4a347e5": "localhost loopback przekazywanie portów otwórz na tym urządzeniu karty przeglądarki strumień bezpieczeństwo",
   "c9830652a255727f": "połączenia serwer backend lokalny zdalny dostęp administracyjne uprawnienia zakres parowanie linki kod qr autoryzowani klienci sesje cofnij punkt końcowy",
   "7a08bf5ecf7df3eb": "link peer inna maszyna vps agenci praca tam przekazanie kod parowania",
-  "e20f0878193be8ee": "dodaj sparuj backend host kod ssh konfiguracja agent tunel zapisany t3 connect",
+  "fa9bbaa4223e68e7": "dodaj sparuj backend host kod ssh konfiguracja agent tunel zapisany undrstry connect",
   "4bfcc5874edbfbc4": "Równoważenie obciążenia",
   "71d313d6073a3f20": "automatyczne maszyna środowisko zasoby cpu pamięć pojemność preferencja waga współdzielone projekty",
   "27c0cd860622936f": "Udostępnianie pull requestów",

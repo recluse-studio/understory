@@ -1,7 +1,7 @@
 import { DownloadIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
-import type { RelayClientInstallProgressStage } from "@t3tools/contracts";
+import type { RelayClientInstallProgressStage } from "@undrstrytools/contracts";
 
 import {
   completeRelayClientInstallDialogClose,
@@ -73,8 +73,8 @@ export function RelayClientInstallDialog() {
           </DialogTitle>
           <DialogDescription>
             {isInstalling
-              ? gt`Understory is preparing this environment for secure access through T3 Connect.`
-              : gt`Understory needs the relay client to make this environment available through T3 Connect.`}
+              ? gt`Understory is preparing this environment for secure access through Undrstry Connect.`
+              : gt`Understory needs the relay client to make this environment available through Undrstry Connect.`}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel scrollFade={false}>

@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./undrstry.ts";
 
 test(
   "Dark mode wears the Understory look: ground, tiles, serif prose, bone send, still motion, icon composer",
   WEB,
-  async ({ t3, app, screen, browser }) => {
-    const project = await t3.project("understory-look");
-    const thread = await t3.thread({
+  async ({ undrstry, app, screen, browser }) => {
+    const project = await undrstry.project("understory-look");
+    const thread = await undrstry.thread({
       project,
       title: "Understory look",
       model: "showcase",
@@ -17,7 +17,7 @@ test(
 
     await browser.setViewport({ width: 1440, height: 900 });
     await browser.emulateMedia({ colorScheme: "dark" });
-    await t3.open(thread);
+    await undrstry.open(thread);
     await browser.locator(".chat-markdown").first().waitFor();
     await screen.getByRole("textbox").pressSequentially("Draft");
     await app.screenshot("understory-thread");

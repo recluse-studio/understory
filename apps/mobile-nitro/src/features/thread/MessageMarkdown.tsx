@@ -1,24 +1,24 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { resolveLinkedThreadOpen } from "@t3tools/client-runtime/linked-thread";
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
-import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
-import { renderCodexInlineDirectivesAsMarkdown } from "@t3tools/shared/codexMarkdownDirectives";
-import { resolveMarkdownLinkPath, resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
-import { hostPreviewMimeTypeFromExtension } from "@t3tools/shared/filePreview";
+import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
+import { offersLinkedEnvironments } from "@undrstrytools/client-runtime/link-request";
+import { resolveLinkedThreadOpen } from "@undrstrytools/client-runtime/linked-thread";
+import { formatFilePathForClipboard } from "@undrstrytools/client-runtime/media-actions";
+import { executeAtomQuery } from "@undrstrytools/client-runtime/state/runtime";
+import { renderCodexInlineDirectivesAsMarkdown } from "@undrstrytools/shared/codexMarkdownDirectives";
+import { resolveMarkdownLinkPath, resolvePathLinkTarget } from "@undrstrytools/shared/fileLinks";
+import { hostPreviewMimeTypeFromExtension } from "@undrstrytools/shared/filePreview";
 import {
   fileBasename,
   isAbsolutePath,
   resolveWorkspaceFilePath,
   workspaceRelativeFilePath,
-} from "@t3tools/shared/path";
+} from "@undrstrytools/shared/path";
 import {
   hostedThreadLink,
   parseThreadLinkHref,
   type ThreadLink,
   threadLinkCandidates,
-} from "@t3tools/shared/threadLinks";
+} from "@undrstrytools/shared/threadLinks";
 import { msg } from "gt-i18n";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
@@ -533,7 +533,7 @@ function openImageInPreview(
   }
 }
 
-/** Resolves one inline/nested host image URL inside a list, blockquote, or table for T3MarkdownView. */
+/** Resolves one inline/nested host image URL inside a list, blockquote, or table for UndrstryMarkdownView. */
 function InlineImageAssetResolver(props: {
   readonly environmentId: EnvironmentId;
   readonly href: string;

@@ -1,4 +1,4 @@
-import { QrScannerView, T3UIKit } from "app-t3uikit";
+import { QrScannerView, UndrstryUIKit } from "app-undrstryuikit";
 import { registerView, type SharedViewProps, viewPropsSetters } from "nitro-ui-renderer";
 
 interface NativeProps extends SharedViewProps {
@@ -41,8 +41,8 @@ export function QrScanner(
 
 export type CameraPermission = "granted" | "denied" | "restricted" | "undetermined";
 
-let native: T3UIKit | undefined;
-const uikit = () => (native ??= new T3UIKit());
+let native: UndrstryUIKit | undefined;
+const uikit = () => (native ??= new UndrstryUIKit());
 
 export function cameraPermission(): CameraPermission {
   const status = uikit().cameraPermission();

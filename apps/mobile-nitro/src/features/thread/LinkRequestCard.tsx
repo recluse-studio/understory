@@ -11,19 +11,19 @@ import {
   type LinkRequestItem,
   linkRequestTarget,
   rankMachinesByHint,
-} from "@t3tools/client-runtime/link-request";
+} from "@undrstrytools/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@undrstrytools/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
   type OrchestrationV2ProjectedTurnItem,
-} from "@t3tools/contracts";
-import { T3UIKit } from "app-t3uikit";
+} from "@undrstrytools/contracts";
+import { UndrstryUIKit } from "app-undrstryuikit";
 import { msg } from "gt-i18n";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
@@ -209,9 +209,9 @@ const sheetTargetAtom = Atom.make<(SheetTarget & { readonly session: number }) |
   Atom.keepAlive,
 );
 let sheet: ViewController | undefined;
-let native: T3UIKit | undefined;
+let native: UndrstryUIKit | undefined;
 let sessions = 0;
-const uikit = () => (native ??= new T3UIKit());
+const uikit = () => (native ??= new UndrstryUIKit());
 
 function openLinkRequestSheet(target: SheetTarget) {
   const session = ++sessions;
@@ -607,7 +607,7 @@ function MachineRow(props: {
     : machine.connected
       ? undefined
       : machine.connectOnly
-        ? "T3 Connect"
+        ? "Undrstry Connect"
         : m(msg("Not connected"));
   return (
     <ChoiceRow

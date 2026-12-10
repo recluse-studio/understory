@@ -1,6 +1,6 @@
 {
   "c41453bbab04066f": "Understory の起動に失敗しました",
-  "eb7a98801da6a8d7": "この T3 ホームは利用できません",
+  "874a1888e3428979": "この Undrstry ホームは利用できません",
   "0d4569fb5cff90e0": "新しいバージョンを確認しています…",
   "be924a534cb8ecc5": [
     "バージョン ",
@@ -41,38 +41,38 @@
   "f50ac3b50b1b2c4c": "今回の起動では Windows バックエンドを使用し、次回アプリの起動時に WSL を再試行します。",
   "1d2cdba7f33a334f": "WSL バックエンドを起動できませんでした",
   "5409f6e5a53dcc73": "Understory を開けるように Windows バックエンドに切り替えます。WSL ディストリビューションを修正したら、設定 > 共有とアクセスで WSL バックエンドを再度有効にしてください。",
-  "ac3f85fa5770808e": "バックグラウンドサービスなどの別の Understory サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`t3 update` を試してください。古いランチャーが更新できない場合は、`t3 service uninstall` を実行し、必要に応じて最新の CLI から `t3 service install` で再インストールしてください。`t3` がない、または古い場合は `npx t3@latest` を使い、各コマンドにサービスの T3 ホームを指定した `--base-dir` を渡してください。その後、Understory を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。",
-  "165c0e795b34861e": [
-    "Understory のバックグラウンドサービスがこの T3 ホームを使用しています (PID ",
+  "30df6bb1685c7b7b": "バックグラウンドサービスなどの別の Understory サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`undrstry update` を試してください。古いランチャーが更新できない場合は、`undrstry service uninstall` を実行し、必要に応じて最新の CLI から `undrstry service install` で再インストールしてください。`undrstry` がない、または古い場合は `npx undrstry@latest` を使い、各コマンドにサービスの Undrstry ホームを指定した `--base-dir` を渡してください。その後、Understory を開き直してください。別の UNDRSTRYCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。",
+  "c811175d06c8f47e": [
+    "Understory のバックグラウンドサービスがこの Undrstry ホームを使用しています (PID ",
     ["pid"],
     "、ポート ",
     ["port"],
     "、バージョン ",
     ["version"],
-    ")。この T3 ホームを指定した `--base-dir` を付けて `t3 service uninstall` で停止し、Understory を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    ")。この Undrstry ホームを指定した `--base-dir` を付けて `undrstry service uninstall` で停止し、Understory を開き直してください。別の UNDRSTRYCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
-  "23f16f6c604155e7": [
-    "Understory のバックグラウンドサービスがこの T3 ホームを使用しています (PID ",
+  "a9e321fcecfea7b2": [
+    "Understory のバックグラウンドサービスがこの Undrstry ホームを使用しています (PID ",
     ["pid"],
     "、ポート ",
     ["port"],
-    ")。この T3 ホームを指定した `--base-dir` を付けて `t3 service uninstall` で停止し、Understory を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    ")。この Undrstry ホームを指定した `--base-dir` を付けて `undrstry service uninstall` で停止し、Understory を開き直してください。別の UNDRSTRYCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
-  "67b20fbf5ff00f60": [
-    "別の Understory サーバー (`t3 serve` や SSH 経由で起動したものなど) がこの T3 ホームを使用しています (PID ",
+  "8715285490f8fbc4": [
+    "別の Understory サーバー (`undrstry serve` や SSH 経由で起動したものなど) がこの Undrstry ホームを使用しています (PID ",
     ["pid"],
     "、ポート ",
     ["port"],
     "、バージョン ",
     ["version"],
-    ")。別のマシンの Understory アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、Understory を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    ")。別のマシンの Understory アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、Understory を開き直してください。別の UNDRSTRYCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
-  "e89d79c8eb59ec7a": [
-    "別の Understory サーバー (`t3 serve` や SSH 経由で起動したものなど) がこの T3 ホームを使用しています (PID ",
+  "65058f1af6944235": [
+    "別の Understory サーバー (`undrstry serve` や SSH 経由で起動したものなど) がこの Undrstry ホームを使用しています (PID ",
     ["pid"],
     "、ポート ",
     ["port"],
-    ")。別のマシンの Understory アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、Understory を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    ")。別のマシンの Understory アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、Understory を開き直してください。別の UNDRSTRYCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
   "90ccaf218f2b1927": "画面収録を設定",
   "bec9cd92b8557fb9": "アクセシビリティを設定",

@@ -6,7 +6,7 @@ import {
   terminalSequenceStateAfter,
   TerminalSessionSnapshot,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 
 import {
   applyTerminalAttachStreamEvent,

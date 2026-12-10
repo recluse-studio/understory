@@ -1,21 +1,24 @@
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { trimMessageText } from "@t3tools/shared/model";
+import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
+import { trimMessageText } from "@undrstrytools/shared/model";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import {
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@undrstrytools/client-runtime/state/shell";
 import {
   type AtomCommand,
   type AtomCommandResult,
   awaitAtomResult,
   reportAtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { threadFamilyRead, type ThreadFamilyRead } from "@t3tools/client-runtime/state/threads";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
-import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
+} from "@undrstrytools/client-runtime/state/runtime";
+import {
+  threadFamilyRead,
+  type ThreadFamilyRead,
+} from "@undrstrytools/client-runtime/state/threads";
+import { deriveThreadTitleSeed } from "@undrstrytools/client-runtime/operations";
+import { managedRuntimeModeDenial } from "@undrstrytools/client-runtime/contract-labels";
 import {
   AuthOrchestrationOperateScope,
   CommandId,
@@ -24,8 +27,8 @@ import {
   MessageId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type EnvironmentId,
-} from "@t3tools/contracts";
-import { buildTemporaryWorktreeBranchName } from "@t3tools/shared/git";
+} from "@undrstrytools/contracts";
+import { buildTemporaryWorktreeBranchName } from "@undrstrytools/shared/git";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

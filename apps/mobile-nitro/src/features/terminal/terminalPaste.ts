@@ -2,7 +2,7 @@ import {
   chunkTerminalWrite,
   terminalWritePhase,
   type TerminalWriteInput,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 
 import { encodeTerminalPaste } from "./terminalInput.ts";
 

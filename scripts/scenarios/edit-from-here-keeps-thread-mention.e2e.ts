@@ -1,15 +1,15 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./undrstry.ts";
 
 test(
   "Edit from here puts a sent message back with its thread mention",
   WEB,
-  async ({ t3, app, screen, browser }) => {
-    const project = await t3.project("demo");
-    await t3.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
-    const thread = await t3.thread({ project, title: "Review work", messages: ["Start"] });
-    await t3.open(thread);
+  async ({ undrstry, app, screen, browser }) => {
+    const project = await undrstry.project("demo");
+    await undrstry.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
+    const thread = await undrstry.thread({ project, title: "Review work", messages: ["Start"] });
+    await undrstry.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @Release");

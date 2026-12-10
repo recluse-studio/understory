@@ -1,8 +1,8 @@
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
-import { threadRuntimeCanArchive } from "@t3tools/client-runtime/state/models";
-import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
+import { canShareWithGuest } from "@undrstrytools/client-runtime/state/guest-share";
+import { threadRuntimeCanArchive } from "@undrstrytools/client-runtime/state/models";
+import { threadCanStartHandoff } from "@undrstrytools/client-runtime/state/peerLinks";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import {
   claimThreadOpen,
   filterSearchableThreads,
@@ -10,12 +10,12 @@ import {
   threadSearchSubject,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@t3tools/client-runtime/state/thread-search";
+} from "@undrstrytools/client-runtime/state/thread-search";
 import {
   type EnvironmentId,
   type ScopedThreadRef,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import {
   foldSearchQuery,
   PALETTE_MESSAGE_LIMIT,
@@ -23,9 +23,9 @@ import {
   projectSearchPathTerm,
   rankMessageMatches,
   threadRecentUse,
-} from "@t3tools/shared/paletteSearch";
-import { searchMatchHintLabel } from "@t3tools/shared/paletteSearchCopy";
-import { T3UIKit } from "app-t3uikit";
+} from "@undrstrytools/shared/paletteSearch";
+import { searchMatchHintLabel } from "@undrstrytools/shared/paletteSearchCopy";
+import { UndrstryUIKit } from "app-undrstryuikit";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import {
@@ -837,8 +837,8 @@ function CommandPaletteContent() {
 
 const NO_THREAD_SHELL = Atom.make(null);
 
-let nativeUIKit: T3UIKit | undefined;
-const uikit = () => (nativeUIKit ??= new T3UIKit());
+let nativeUIKit: UndrstryUIKit | undefined;
+const uikit = () => (nativeUIKit ??= new UndrstryUIKit());
 let paletteController: ViewController | undefined;
 
 export function registerCommandPaletteCommandRunner(

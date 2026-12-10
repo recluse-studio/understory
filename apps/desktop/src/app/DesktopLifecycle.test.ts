@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@undrstrytools/shared/HostProcess";
 
 import type * as Electron from "electron";
 
@@ -260,16 +260,19 @@ describe("DesktopLifecycle", () => {
         return yield* Deferred.await(relaunched);
       }).pipe(
         Effect.provide(layer),
-        Effect.provideService(HostProcess.ExecutablePath, "/opt/Understory/t3code"),
+        Effect.provideService(HostProcess.ExecutablePath, "/opt/Understory/undrstrycode"),
         Effect.provideService(HostProcess.Arguments, [
-          "/opt/Understory/t3code",
+          "/opt/Understory/undrstrycode",
           "--no-sandbox",
-          "T3CODE://pair?token=spent",
-          "t3code://new?prompt=hello",
+          "UNDRSTRYCODE://pair?token=spent",
+          "undrstrycode://new?prompt=hello",
         ]),
       );
 
-      assert.deepEqual(options, { execPath: "/opt/Understory/t3code", args: ["--no-sandbox"] });
+      assert.deepEqual(options, {
+        execPath: "/opt/Understory/undrstrycode",
+        args: ["--no-sandbox"],
+      });
     }),
   );
 

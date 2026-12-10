@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["UndrstryPreviewTunnelModule"] },
+  "android": { "modules": ["expo.modules.undrstrypreviewtunnel.UndrstryPreviewTunnelModule"] }
+}

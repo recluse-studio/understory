@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { AuthEnvironmentMaintainScope } from "@t3tools/contracts";
+import { AuthEnvironmentMaintainScope } from "@undrstrytools/contracts";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   ActivityIcon,
@@ -27,7 +27,7 @@ import type {
   ResourceTelemetrySourceHealth,
   ResourceTelemetrySourceStatus,
   ServerProcessSignal,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { RegistryContext } from "@effect/atom-react";
@@ -35,7 +35,7 @@ import { useContext, useRef, useState, type ReactNode } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@undrstrytools/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -114,7 +114,7 @@ function categoryLabel(
       return resolve(msg("Electron utility"));
     case "resource-monitor":
       return resolve(msg("Monitor"));
-    case "unknown-t3":
+    case "unknown-undrstry":
       return resolve(msg("Understory process"));
   }
 }
@@ -918,7 +918,7 @@ function ResourceTelemetryDiagnosticsBody({
   const signalingKeysRef = useRef<ReadonlySet<string>>(new Set());
   const [isRetrying, setIsRetrying] = useState(false);
   const snapshot = telemetry.data;
-  const allT3 = snapshot?.groups.allT3;
+  const allUndrstry = snapshot?.groups.allUndrstry;
 
   const signalProcess = async (process: ResourceTelemetryProcess, signal: ServerProcessSignal) => {
     const targetEnvironmentId = environmentId;
@@ -1116,40 +1116,40 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<CpuIcon className="size-3.5" />}
               label={gt`Current CPU`}
-              value={allT3 ? `${allT3.currentCpuPercent.toFixed(1)}%` : "..."}
+              value={allUndrstry ? `${allUndrstry.currentCpuPercent.toFixed(1)}%` : "..."}
               detail={
-                allT3
-                  ? gt`${{ time: formatCpuTime(allT3.cpuTimeMs / 1_000, messages) }} observed CPU time`
+                allUndrstry
+                  ? gt`${{ time: formatCpuTime(allUndrstry.cpuTimeMs / 1_000, messages) }} observed CPU time`
                   : undefined
               }
             />
             <IconStat
               icon={<MemoryStickIcon className="size-3.5" />}
               label={gt`Resident memory`}
-              value={allT3 ? formatBytes(allT3.currentRssBytes) : "..."}
+              value={allUndrstry ? formatBytes(allUndrstry.currentRssBytes) : "..."}
               detail={
-                allT3
-                  ? gt`${{ bytes: formatBytes(allT3.peakRssBytes) }} combined process peaks`
+                allUndrstry
+                  ? gt`${{ bytes: formatBytes(allUndrstry.peakRssBytes) }} combined process peaks`
                   : undefined
               }
             />
             <IconStat
               icon={<ActivityIcon className="size-3.5" />}
               label={gt`Process count`}
-              value={allT3 ? String(allT3.processCount) : "..."}
+              value={allUndrstry ? String(allUndrstry.processCount) : "..."}
               detail={
-                allT3
+                allUndrstry
                   ? gt`${plural(
-                      { processStarts: allT3.processStarts },
+                      { processStarts: allUndrstry.processStarts },
                       {
-                        one: part`${{ processStarts: allT3.processStarts }} start`,
-                        other: part`${{ processStarts: allT3.processStarts }} starts`,
+                        one: part`${{ processStarts: allUndrstry.processStarts }} start`,
+                        other: part`${{ processStarts: allUndrstry.processStarts }} starts`,
                       },
                     )} · ${plural(
-                      { processExits: allT3.processExits },
+                      { processExits: allUndrstry.processExits },
                       {
-                        one: part`${{ processExits: allT3.processExits }} exit`,
-                        other: part`${{ processExits: allT3.processExits }} exits`,
+                        one: part`${{ processExits: allUndrstry.processExits }} exit`,
+                        other: part`${{ processExits: allUndrstry.processExits }} exits`,
                       },
                     )}`
                   : undefined
@@ -1158,20 +1158,26 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<HardDriveIcon className="size-3.5" />}
               label={gt`Read throughput`}
-              value={allT3 ? formatRate(allT3.ioReadBytesPerSecond) : "..."}
-              detail={allT3 ? gt`${{ bytes: formatBytes(allT3.ioReadBytes) }} observed` : undefined}
+              value={allUndrstry ? formatRate(allUndrstry.ioReadBytesPerSecond) : "..."}
+              detail={
+                allUndrstry
+                  ? gt`${{ bytes: formatBytes(allUndrstry.ioReadBytes) }} observed`
+                  : undefined
+              }
             />
             <IconStat
               icon={<DatabaseIcon className="size-3.5" />}
               label={gt`Write throughput`}
-              value={allT3 ? formatRate(allT3.ioWriteBytesPerSecond) : "..."}
+              value={allUndrstry ? formatRate(allUndrstry.ioWriteBytesPerSecond) : "..."}
               detail={
-                allT3 ? gt`${{ bytes: formatBytes(allT3.ioWriteBytes) }} observed` : undefined
+                allUndrstry
+                  ? gt`${{ bytes: formatBytes(allUndrstry.ioWriteBytes) }} observed`
+                  : undefined
               }
               tone={
-                allT3 && allT3.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
+                allUndrstry && allUndrstry.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
                   ? "danger"
-                  : allT3 && allT3.ioWriteBytesPerSecond >= 1_024 * 1_024
+                  : allUndrstry && allUndrstry.ioWriteBytesPerSecond >= 1_024 * 1_024
                     ? "warning"
                     : "default"
               }

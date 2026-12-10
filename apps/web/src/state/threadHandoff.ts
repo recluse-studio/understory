@@ -1,7 +1,7 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { createThreadHandoffEnvironmentAtoms } from "@t3tools/client-runtime/state/peerLinks";
-import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
+import { scopedThreadKey } from "@undrstrytools/client-runtime/environment";
+import { offersLinkedEnvironments } from "@undrstrytools/client-runtime/link-request";
+import { createThreadHandoffEnvironmentAtoms } from "@undrstrytools/client-runtime/state/peerLinks";
+import type { EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
 
 import { registerThreadOverlay } from "../components/chat/threadOverlayRetention";

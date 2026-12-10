@@ -10,8 +10,8 @@ import * as NodeModule from "node:module";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 
-import { UNDERSTORY_ICONS } from "@t3tools/shared/understoryIcons";
-import { UNDERSTORY_APP_SYMBOLS } from "@t3tools/shared/understoryMobile";
+import { UNDERSTORY_ICONS } from "@undrstrytools/shared/understoryIcons";
+import { UNDERSTORY_APP_SYMBOLS } from "@undrstrytools/shared/understoryMobile";
 
 const mobile = NodePath.join(import.meta.dirname, "../../mobile");
 const requireFromMobile = NodeModule.createRequire(NodePath.join(mobile, "package.json"));
@@ -115,8 +115,8 @@ const pierreScript = NodeFS.readFileSync(
 const colors = scriptObject(pierreScript, "colors");
 const customIcons = scriptObject(pierreScript, "customIcons");
 const webIcons = NodeFS.readFileSync(NodePath.join(mobile, "../web/src/pierre-icons.ts"), "utf8");
-const customSprite = webIcons.match(/const T3_FILE_ICON_SPRITE = `([\s\S]*?)`;/)?.[1];
-if (customSprite === undefined) throw new Error("Could not read T3_FILE_ICON_SPRITE");
+const customSprite = webIcons.match(/const UNDRSTRY_FILE_ICON_SPRITE = `([\s\S]*?)`;/)?.[1];
+if (customSprite === undefined) throw new Error("Could not read UNDRSTRY_FILE_ICON_SPRITE");
 const trees: { getBuiltInSpriteSheet: (set: string) => string } = await import(
   NodeURL.pathToFileURL(NodePath.join(mobile, "node_modules/@pierre/trees/dist/index.js")).href
 );

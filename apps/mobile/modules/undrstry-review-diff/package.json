@@ -1,0 +1,17 @@
+{
+  "name": "@undrstrytools/mobile-review-diff-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "UndrstryReviewDiffModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.undrstryreviewdiff.UndrstryReviewDiffModule"
+      ]
+    }
+  }
+}

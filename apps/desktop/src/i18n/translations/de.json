@@ -1,6 +1,6 @@
 {
   "c41453bbab04066f": "Understory konnte nicht gestartet werden",
-  "eb7a98801da6a8d7": "Dieses T3-Home ist nicht verfügbar",
+  "874a1888e3428979": "Dieses Undrstry-Home ist nicht verfügbar",
   "0d4569fb5cff90e0": "Nach einer neueren Version wird gesucht…",
   "be924a534cb8ecc5": [
     "Version ",
@@ -41,38 +41,38 @@
   "f50ac3b50b1b2c4c": "Understory verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
   "1d2cdba7f33a334f": "Das WSL-Backend konnte nicht starten",
   "5409f6e5a53dcc73": "Es wird auf das Windows-Backend ausgewichen, damit Understory sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
-  "ac3f85fa5770808e": "Ein anderer Understory-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne Understory dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
-  "165c0e795b34861e": [
-    "Der Understory-Hintergrunddienst verwendet dieses T3-Home (PID ",
+  "30df6bb1685c7b7b": "Ein anderer Understory-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `undrstry update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `undrstry service uninstall` aus und installiere ihn optional mit `undrstry service install` aus einer aktuellen CLI neu. Verwende `npx undrstry@latest`, wenn `undrstry` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem Undrstry-Home des Dienstes. Öffne Understory dann erneut. Du kannst auch ein separates UNDRSTRYCODE_HOME setzen und mit dem laufenden Server koppeln.",
+  "c811175d06c8f47e": [
+    "Der Understory-Hintergrunddienst verwendet dieses Undrstry-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
     ", Version ",
     ["version"],
-    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne Understory dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Stoppe ihn mit `undrstry service uninstall` und übergib dabei `--base-dir` mit diesem Undrstry-Home, und öffne Understory dann erneut. Du kannst auch ein separates UNDRSTRYCODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "23f16f6c604155e7": [
-    "Der Understory-Hintergrunddienst verwendet dieses T3-Home (PID ",
+  "a9e321fcecfea7b2": [
+    "Der Understory-Hintergrunddienst verwendet dieses Undrstry-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
-    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne Understory dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Stoppe ihn mit `undrstry service uninstall` und übergib dabei `--base-dir` mit diesem Undrstry-Home, und öffne Understory dann erneut. Du kannst auch ein separates UNDRSTRYCODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "67b20fbf5ff00f60": [
-    "Ein anderer Understory-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "8715285490f8fbc4": [
+    "Ein anderer Understory-Server (zum Beispiel `undrstry serve` oder einer, der über SSH gestartet wurde) verwendet dieses Undrstry-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
     ", Version ",
     ["version"],
-    "). Wenn eine Understory-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Understory erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Wenn eine Understory-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Understory erneut. Du kannst auch ein separates UNDRSTRYCODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "e89d79c8eb59ec7a": [
-    "Ein anderer Understory-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "65058f1af6944235": [
+    "Ein anderer Understory-Server (zum Beispiel `undrstry serve` oder einer, der über SSH gestartet wurde) verwendet dieses Undrstry-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
-    "). Wenn eine Understory-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Understory erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Wenn eine Understory-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Understory erneut. Du kannst auch ein separates UNDRSTRYCODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "90ccaf218f2b1927": "Bildschirmaufnahme einrichten",
   "bec9cd92b8557fb9": "Bedienungshilfen einrichten",

@@ -1,4 +1,4 @@
-import { T3UIKit } from "app-t3uikit";
+import { UndrstryUIKit } from "app-undrstryuikit";
 import * as Base64 from "effect/encoding/Base64";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
@@ -6,20 +6,20 @@ import { Platform } from "nitro-ui-core";
 import { m } from "../i18n/messages.ts";
 import { copyText as copyPlatformText } from "../platform/native.ts";
 
-let native: T3UIKit | undefined;
+let native: UndrstryUIKit | undefined;
 
 export function dismissKeyboard(): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.dismiss();
 }
 
 export function isListScrolling(): boolean {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.isListScrolling();
 }
 
 export function waitForScrollIdle(): Promise<void> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.waitForScrollIdle();
 }
 
@@ -28,30 +28,30 @@ export function chooseOption(
   title: string,
   options: ReadonlyArray<{ readonly title: string; readonly selected: boolean }>,
 ): Promise<number> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.chooseOption(title, [...options]);
 }
 
-/** See T3UIKit.setAlertButtonTitles. */
+/** See UndrstryUIKit.setAlertButtonTitles. */
 export function setAlertButtonTitles(cancel: string, ok: string): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.setAlertButtonTitles(cancel, ok);
 }
 
-/** See T3UIKit.installComposeTab: the compose button that floats beside the tab bar. */
+/** See UndrstryUIKit.installComposeTab: the compose button that floats beside the tab bar. */
 export function installComposeTab(
   title: string,
   systemImage: string,
   selectedSystemImages: ReadonlyArray<string>,
   onPress: () => void,
 ): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.installComposeTab(title, systemImage, [...selectedSystemImages], onPress);
 }
 
-/** See T3UIKit.rasterizeSvg: PNG bytes for SVG source, which Nitro's Image cannot decode. */
+/** See UndrstryUIKit.rasterizeSvg: PNG bytes for SVG source, which Nitro's Image cannot decode. */
 export function rasterizeSvg(svg: string, pixelSize: number): Promise<ArrayBuffer> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.rasterizeSvg(svg, pixelSize);
 }
 
@@ -66,7 +66,7 @@ export function showAlert(
   message: string,
   actions: ReadonlyArray<AlertAction> = [],
 ): Promise<number> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.alert(
     title,
     message,
@@ -100,7 +100,7 @@ export function confirm(input: {
   readonly confirmText: string;
   readonly destructive?: boolean;
 }): Promise<boolean> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.confirm(input.title, input.message, input.confirmText, input.destructive ?? false);
 }
 
@@ -110,12 +110,12 @@ export function prompt(input: {
   readonly initialValue: string;
   readonly confirmText: string;
 }): Promise<string | undefined> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.prompt(input.title, input.initialValue, input.confirmText);
 }
 
 /**
- * See T3UIKit.promptSecrets: masked fields kept out of autofill and password saving. Resolves the
+ * See UndrstryUIKit.promptSecrets: masked fields kept out of autofill and password saving. Resolves the
  * values in field order, or undefined when cancelled. Send them on and drop them; never store them.
  */
 export async function promptSecrets(input: {
@@ -128,7 +128,7 @@ export async function promptSecrets(input: {
   }>;
   readonly confirmText: string;
 }): Promise<ReadonlyArray<string> | undefined> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.promptSecrets(input.title, input.message, [...input.fields], input.confirmText);
 }
 
@@ -158,7 +158,7 @@ export function pickDate(input: {
   readonly initial: Date;
   readonly minimum: Date;
 }): Promise<string | undefined> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.pickDate(
     input.title,
     input.confirmText,
@@ -169,14 +169,14 @@ export function pickDate(input: {
 
 let toastToken = 0;
 
-/** See T3UIKit.showToast. Returns a disposer that hides the toast only if it is still current. */
+/** See UndrstryUIKit.showToast. Returns a disposer that hides the toast only if it is still current. */
 export function showToast(input: {
   readonly message: string;
   readonly actionTitle: string;
   readonly onAction: () => void;
   readonly onDismiss: () => void;
 }): () => void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   const token = ++toastToken;
   native.showToast(
     input.message,
@@ -197,50 +197,50 @@ export function showToast(input: {
 
 export function hideToast(): void {
   toastToken += 1;
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.hideToast();
 }
 
-/** See T3UIKit's frame hitch recording: dropped frames and the list binds inside them. */
+/** See UndrstryUIKit's frame hitch recording: dropped frames and the list binds inside them. */
 export const hitchRecorder = {
-  isOn: (): boolean => (native ??= new T3UIKit()).isHitchRecording(),
-  set: (enabled: boolean): void => (native ??= new T3UIKit()).setHitchRecording(enabled),
-  report: (): string => (native ??= new T3UIKit()).hitchReport(),
-  clear: (): void => (native ??= new T3UIKit()).clearHitches(),
+  isOn: (): boolean => (native ??= new UndrstryUIKit()).isHitchRecording(),
+  set: (enabled: boolean): void => (native ??= new UndrstryUIKit()).setHitchRecording(enabled),
+  report: (): string => (native ??= new UndrstryUIKit()).hitchReport(),
+  clear: (): void => (native ??= new UndrstryUIKit()).clearHitches(),
 };
 
 export function impactHaptic(): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.impactHaptic();
 }
 
-/** See T3UIKit.setFocusedTextSelection: places the focused input's caret after a `setText`. */
+/** See UndrstryUIKit.setFocusedTextSelection: places the focused input's caret after a `setText`. */
 export function setFocusedTextSelection(start: number, end: number = start): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.setFocusedTextSelection(start, end);
 }
 
-/** See T3UIKit.setComposeTabHidden: hides the floating tab bar while a tab has a screen pushed. */
+/** See UndrstryUIKit.setComposeTabHidden: hides the floating tab bar while a tab has a screen pushed. */
 export function setComposeTabHidden(hidden: boolean): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.setComposeTabHidden(hidden);
 }
 
-/** See T3UIKit.setAndroidNavigationStyle: syncs the native chrome palette. */
+/** See UndrstryUIKit.setAndroidNavigationStyle: syncs the native chrome palette. */
 export function setAndroidNavigationStyle(style: string): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.setAndroidNavigationStyle(style);
 }
 
-/** See T3UIKit.chromePosture. */
+/** See UndrstryUIKit.chromePosture. */
 export function getChromePosture(): string {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.chromePosture();
 }
 
-/** See T3UIKit.setOnChromePostureChanged. */
+/** See UndrstryUIKit.setOnChromePostureChanged. */
 export function setOnChromePostureChanged(listener: ((posture: string) => void) | undefined): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.setOnChromePostureChanged(listener);
 }
 
@@ -251,7 +251,7 @@ export function confirmAction(input: {
   readonly actionTitle: string;
   readonly destructive?: boolean;
 }): Promise<boolean> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.confirm(
     input.title,
     input.message ?? "",
@@ -267,13 +267,13 @@ export function copyText(text: string): void {
 
 /** The system share sheet for a link. */
 export function shareUrl(url: string): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.shareURL(url);
 }
 
 /** The system share sheet for bytes as a file; resolves whether the user shared or saved it. */
 export function shareFile(bytes: Uint8Array, fileName: string): Promise<boolean> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.shareFile(Base64.encode(bytes), fileName);
 }
 
@@ -296,27 +296,27 @@ export function mediaLibraryKind(mimeType: string): "image" | "video" | null {
   return null;
 }
 
-/** Saves an image or video URL to Photos on iOS, or Pictures/Movies/T3 Code on Android. */
+/** Saves an image or video URL to Photos on iOS, or Pictures/Movies/Understory on Android. */
 export function saveToMediaLibrary(
   url: string,
   mimeType: string,
   name: string,
   toastMessage = "",
 ): Promise<void> {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   return native.saveToMediaLibrary(url, baseMimeType(mimeType), name, toastMessage);
 }
 
-/** See T3UIKit.setHardwareKeyboardCommands. */
+/** See UndrstryUIKit.setHardwareKeyboardCommands. */
 export function setHardwareKeyboardCommands(
   enabledCommands: ReadonlyArray<string>,
   onCommand: ((command: string) => void) | undefined,
 ): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.setHardwareKeyboardCommands([...enabledCommands], onCommand);
 }
 
-/** See T3UIKit.showVoicePill. */
+/** See UndrstryUIKit.showVoicePill. */
 export function showVoicePill(input: {
   readonly phase: string;
   readonly label: string;
@@ -327,7 +327,7 @@ export function showVoicePill(input: {
   readonly onStop: () => void;
   readonly onRetry: () => void;
 }): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.showVoicePill(
     input.phase,
     input.label,
@@ -340,8 +340,8 @@ export function showVoicePill(input: {
   );
 }
 
-/** See T3UIKit.hideVoicePill. */
+/** See UndrstryUIKit.hideVoicePill. */
 export function hideVoicePill(): void {
-  native ??= new T3UIKit();
+  native ??= new UndrstryUIKit();
   native.hideVoicePill();
 }

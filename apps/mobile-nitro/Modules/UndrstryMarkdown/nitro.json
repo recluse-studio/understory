@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "undrstrymarkdown"],
+  "apple": {
+    "moduleName": "UndrstryMarkdown"
+  },
+  "android": {
+    "namespace": ["app", "undrstrymarkdown"],
+    "cxxLibName": "UndrstryMarkdown"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/vendor"]
+}

@@ -2,8 +2,8 @@ import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   SourceControlProviderKind,
-} from "@t3tools/contracts";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@undrstrytools/contracts";
+import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -34,9 +34,9 @@ import { sourceControlEnvironment } from "../state/sourceControl";
 import { toastManager } from "./ui/toast";
 
 // Separate keys so a count written by another tab can never undo a dismissal.
-const SENT_KEY = "t3code:github-star-prompt:sent";
-const DISMISSED_KEY = "t3code:github-star-prompt:dismissed";
-const REPOSITORY = "pingdotgg/t3code";
+const SENT_KEY = "undrstrycode:github-star-prompt:sent";
+const DISMISSED_KEY = "undrstrycode:github-star-prompt:dismissed";
+const REPOSITORY = "pingdotgg/undrstrycode";
 const PROMPTS_BEFORE_ASKING = 5;
 const IDLE_MS = 30_000;
 // User-driven actions (send, navigate, type, scroll) start with one of these; touch fires pointerdown.

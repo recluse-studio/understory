@@ -1,8 +1,8 @@
-import { threadSearchMatchKey } from "@t3tools/client-runtime/state/thread-search";
-import { presentThreadShell } from "@t3tools/client-runtime/state/models";
+import { threadSearchMatchKey } from "@undrstrytools/client-runtime/state/thread-search";
+import { presentThreadShell } from "@undrstrytools/client-runtime/state/models";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
-import { planPinnedReorder } from "@t3tools/client-runtime/state/thread-sort";
+import { planPinnedReorder } from "@undrstrytools/client-runtime/state/thread-sort";
 import {
   createPendingThreadOrder,
   createThreadMovePlanner,
@@ -11,7 +11,7 @@ import {
   reconcilePendingThreadOrder,
   type PendingThreadOrder,
 } from "./threadOrder";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import {
   CommandId,
   EnvironmentId,
@@ -21,7 +21,7 @@ import {
   ProviderInstanceId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import type { MenuAction } from "@react-native-menu/menu";
 import { describe, expect, it } from "vite-plus/test";
 import type { PendingNewTask } from "../../state/use-pending-new-tasks";
@@ -1120,7 +1120,7 @@ describe("thread list search filtering and multi-environment metadata", () => {
       environmentId: null,
       searchQuery: "beebox compaction",
       now: NOW,
-      projectTitleByKey: new Map([[`${envBee}:${listed.projectId}`, "t3code"]]),
+      projectTitleByKey: new Map([[`${envBee}:${listed.projectId}`, "undrstrycode"]]),
       environmentLabelById: new Map([
         [environmentId, "MacBook"],
         [envBee, "BeeBox"],

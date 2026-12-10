@@ -3,7 +3,7 @@ import * as NodeFS from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
-  T3_CODE_DARK_THEME_COLORS,
+  UNDRSTRY_CODE_DARK_THEME_COLORS,
   THEME_COLOR_ROLES,
   UNDERSTORY_DARK_SYNTAX,
 } from "./themePalettes.ts";
@@ -57,7 +57,7 @@ describe("default dark theme", () => {
       THEME_COLOR_ROLES.map((role) => [role, toHex(book[role]!)]),
     );
     const actual = Object.fromEntries(
-      THEME_COLOR_ROLES.map((role) => [role, toHex(T3_CODE_DARK_THEME_COLORS[role])]),
+      THEME_COLOR_ROLES.map((role) => [role, toHex(UNDRSTRY_CODE_DARK_THEME_COLORS[role])]),
     );
     expect(actual).toEqual(expected);
 

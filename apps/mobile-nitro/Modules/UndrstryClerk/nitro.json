@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "undrstryclerk"],
+  "apple": {
+    "moduleName": "UndrstryClerk"
+  },
+  "android": {
+    "namespace": ["app", "undrstryclerk"],
+    "cxxLibName": "UndrstryClerk"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

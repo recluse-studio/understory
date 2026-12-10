@@ -1,7 +1,7 @@
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+import * as ProviderHost from "@undrstrytools/provider-core/server/ProviderHost";
+import { writeFileStringAtomically } from "@undrstrytools/shared/atomicWrite";
+import * as HostProcess from "@undrstrytools/shared/HostProcess";
+import { SpawnExecutableResolution } from "@undrstrytools/shared/shell";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -36,7 +36,7 @@ export class MuseUsageHome extends Context.Service<
       readonly awaitRefresh: boolean;
     }) => Effect.Effect<Option.Option<string | undefined>>;
   }
->()("@t3tools/provider-muse/server/MuseUsageHome") {}
+>()("@undrstrytools/provider-muse/server/MuseUsageHome") {}
 
 const make = Effect.gen(function* () {
   const scope = yield* Effect.scope;

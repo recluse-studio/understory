@@ -1,4 +1,4 @@
-import { UNDERSTORY_LUCIDE_REPLACEMENTS } from "@t3tools/shared/understoryIcons";
+import { UNDERSTORY_LUCIDE_REPLACEMENTS } from "@undrstrytools/shared/understoryIcons";
 import { SquarePen } from "lucide-react";
 import * as stock from "lucide-react/dist/esm/lucide-react.js";
 import { createElement } from "react";

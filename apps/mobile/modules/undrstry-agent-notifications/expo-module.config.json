@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["expo.modules.undrstryagentnotifications.UndrstryAgentNotificationsModule"]
+  }
+}

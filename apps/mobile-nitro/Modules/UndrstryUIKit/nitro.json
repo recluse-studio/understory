@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "undrstryuikit"],
+  "apple": {
+    "moduleName": "UndrstryUIKit"
+  },
+  "android": {
+    "namespace": ["app", "undrstryuikit"],
+    "cxxLibName": "UndrstryUIKit"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

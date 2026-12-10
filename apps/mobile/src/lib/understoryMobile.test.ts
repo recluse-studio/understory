@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { proseFontFamily } from "@t3tools/shared/understoryMobile";
+import { proseFontFamily } from "@undrstrytools/shared/understoryMobile";
 
 import { DEFAULT_MOBILE_THEME_ID } from "./mobileTheme";
 import { getMobileThemeRuntimeVariables } from "./mobileThemeVariables";

@@ -1,6 +1,6 @@
 {
   "c41453bbab04066f": "Understory kunde inte starta",
-  "eb7a98801da6a8d7": "Den här T3-hemkatalogen är inte tillgänglig",
+  "874a1888e3428979": "Den här Undrstry-hemkatalogen är inte tillgänglig",
   "0d4569fb5cff90e0": "Söker efter en nyare version…",
   "be924a534cb8ecc5": [
     "Version ",
@@ -43,38 +43,38 @@
   "f50ac3b50b1b2c4c": "Understory använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
   "5409f6e5a53dcc73": "Faller tillbaka på Windows-backend så att Understory kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
-  "ac3f85fa5770808e": "En annan Understory-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens T3-hemkatalog till varje kommando. Öppna sedan Understory igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
-  "165c0e795b34861e": [
-    "Understorys bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "30df6bb1685c7b7b": "En annan Understory-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `undrstry update`. Om den äldre startaren inte kan uppdatera kör du `undrstry service uninstall` och installerar eventuellt om med `undrstry service install` från ett aktuellt CLI. Använd `npx undrstry@latest` om `undrstry` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens Undrstry-hemkatalog till varje kommando. Öppna sedan Understory igen. Du kan också ange en separat UNDRSTRYCODE_HOME och parkoppla med servern som körs.",
+  "c811175d06c8f47e": [
+    "Understorys bakgrundstjänst använder den här Undrstry-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här T3-hemkatalogen, och öppna Understory igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den med `undrstry service uninstall`, med `--base-dir` satt till den här Undrstry-hemkatalogen, och öppna Understory igen. Du kan också ange en separat UNDRSTRYCODE_HOME och parkoppla med servern som körs."
   ],
-  "23f16f6c604155e7": [
-    "Understorys bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "a9e321fcecfea7b2": [
+    "Understorys bakgrundstjänst använder den här Undrstry-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här T3-hemkatalogen, och öppna Understory igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den med `undrstry service uninstall`, med `--base-dir` satt till den här Undrstry-hemkatalogen, och öppna Understory igen. Du kan också ange en separat UNDRSTRYCODE_HOME och parkoppla med servern som körs."
   ],
-  "67b20fbf5ff00f60": [
-    "En annan Understory-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "8715285490f8fbc4": [
+    "En annan Understory-server (till exempel `undrstry serve` eller en som startats över SSH) använder den här Undrstry-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Om en Understory-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Understory igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en Understory-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Understory igen. Du kan också ange en separat UNDRSTRYCODE_HOME och parkoppla med servern som körs."
   ],
-  "e89d79c8eb59ec7a": [
-    "En annan Understory-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "65058f1af6944235": [
+    "En annan Understory-server (till exempel `undrstry serve` eller en som startats över SSH) använder den här Undrstry-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Om en Understory-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Understory igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en Understory-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Understory igen. Du kan också ange en separat UNDRSTRYCODE_HOME och parkoppla med servern som körs."
   ],
   "90ccaf218f2b1927": "Konfigurera skärminspelning",
   "bec9cd92b8557fb9": "Konfigurera hjälpmedel",

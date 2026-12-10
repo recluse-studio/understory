@@ -1,29 +1,29 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { formatMessageTimestamp } from "@t3tools/shared/messageTimestamp";
+} from "@undrstrytools/client-runtime/state/runtime";
+import { formatMessageTimestamp } from "@undrstrytools/shared/messageTimestamp";
 import {
   formatSubagentDisplayTitle,
   summarizeSubagentStatuses,
-} from "@t3tools/client-runtime/state/subagent-display";
-import { isActiveSubagentStatus } from "@t3tools/client-runtime/state/subagentRuntime";
-import { notificationChildThreadId } from "@t3tools/client-runtime/state/thread-execution";
+} from "@undrstrytools/client-runtime/state/subagent-display";
+import { isActiveSubagentStatus } from "@undrstrytools/client-runtime/state/subagentRuntime";
+import { notificationChildThreadId } from "@undrstrytools/client-runtime/state/thread-execution";
 import {
   type SubagentThreadTarget,
   subagentThreadTarget,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
+} from "@undrstrytools/client-runtime/state/thread-subagents";
+import { resolveUserMessagePresentation } from "@undrstrytools/client-runtime/user-message";
 import {
   isJsonToolText,
   threadReadTarget,
   toolCallLines,
   turnItemDetailRevision,
   turnItemOutputText,
-} from "@t3tools/client-runtime/work-log/item-detail";
+} from "@undrstrytools/client-runtime/work-log/item-detail";
 import {
   formatItemFullDetail,
   isContextCompactionActivityGroup,
@@ -32,12 +32,12 @@ import {
   type ThreadFeedEntry,
   type WorkRowCopyRequest,
   workEntryRowLabel,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@undrstrytools/client-runtime/work-log/thread-feed";
 import {
   resolveWorkEntryToolPresentation,
   type ToolGroupSummaryKind,
   toolGroupAction,
-} from "@t3tools/client-runtime/work-log/presentation";
+} from "@undrstrytools/client-runtime/work-log/presentation";
 import {
   type AssistantCitation,
   type ChatAttachment,
@@ -48,16 +48,19 @@ import {
   type RunId,
   type ScopedThreadRef,
   type ThreadGuestMessage,
-} from "@t3tools/contracts";
+} from "@undrstrytools/contracts";
 import {
   assistantCitationLabel,
   assistantCitationsToPlainText,
   collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
-import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
-import { hostedThreadLink } from "@t3tools/shared/threadLinks";
+} from "@undrstrytools/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@undrstrytools/shared/composerContextReferences";
+import { formatDuration } from "@undrstrytools/shared/orchestrationTimingCopy";
+import {
+  proposedPlanTitle,
+  stripDisplayedPlanMarkdown,
+} from "@undrstrytools/shared/proposedPlanText";
+import { hostedThreadLink } from "@undrstrytools/shared/threadLinks";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, plural, part } from "gt-i18n";
 import { createContext, memo, useContext, useEffect, useRef, useState } from "react";
@@ -181,7 +184,7 @@ const SUMMARY_TOOL_SYMBOL = {
   browser: "safari",
   device: "iphone",
   "pull-request": "arrow.triangle.pull",
-  "t3-code": "sparkles",
+  "undrstry-code": "sparkles",
 } as const;
 
 // apps/mobile's toolGroupSummarySymbolName.
@@ -511,7 +514,7 @@ const UserMessage = memo(function UserMessage(props: {
         />
       ) : null}
       <View layout={USER_OUTER_LAYOUT}>
-        {presentation.attribution === "t3code" ? (
+        {presentation.attribution === "undrstrycode" ? (
           <Text
             fontSize={11}
             fontWeight="medium"

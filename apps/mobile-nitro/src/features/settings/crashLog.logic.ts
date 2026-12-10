@@ -81,7 +81,7 @@ export function formatStartupCrashReport(
   const header = app.build
     ? `Understory ${app.version} (${app.build})`
     : `Understory ${app.version}`;
-  // oxlint-disable-next-line t3code/no-untranslated-copy -- crash report text shared with maintainers
+  // oxlint-disable-next-line undrstrycode/no-untranslated-copy -- crash report text shared with maintainers
   if (records.length === 0) return `${header}\nNo startup crashes recorded.`;
   return [
     header,

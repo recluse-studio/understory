@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "undrstryreviewdiff"],
+  "apple": {
+    "moduleName": "UndrstryReviewDiff"
+  },
+  "android": {
+    "namespace": ["app", "undrstryreviewdiff"],
+    "cxxLibName": "UndrstryReviewDiff"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

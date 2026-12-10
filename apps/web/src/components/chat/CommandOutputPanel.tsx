@@ -1,10 +1,10 @@
-import type { CommandOutputView } from "@t3tools/client-runtime/state/command-output";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts";
+import type { CommandOutputView } from "@undrstrytools/client-runtime/state/command-output";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@undrstrytools/contracts";
 import {
   TERMINAL_PALETTES,
   terminalOutputSpans,
   UNDERSTORY_TERMINAL_PALETTE,
-} from "@t3tools/shared/terminalOutput";
+} from "@undrstrytools/shared/terminalOutput";
 import { T, Var } from "gt-react";
 import { useLayoutEffect, useRef } from "react";
 
@@ -49,7 +49,7 @@ export function CommandOutputPanel(props: {
     resolvedTheme === "dark" &&
     getThemeDefinition(resolveThemeHalf(theme, themeHalves, resolvedTheme)) === null;
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pins the output scroller's scrollTop to the bottom after each commit while the user follows
+  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- pins the output scroller's scrollTop to the bottom after each commit while the user follows
   useLayoutEffect(() => {
     const element = scrollRef.current;
     if (element && followRef.current) element.scrollTop = element.scrollHeight;
