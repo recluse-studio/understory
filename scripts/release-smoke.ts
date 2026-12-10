@@ -30,8 +30,6 @@ const workspaceFiles = [
   "apps/mobile-nitro/Modules/UndrstryTerminal/package.json",
   "apps/mobile-nitro/Modules/UndrstryUIKit/package.json",
   "apps/mobile-nitro/Modules/UndrstryVoice/package.json",
-  "apps/docs/package.json",
-  "apps/marketing/package.json",
   "infra/relay/package.json",
   "oxlint-plugin-undrstrycode/package.json",
   "packages/audio-cpp/package.json",

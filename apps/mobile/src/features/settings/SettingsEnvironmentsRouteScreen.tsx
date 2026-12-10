@@ -20,14 +20,6 @@ import { useUniwindTheme } from "../../lib/useUniwindTheme";
 import { useRemoteConnections } from "../../state/use-remote-environment-registry";
 import { relayEnvironmentDiscovery } from "../../state/relay";
 import { useAtomCommand } from "../../state/use-atom-command";
-import {
-  applyShowcaseLocalEnvironmentDisplayUrls,
-  resolveShowcaseEnvironmentUpdateDisplayUrl,
-  SHOWCASE_AVAILABLE_CLOUD_ENVIRONMENTS,
-  SHOWCASE_CONNECTED_CLOUD_ENVIRONMENTS,
-} from "../showcase/showcaseEnvironmentRows";
-
-const SHOWCASE_ENABLED = process.env.EXPO_PUBLIC_SHOWCASE === "1";
 
 export function SettingsEnvironmentsRouteScreen() {
   const gt = useGT();
@@ -45,12 +37,7 @@ export function SettingsEnvironmentsRouteScreen() {
     connectedEnvironments,
     cloudEnvironments: null,
   });
-  const localEnvironments = SHOWCASE_ENABLED
-    ? applyShowcaseLocalEnvironmentDisplayUrls(environmentSections.localEnvironments)
-    : environmentSections.localEnvironments;
-  const connectedCloudEnvironments = SHOWCASE_ENABLED
-    ? SHOWCASE_CONNECTED_CLOUD_ENVIRONMENTS
-    : environmentSections.connectedCloudEnvironments;
+  const { localEnvironments, connectedCloudEnvironments } = environmentSections;
   const pinnedEnvironments = [
     ...localEnvironments.filter((environment) => environment.isPinned),
     ...connectedCloudEnvironments.filter((environment) => environment.isPinned),
@@ -81,29 +68,7 @@ export function SettingsEnvironmentsRouteScreen() {
   const openEnvironment = (environmentId: EnvironmentId) => {
     navigation.navigate("SettingsEnvironmentDetail", { environmentId });
   };
-  const handleUpdateEnvironment = (
-    environmentId: EnvironmentId,
-    updates: { readonly displayUrl: string },
-  ) => {
-    if (!SHOWCASE_ENABLED) return onUpdateEnvironment(environmentId, updates);
-    const actualEnvironment = environmentSections.localEnvironments.find(
-      (environment) => environment.environmentId === environmentId,
-    );
-    const presentedEnvironment = localEnvironments.find(
-      (environment) => environment.environmentId === environmentId,
-    );
-    return onUpdateEnvironment(environmentId, {
-      ...updates,
-      displayUrl:
-        actualEnvironment && presentedEnvironment
-          ? resolveShowcaseEnvironmentUpdateDisplayUrl({
-              actualDisplayUrl: actualEnvironment.displayUrl,
-              presentedDisplayUrl: presentedEnvironment.displayUrl,
-              submittedDisplayUrl: updates.displayUrl,
-            })
-          : updates.displayUrl,
-    });
-  };
+  const handleUpdateEnvironment = onUpdateEnvironment;
 
   return (
     <SettingsScreen
@@ -197,12 +162,6 @@ export function SettingsEnvironmentsRouteScreen() {
           onSetEnvironmentEnabled={onSetEnvironmentEnabled}
           onSetEnvironmentPinned={onSetEnvironmentPinned}
           onRemoveEnvironment={onRemoveEnvironmentPress}
-          {...(SHOWCASE_ENABLED
-            ? {
-                showcaseAvailableEnvironments: SHOWCASE_AVAILABLE_CLOUD_ENVIRONMENTS,
-                showcaseSignedIn: true,
-              }
-            : {})}
         />
         <PullRequestRoutingSettings />
       </ScrollView>

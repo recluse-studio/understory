@@ -40,16 +40,10 @@ interface CloudEnvironmentRowsProps {
   readonly onSetEnvironmentEnabled: (environmentId: EnvironmentId, enabled: boolean) => void;
   readonly onSetEnvironmentPinned?: (environmentId: EnvironmentId, pinned: boolean) => void;
   readonly onRemoveEnvironment: (environmentId: EnvironmentId) => void;
-  readonly showcaseAvailableEnvironments?: ReadonlyArray<RelayEnvironmentView>;
-  readonly showcaseSignedIn?: boolean;
   readonly showHeader?: boolean;
 }
 
 export function CloudEnvironmentRows(props: CloudEnvironmentRowsProps) {
-  // Showcase lacks ClerkProvider; use fixture auth state to avoid a throwing useAuth call.
-  if (props.showcaseSignedIn !== undefined) {
-    return props.showcaseSignedIn ? <CloudEnvironmentRowsContent {...props} /> : null;
-  }
   // No cloud config means no `ClerkProvider` either, so `useAuth` would throw.
   if (!hasCloudPublicConfig()) {
     return <ConnectedOnlyCloudEnvironmentRows {...props} />;
@@ -75,7 +69,7 @@ function CloudEnvironmentRowsContent(
   const controller = useConnectionController();
   const discoveryAvailable = props.discoveryAvailable ?? true;
   const availableCloudEnvironments = discoveryAvailable
-    ? (props.showcaseAvailableEnvironments ?? controller.availableRelayEnvironments)
+    ? controller.availableRelayEnvironments
     : [];
   const [expandedErrorId, setExpandedErrorId] = useState<string | null>(null);
   const hasCloudRows =

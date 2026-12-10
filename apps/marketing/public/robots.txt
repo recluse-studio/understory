@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://undrstry.codes/sitemap.xml
-Sitemap: https://undrstry.codes/docs/sitemap.xml

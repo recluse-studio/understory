@@ -7,7 +7,6 @@ interface AndroidAgentNotifications {
   clear(): void;
   setThreadOnScreen?(path: string | null): void;
   openLiveUpdateSettings?(): boolean;
-  showShowcaseActivity?(scheme: string, data: Record<string, string>): void;
 }
 
 const native =
@@ -30,12 +29,6 @@ export function configureAndroidAgentNotifications(
   ongoingEnabled: boolean,
 ): void {
   native?.configure?.(deviceId, userId, appScheme(), ongoingEnabled);
-}
-
-export function showAndroidShowcaseAgentActivity(data: Record<string, string>): boolean {
-  if (!native?.showShowcaseActivity) return false;
-  native.showShowcaseActivity(appScheme(), data);
-  return true;
 }
 
 export function clearAndroidAgentNotifications(): void {
