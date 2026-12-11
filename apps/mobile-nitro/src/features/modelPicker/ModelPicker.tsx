@@ -3,7 +3,6 @@ import { rankModelPickerSearch } from "@undrstrytools/client-runtime/model-searc
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import {
   DEFAULT_SERVER_SETTINGS,
-  managedRuntimeModeDenial,
   type EnvironmentId,
   type ModelSelection,
   type ProjectId,
@@ -685,10 +684,8 @@ function ModelPickerContent() {
   const descriptors = optionDescriptors(current, selection);
   const runtimeModes = RUNTIME_MODE_CHOICES.filter(
     (choice) =>
-      (current?.supportedRuntimeModes === undefined ||
-        current.supportedRuntimeModes.includes(choice.mode)) &&
-      (managedRuntimeModeDenial(config?.managedPolicy, choice.mode) === undefined ||
-        choice.mode === runtimeMode),
+      current?.supportedRuntimeModes === undefined ||
+      current.supportedRuntimeModes.includes(choice.mode),
   );
 
   const actionsRef = useRef<PickerActions>({

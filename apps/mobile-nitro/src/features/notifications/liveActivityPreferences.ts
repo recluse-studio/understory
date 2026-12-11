@@ -1,5 +1,4 @@
 import { EnvironmentSupervisor } from "@undrstrytools/client-runtime/connection";
-import { managedCapabilityDenial } from "@undrstrytools/client-runtime/contract-labels";
 import { findErrorTraceId } from "@undrstrytools/client-runtime/errors";
 import { ManagedRelay, relayRequestFailureDetail } from "@undrstrytools/client-runtime/relay";
 import { executeConnectedEnvironmentHttpRequest } from "@undrstrytools/client-runtime/state/environmentHttpAuth";
@@ -36,7 +35,7 @@ import { m } from "../../i18n/messages.ts";
 import { environmentCatalog } from "../../state/environments.ts";
 import { savePreferences } from "../../state/preferences.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { readEnvironmentScope, serverEnvironment } from "../../state/server.ts";
+import { readEnvironmentScope } from "../../state/server.ts";
 import { updateLiveActivityRegistrationPreference } from "./pushRegistration.ts";
 
 export class CloudEnvironmentLinkError extends Schema.TaggedError<CloudEnvironmentLinkError>()(
@@ -313,13 +312,7 @@ function canManageConnect(
   environmentId: EnvironmentId,
   scope: typeof AuthRelayConfigureScope | typeof AuthRelayWriteScope,
 ): boolean {
-  const policy = appAtomRegistry.get(
-    serverEnvironment.configValueAtom(environmentId),
-  )?.managedPolicy;
-  return (
-    readEnvironmentScope(environmentId, scope) &&
-    managedCapabilityDenial(policy, "connect") === undefined
-  );
+  return readEnvironmentScope(environmentId, scope);
 }
 
 /**

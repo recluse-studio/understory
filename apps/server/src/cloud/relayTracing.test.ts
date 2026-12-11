@@ -1,47 +1,32 @@
 import { assert, it } from "@effect/vitest";
-import type { ManagedPolicyDocument } from "@undrstrytools/contracts";
 import * as RelayTracing from "@undrstrytools/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import { FetchHttpClient } from "effect/http";
 
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import { allowedFor, relayLayer } from "./relayTracing.ts";
 
-const tracesTo = (policy?: ManagedPolicyDocument) =>
+const tracesTo = () =>
   Effect.service(RelayTracing.RelayClientTracer).pipe(
     Effect.provide(
       relayLayer(
         { serviceName: "undrstrycode-server", runtime: "node", client: "environment-server" },
         { tracesUrl: "https://traces.example.com", tracesDataset: "relay", tracesToken: "token" },
-      ).pipe(Layer.provide(ManagedPolicy.layerTest(policy)), Layer.provide(FetchHttpClient.layer)),
+      ).pipe(Layer.provide(FetchHttpClient.layer)),
     ),
     Effect.map(Option.isSome),
   );
 
-it.effect("a policy with telemetry off stops relay tracing to Undrstry Connect", () =>
+it.effect("enables relay tracing to Undrstry Connect by default", () =>
   Effect.gen(function* () {
     assert.isTrue(yield* tracesTo());
-    assert.isFalse(
-      yield* tracesTo({
-        schemaVersion: 1,
-        organization: "Example Corp",
-        limits: { telemetry: false },
-      }),
-    );
   }),
 );
 
 it("reports the server's relay tracing policy to clients", () => {
-  assert.isTrue(allowedFor({}, undefined));
-  assert.isFalse(allowedFor({ UNDRSTRYCODE_TELEMETRY_ENABLED: "false" }, undefined));
-  assert.isFalse(allowedFor({ CI: "true" }, undefined));
-  assert.isTrue(allowedFor({ CI: "true", UNDRSTRYCODE_TELEMETRY_ENABLED: "true" }, undefined));
-  assert.isFalse(
-    allowedFor(
-      { UNDRSTRYCODE_TELEMETRY_ENABLED: "true" },
-      { organization: "Example Corp", lockedSettings: [], limits: { telemetry: false } },
-    ),
-  );
+  assert.isTrue(allowedFor({}));
+  assert.isFalse(allowedFor({ UNDRSTRYCODE_TELEMETRY_ENABLED: "false" }));
+  assert.isFalse(allowedFor({ CI: "true" }));
+  assert.isTrue(allowedFor({ CI: "true", UNDRSTRYCODE_TELEMETRY_ENABLED: "true" }));
 });

@@ -114,7 +114,6 @@ import { ModelRow, ChoiceRow } from "./ThreadSettingsRows";
 import {
   compatibleRuntimeModeForChoices,
   runtimeModeChoicesForSupportedModes,
-  withManagedRuntimeModeLimits,
   withProviderRuntimeModeLimits,
   type RuntimeModeChoice,
   selectableChoices,
@@ -538,11 +537,7 @@ function ThreadSettingsSessionProvider(
       : null,
   ).data?.limits;
   const runtimeModeChoices = withProviderRuntimeModeLimits(
-    withManagedRuntimeModeLimits(
-      runtimeModeChoicesForSupportedModes(displayedModel?.supportedRuntimeModes),
-      [config?.managedPolicy],
-      messages,
-    ),
+    runtimeModeChoicesForSupportedModes(displayedModel?.supportedRuntimeModes),
     runtimeModeLimits,
     messages,
   );

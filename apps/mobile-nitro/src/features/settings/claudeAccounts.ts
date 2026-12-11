@@ -4,10 +4,8 @@ import {
 } from "@undrstrytools/client-runtime/provider-instance-ids";
 import {
   defaultInstanceIdForDriver,
-  isManagedSettingPath,
   ProviderDriverKind,
   ProviderInstanceId,
-  type ManagedPolicySummary,
   type ProviderInstanceConfig,
   type ProviderInstanceMutation,
   type ServerSettings,
@@ -38,7 +36,6 @@ export function claudeConfigDir(instance: ProviderInstanceConfig | undefined): s
 export function planClaudeAccountSave(
   input: {
     readonly providerInstances: ServerSettings["providerInstances"];
-    readonly policy: ManagedPolicySummary | undefined;
     readonly instanceId: ProviderInstanceId | null;
     readonly draft: ClaudeAccountDraft;
   },
@@ -64,11 +61,6 @@ export function planClaudeAccountSave(
         new Set([DEFAULT_CLAUDE_INSTANCE_ID, ...Object.keys(input.providerInstances)]),
       ),
     );
-  if (input.policy && isManagedSettingPath(input.policy, `providerInstances.${instanceId}`)) {
-    return {
-      error: resolve(msg`Managed by ${{ organization: input.policy.organization }}.`),
-    };
-  }
   const current: ProviderInstanceConfig = Object.hasOwn(input.providerInstances, instanceId)
     ? input.providerInstances[instanceId]!
     : { driver: CLAUDE_DRIVER };

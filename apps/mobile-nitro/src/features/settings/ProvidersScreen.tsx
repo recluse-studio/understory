@@ -8,7 +8,6 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import {
   AuthProvidersManageScope,
-  isManagedDriverAllowed,
   type EnvironmentId,
   type ProviderAuthResponse,
   type ServerProvider,
@@ -44,9 +43,7 @@ export function ProvidersScreen() {
         <EnvironmentProviders
           key={target.environmentId}
           target={target}
-          providers={(providersByEnvironment.get(target.environmentId) ?? []).filter((provider) =>
-            isManagedDriverAllowed(target.serverConfig.managedPolicy, provider.driver),
-          )}
+          providers={providersByEnvironment.get(target.environmentId) ?? []}
         />
       ))}
     </SettingsPage>
@@ -70,10 +67,7 @@ function EnvironmentProviders(props: {
   const claudeAccounts = props.providers.filter(
     (provider) => provider.driver === CLAUDE_DRIVER && !canManageProvider(provider),
   );
-  const canAddClaude = isManagedDriverAllowed(
-    props.target.serverConfig.managedPolicy,
-    CLAUDE_DRIVER,
-  );
+  const canAddClaude = true;
   if (!canManage) {
     return (
       <GroupedSection title={props.target.label}>

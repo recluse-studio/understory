@@ -48,9 +48,6 @@ import { DraftInput } from "../ui/draft-input";
 import { SecretSourceInput, type SecretSource } from "./SecretSourceInput";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Switch } from "../ui/switch";
-import { ManagedControl, ManagedNotice } from "../ManagedPolicy";
-import { managedInstanceLocks, useManagedPolicy } from "../../state/managedPolicy";
-import { disallowedProviderMessage, isManagedDriverAllowed } from "@undrstrytools/contracts";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import type {
   ProviderClientDefinition,
@@ -916,14 +913,6 @@ export function ProviderInstanceCard({
   const displayName =
     instance.displayName?.trim() || driverOption?.label || String(instance.driver);
   const accentColor = normalizeProviderAccentColor(instance.accentColor);
-  const managedPolicy = useManagedPolicy(environmentId);
-  const instanceLocks = managedInstanceLocks(managedPolicy, instance.driver, m);
-  const managedDriverReason = isManagedDriverAllowed(managedPolicy, instance.driver)
-    ? undefined
-    : disallowedProviderMessage(
-        managedPolicy?.organization,
-        driverOption?.label ?? String(instance.driver),
-      );
   const { copyToClipboard } = useCopyToClipboard<{ providerName: string }>({
     onCopy: ({ providerName }) => {
       toastManager.add({
@@ -1280,19 +1269,16 @@ export function ProviderInstanceCard({
               />
             </span>
           ) : null}
-          {/* The policy refuses switching it on; switching it off stays the user's call. */}
-          <ManagedControl reason={enabled ? undefined : managedDriverReason}>
-            <Switch
-              checked={enabled}
-              disabled={
-                instance.driver === "grok" ||
-                readOnly ||
-                (projectOverride !== undefined && !canWriteSettings)
-              }
-              onCheckedChange={(checked) => updateEnabled(Boolean(checked))}
-              aria-label={gt`Enable ${{ provider: displayName }}`}
-            />
-          </ManagedControl>
+          <Switch
+            checked={enabled}
+            disabled={
+              instance.driver === "grok" ||
+              readOnly ||
+              (projectOverride !== undefined && !canWriteSettings)
+            }
+            onCheckedChange={(checked) => updateEnabled(Boolean(checked))}
+            aria-label={gt`Enable ${{ provider: displayName }}`}
+          />
         </span>
       </div>
     );
@@ -1392,7 +1378,7 @@ export function ProviderInstanceCard({
       idPrefix={`provider-instance-${instanceId}`}
       variant="settings"
       onChange={updateConfig}
-      managed={instanceLocks && { keys: instanceLocks.configKeys, reason: instanceLocks.reason }}
+      managed={undefined}
       environmentId={environmentId}
     />
   ) : (
@@ -1481,12 +1467,7 @@ export function ProviderInstanceCard({
                   onCommit={updateEnvironmentField}
                   onSecretChange={updateEnvironmentFieldSecret}
                   onRemove={removeEnvironmentField}
-                  managedReason={
-                    instanceLocks?.wholeEnvironment ||
-                    instanceLocks?.environmentNames.has(field.name)
-                      ? instanceLocks.reason
-                      : undefined
-                  }
+                  managedReason={undefined}
                   secretSources={secretSources}
                   environmentId={environmentId}
                 />
@@ -1524,25 +1505,17 @@ export function ProviderInstanceCard({
 
       <SettingsSection
         title={gt`Environment`}
-        inert={readOnly || instanceLocks?.wholeEnvironment}
-        aria-disabled={readOnly || instanceLocks?.wholeEnvironment || undefined}
+        inert={readOnly}
+        aria-disabled={readOnly || undefined}
         className={readOnly ? "opacity-50 select-none" : undefined}
       >
-        {instanceLocks?.wholeEnvironment ? (
-          <ManagedNotice>{instanceLocks.reason}</ManagedNotice>
-        ) : null}
-        <div className={instanceLocks?.wholeEnvironment ? "opacity-50" : undefined}>
+        <div>
           <ProviderEnvironmentSection
             environment={genericEnvironment}
             onChange={updateGenericEnvironment}
             secretSources={secretSources}
             environmentId={environmentId}
-            managed={
-              instanceLocks && {
-                names: instanceLocks.environmentNames,
-                reason: instanceLocks.reason,
-              }
-            }
+            managed={undefined}
           />
         </div>
       </SettingsSection>

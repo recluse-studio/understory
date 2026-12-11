@@ -2,9 +2,8 @@ import { SettingsGroup } from "./SettingsGroup";
 import { AuthSettingsWriteScope } from "@undrstrytools/contracts";
 import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../state/environments";
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../state/session";
-import { useServerConfigs } from "../../state/entities";
 import { InfoIcon, Undo2Icon } from "lucide-react";
-import { isManagedSettingPath, type ServerSettings } from "@undrstrytools/contracts";
+import { type ServerSettings } from "@undrstrytools/contracts";
 import { useGT } from "gt-react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { createContext, type ComponentPropsWithoutRef, type ReactNode, useContext } from "react";
@@ -323,7 +322,7 @@ export function SettingsRow({
   serverScoped = false,
   devicePreference = false,
   settingKeys = EMPTY_SETTING_KEYS,
-  managedPaths = EMPTY_MANAGED_PATHS,
+  managedPaths: _managedPaths = EMPTY_MANAGED_PATHS,
   mixed: mixedOverride,
   managed,
   children,
@@ -362,22 +361,7 @@ export function SettingsRow({
     ? context.connectedEnvironments.length > 0 &&
       context.connectedEnvironments.every((target) => writableIds.has(target.environmentId))
     : primaryCanWrite;
-  const serverConfigs = useServerConfigs();
-  // An administrator's lock on any target wins over every other reason a control is inert.
-  const lockablePaths = [...settingKeys, ...managedPaths];
-  const managedBy =
-    lockablePaths.length === 0
-      ? undefined
-      : (context
-          ? context.connectedEnvironments.map((environment) => environment.serverConfig)
-          : [primaryEnvironmentId === null ? undefined : serverConfigs.get(primaryEnvironmentId)]
-        )
-          .map((config) => config?.managedPolicy)
-          .find(
-            (policy) =>
-              policy !== undefined &&
-              lockablePaths.some((path) => isManagedSettingPath(policy, path)),
-          )?.organization;
+  const managedBy: string | undefined = undefined;
   const clearOverrides = useClearScopedSettings();
   const clearProjectOverrides = useClearProjectOverrides();
   const isProjectScope =

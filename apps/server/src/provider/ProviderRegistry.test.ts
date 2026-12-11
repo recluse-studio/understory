@@ -83,7 +83,6 @@ import { makeManualOnlyProviderMaintenanceCapabilities } from "@undrstrytools/pr
 import * as SecretResolver from "@undrstrytools/secret-provider-core/server/SecretResolver";
 import * as ProviderHostPathWatcher from "./ProviderHostPathWatcher.ts";
 import * as DesktopTelemetryReceiver from "../resourceTelemetry/DesktopTelemetryReceiver.ts";
-import { providerHostEnvironment } from "../policy/managedProviders.ts";
 vi.mock("@anthropic-ai/claude-agent-sdk", { spy: true });
 
 const decodeServerProvider = Schema.decodeSync(ServerProvider);
@@ -1369,11 +1368,8 @@ it.layer(
         // PATH. Installed instances may hold live sessions, so it must not be rebuilt.
         const failsEarly = mode === "installed error";
         const replay = mode === "replay" || failsEarly;
-        const host = { PATH: "/early/bin", UNDRSTRYCODE_CODEX_LAUNCH_ARGS: "hidden" };
-        const environment = providerHostEnvironment(
-          { organization: "PATH test", lockedSettings: [] },
-          host,
-        );
+        const host: NodeJS.ProcessEnv = { PATH: "/early/bin" };
+        const environment = host;
         const updates = yield* DesktopTelemetryReceiver.makeDesktopShellEnvironmentUpdates(
           host,
           "linux",

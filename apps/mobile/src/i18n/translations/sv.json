@@ -430,8 +430,6 @@
   "da538f16f19de0d3": "Läser in…",
   "c8f628c10dd40f1c": "Spela",
   "8d035762fcba998e": "Tabellen är begränsad till de första 100 raderna och 30 kolumnerna. Källa visar resten.",
-  "a7723be8b02333ac": "Ingen förhandsvisning för den här filen",
-  "f21cba54359bc29e": "Filen kunde inte återges.",
   "d4f11bddd5433567": "Filens lösenord",
   "92b38d7625968c1e": "Fel lösenord. Försök igen.",
   "3f88500d7601f8a7": "Den här filen kräver ett lösenord.",
@@ -473,6 +471,8 @@
   "54b1dcb4f1e09e57": "Läser in PDF...",
   "78f92f77b25e0470": "Kunde inte läsa in PDF-filen",
   "64419c6b039ed4f0": "PDF-filen kunde inte läsas in.",
+  "a7723be8b02333ac": "Ingen förhandsvisning för den här filen",
+  "f21cba54359bc29e": "Filen kunde inte återges.",
   "3d7f0127e2fee356": "Sparar…",
   "c8e72948aaef7156": "Sparad",
   "d7607321ec3bd1a8": "Spara",
@@ -2371,9 +2371,7 @@
   "9b6270295aed9be3": ["Version ", ["version"], " är tillgänglig."],
   "4a5322248e3eb6a1": "Uppdatering krävs",
   "df0efc81cb7bcfa1": ["Version ", ["version"]],
-  "004b2b37fbbf025e": ["Hanteras av ", ["organization"], "."],
   "8970e5abf453eb43": "Skrivbordsappen på den här maskinen stängs och startas om för att uppdateras.",
-  "513d89bb3dc1272b": ["Få hjälp från ", ["organization"]],
   "785d723afe13e35d": "Sök efter uppdateringar",
   "98221e86b713e652": "Kontrollerar…",
   "a6fb12d3c1a0859c": "Försök uppdatera igen",
@@ -2681,10 +2679,6 @@
   "c5e83111413c49b7": "Minuter mellan körningar",
   "8c5341faff9a2780": "Intervall måste vara minst 1 minut. Uppdatera intervallet innan du sparar.",
   "af67486ef9577b7b": "Uppgiften kördes tidigare mer än en gång per minut. För att spara krävs ett intervall på minst 1 minut.",
-  "e3c6dbaa22519ac7": [
-    ["reason"],
-    " Byt uppgiften till en timer, eller stäng av den, för att spara den."
-  ],
   "91f00ce131649230": "Hoppa över begäranden äldre än (minuter)",
   "731eb6db78ec1eeb": "Kör varje begäran",
   "80d426b3ede86087": "Nyckel för dubblettbegäran",
@@ -2790,11 +2784,6 @@
     "Den här anslutningen kan visa inställningarna för ",
     ["environment"],
     " men inte ändra dem."
-  ],
-  "139f2f9796aca470": [
-    "Some settings are managed by ",
-    ["organizations"],
-    " and cannot be changed here."
   ],
   "3a062e698b951ddc": "Projektet är inte tillgängligt",
   "7f82a2bdd249e4f9": "Använd standardvärden",
@@ -4455,40 +4444,10 @@
   "ece7c59acc26a52f": "Löser deltan",
   "72ff7998c0bc5796": "Checkar ut filer",
   "f999afca00c8768e": "Har stannat",
-  "fb38fc78ab6153e2": [["organization"], " hanterar uppdateringar av Understory."],
-  "3be97b3585566dd4": [
-    ["organization"],
-    " hanterar uppdateringar av Understory. Bara stabila versioner kan installeras."
-  ],
-  "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
-  "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
-  "82c17aed007413e9": [["organization"], " begränsar trådar till Auto."],
-  "aa7a3de97e94ec43": [["organization"], " begränsar trådar till Full åtkomst."],
   "c1e039b61ec84041": "Din organisations Claude-inställningar stänger av autoläget.",
   "d9d985895fec59a3": "Dina Claude-inställningar stänger av autoläget.",
   "ee9ff58cbf4e181d": "Projektets Claude-inställningar stänger av autoläget.",
   "4066a6fa46581d96": "Claudes inställningar stänger av autoläget.",
-  "38a44e5419e8155a": [
-    "Policyn för ",
-    ["organization"],
-    " tillåter inte anslutning från andra enheter."
-  ],
-  "8844c15c57652e51": ["Policyn för ", ["organization"], " tillåter inte Undrstry Connect."],
-  "ce3cd163937e0408": ["Policyn för ", ["organization"], " tillåter inte webhook-uppgifter."],
-  "dd55ffa14363ed2b": [
-    "Policyn för ",
-    ["organization"],
-    " tillåter inte import av cookies från webbläsare."
-  ],
-  "dd955cc248d3f3c2": [
-    ["organization"],
-    "s policy tillåter inte att den här datorns lokala servrar öppnas på andra enheter."
-  ],
-  "dd51c3de69b95eeb": [
-    "Policyn för ",
-    ["organization"],
-    " tillåter inte projekts layoutkommandon för worktrees."
-  ],
   "5d32a2f2dc3fa825": "Använd standard",
   "9166fb07e13f1ba7": "När du kommer tillbaka",
   "6df173423afc9e8e": "Innan cachen går ut (beta)",
@@ -12026,13 +11985,6 @@
       "v": "v"
     }
   ],
-  "8b48abfdcbafa969": [
-    "Hanteras av ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "d3284a7eb4a66f1b": "Uppdatera leverantören på miljöns dator.",
   "c44d11fba59128ae": [
     "Tryck länge på skicka-knappen för att använda det andra alternativet för ett enskilt meddelande. Med ett fysiskt tangentbord håller du ned ",
@@ -12165,19 +12117,10 @@
       "v": "v"
     }
   ],
-  "9a37cdfacc43fef7": [["subtitle"], " ", ["reason"]],
   "3df28e6504fad0c4": "Använd filtret ovan för att välja en ansluten miljö.",
   "5debd2174f396089": "Valda projektutcheckningar använder olika värden",
   "2e07ac73a545eb58": "Valda miljöer använder olika värden",
   "3c65f5fcf5915911": "Blandat",
-  "373a91e6afc23b7b": [
-    "Vissa inställningar hanteras av ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " och kan inte ändras här."
-  ],
   "ce2136b36f87b655": "Anslut den här miljön för att ändra dess inställningar.",
   "982f001ae8ae0e6c": "Lägg till dynamiska arbetsflöden i mobilappen",
   "1b3952af39e1aec8": "Layout",
@@ -12474,8 +12417,6 @@
   "0014ce0aaf1bd68a": "Skrivskyddad",
   "048b8a737af895ac": "Inget i den här tråden ännu.",
   "d148218513d9950a": "Anslut till ett nätverk som den finns på, till exempel dess Tailscale-nätverk, och försök igen. Du kan fortsätta läsa här.",
-  "182f9f0359f6e72d": [["denial"], " Byt trådens läge för att fortsätta."],
-  "15fbf832826c8bb5": ["Byt till ", ["mode"]],
   "191fbce0f977ee6b": "App",
   "bdbb9f9945e2b8cf": "Avsluta helskärm",
   "d3a4862f72c90c1e": "Appen kan inte visas.",

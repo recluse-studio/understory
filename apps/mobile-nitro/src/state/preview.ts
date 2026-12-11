@@ -6,7 +6,6 @@ import { createPreviewEnvironmentAtoms } from "@undrstrytools/client-runtime/sta
 import { createPreviewTunnelUrlReader } from "@undrstrytools/client-runtime/state/previewTunnel";
 import { resolveDeviceHubAccess } from "@undrstrytools/client-runtime/state/deviceHubAccess";
 import {
-  allowsPreviewTunnel,
   type EnvironmentId,
   type PreviewEvent,
   type PreviewListResult,
@@ -209,13 +208,13 @@ export function useServerBrowserEnabled(environmentId: EnvironmentId): boolean {
 export function useEnvironmentPreviewTunnelOff(environmentId: EnvironmentId): boolean {
   return useAtomValue(
     serverEnvironment.configValueAtom(environmentId),
-    (config) => config !== null && !allowsPreviewTunnel(config),
+    (config) => config !== null && !config.settings.enablePreviewTunnel,
   );
 }
 
 export function readEnvironmentPreviewTunnelOff(environmentId: EnvironmentId): boolean {
   const config = appAtomRegistry.get(serverEnvironment.configValueAtom(environmentId));
-  return config !== null && !allowsPreviewTunnel(config);
+  return config !== null && !config.settings.enablePreviewTunnel;
 }
 
 // The earliest time the next access request may go out.

@@ -1,5 +1,4 @@
 import type { EnvironmentProject } from "@undrstrytools/client-runtime/state/shell";
-import { managedRuntimeModeDenial } from "@undrstrytools/client-runtime/contract-labels";
 import { deriveThreadTitleSeed } from "@undrstrytools/client-runtime/operations";
 import {
   CommandId,
@@ -219,11 +218,7 @@ export async function startNewChat(input: {
   if (modelSelection === null) {
     return { failure: mNow(msg("No model is available on this environment.")) };
   }
-  const runtimeMode =
-    settings.runtimeMode !== undefined &&
-    managedRuntimeModeDenial(config?.managedPolicy, settings.runtimeMode) === undefined
-      ? settings.runtimeMode
-      : defaultNewThreadRuntimeMode(config, project);
+  const runtimeMode = settings.runtimeMode ?? defaultNewThreadRuntimeMode(config, project);
   const canWorktree = input.isGitRepo !== false || input.tracksGitRepositories;
   const workspaceMode = canWorktree
     ? (draft.workspaceMode ?? defaultWorkspaceMode(config, project))

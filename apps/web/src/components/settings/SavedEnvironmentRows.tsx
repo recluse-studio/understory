@@ -1,4 +1,3 @@
-import { managedCapabilityDenial } from "@undrstrytools/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -70,7 +69,6 @@ import { isLoopbackHostname } from "~/environments/primary/target";
 import { readEnvironmentScope } from "~/state/session";
 import { type EnvironmentPresentation, useRelayEnvironmentDiscovery } from "~/state/environments";
 import { APP_VERSION } from "~/branding";
-import { useManagedPolicy } from "~/state/managedPolicy";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
 import { serverEnvironment } from "~/state/server";
@@ -694,13 +692,7 @@ function ConfiguredCloudLinkRow({
     reconcileCloudState,
   } = useCloudLinkController(environmentId);
   const { openAuthPrompt } = useUndrstryConnectAuthPrompt();
-  // The server unlinks and refuses relay changes under such a policy; unlinking stays possible.
-  const messages = useMessages();
-  const connectDenial = managedCapabilityDenial(
-    useManagedPolicy(environmentId),
-    "connect",
-    messages,
-  );
+  const connectDenial: string | undefined = undefined;
   const turnOn = useUndrstryConnectTurnOn(environmentId);
   // Turning on needs relay configuration permission; turning off works from anywhere.
   const showSwitch = turnOn.kind !== "on-host" || managedTunnelActive;

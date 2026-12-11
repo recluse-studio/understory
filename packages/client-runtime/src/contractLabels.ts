@@ -4,10 +4,6 @@
  */
 import {
   type BrowserImportFailureReason,
-  isRuntimeModeAbove,
-  managedCapabilityDenial as contractsManagedCapabilityDenial,
-  managedUpdatesDenial as contractsManagedUpdatesDenial,
-  type ManagedPolicySummary,
   type ProjectCloneSnapshot,
   type ProjectCloneStage,
   type ProviderRuntimeModeLimit,
@@ -73,58 +69,6 @@ export function projectCloneProgressSummary(
   return parts.join(" · ");
 }
 
-/** @public */
-export function managedUpdatesMessage(organization: string, resolve: M = mFallback): string {
-  return resolve(msg`${{ organization }} manages Understory updates.`);
-}
-
-/** @public */
-export function managedNightlyDeniedMessage(organization: string, resolve: M = mFallback): string {
-  return resolve(
-    msg`${{ organization }} manages Understory updates. Only stable releases can be installed.`,
-  );
-}
-
-/** @public */
-export function managedUpdatesDenial(
-  summary: ManagedPolicySummary | undefined,
-  resolve: M = mFallback,
-): string | undefined {
-  return summary !== undefined && contractsManagedUpdatesDenial(summary) !== undefined
-    ? managedUpdatesMessage(summary.organization, resolve)
-    : undefined;
-}
-
-/** @public */
-export function managedRuntimeModeCeilingMessage(
-  organization: string,
-  ceiling: RuntimeMode,
-  resolve: M = mFallback,
-): string {
-  switch (ceiling) {
-    case "approval-required":
-      return resolve(msg`${{ organization }} limits threads to Supervised.`);
-    case "auto-accept-edits":
-      return resolve(msg`${{ organization }} limits threads to Auto-accept edits.`);
-    case "auto":
-      return resolve(msg`${{ organization }} limits threads to Auto.`);
-    case "full-access":
-      return resolve(msg`${{ organization }} limits threads to Full access.`);
-  }
-}
-
-/** @public */
-export function managedRuntimeModeDenial(
-  summary: ManagedPolicySummary | undefined,
-  mode: RuntimeMode,
-  resolve: M = mFallback,
-): string | undefined {
-  const ceiling = summary?.limits?.maxRuntimeMode;
-  return summary !== undefined && ceiling !== undefined && isRuntimeModeAbove(mode, ceiling)
-    ? managedRuntimeModeCeilingMessage(summary.organization, ceiling, resolve)
-    : undefined;
-}
-
 /** Why a provider cannot run `mode` in the current folder, or undefined when it can. */
 export function providerRuntimeModeLimitMessage(
   limits: ReadonlyArray<ProviderRuntimeModeLimit> | undefined,
@@ -144,53 +88,6 @@ export function providerRuntimeModeLimitMessage(
     case "settings":
       return resolve(msg("Claude's settings turn auto mode off."));
   }
-}
-
-export type ManagedCapability =
-  | "remoteClients"
-  | "connect"
-  | "webhookTasks"
-  | "browserCookieImport"
-  | "previewTunnel"
-  | "worktreeLayoutCommands";
-
-function managedCapabilityDeniedMessage(
-  organization: string,
-  capability: ManagedCapability,
-  resolve: M,
-): string {
-  switch (capability) {
-    case "remoteClients":
-      return resolve(
-        msg`${{ organization }}'s policy does not allow connecting from other devices.`,
-      );
-    case "connect":
-      return resolve(msg`${{ organization }}'s policy does not allow Undrstry Connect.`);
-    case "webhookTasks":
-      return resolve(msg`${{ organization }}'s policy does not allow webhook tasks.`);
-    case "browserCookieImport":
-      return resolve(msg`${{ organization }}'s policy does not allow importing browser cookies.`);
-    case "previewTunnel":
-      return resolve(
-        msg`${{ organization }}'s policy does not allow opening this machine's local servers on other devices.`,
-      );
-    case "worktreeLayoutCommands":
-      return resolve(
-        msg`${{ organization }}'s policy does not allow project worktree layout commands.`,
-      );
-  }
-}
-
-/** @public */
-export function managedCapabilityDenial(
-  summary: ManagedPolicySummary | undefined,
-  capability: ManagedCapability,
-  resolve: M = mFallback,
-): string | undefined {
-  return summary !== undefined &&
-    contractsManagedCapabilityDenial(summary, capability) !== undefined
-    ? managedCapabilityDeniedMessage(summary.organization, capability, resolve)
-    : undefined;
 }
 
 const IDLE_COMPACTION_MODE_LABELS: Record<IdleCompactionMode | "default", string | Msg> = {

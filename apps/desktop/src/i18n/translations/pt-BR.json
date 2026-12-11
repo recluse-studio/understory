@@ -24,7 +24,6 @@
   "518893f91e445430": ["Baixar ", ["version"]],
   "60372d4553a730fd": "Obtenha outra versão na página de versões.",
   "c53bda742e62e95f": "Abrir versões",
-  "35511d9f4d46058e": "A política gerenciada da sua organização impediu o Understory de iniciar. Envie os detalhes abaixo para o administrador de TI.",
   "bb1d4d356f8792e4": "O Understory não pôde iniciar",
   "2a1bb6d6e945a5e9": "Copiar detalhes",
   "36376190a4b2e0fa": "Sair",
@@ -35,10 +34,6 @@
     ". O Understory tenta novamente em segundo plano. Logs: ",
     ["logDir"]
   ],
-  "4f12f349194f1c68": "O backend do WSL continua indisponível",
-  "f50ac3b50b1b2c4c": "O Understory vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
-  "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
-  "5409f6e5a53dcc73": "Usando o backend do Windows para que o Understory possa abrir. Reative o backend do WSL em Configurações > Compartilhamento e acesso quando a distro do WSL for corrigida.",
   "30df6bb1685c7b7b": "Outro servidor do Understory, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `undrstry update`. Se o inicializador mais antigo não conseguir atualizar, execute `undrstry service uninstall` e, se quiser, reinstale com `undrstry service install` a partir de uma CLI atual. Use `npx undrstry@latest` se o `undrstry` estiver ausente ou desatualizado e passe `--base-dir` com o Undrstry home do serviço em cada comando. Depois, reabra o Understory. Você também pode definir um UNDRSTRYCODE_HOME separado e parear com o servidor em execução.",
   "c811175d06c8f47e": [
     "O serviço em segundo plano do Understory está usando este Undrstry home (PID ",

@@ -1,7 +1,6 @@
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
-  isManagedDriverAllowed,
   type ProviderInstanceId,
   type ServerProvider,
 } from "@undrstrytools/contracts";
@@ -196,12 +195,7 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
   const setup = canManageProviders ? welcomeSetupFor(status) : null;
   // Welcome sets up only its first-class rows; another instance opens its own provider settings.
   const openSetup = () => {
-    const policy = appAtomRegistry.get(
-      serverEnvironment.configValueAtom(environmentId),
-    )?.managedPolicy;
-    const allowed = (
-      appAtomRegistry.get(serverEnvironment.providersValueAtom(environmentId)) ?? []
-    ).filter((provider) => isManagedDriverAllowed(policy, provider.driver));
+    const allowed = appAtomRegistry.get(serverEnvironment.providersValueAtom(environmentId)) ?? [];
     const instanceId = status.instanceId;
     if (welcomeGuidesInstance(allowed, instanceId)) {
       void navigate({

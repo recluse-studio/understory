@@ -183,18 +183,6 @@ describe("collectChannelSwitchTargets", () => {
     ]);
   });
 
-  const managedHost = (base: UpdateEverythingMachine): UpdateEverythingMachine => ({
-    ...base,
-    serverConfig: {
-      ...base.serverConfig!,
-      managedPolicy: {
-        organization: "Example Corp",
-        lockedSettings: [],
-        limits: { updates: { mode: "auto", allowNightly: false } },
-      },
-    },
-  });
-
   it("moves stable hosts to nightly only when nightly knows their database", () => {
     const nightly = { channel: "nightly" as const, version: NIGHTLY, databaseMigration: 72 };
     const { targets, skipped } = collectChannelSwitchTargets(
@@ -206,8 +194,6 @@ describe("collectChannelSwitchTargets", () => {
         // Already on Nightly, so it needs an update rather than a channel switch.
         withoutDesktopControl(machine("behind-desktop", OLD_NIGHTLY, "desktop-managed")),
         machine("current", NIGHTLY, "boot-service"),
-        // The server refuses a track its policy rules out, so the dialog skips it up front.
-        managedHost(host(machine("no-nightly", "0.1.2", "boot-service"), 70)),
       ],
       nightly,
     );
@@ -222,10 +208,6 @@ describe("collectChannelSwitchTargets", () => {
       ],
       ["old-desktop", "change the update track on that machine"],
       ["behind-desktop", "update Understory on that machine"],
-      [
-        "no-nightly",
-        "Example Corp manages Understory updates. Only stable releases can be installed.",
-      ],
     ]);
   });
 });

@@ -1,7 +1,6 @@
 import {
   ProviderDriverKind,
   ProviderInstanceId,
-  type ManagedPolicySummary,
   type ServerSettings,
 } from "@undrstrytools/contracts";
 import { describe, expect, it } from "@effect/vitest";
@@ -21,7 +20,6 @@ describe("planClaudeAccountSave", () => {
       planClaudeAccountSave(
         {
           providerInstances,
-          policy: undefined,
           instanceId: null,
           draft: { name, configDir },
         },
@@ -59,7 +57,6 @@ describe("planClaudeAccountSave", () => {
       planClaudeAccountSave(
         {
           providerInstances,
-          policy: undefined,
           instanceId: work,
           draft: { name, configDir },
         },
@@ -99,7 +96,6 @@ describe("planClaudeAccountSave", () => {
       planClaudeAccountSave(
         {
           providerInstances: { [work]: { driver: claude, config: { homePath: "~/.claude-work" } } },
-          policy: undefined,
           instanceId: work,
           draft: { name: "", configDir: "" },
         },
@@ -108,23 +104,5 @@ describe("planClaudeAccountSave", () => {
     ).toEqual({
       mutation: { operation: "upsert", instanceId: work, instance: { driver: claude } },
     });
-  });
-
-  it("refuses instances the managed policy pins", () => {
-    const policy: ManagedPolicySummary = {
-      organization: "Example Corp",
-      lockedSettings: ["providerInstances.claudeAgent_work.config.homePath"],
-    };
-    expect(
-      planClaudeAccountSave(
-        {
-          providerInstances: { [work]: { driver: claude } },
-          policy,
-          instanceId: work,
-          draft: { name: "Work", configDir: "~/.claude-other" },
-        },
-        mFallback,
-      ),
-    ).toEqual({ error: "Managed by Example Corp." });
   });
 });

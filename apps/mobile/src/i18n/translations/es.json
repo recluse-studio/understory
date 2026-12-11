@@ -427,8 +427,6 @@
   "da538f16f19de0d3": "Cargando…",
   "c8f628c10dd40f1c": "Reproducir",
   "8d035762fcba998e": "La tabla se limita a las primeras 100 filas y 30 columnas. Código fuente muestra el resto.",
-  "a7723be8b02333ac": "No hay vista previa para este archivo",
-  "f21cba54359bc29e": "No se pudo renderizar el archivo.",
   "d4f11bddd5433567": "Contraseña del archivo",
   "92b38d7625968c1e": "Contraseña incorrecta. Inténtalo de nuevo.",
   "3f88500d7601f8a7": "Este archivo requiere una contraseña.",
@@ -470,6 +468,8 @@
   "54b1dcb4f1e09e57": "Cargando PDF...",
   "78f92f77b25e0470": "No se pudo cargar el PDF",
   "64419c6b039ed4f0": "No se pudo cargar el PDF.",
+  "a7723be8b02333ac": "No hay vista previa para este archivo",
+  "f21cba54359bc29e": "No se pudo renderizar el archivo.",
   "3d7f0127e2fee356": "Guardando…",
   "c8e72948aaef7156": "Guardado",
   "d7607321ec3bd1a8": "Guardar",
@@ -2389,9 +2389,7 @@
   "9b6270295aed9be3": ["La versión ", ["version"], " está disponible."],
   "4a5322248e3eb6a1": "Actualización necesaria",
   "df0efc81cb7bcfa1": ["Versión ", ["version"]],
-  "004b2b37fbbf025e": ["Gestionado por ", ["organization"], "."],
   "8970e5abf453eb43": "La app de escritorio de esta máquina se cierra y se vuelve a abrir para actualizarse.",
-  "513d89bb3dc1272b": ["Obtener ayuda de ", ["organization"]],
   "785d723afe13e35d": "Buscar actualizaciones",
   "98221e86b713e652": "Comprobando…",
   "a6fb12d3c1a0859c": "Reintentar actualización",
@@ -2703,10 +2701,6 @@
   "c5e83111413c49b7": "Minutos entre ejecuciones",
   "8c5341faff9a2780": "Los intervalos deben ser de al menos 1 minuto. Actualiza este intervalo antes de guardar.",
   "af67486ef9577b7b": "Esta tarea se ejecutaba antes más de una vez por minuto. Para guardar se requiere un intervalo de al menos 1 minuto.",
-  "e3c6dbaa22519ac7": [
-    ["reason"],
-    " Cambia la tarea a un temporizador, o desactívala, para guardarla."
-  ],
   "91f00ce131649230": "Omitir solicitudes con más de (minutos)",
   "731eb6db78ec1eeb": "Ejecutar todas las solicitudes",
   "80d426b3ede86087": "Clave de solicitud duplicada",
@@ -2816,11 +2810,6 @@
     "Esta conexión puede ver los ajustes de ",
     ["environment"],
     ", pero no cambiarlos."
-  ],
-  "139f2f9796aca470": [
-    "Some settings are managed by ",
-    ["organizations"],
-    " and cannot be changed here."
   ],
   "3a062e698b951ddc": "Proyecto no disponible",
   "7f82a2bdd249e4f9": "Usar valores predeterminados",
@@ -4491,41 +4480,10 @@
   "ece7c59acc26a52f": "Resolviendo deltas",
   "72ff7998c0bc5796": "Haciendo checkout de archivos",
   "f999afca00c8768e": "Detenido",
-  "fb38fc78ab6153e2": [["organization"], " gestiona las actualizaciones de Understory."],
-  "3be97b3585566dd4": [
-    ["organization"],
-    " gestiona las actualizaciones de Understory. Solo se pueden instalar versiones estables."
-  ],
-  "78f24f0bffc911e5": [["organization"], " limita los hilos a Supervisado."],
-  "3d01047596ba4f86": [["organization"], " limita los hilos a Aceptar ediciones automáticamente."],
-  "82c17aed007413e9": [["organization"], " limita los hilos a Automático."],
-  "aa7a3de97e94ec43": [["organization"], " limita los hilos a Acceso total."],
   "c1e039b61ec84041": "La configuración de Claude de tu organización desactiva el modo automático.",
   "d9d985895fec59a3": "Tu configuración de Claude desactiva el modo automático.",
   "ee9ff58cbf4e181d": "La configuración de Claude de este proyecto desactiva el modo automático.",
   "4066a6fa46581d96": "La configuración de Claude desactiva el modo automático.",
-  "38a44e5419e8155a": [
-    "La política de ",
-    ["organization"],
-    " no permite conectarse desde otros dispositivos."
-  ],
-  "8844c15c57652e51": ["La política de ", ["organization"], " no permite Undrstry Connect."],
-  "ce3cd163937e0408": ["La política de ", ["organization"], " no permite tareas de webhook."],
-  "dd55ffa14363ed2b": [
-    "La política de ",
-    ["organization"],
-    " no permite importar cookies del navegador."
-  ],
-  "dd955cc248d3f3c2": [
-    "La política de ",
-    ["organization"],
-    " no permite abrir los servidores locales de esta máquina en otros dispositivos."
-  ],
-  "dd51c3de69b95eeb": [
-    "La política de ",
-    ["organization"],
-    " no permite comandos de diseño de worktrees de proyectos."
-  ],
   "5d32a2f2dc3fa825": "Usar valor predeterminado",
   "9166fb07e13f1ba7": "Cuando vuelvas",
   "6df173423afc9e8e": "Antes de que caduque la caché (beta)",
@@ -12130,13 +12088,6 @@
       "v": "v"
     }
   ],
-  "8b48abfdcbafa969": [
-    "Gestionado por ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "d3284a7eb4a66f1b": "Actualiza este proveedor en la máquina del entorno.",
   "c44d11fba59128ae": [
     "Mantén pulsado el botón de enviar para usar la otra opción con un solo mensaje. Con un teclado físico, mantén ",
@@ -12269,19 +12220,10 @@
       "v": "v"
     }
   ],
-  "9a37cdfacc43fef7": [["subtitle"], " ", ["reason"]],
   "3df28e6504fad0c4": "Usa el filtro de arriba para seleccionar un entorno conectado.",
   "5debd2174f396089": "Los checkouts de proyecto seleccionados usan valores distintos",
   "2e07ac73a545eb58": "Los entornos seleccionados usan valores distintos",
   "3c65f5fcf5915911": "Mixto",
-  "373a91e6afc23b7b": [
-    "Algunos ajustes los gestiona ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " y no se pueden cambiar aquí."
-  ],
   "ce2136b36f87b655": "Conecta este entorno para cambiar sus ajustes.",
   "982f001ae8ae0e6c": "Añadir flujos de trabajo dinámicos a la app móvil",
   "1b3952af39e1aec8": "Disposición",
@@ -12582,8 +12524,6 @@
   "0014ce0aaf1bd68a": "Solo lectura",
   "048b8a737af895ac": "Aún no hay nada en este hilo.",
   "d148218513d9950a": "Únete a una red en la que esté, como su red de Tailscale, y vuelve a intentarlo. Puedes seguir leyendo aquí.",
-  "182f9f0359f6e72d": [["denial"], " Cambia el modo de este hilo para continuar."],
-  "15fbf832826c8bb5": ["Cambiar a ", ["mode"]],
   "191fbce0f977ee6b": "App",
   "bdbb9f9945e2b8cf": "Salir de pantalla completa",
   "d3a4862f72c90c1e": "No se puede mostrar esta app.",

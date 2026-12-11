@@ -8,7 +8,6 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import {
   AuthProvidersManageScope,
-  isManagedDriverAllowed,
   type ProviderAuthResponse,
   type ServerProvider,
 } from "@undrstrytools/contracts";
@@ -96,10 +95,7 @@ function EnvironmentProviders({
   const claudeAccounts = providers.filter(
     (provider) => provider.driver === CLAUDE_DRIVER && !canManageProvider(provider),
   );
-  const canAddClaude = isManagedDriverAllowed(
-    environment.serverConfig.managedPolicy,
-    CLAUDE_DRIVER,
-  );
+  const canAddClaude = true;
   return (
     <>
       {accounts.map((provider, index) => (
@@ -123,14 +119,11 @@ function EnvironmentProviders({
   );
 }
 
-/** Providers the environment's managed policy allows; the rest cannot run or sign in. */
 function managedProviders(
   environment: SettingsTarget,
   providersByEnvironment: ReadonlyMap<string, ReadonlyArray<ServerProvider>>,
 ) {
-  return (providersByEnvironment.get(environment.environmentId) ?? []).filter((provider) =>
-    isManagedDriverAllowed(environment.serverConfig.managedPolicy, provider.driver),
-  );
+  return providersByEnvironment.get(environment.environmentId) ?? [];
 }
 
 function canManageProvider(provider: ServerProvider) {

@@ -28,7 +28,6 @@
   "518893f91e445430": ["Ladda ner ", ["version"]],
   "60372d4553a730fd": "Hämta en annan version från versionssidan.",
   "c53bda742e62e95f": "Öppna versioner",
-  "35511d9f4d46058e": "Din organisations hanterade policy hindrade Understory från att starta. Skicka informationen nedan till din IT-administratör.",
   "bb1d4d356f8792e4": "Understory kunde inte starta",
   "2a1bb6d6e945a5e9": "Kopiera detaljer",
   "36376190a4b2e0fa": "Avsluta",
@@ -39,10 +38,6 @@
     ". Understory försöker igen i bakgrunden. Loggar: ",
     ["logDir"]
   ],
-  "4f12f349194f1c68": "WSL-backend är fortfarande inte tillgänglig",
-  "f50ac3b50b1b2c4c": "Understory använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
-  "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
-  "5409f6e5a53dcc73": "Faller tillbaka på Windows-backend så att Understory kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
   "30df6bb1685c7b7b": "En annan Understory-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `undrstry update`. Om den äldre startaren inte kan uppdatera kör du `undrstry service uninstall` och installerar eventuellt om med `undrstry service install` från ett aktuellt CLI. Använd `npx undrstry@latest` om `undrstry` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens Undrstry-hemkatalog till varje kommando. Öppna sedan Understory igen. Du kan också ange en separat UNDRSTRYCODE_HOME och parkoppla med servern som körs.",
   "c811175d06c8f47e": [
     "Understorys bakgrundstjänst använder den här Undrstry-hemkatalogen (PID ",

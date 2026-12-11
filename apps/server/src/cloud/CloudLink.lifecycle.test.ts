@@ -47,7 +47,6 @@ import * as ConnectReachability from "./ConnectReachability.ts";
 import { consumeCloudReplayGuards } from "./CloudLink.ts";
 import { managedTunnelStartupAction } from "./managedTunnelStartup.ts";
 import * as ManagedEndpointRuntime from "./ManagedEndpointRuntime.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as ServerSettings from "../serverSettings.ts";
 
 const storeFailure = (tag: "AlreadyExists" | "PermissionDenied") =>
@@ -169,7 +168,6 @@ describe("releaseManagedTunnelOnShutdown", () => {
         Effect.provide(
           CloudLink.layer.pipe(
             Layer.provide(EnvironmentKeys.layer),
-            Layer.provide(ManagedPolicy.layerTest()),
             Layer.provide(ServerSettings.ServerSettingsService.layerTest()),
           ),
         ),

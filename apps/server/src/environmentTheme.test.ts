@@ -77,7 +77,7 @@ const withEnvironmentThemes = <A, E>(
                   ? Effect.fail(
                       new ServerSettingsError({
                         settingsPath: "settings.json",
-                        operation: "write-managed-setting",
+                        operation: "write-file",
                       }),
                     )
                   : Effect.sync(() => {

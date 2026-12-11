@@ -9,9 +9,8 @@ import { createDesktopSecondaryBootstrapsReader } from "./desktopLocal";
 describe("desktop local topology reads", () => {
   it("reuses snapshots when polling returns fresh objects for the same topology", () => {
     const secondary: DesktopEnvironmentBootstrap = {
-      id: "wsl:default",
-      label: "WSL",
-      runningDistro: "Ubuntu",
+      id: "secondary:default",
+      label: "Secondary",
       httpBaseUrl: "http://127.0.0.1:4000",
       wsBaseUrl: "ws://127.0.0.1:4000",
       bootstrapToken: "bootstrap-1",
@@ -39,9 +38,8 @@ describe("desktop local topology reads", () => {
     { bootstrapToken: "bootstrap-2" },
   ])("publishes bootstrap changes: %j", (change) => {
     let secondary: DesktopEnvironmentBootstrap = {
-      id: "wsl:default",
-      label: "WSL",
-      runningDistro: "Ubuntu",
+      id: "secondary:default",
+      label: "Secondary",
       httpBaseUrl: "http://127.0.0.1:4000",
       wsBaseUrl: "ws://127.0.0.1:4000",
       bootstrapToken: "bootstrap-1",

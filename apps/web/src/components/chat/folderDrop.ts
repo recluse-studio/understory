@@ -1,15 +1,14 @@
 import type { PreparedConnection } from "@undrstrytools/client-runtime/connection";
 import {
-  PRIMARY_LOCAL_ENVIRONMENT_ID,
   type EnvironmentId,
   type ProviderRuntimeModeLimit,
   type RuntimeMode,
 } from "@undrstrytools/contracts";
 
-import { desktopLocalBackendId, isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
+import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isLoopbackHostname } from "~/environments/primary/target";
 
-export type FolderDropTarget = "local" | "remote" | { readonly wslBackendId: string };
+export type FolderDropTarget = "local" | "remote";
 
 export function folderDropTarget(input: {
   localEnvironmentDisabled: boolean;
@@ -18,20 +17,15 @@ export function folderDropTarget(input: {
   hostEnvironmentId?: string | null;
   connection: Pick<PreparedConnection, "target" | "httpBaseUrl"> | null;
   isDesktopRenderer: boolean;
-  primaryRunsInWsl: boolean;
 }): FolderDropTarget {
   if (
     !input.localEnvironmentDisabled &&
     input.primaryEnvironmentId !== null &&
     input.environmentId === input.primaryEnvironmentId
   ) {
-    return input.primaryRunsInWsl ? { wslBackendId: PRIMARY_LOCAL_ENVIRONMENT_ID } : "local";
+    return "local";
   }
   if (!input.isDesktopRenderer) return "remote";
-  if (input.connection !== null) {
-    const backendId = desktopLocalBackendId(input.connection.target);
-    if (backendId?.startsWith("wsl:")) return { wslBackendId: backendId };
-  }
   if (input.hostEnvironmentId != null && input.environmentId === input.hostEnvironmentId) {
     return "local";
   }

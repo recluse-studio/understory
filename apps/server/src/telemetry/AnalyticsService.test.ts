@@ -19,10 +19,7 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as HostProcess from "@undrstrytools/shared/HostProcess";
 
-import type { ManagedPolicyDocument } from "@undrstrytools/contracts";
-
 import * as ServerConfig from "../config.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import { getTelemetryIdentity } from "./Identify.ts";
 import * as AnalyticsService from "./AnalyticsService.ts";
 
@@ -101,7 +98,6 @@ const recordTwentyEvents = Effect.gen(function* () {
 
 const analyticsLayerWith = (
   client: HttpClient.HttpClient,
-  policy?: ManagedPolicyDocument,
   telemetryEnv: { readonly UNDRSTRYCODE_TELEMETRY_ENABLED?: boolean } = {
     UNDRSTRYCODE_TELEMETRY_ENABLED: true,
   },
@@ -124,7 +120,6 @@ const analyticsLayerWith = (
         Layer.succeed(HostProcess.Platform, "win32"),
         Layer.succeed(HostProcess.Architecture, "x64"),
         Layer.succeed(HttpClient.HttpClient, client),
-        ManagedPolicy.layerTest(policy),
       ),
     ),
   );
@@ -142,8 +137,7 @@ const sendFor = (
     never,
     AnalyticsService.AnalyticsService | Effect.Services<typeof getTelemetryIdentity>
   > = recordTwentyEvents,
-  policy?: ManagedPolicyDocument,
-  telemetryEnv?: Parameters<typeof analyticsLayerWith>[2],
+  telemetryEnv?: Parameters<typeof analyticsLayerWith>[1],
 ) =>
   Effect.gen(function* () {
     const batches: Array<ReadonlyArray<SentEvent>> = [];
@@ -158,7 +152,7 @@ const sendFor = (
         return yield* respond(request);
       }),
     );
-    const runtimeLayer = analyticsLayerWith(client, policy, telemetryEnv);
+    const runtimeLayer = analyticsLayerWith(client, telemetryEnv);
 
     yield* Effect.gen(function* () {
       yield* record;
@@ -242,24 +236,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
     }),
   );
 
-  it.effect(
-    "sends nothing when a managed policy turns telemetry off, despite the environment",
-    () =>
-      Effect.gen(function* () {
-        const policy = { schemaVersion: 1, organization: "Example Corp" } as const;
-        const allowed = yield* sendFor(1, respondWithStatus(204), recordTwentyEvents, {
-          ...policy,
-          limits: { telemetry: true },
-        });
-        assert.equal(allowed.length, 1);
-        const denied = yield* sendFor(1, respondWithStatus(204), recordTwentyEvents, {
-          ...policy,
-          limits: { telemetry: false },
-        });
-        assert.deepEqual(denied, []);
-      }),
-  );
-
   it.effect("shutdown stops waiting for a telemetry endpoint that never answers", () =>
     Effect.gen(function* () {
       const scope = yield* Scope.make();
@@ -316,7 +292,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
           Layer.mergeAll(
             Layer.succeed(HostProcess.Platform, "linux"),
             Layer.succeed(HostProcess.Architecture, "arm64"),
-            ManagedPolicy.layerTest(),
           ),
         ),
         Layer.provideMerge(NodeHttpServer.layerTest),
@@ -410,7 +385,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
           Layer.mergeAll(
             Layer.succeed(HostProcess.Platform, "linux"),
             Layer.succeed(HostProcess.Architecture, "arm64"),
-            ManagedPolicy.layerTest(),
           ),
         ),
         Layer.provideMerge(NodeHttpServer.layerTest),

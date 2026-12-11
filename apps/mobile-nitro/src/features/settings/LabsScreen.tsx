@@ -5,7 +5,6 @@ import {
   type AgentFeedbackMode,
   AuthSettingsWriteScope,
   type EnvironmentId,
-  isManagedSettingPath,
   type ServerSettingsPatch,
 } from "@undrstrytools/contracts";
 import { msg } from "gt-i18n";
@@ -165,20 +164,12 @@ function MachineBetaRow(props: {
   readonly setting: MachineBetaSetting;
 }) {
   const { environment, setting } = props;
-  const m = useMessages();
   const writable = useEnvironmentScope(environment.environmentId, AuthSettingsWriteScope);
-  const policy = environment.config.managedPolicy;
-  const managed = isManagedSettingPath(policy, setting);
   return (
     <ToggleRow
       title={environment.label}
-      {...(managed
-        ? {
-            description: m(msg`Managed by ${{ organization: policy?.organization }}.`),
-          }
-        : {})}
       value={environment.config.settings[setting] === true}
-      disabled={managed || !writable}
+      disabled={!writable}
       onChange={(value) =>
         updateSettings(
           environment.environmentId,
@@ -198,8 +189,6 @@ function AgentFeedbackSection(props: {
   const { environment } = props;
   const m = useMessages();
   const writable = useEnvironmentScope(environment.environmentId, AuthSettingsWriteScope);
-  const policy = environment.config.managedPolicy;
-  const managed = isManagedSettingPath(policy, "agentFeedback");
   const mode = environment.config.settings.agentFeedback.mode;
   return (
     <GroupedSection
@@ -208,9 +197,6 @@ function AgentFeedbackSection(props: {
           ? m(msg("Beta: Agent feedback"))
           : m(msg`Beta: Agent feedback · ${{ label: environment.label }}`)
       }
-      {...(managed
-        ? { footer: m(msg`Managed by ${{ organization: policy?.organization }}.`) }
-        : {})}
     >
       {AGENT_FEEDBACK_CHOICES.map((choice) => (
         <ChoiceRow
@@ -218,7 +204,7 @@ function AgentFeedbackSection(props: {
           title={m(choice.title)}
           description={m(choice.description)}
           selected={mode === choice.mode}
-          disabled={managed || !writable}
+          disabled={!writable}
           onPress={() =>
             updateSettings(environment.environmentId, { agentFeedback: { mode: choice.mode } })
           }

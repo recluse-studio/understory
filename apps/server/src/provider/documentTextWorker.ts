@@ -2,11 +2,9 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 import * as NodeStreamConsumers from "node:stream/consumers";
-import * as NodeUtil from "node:util";
 import { characterEntities } from "character-entities";
 import { SaxesParser, type SaxesTagPlain } from "saxes";
 import * as Yauzl from "yauzl";
-import { notebookOutputGroups, notebookStreamText } from "@undrstrytools/shared/notebookOutput";
 
 const MAX_INPUT = 16 * 1024 * 1024;
 const MAX_EXPANDED = 32 * 1024 * 1024;
@@ -55,7 +53,6 @@ const PPTX_DRAWING_PROPERTIES = new Map([
   ["cxnSp", "nvCxnSpPr"],
 ]);
 const MARKUP_COMPATIBILITY_NS = "http://schemas.openxmlformats.org/markup-compatibility/2006";
-const EPUB_TEXT_MEDIA_TYPES = new Set(["application/xhtml+xml", "image/svg+xml"]);
 const MATHML_NS = "http://www.w3.org/1998/Math/MathML";
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ODF_DRAW_NS = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0";
@@ -74,11 +71,7 @@ type TextPart =
   | typeof RTF_NOTE_END
   | { columnGap: number }
   | { imageDescription: string }
-  | { fallback: string }
-  | { notebookCell: string; source: Iterable<string>; outputs: Iterable<string> };
-
-const NOTEBOOK_OUTPUT_HEADING = "Output:\n";
-const NOTEBOOK_OUTPUT_TEXT = /[^\s\0]/u;
+  | { fallback: string };
 
 const TRUNCATED = "\n\n[Extracted text truncated at document extraction limits.]";
 const TRAILING_HIGH_SURROGATE = /[\uD800-\uDBFF]$/;
@@ -1373,10 +1366,9 @@ function* table(node: XmlNode): Generator<TextPart, void> {
   }
 }
 
-async function readArchiveParts(zip: Yauzl.ZipFile, extension: string) {
+async function readArchiveParts(zip: Yauzl.ZipFile) {
   if (zip.entryCount > 2048) throw new Truncation("Archive limit");
   const files = new Map<string, string>();
-  const otherEntries = new Map<string, Yauzl.Entry>();
   let expanded = 0;
   const load = async (entry: Yauzl.Entry) => {
     if (entry.uncompressedSize > Math.max(1024, entry.compressedSize * 200))
@@ -1396,100 +1388,8 @@ async function readArchiveParts(zip: Yauzl.ZipFile, extension: string) {
   for await (const entry of zip.eachEntry()) {
     if (entry.generalPurposeBitFlag & 1) throw new Error("Encrypted archive");
     if (/\.(xml|rels|xhtml|xht|html|htm|opf|svg)$/i.test(entry.fileName)) await load(entry);
-    else if (extension === ".epub") otherEntries.set(entry.fileName, entry);
   }
-  return {
-    files,
-    async loadEpubTextPart(name: string) {
-      const entry = otherEntries.get(name);
-      if (entry) {
-        await load(entry);
-        otherEntries.delete(name);
-      }
-    },
-  };
-}
-
-const NOTEBOOK_CELL_TYPES = ["code", "markdown", "raw"];
-
-function* notebook(source: string): Generator<TextPart, void> {
-  const book: unknown = JSON.parse(source.replace(/^\uFEFF/u, ""));
-  if (!book || typeof book !== "object" || !("cells" in book) || !Array.isArray(book.cells))
-    throw new Error("Invalid notebook");
-  function* lines(value: unknown): Generator<string, void> {
-    if (typeof value === "string") yield value;
-    else if (Array.isArray(value))
-      for (const line of value) {
-        if (typeof line === "string") yield line;
-      }
-  }
-  function outputText(value: unknown, stream = false): string {
-    // Notebook fragments can split a terminal escape sequence or a CRLF pair.
-    const text = [...lines(value)].join("");
-    return stream
-      ? notebookStreamText(text, NodeUtil.stripVTControlCharacters)
-      : NodeUtil.stripVTControlCharacters(text);
-  }
-  function* cellOutputParts(outputs: readonly unknown[]): Generator<string, void> {
-    let needsLineBreak = false;
-    function* line(text: string, keepEmpty = false) {
-      if (keepEmpty || /[^\0]/u.test(text)) {
-        if (needsLineBreak) yield "\n";
-        needsLineBreak = !/\n\0*$/u.test(text);
-      }
-      yield text;
-    }
-    for (const group of notebookOutputGroups(outputs, (value) => [...lines(value)].join(""))) {
-      if (group.kind === "stream") {
-        yield* line(outputText(group.text, true));
-        continue;
-      }
-      const output = group.output;
-      if (!output || typeof output !== "object") continue;
-      if ("text" in output)
-        yield* line(
-          outputText(output.text, "output_type" in output && output.output_type === "stream"),
-        );
-      else if (
-        "data" in output &&
-        output.data &&
-        typeof output.data === "object" &&
-        ("text/plain" in output.data || "text/markdown" in output.data)
-      ) {
-        const plain = outputText(
-          "text/plain" in output.data ? output.data["text/plain"] : undefined,
-        );
-        yield* line(
-          "text/markdown" in output.data && !NOTEBOOK_OUTPUT_TEXT.test(plain)
-            ? outputText(output.data["text/markdown"])
-            : plain,
-        );
-      } else if ("output_type" in output && output.output_type === "error") {
-        const name = outputText("ename" in output ? output.ename : undefined);
-        const value = outputText("evalue" in output ? output.evalue : undefined);
-        yield* line(
-          "evalue" in output && NOTEBOOK_OUTPUT_TEXT.test(name + value)
-            ? `${name}: ${value}`
-            : name + value,
-        );
-        if ("traceback" in output)
-          for (const frame of lines(output.traceback)) {
-            yield* line(NodeUtil.stripVTControlCharacters(frame), true);
-          }
-      }
-    }
-  }
-  for (const [index, cell] of book.cells.entries()) {
-    if (index >= 10_000) throw new Truncation("Notebook cell limit");
-    if (!cell || typeof cell !== "object") continue;
-    const cellType = "cell_type" in cell ? cell.cell_type : undefined;
-    const kind = NOTEBOOK_CELL_TYPES.find((type) => type === cellType) ?? "markdown";
-    yield {
-      notebookCell: `## Cell ${index + 1} (${kind})`,
-      source: lines(cell.source),
-      outputs: cellOutputParts(Array.isArray(cell.outputs) ? cell.outputs : []),
-    };
-  }
+  return { files };
 }
 
 const FONT_CODE_PAGES = new Map([
@@ -1828,10 +1728,6 @@ function* rtfParts(
 
 async function* document(path: string, extension: string): AsyncGenerator<TextPart, void> {
   if ((await NodeFSP.stat(path)).size > MAX_INPUT) throw new Truncation("Input byte limit");
-  if (extension === ".ipynb") {
-    yield* notebook(await NodeFSP.readFile(path, "utf8"));
-    return;
-  }
   if (extension === ".rtf") {
     yield* rtf((await NodeFSP.readFile(path)).toString("latin1"));
     return;
@@ -1842,7 +1738,7 @@ async function* document(path: string, extension: string): AsyncGenerator<TextPa
     strictFileNames: true,
   });
   try {
-    const { files, loadEpubTextPart } = await readArchiveParts(zip, extension);
+    const { files } = await readArchiveParts(zip);
     // OPC part names compare case-insensitively for ASCII letters; exact names win.
     const foldAscii = (name: string) => name.replaceAll(/[A-Z]/gu, (char) => char.toLowerCase());
     const folded = new Map<string, string>();
@@ -2194,64 +2090,6 @@ async function* document(path: string, extension: string): AsyncGenerator<TextPa
           yield* paragraphs(notesPage);
         }
       }
-    } else if (extension === ".epub") {
-      let rootfile = all(read("META-INF/container.xml"), "rootfile").next().value?.attrs[
-        "full-path"
-      ];
-      if (!rootfile) {
-        if (!notes.length) skip("EPUB package");
-        yield* notes;
-        return;
-      }
-      try {
-        const decoded = decodeURIComponent(rootfile);
-        if (files.has(decoded)) rootfile = decoded;
-        else if (!has(rootfile)) {
-          const normalized = NodePath.posix.normalize(decoded);
-          if (files.has(normalized)) rootfile = normalized;
-        }
-      } catch {}
-      const packageXml = read(rootfile);
-      const items = new Map(
-        [...all(packageXml, "item")].map((item) => [item.attrs.id, item.attrs]),
-      );
-      let index = 0;
-      for (const item of all(packageXml, "itemref")) {
-        yield `\n\n## Chapter ${++index}\n`;
-        let source = items.get(item.attrs.idref);
-        const seen = new Set<string>();
-        let isTextDocument = false;
-        while (source) {
-          const mime = source["media-type"]?.trim().toLowerCase();
-          isTextDocument = EPUB_TEXT_MEDIA_TYPES.has(mime ?? "");
-          if (!source.fallback || (source.href && (!mime || isTextDocument))) break;
-          if (seen.has(source.fallback)) {
-            source = undefined;
-            break;
-          }
-          seen.add(source.fallback);
-          source = items.get(source.fallback);
-        }
-        const href = source?.href;
-        if (!href) {
-          skip(`chapter ${index}`);
-          continue;
-        }
-        let decoded: string;
-        try {
-          decoded = decodeURIComponent(href.split(/[?#]/, 1)[0]!);
-        } catch {
-          skip(`chapter ${index}`);
-          continue;
-        }
-        const name = NodePath.posix.normalize(
-          NodePath.posix.join(NodePath.posix.dirname(rootfile), decoded),
-        );
-        if (isTextDocument) await loadEpubTextPart(name);
-        const chapter = readText(name);
-        yield* paragraphs(chapter);
-        endIfCut(chapter);
-      }
     } else throw new Error("Unsupported document");
     yield* notes;
   } finally {
@@ -2286,29 +2124,13 @@ export async function extractDocumentText(path: string, extension: string): Prom
   let endsAtDescriptionBoundary = false;
   const quoteClosers: string[] = [];
   let previousCharacter = "";
-  // EPUB alt text can represent an inline glyph, such as the dollar sign in a price.
-  const descriptionBoundaryEnd =
-    extension === ".epub"
-      ? /[\p{L}\p{M}\p{N}_]$/u
-      : /[\p{L}\p{M}\p{N}_\p{Sentence_Terminal}\p{Pe}\p{Pf},;:…]['"]?$/u;
+  const descriptionBoundaryEnd = /[\p{L}\p{M}\p{N}_\p{Sentence_Terminal}\p{Pe}\p{Pf},;:…]['"]?$/u;
   let afterImageDescription = false;
   let truncated = false;
   const takeRaw = (raw: string) => {
     const value = raw.slice(0, remaining).replaceAll("\0", "");
     remaining -= Math.min(raw.length, remaining);
     return value;
-  };
-  let notebookTail = "\n\n";
-  const notebookPadding = (gap: "\n" | "\n\n") =>
-    gap.slice(/\n\r?\n$/u.test(notebookTail) ? 2 : notebookTail.endsWith("\n") ? 1 : 0);
-  const appendNotebook = (value: string) => {
-    if (!value) return;
-    result += value;
-    notebookTail = (notebookTail + value.slice(-3)).slice(-3);
-  };
-  const writeNotebook = (raw: string) => {
-    appendNotebook(takeRaw(raw));
-    if (remaining === 0) throw new Truncation("Output budget");
   };
   try {
     // Charge raw text before normalization so repeated whitespace also exhausts the budget.
@@ -2359,38 +2181,6 @@ export async function extractDocumentText(path: string, extension: string): Prom
       } else if ("imageDescription" in part) {
         raw = part.imageDescription;
         isImageDescription = true;
-      } else if ("notebookCell" in part) {
-        writeNotebook(notebookPadding("\n\n") + part.notebookCell);
-        let firstSource = true;
-        for (const source of part.source) {
-          if (!source) continue;
-          if (firstSource && /[^\0]/u.test(source)) {
-            writeNotebook("\n");
-            firstSource = false;
-          }
-          writeNotebook(source);
-        }
-        const heading = notebookPadding("\n") + NOTEBOOK_OUTPUT_HEADING;
-        // Charge leading whitespace as it arrives, but render it only with readable output.
-        let pending: string | undefined = "";
-        for (const output of part.outputs) {
-          if (pending !== undefined && NOTEBOOK_OUTPUT_TEXT.test(output.slice(0, remaining))) {
-            const roomAfterHeading = Math.max(0, remaining - heading.length);
-            const fittingOutput =
-              output.length < roomAfterHeading
-                ? output
-                : output.slice(0, roomAfterHeading).replace(TRAILING_HIGH_SURROGATE, "");
-            if (!NOTEBOOK_OUTPUT_TEXT.test(fittingOutput)) throw new Truncation("Output budget");
-            writeNotebook(heading);
-            appendNotebook(pending);
-            pending = undefined;
-          }
-          const value = takeRaw(output);
-          if (pending !== undefined) pending += value;
-          else appendNotebook(value);
-          if (remaining === 0) throw new Truncation("Output budget");
-        }
-        continue;
       } else {
         if (started) continue;
         raw = part.fallback;
@@ -2443,7 +2233,7 @@ export async function extractDocumentText(path: string, extension: string): Prom
       }
       if (rtfNote === undefined) result += value;
       else rtfNote += rtfNote === "" ? value.trimStart() : value;
-      if ([".epub", ".odt", ".ods", ".odp"].includes(extension)) {
+      if ([".odt", ".ods", ".odp"].includes(extension)) {
         // Soft hyphens stay in the output but do not decide where a visible word ends.
         let end = value.length;
         while (value[end - 1] === "\u00ad") end--;
@@ -2476,10 +2266,9 @@ export async function extractDocumentText(path: string, extension: string): Prom
     truncated = true;
   }
   if (rtfNote !== undefined) result += rtfNote;
-  // Notebook blank lines can be part of a string literal or saved output.
-  if (extension !== ".ipynb") result = result.replaceAll(/\n(?:[ \t]*\n){2,}/g, "\n\n").trimEnd();
+  result = result.replaceAll(/\n(?:[ \t]*\n){2,}/g, "\n\n").trimEnd();
   if (!result && !truncated) throw new Error("No text extracted");
   if (!truncated) return result;
   const prefix = result.replace(TRAILING_HIGH_SURROGATE, "");
-  return (extension === ".ipynb" ? prefix : prefix.trimEnd()) + TRUNCATED;
+  return prefix.trimEnd() + TRUNCATED;
 }

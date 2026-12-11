@@ -26,7 +26,6 @@
   "518893f91e445430": [["version"], " 다운로드"],
   "60372d4553a730fd": "릴리스 페이지에서 다른 버전을 받으세요.",
   "c53bda742e62e95f": "릴리스 열기",
-  "35511d9f4d46058e": "조직의 관리 정책 때문에 Understory를 시작하지 못했습니다. 아래 세부 정보를 IT 관리자에게 보내세요.",
   "bb1d4d356f8792e4": "Understory를 시작할 수 없습니다",
   "2a1bb6d6e945a5e9": "세부 정보 복사",
   "36376190a4b2e0fa": "종료",
@@ -37,10 +36,6 @@
     ". Understory가 백그라운드에서 다시 시도합니다. 로그: ",
     ["logDir"]
   ],
-  "4f12f349194f1c68": "WSL 백엔드를 여전히 사용할 수 없습니다",
-  "f50ac3b50b1b2c4c": "이번 실행에서는 Understory가 Windows 백엔드를 사용하고, 다음에 앱을 시작할 때 WSL을 다시 시도합니다.",
-  "1d2cdba7f33a334f": "WSL 백엔드를 시작할 수 없습니다",
-  "5409f6e5a53dcc73": "Understory를 열 수 있도록 Windows 백엔드로 전환합니다. WSL 배포판을 고친 후 설정 > 공유 및 액세스에서 WSL 백엔드를 다시 켜세요.",
   "30df6bb1685c7b7b": "백그라운드 서비스 같은 다른 Understory 서버가 이 데이터 디렉터리를 사용 중이거나, 이 디렉터리에 이전 백그라운드 서비스가 설정되어 있습니다. 해당 서버를 중지하거나 `undrstry update`를 실행해 보세요. 이전 실행기를 업데이트할 수 없으면 `undrstry service uninstall`을 실행하고, 필요하면 최신 CLI에서 `undrstry service install`로 다시 설치하세요. `undrstry`이 없거나 오래되었으면 `npx undrstry@latest`를 사용하고, 각 명령에 서비스의 Undrstry 홈과 함께 `--base-dir`을 전달하세요. 그런 다음 Understory를 다시 여세요. 별도의 UNDRSTRYCODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다.",
   "c811175d06c8f47e": [
     "Understory 백그라운드 서비스가 이 Undrstry 홈을 사용 중입니다(PID ",

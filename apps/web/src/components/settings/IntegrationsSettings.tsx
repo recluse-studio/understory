@@ -1,4 +1,3 @@
-import { managedCapabilityDenial } from "@undrstrytools/client-runtime/contract-labels";
 import { DeviceHostUpdates } from "../device/DeviceHostUpdates";
 import { DeviceToolVersions } from "../device/DeviceToolVersions";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
@@ -36,7 +35,6 @@ import {
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
 } from "@undrstrytools/contracts";
-import { usePrimaryManagedPolicy } from "~/state/managedPolicy";
 import { isValidSearchUrlTemplate } from "@undrstrytools/shared/preview";
 import { PREVIEW_VIEWPORT_PRESETS } from "@undrstrytools/shared/previewViewport";
 import { MoreVertical, Plus as PlusIcon } from "lucide-react";
@@ -1183,13 +1181,7 @@ function BrowserProfilesSetting({ disabled }: { readonly disabled: boolean }) {
   const defaultProfileReadOnly = scope.kind === "project" || scope.kind === "checkout";
   const { environments, isReady: environmentsReady } = useEnvironments();
   const primaryEnvironment = usePrimaryEnvironment();
-  // Cookie import runs on this desktop, whose policy the primary environment reports.
-  const messages = useMessages();
-  const cookieImportDenial = managedCapabilityDenial(
-    usePrimaryManagedPolicy(),
-    "browserCookieImport",
-    messages,
-  );
+  const cookieImportDenial: string | undefined = undefined;
   const [sources, setSources] = useState<ReadonlyArray<BrowserImportSource> | null>(null);
   const [importSession, setImportSession] = useState<{
     readonly source: BrowserImportSource;

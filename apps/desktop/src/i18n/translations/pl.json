@@ -24,7 +24,6 @@
   "518893f91e445430": ["Pobierz wersję ", ["version"]],
   "60372d4553a730fd": "Inną wersję znajdziesz na stronie wydań.",
   "c53bda742e62e95f": "Otwórz stronę wydań",
-  "35511d9f4d46058e": "Zarządzana zasada Twojej organizacji zablokowała uruchomienie Understory. Przekaż poniższe szczegóły administratorowi IT.",
   "bb1d4d356f8792e4": "Nie udało się uruchomić Understory",
   "2a1bb6d6e945a5e9": "Skopiuj szczegóły",
   "36376190a4b2e0fa": "Zakończ",
@@ -35,10 +34,6 @@
     ". Understory spróbuje ponownie w tle. Dzienniki: ",
     ["logDir"]
   ],
-  "4f12f349194f1c68": "Backend WSL nadal jest niedostępny",
-  "f50ac3b50b1b2c4c": "Przy tym uruchomieniu Understory użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
-  "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
-  "5409f6e5a53dcc73": "Przechodzimy na backend Windows, aby Understory mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
   "30df6bb1685c7b7b": "Inny serwer Understory, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `undrstry update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `undrstry service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `undrstry service install` z aktualnego interfejsu CLI. Użyj `npx undrstry@latest`, jeśli polecenie `undrstry` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym Undrstry usługi. Następnie otwórz Understory ponownie. Możesz też ustawić oddzielne UNDRSTRYCODE_HOME i sparować się z uruchomionym serwerem.",
   "c811175d06c8f47e": [
     "Usługa w tle Understory korzysta z tego katalogu domowego Undrstry (PID ",

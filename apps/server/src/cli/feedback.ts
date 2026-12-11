@@ -2,7 +2,6 @@ import * as NodeSqliteClient from "@undrstrytools/shared/nodeSqliteClient";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as Layer from "effect/Layer";
 import * as References from "effect/References";
 import * as Runtime from "effect/Runtime";
 import * as Schema from "effect/Schema";
@@ -10,7 +9,6 @@ import { Command, Flag, GlobalFlag } from "effect/cli";
 
 import * as ServerConfig from "../config.ts";
 import { readFeedbackReports } from "../feedback/FeedbackList.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as ServerSettings from "../serverSettings.ts";
 
 import {
@@ -70,7 +68,7 @@ const listReports = Effect.fn("cli.feedback.listReports")(function* (flags: CliA
       Effect.provide(NodeSqliteClient.layer({ filename: dbPath, readonly: true })),
     );
   }).pipe(
-    Effect.provide(ManagedPolicy.layer.pipe(Layer.provideMerge(ServerConfig.layer(config)))),
+    Effect.provide(ServerConfig.layer(config)),
     Effect.provideService(References.MinimumLogLevel, "Error"),
   );
 });

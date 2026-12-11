@@ -2,10 +2,8 @@ import {
   AuthRelayReadScope,
   AuthRelayWriteScope,
   type EnvironmentId,
-  managedCapabilityDenial,
 } from "@undrstrytools/contracts";
 
-import { useManagedPolicy } from "../state/managedPolicy";
 import { useEnvironmentCanConfigureRelay, useEnvironmentScope } from "../state/session";
 import { useCloudLinkState } from "./cloudLinkState";
 import { hasCloudPublicConfig } from "./publicConfig";
@@ -16,7 +14,6 @@ export function useUndrstryConnectTurnOn(environmentId: EnvironmentId | null) {
   const canReadRelay = useEnvironmentScope(environmentId, AuthRelayReadScope);
   const canWriteRelay = useEnvironmentScope(environmentId, AuthRelayWriteScope);
   const canConfigureRelay = useEnvironmentCanConfigureRelay(environmentId);
-  const connectDenial = managedCapabilityDenial(useManagedPolicy(environmentId), "connect");
   const linkState = useCloudLinkState(environmentId).data;
   return resolveUndrstryConnectTurnOn({
     // Unknown while loading and on older servers, which keep today's switch in Settings.
@@ -24,6 +21,6 @@ export function useUndrstryConnectTurnOn(environmentId: EnvironmentId | null) {
     cloudConfigured: hasCloudPublicConfig(),
     canReadRelay,
     canWriteRelay: canWriteRelay && canConfigureRelay,
-    connectDenial,
+    connectDenial: undefined,
   });
 }

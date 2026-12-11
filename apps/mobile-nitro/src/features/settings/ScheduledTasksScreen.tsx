@@ -1,5 +1,4 @@
 import { useAtomValue } from "@effect/atom-react";
-import { managedCapabilityDenial } from "@undrstrytools/client-runtime/contract-labels";
 import {
   DEFAULT_WEBHOOK_PROMPT,
   emptyWebhookFilterDraft,
@@ -20,9 +19,7 @@ import {
 import { webhookAddress } from "@undrstrytools/client-runtime/webhook-address";
 import {
   AuthOrchestrationOperateScope,
-  clampManagedRuntimeMode,
   DEFAULT_PROVIDER_INTERACTION_MODE,
-  managedRuntimeModeDenial,
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
   MAX_WEBHOOK_FILTERS,
   ProjectId,
@@ -226,11 +223,6 @@ function EnvironmentTasks(props: { readonly target: SettingsTarget; readonly now
             <Text fontSize={14} color={theme.secondary} numberOfLines={2}>
               {taskSummary(task, data?.timeZone, props.now, m, locale)}
             </Text>
-            {task.blockedByPolicy ? (
-              <Text fontSize={14} color={theme.secondary} numberOfLines={2}>
-                {task.blockedByPolicy}
-              </Text>
-            ) : null}
             {task.lastRunError ? (
               <Text fontSize={14} color={theme.danger} numberOfLines={2}>
                 {m(msg`Last run failed: ${{ error: task.lastRunError }}`)}
@@ -505,13 +497,8 @@ function ScheduledTaskEditor(props: {
     shownSelection?.model ??
     (modelOptions.length > 0 ? m(msg("Choose model")) : m(msg("No models available")));
 
-  const allowedRuntimeModes = RUNTIME_MODE_CHOICES.filter(
-    (choice) =>
-      managedRuntimeModeDenial(config?.managedPolicy, choice.mode) === undefined ||
-      choice.mode === draft.runtimeMode,
-  );
-  const effectiveRuntimeMode =
-    clampManagedRuntimeMode(config?.managedPolicy, draft.runtimeMode) ?? draft.runtimeMode;
+  const allowedRuntimeModes = RUNTIME_MODE_CHOICES;
+  const effectiveRuntimeMode = draft.runtimeMode;
   const runtimeModeLabel =
     RUNTIME_MODE_CHOICES.find((choice) => choice.mode === effectiveRuntimeMode)?.label ??
     effectiveRuntimeMode;
@@ -523,7 +510,6 @@ function ScheduledTaskEditor(props: {
   const submissionPending = useRef(false);
 
   const disabled = !canOperate || saving || environmentUnavailable;
-  const webhookDenial = managedCapabilityDenial(config?.managedPolicy, "webhookTasks", m);
   const offersOnce =
     config?.environment.capabilities.oneTimeSchedules === true || task?.schedule.type === "once";
   const offersThreadModes = config?.environment.capabilities.scheduledTaskThreadModes === true;
@@ -655,9 +641,7 @@ function ScheduledTaskEditor(props: {
                 baseRef: worktreeBaseRef,
                 startFromOrigin: currentDraft.startFromOrigin,
               },
-      runtimeMode:
-        clampManagedRuntimeMode(config?.managedPolicy, currentDraft.runtimeMode) ??
-        currentDraft.runtimeMode,
+      runtimeMode: currentDraft.runtimeMode,
       interactionMode: task?.interactionMode ?? DEFAULT_PROVIDER_INTERACTION_MODE,
       creationSource: task?.creationSource ?? "mobile",
     };
@@ -690,9 +674,7 @@ function ScheduledTaskEditor(props: {
         ]
       : []),
     { value: "interval" as const, label: m(msg("Interval")) },
-    ...(webhookDenial === undefined || draft.schedule.mode === "webhook"
-      ? [{ value: "webhook" as const, label: m(msg("On webhook")) }]
-      : []),
+    { value: "webhook" as const, label: m(msg("On webhook")) },
   ];
   const runAt = new Date(draft.schedule.runAt);
   const intervalValid = parseIntervalMinutes(draft.schedule.intervalMinutes) >= 1;
@@ -1119,12 +1101,6 @@ function ScheduledTaskEditor(props: {
               </Caption>
             ) : null}
           </>
-        ) : webhookDenial !== undefined && draft.enabled ? (
-          <Caption key="webhook-denied">
-            {m(
-              msg`${{ reason: webhookDenial }} Switch the task to a timer, or turn it off, to save it.`,
-            )}
-          </Caption>
         ) : (
           <>
             <WebhookScheduleDetails
@@ -1220,12 +1196,7 @@ function ScheduledTaskEditor(props: {
           title={task === null ? m(msg("Create task")) : m(msg("Save changes"))}
           busyTitle={m(msg("Saving…"))}
           busy={saving}
-          disabled={
-            disabled ||
-            automaticBaseRefLoading ||
-            // The server refuses an enabled webhook task under this policy.
-            (draft.enabled && draft.schedule.mode === "webhook" && webhookDenial !== undefined)
-          }
+          disabled={disabled || automaticBaseRefLoading}
           onPress={() => void save()}
         />
       </GroupedSection>

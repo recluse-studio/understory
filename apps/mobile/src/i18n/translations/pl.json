@@ -445,8 +445,6 @@
   "da538f16f19de0d3": "Wczytywanie…",
   "c8f628c10dd40f1c": "Odtwarzaj",
   "8d035762fcba998e": "Tabela ograniczona do pierwszych 100 wierszy i 30 kolumn. Źródło pokazuje resztę.",
-  "a7723be8b02333ac": "Brak podglądu dla tego pliku",
-  "f21cba54359bc29e": "Nie udało się wyrenderować pliku.",
   "d4f11bddd5433567": "Hasło pliku",
   "92b38d7625968c1e": "Nieprawidłowe hasło. Spróbuj ponownie.",
   "3f88500d7601f8a7": "Ten plik wymaga hasła.",
@@ -488,6 +486,8 @@
   "54b1dcb4f1e09e57": "Ładowanie PDF...",
   "78f92f77b25e0470": "Nie udało się wczytać PDF",
   "64419c6b039ed4f0": "Nie udało się wczytać pliku PDF.",
+  "a7723be8b02333ac": "Brak podglądu dla tego pliku",
+  "f21cba54359bc29e": "Nie udało się wyrenderować pliku.",
   "3d7f0127e2fee356": "Zapisywanie…",
   "c8e72948aaef7156": "Zapisano",
   "d7607321ec3bd1a8": "Zapisz",
@@ -2498,9 +2498,7 @@
   "9b6270295aed9be3": ["Wersja ", ["version"], " jest dostępna."],
   "4a5322248e3eb6a1": "Wymagana aktualizacja",
   "df0efc81cb7bcfa1": ["Wersja ", ["version"]],
-  "004b2b37fbbf025e": ["Zarządzane przez ", ["organization"], "."],
   "8970e5abf453eb43": "The desktop app on this machine closes and relaunches to update.",
-  "513d89bb3dc1272b": ["Uzyskaj pomoc od ", ["organization"]],
   "785d723afe13e35d": "Sprawdź aktualizacje",
   "98221e86b713e652": "Sprawdzanie…",
   "a6fb12d3c1a0859c": "Ponów aktualizację",
@@ -2805,7 +2803,6 @@
   "c5e83111413c49b7": "Minuty między uruchomieniami",
   "8c5341faff9a2780": "Interwały muszą wynosić co najmniej 1 minutę. Zaktualizuj ten interwał przed zapisaniem.",
   "af67486ef9577b7b": "To zadanie wcześniej uruchamiało się częściej niż raz na minutę. Zapisanie wymaga interwału co najmniej 1 minuty.",
-  "e3c6dbaa22519ac7": [["reason"], " Przełącz zadanie na timer albo wyłącz go, aby je zapisać."],
   "91f00ce131649230": "Pomiń żądania starsze niż (minuty)",
   "731eb6db78ec1eeb": "Uruchamiaj każde żądanie",
   "80d426b3ede86087": "Klucz duplikatu żądania",
@@ -2911,11 +2908,6 @@
     "This connection can view ",
     ["environment"],
     "'s settings but can't change them."
-  ],
-  "139f2f9796aca470": [
-    "Some settings are managed by ",
-    ["organizations"],
-    " and cannot be changed here."
   ],
   "3a062e698b951ddc": "Niedostępny projekt",
   "7f82a2bdd249e4f9": "Użyj domyślnych",
@@ -4612,44 +4604,10 @@
   "ece7c59acc26a52f": "Rozwiązywanie delt",
   "72ff7998c0bc5796": "Wykonywanie checkoutu plików",
   "f999afca00c8768e": "Zastój",
-  "fb38fc78ab6153e2": [["organization"], " zarządza aktualizacjami Understory."],
-  "3be97b3585566dd4": [
-    ["organization"],
-    " zarządza aktualizacjami Understory. Instalować można tylko stabilne wydania."
-  ],
-  "78f24f0bffc911e5": [["organization"], " ogranicza wątki do trybu Nadzorowany."],
-  "3d01047596ba4f86": [
-    ["organization"],
-    " ogranicza wątki do trybu Automatyczne akceptowanie zmian."
-  ],
-  "82c17aed007413e9": [["organization"], " ogranicza wątki do trybu Auto."],
-  "aa7a3de97e94ec43": [["organization"], " ogranicza wątki do trybu Pełny dostęp."],
   "c1e039b61ec84041": "Ustawienia Claude Twojej organizacji wyłączają tryb automatyczny.",
   "d9d985895fec59a3": "Twoje ustawienia Claude wyłączają tryb automatyczny.",
   "ee9ff58cbf4e181d": "Ustawienia Claude tego projektu wyłączają tryb automatyczny.",
   "4066a6fa46581d96": "Ustawienia Claude wyłączają tryb automatyczny.",
-  "38a44e5419e8155a": [
-    "Polityka ",
-    ["organization"],
-    " nie zezwala na łączenie z innych urządzeń."
-  ],
-  "8844c15c57652e51": ["Polityka ", ["organization"], " nie zezwala na Undrstry Connect."],
-  "ce3cd163937e0408": ["Polityka ", ["organization"], " nie zezwala na zadania webhooków."],
-  "dd55ffa14363ed2b": [
-    "Polityka ",
-    ["organization"],
-    " nie zezwala na importowanie plików cookie przeglądarki."
-  ],
-  "dd955cc248d3f3c2": [
-    "Polityka ",
-    ["organization"],
-    " nie zezwala na otwieranie lokalnych serwerów tej maszyny na innych urządzeniach."
-  ],
-  "dd51c3de69b95eeb": [
-    "Polityka organizacji ",
-    ["organization"],
-    " nie pozwala na polecenia układu worktree projektów."
-  ],
   "5d32a2f2dc3fa825": "Użyj domyślnych",
   "9166fb07e13f1ba7": "Gdy wrócisz",
   "6df173423afc9e8e": "Zanim wygaśnie cache (beta)",
@@ -13129,13 +13087,6 @@
       "v": "v"
     }
   ],
-  "8b48abfdcbafa969": [
-    "Zarządzane przez ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "d3284a7eb4a66f1b": "Zaktualizuj tego dostawcę na maszynie środowiska.",
   "c44d11fba59128ae": [
     "Przytrzymaj długo przycisk wysyłania, aby użyć drugiej opcji dla pojedynczej wiadomości. Na klawiaturze sprzętowej przytrzymaj ",
@@ -13273,19 +13224,10 @@
       "v": "v"
     }
   ],
-  "9a37cdfacc43fef7": [["subtitle"], " ", ["reason"]],
   "3df28e6504fad0c4": "Użyj filtru powyżej, aby wybrać połączone środowisko.",
   "5debd2174f396089": "Wybrane checkouty projektu używają różnych wartości",
   "2e07ac73a545eb58": "Wybrane środowiska używają różnych wartości",
   "3c65f5fcf5915911": "Mieszane",
-  "373a91e6afc23b7b": [
-    "Niektóre ustawienia są zarządzane przez ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " i nie mogą być tu zmienione."
-  ],
   "ce2136b36f87b655": "Połącz to środowisko, aby zmienić jego ustawienia.",
   "982f001ae8ae0e6c": "Dodaj dynamiczne przepływy pracy do aplikacji mobilnej",
   "1b3952af39e1aec8": "Układ",
@@ -13584,8 +13526,6 @@
   "0014ce0aaf1bd68a": "Tylko do odczytu",
   "048b8a737af895ac": "W tym wątku nie ma jeszcze niczego.",
   "d148218513d9950a": "Dołącz do sieci, w której się znajduje, np. jej sieci Tailscale, i spróbuj ponownie. Tutaj możesz dalej czytać.",
-  "182f9f0359f6e72d": [["denial"], " Przełącz tryb tego wątku, aby kontynuować."],
-  "15fbf832826c8bb5": ["Przełącz na ", ["mode"]],
   "191fbce0f977ee6b": "Aplikacja",
   "bdbb9f9945e2b8cf": "Opuść pełny ekran",
   "d3a4862f72c90c1e": "Tej aplikacji nie można wyświetlić.",

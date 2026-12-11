@@ -92,7 +92,6 @@ describe("searchSettings", () => {
           hasEnvironment: true,
           hasProviderSettingsEnvironment: true,
           canManageLocalBackend: false,
-          isWslSettingsRowVisible: false,
           hasThreadAutoSettlement: false,
           hasMcpGatewayEnvironment: enabled,
         }),
@@ -119,7 +118,6 @@ describe("searchSettings", () => {
       hasEnvironment: false,
       hasProviderSettingsEnvironment: false,
       canManageLocalBackend: false,
-      isWslSettingsRowVisible: false,
       hasThreadAutoSettlement: false,
     });
 
@@ -162,7 +160,6 @@ describe("searchSettings", () => {
       hasEnvironment: true,
       hasProviderSettingsEnvironment: true,
       canManageLocalBackend: true,
-      isWslSettingsRowVisible: true,
       hasThreadAutoSettlement: true,
       hasPrimaryEnvironment: true,
       managedTunnelActive: true,

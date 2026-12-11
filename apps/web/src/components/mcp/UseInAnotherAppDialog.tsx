@@ -1,10 +1,6 @@
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
-import {
-  managedCapabilityDenial,
-  managedRuntimeModeDenial,
-} from "@undrstrytools/client-runtime/contract-labels";
 import { offersLinkedEnvironments } from "@undrstrytools/client-runtime/link-request";
 import {
   AuthAccessWriteScope,
@@ -45,7 +41,6 @@ import {
   useEnvironmentIdentities,
   usePrimaryEnvironmentId,
 } from "~/state/environments";
-import { useManagedPolicy } from "~/state/managedPolicy";
 import { mintMcpApprovalCodeOn } from "~/state/peerPairingCode";
 import { peerLinkEnvironment } from "~/state/peerLinks";
 import { useEnvironmentQuery } from "~/state/query";
@@ -232,23 +227,15 @@ function useGrantableLevels(environment: EnvironmentPresentation) {
   const environmentId = environment.environmentId;
   const session = useEnvironmentSessionState(environmentId).data;
   const canMint = useEnvironmentScope(environmentId, AuthAccessWriteScope);
-  const policy = useManagedPolicy(environmentId);
   const gt = useGT();
-  const messages = useMessages();
-  // The server refuses codes for any level when its policy keeps remote clients out.
-  const remoteDenial = managedCapabilityDenial(policy, "remoteClients", messages);
   return new Map(
     AuthMcpClientAccess.literals.flatMap((level) => {
-      const reason =
-        remoteDenial ??
-        (!canMint
-          ? gt`This device needs the Manage access permission on ${{ environment: environment.label }}.`
-          : session === null ||
-              !mcpClientScopes(level).every((scope) => sessionGrantsScope(session, scope))
-            ? gt`This device cannot grant this on ${{ environment: environment.label }}.`
-            : level === "read-only"
-              ? undefined
-              : managedRuntimeModeDenial(policy, level, messages));
+      const reason = !canMint
+        ? gt`This device needs the Manage access permission on ${{ environment: environment.label }}.`
+        : session === null ||
+            !mcpClientScopes(level).every((scope) => sessionGrantsScope(session, scope))
+          ? gt`This device cannot grant this on ${{ environment: environment.label }}.`
+          : undefined;
       return reason === undefined ? [] : [[level, reason] as const];
     }),
   );

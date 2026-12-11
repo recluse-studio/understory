@@ -161,7 +161,6 @@ interface HarnessOptions {
   >;
   readonly pullRequests?: Partial<PullRequestService.PullRequestService["Service"]>;
   readonly git?: Partial<GitManager.GitManager["Service"]>;
-  readonly managedPolicy?: Parameters<typeof ServerSettings.layerTest>[1];
 }
 
 const NO_GUIDE: PullRequestReviewGuideResult = { guide: null, run: null, currentHeadSha: "head-1" };
@@ -237,7 +236,7 @@ const makeHarness = Effect.fn("makePullRequestsToolkitHarness")(function* (
     }),
     Layer.succeed(SecureRandom.SecureRandom, testCrypto),
     NodeServices.layer,
-    ServerSettings.layerTest({}, options.managedPolicy),
+    ServerSettings.layerTest({}),
     McpToolAccessTestkit.liveThreadsLayer,
   );
   const toolkit = yield* PullRequestsToolkit.pipe(
@@ -1257,23 +1256,10 @@ describe("source control tools", () => {
       }),
     );
 
-    it.effect.each([
-      ["a Supervised thread", { thread: lowerThread("approval-required") }],
-      [
-        "a Full access thread above the administrator's limit",
-        {
-          thread: lowerThread("full-access"),
-          managedPolicy: {
-            organization: "Example Corp",
-            lockedSettings: [],
-            limits: { maxRuntimeMode: "auto" },
-          },
-        },
-      ],
-    ] as const)("%s runs no hook before a person is asked", ([, options]) =>
+    it.effect("a Supervised thread runs no hook before a person is asked", () =>
       Effect.gen(function* () {
         const git = hooked(() => "digest-1");
-        const harness = yield* makeHarness({ ...options, git });
+        const harness = yield* makeHarness({ thread: lowerThread("approval-required"), git });
         const client = asClient(true);
         yield* harness.call("pull_request_create", args).pipe(client.provide, Effect.flip);
         // The only attempt approved no hook, so it pushed nothing.

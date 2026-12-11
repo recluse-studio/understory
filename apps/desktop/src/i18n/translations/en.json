@@ -24,7 +24,6 @@
   "518893f91e445430": ["Download ", ["version"]],
   "60372d4553a730fd": "Get a different version from the releases page.",
   "c53bda742e62e95f": "Open releases",
-  "35511d9f4d46058e": "Your organization's managed policy stopped Understory from starting. Send the details below to your IT administrator.",
   "bb1d4d356f8792e4": "Understory could not start",
   "2a1bb6d6e945a5e9": "Copy details",
   "36376190a4b2e0fa": "Quit",
@@ -35,10 +34,6 @@
     ". Understory tries again in the background. Logs: ",
     ["logDir"]
   ],
-  "4f12f349194f1c68": "WSL backend is still unavailable",
-  "f50ac3b50b1b2c4c": "Understory will use the Windows backend for this launch and retry WSL the next time the app starts.",
-  "1d2cdba7f33a334f": "WSL backend couldn't start",
-  "5409f6e5a53dcc73": "Falling back to the Windows backend so Understory can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
   "30df6bb1685c7b7b": "Another Understory server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `undrstry update`. If the older launcher cannot update, run `undrstry service uninstall` and optionally reinstall with `undrstry service install` from a current CLI. Use `npx undrstry@latest` if `undrstry` is missing or outdated, and pass `--base-dir` with the service's Undrstry home to each command. Then reopen Understory. You can also set a separate UNDRSTRYCODE_HOME and pair with the running server.",
   "c811175d06c8f47e": [
     "The Understory background service is using this Undrstry home (PID ",

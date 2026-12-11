@@ -14,7 +14,6 @@ import type {
   ServerConfig as UndrstryServerConfig,
 } from "@undrstrytools/contracts";
 import {
-  isManagedDriverAllowed,
   isProviderDriverKind,
   resolveProjectProviderInstanceEnabled,
 } from "@undrstrytools/contracts";
@@ -137,19 +136,11 @@ function selectionDriver(
   );
 }
 
-/** Whether the environment's managed policy leaves this driver out; the server refuses its turns. */
 function isDriverDisallowed(
-  config: UndrstryServerConfig | null | undefined,
-  driver: string | undefined,
+  _config: UndrstryServerConfig | null | undefined,
+  _driver: string | undefined,
 ) {
-  // Most environments have no policy, and the driver kind check runs a schema per provider.
-  const policy = config?.managedPolicy;
-  return (
-    policy !== undefined &&
-    driver !== undefined &&
-    isProviderDriverKind(driver) &&
-    !isManagedDriverAllowed(policy, driver)
-  );
+  return false;
 }
 
 function normalizeSelectionOptions(
@@ -263,7 +254,7 @@ export function describeUnavailableModelSelection(
     return {
       title: m(msg("Provider not allowed")),
       detail: m(
-        msg`${{ message: disallowedProviderText(config?.managedPolicy?.organization, label) }} Choose another model.`,
+        msg`${{ message: disallowedProviderText(undefined, label) }} Choose another model.`,
       ),
     };
   }

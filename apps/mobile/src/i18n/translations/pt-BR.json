@@ -427,8 +427,6 @@
   "da538f16f19de0d3": "Carregando…",
   "c8f628c10dd40f1c": "Reproduzir",
   "8d035762fcba998e": "Tabela limitada às primeiras 100 linhas e 30 colunas. Código-fonte mostra o restante.",
-  "a7723be8b02333ac": "Sem pré-visualização para este arquivo",
-  "f21cba54359bc29e": "Não foi possível renderizar o arquivo.",
   "d4f11bddd5433567": "Senha do arquivo",
   "92b38d7625968c1e": "Senha incorreta. Tente novamente.",
   "3f88500d7601f8a7": "Este arquivo exige uma senha.",
@@ -470,6 +468,8 @@
   "54b1dcb4f1e09e57": "Carregando PDF...",
   "78f92f77b25e0470": "Não foi possível carregar o PDF",
   "64419c6b039ed4f0": "Não foi possível carregar o PDF.",
+  "a7723be8b02333ac": "Sem pré-visualização para este arquivo",
+  "f21cba54359bc29e": "Não foi possível renderizar o arquivo.",
   "3d7f0127e2fee356": "Salvando…",
   "c8e72948aaef7156": "Salvo",
   "d7607321ec3bd1a8": "Salvar",
@@ -2393,9 +2393,7 @@
   "9b6270295aed9be3": ["A versão ", ["version"], " está disponível."],
   "4a5322248e3eb6a1": "Atualização necessária",
   "df0efc81cb7bcfa1": ["Versão ", ["version"]],
-  "004b2b37fbbf025e": ["Gerenciado por ", ["organization"], "."],
   "8970e5abf453eb43": "O app desktop nesta máquina fecha e reabre para atualizar.",
-  "513d89bb3dc1272b": ["Obter ajuda de ", ["organization"]],
   "785d723afe13e35d": "Verificar atualizações",
   "98221e86b713e652": "Verificando…",
   "a6fb12d3c1a0859c": "Tentar atualizar novamente",
@@ -2703,7 +2701,6 @@
   "c5e83111413c49b7": "Minutos entre execuções",
   "8c5341faff9a2780": "Os intervalos devem ser de pelo menos 1 minuto. Atualize este intervalo antes de salvar.",
   "af67486ef9577b7b": "Esta tarefa já foi executada mais de uma vez por minuto. Para salvar, é necessário um intervalo de pelo menos 1 minuto.",
-  "e3c6dbaa22519ac7": [["reason"], " Mude a tarefa para um timer ou desative-a para salvá-la."],
   "91f00ce131649230": "Ignorar requisições com mais de (minutos)",
   "731eb6db78ec1eeb": "Executar toda requisição",
   "80d426b3ede86087": "Chave de requisição duplicada",
@@ -2809,11 +2806,6 @@
     "Esta conexão pode ver as configurações de ",
     ["environment"],
     ", mas não pode alterá-las."
-  ],
-  "139f2f9796aca470": [
-    "Some settings are managed by ",
-    ["organizations"],
-    " and cannot be changed here."
   ],
   "3a062e698b951ddc": "Projeto indisponível",
   "7f82a2bdd249e4f9": "Usar padrões",
@@ -4481,41 +4473,10 @@
   "ece7c59acc26a52f": "Resolvendo deltas",
   "72ff7998c0bc5796": "Fazendo checkout dos arquivos",
   "f999afca00c8768e": "Travado",
-  "fb38fc78ab6153e2": [["organization"], " gerencia as atualizações do Understory."],
-  "3be97b3585566dd4": [
-    ["organization"],
-    " gerencia as atualizações do Understory. Só é possível instalar versões estáveis."
-  ],
-  "78f24f0bffc911e5": [["organization"], " limita as threads a Supervisionado."],
-  "3d01047596ba4f86": [["organization"], " limita as threads a Aceitar edições automaticamente."],
-  "82c17aed007413e9": [["organization"], " limita as threads a Auto."],
-  "aa7a3de97e94ec43": [["organization"], " limita as threads a Acesso total."],
   "c1e039b61ec84041": "As configurações do Claude da sua organização desativam o modo automático.",
   "d9d985895fec59a3": "Suas configurações do Claude desativam o modo automático.",
   "ee9ff58cbf4e181d": "As configurações do Claude deste projeto desativam o modo automático.",
   "4066a6fa46581d96": "As configurações do Claude desativam o modo automático.",
-  "38a44e5419e8155a": [
-    "A política de ",
-    ["organization"],
-    " não permite conexões de outros dispositivos."
-  ],
-  "8844c15c57652e51": ["A política de ", ["organization"], " não permite o Undrstry Connect."],
-  "ce3cd163937e0408": ["A política de ", ["organization"], " não permite tarefas de webhook."],
-  "dd55ffa14363ed2b": [
-    "A política de ",
-    ["organization"],
-    " não permite importar cookies do navegador."
-  ],
-  "dd955cc248d3f3c2": [
-    "A política de ",
-    ["organization"],
-    " não permite abrir os servidores locais desta máquina em outros dispositivos."
-  ],
-  "dd51c3de69b95eeb": [
-    "A política de ",
-    ["organization"],
-    " não permite comandos de layout de worktree de projetos."
-  ],
   "5d32a2f2dc3fa825": "Usar padrão",
   "9166fb07e13f1ba7": "Quando você voltar",
   "6df173423afc9e8e": "Antes de o cache expirar (beta)",
@@ -12109,13 +12070,6 @@
       "v": "v"
     }
   ],
-  "8b48abfdcbafa969": [
-    "Gerenciado por ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "d3284a7eb4a66f1b": "Atualize este provedor na máquina do ambiente.",
   "c44d11fba59128ae": [
     "Mantenha pressionado o botão de enviar para usar a outra opção em uma única mensagem. Com um teclado físico, segure ",
@@ -12244,19 +12198,10 @@
       "v": "v"
     }
   ],
-  "9a37cdfacc43fef7": [["subtitle"], " ", ["reason"]],
   "3df28e6504fad0c4": "Use o filtro acima para selecionar um ambiente conectado.",
   "5debd2174f396089": "Os checkouts de projeto selecionados usam valores diferentes",
   "2e07ac73a545eb58": "Os ambientes selecionados usam valores diferentes",
   "3c65f5fcf5915911": "Misto",
-  "373a91e6afc23b7b": [
-    "Algumas configurações são gerenciadas por ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " e não podem ser alteradas aqui."
-  ],
   "ce2136b36f87b655": "Conecte este ambiente para alterar as configurações dele.",
   "982f001ae8ae0e6c": "Adicionar fluxos de trabalho dinâmicos ao app móvel",
   "1b3952af39e1aec8": "Disposição",
@@ -12557,8 +12502,6 @@
   "0014ce0aaf1bd68a": "Somente leitura",
   "048b8a737af895ac": "Ainda não há nada nesta thread.",
   "d148218513d9950a": "Entre em uma rede em que ele esteja, como a rede Tailscale dele, e tente novamente. Você pode continuar lendo aqui.",
-  "182f9f0359f6e72d": [["denial"], " Mude o modo desta thread para continuar."],
-  "15fbf832826c8bb5": ["Mudar para ", ["mode"]],
   "191fbce0f977ee6b": "App",
   "bdbb9f9945e2b8cf": "Sair da tela cheia",
   "d3a4862f72c90c1e": "Este app não pode ser exibido.",

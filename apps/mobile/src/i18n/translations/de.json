@@ -439,8 +439,6 @@
   "da538f16f19de0d3": "Wird geladen…",
   "c8f628c10dd40f1c": "Abspielen",
   "8d035762fcba998e": "Tabelle auf die ersten 100 Zeilen und 30 Spalten begrenzt. „Quelltext“ zeigt den Rest.",
-  "a7723be8b02333ac": "Keine Vorschau für diese Datei",
-  "f21cba54359bc29e": "Die Datei konnte nicht dargestellt werden.",
   "d4f11bddd5433567": "Dateipasswort",
   "92b38d7625968c1e": "Falsches Passwort. Versuche es erneut.",
   "3f88500d7601f8a7": "Diese Datei erfordert ein Passwort.",
@@ -482,6 +480,8 @@
   "54b1dcb4f1e09e57": "PDF wird geladen...",
   "78f92f77b25e0470": "PDF konnte nicht geladen werden",
   "64419c6b039ed4f0": "Das PDF konnte nicht geladen werden.",
+  "a7723be8b02333ac": "Keine Vorschau für diese Datei",
+  "f21cba54359bc29e": "Die Datei konnte nicht dargestellt werden.",
   "3d7f0127e2fee356": "Wird gespeichert…",
   "c8e72948aaef7156": "Gesichert",
   "d7607321ec3bd1a8": "Sichern",
@@ -2363,9 +2363,7 @@
   "9b6270295aed9be3": ["Version ", ["version"], " ist verfügbar."],
   "4a5322248e3eb6a1": "Update erforderlich",
   "df0efc81cb7bcfa1": ["Version ", ["version"]],
-  "004b2b37fbbf025e": ["Verwaltet von ", ["organization"], "."],
   "8970e5abf453eb43": "Die Desktop-App auf diesem Rechner wird zum Aktualisieren geschlossen und neu gestartet.",
-  "513d89bb3dc1272b": ["Hilfe von ", ["organization"], " erhalten"],
   "785d723afe13e35d": "Nach Updates suchen",
   "98221e86b713e652": "Wird geprüft…",
   "a6fb12d3c1a0859c": "Update wiederholen",
@@ -2677,10 +2675,6 @@
   "c5e83111413c49b7": "Minuten zwischen Ausführungen",
   "8c5341faff9a2780": "Intervalle müssen mindestens 1 Minute betragen. Passe dieses Intervall vor dem Speichern an.",
   "af67486ef9577b7b": "Diese Aufgabe lief bisher mehr als einmal pro Minute. Zum Speichern ist ein Intervall von mindestens 1 Minute nötig.",
-  "e3c6dbaa22519ac7": [
-    ["reason"],
-    " Stelle die Aufgabe auf einen Timer um oder schalte sie aus, um sie zu speichern."
-  ],
   "91f00ce131649230": "Anfragen überspringen, die älter sind als (Minuten)",
   "731eb6db78ec1eeb": "Jede Anfrage ausführen",
   "80d426b3ede86087": "Schlüssel für doppelte Anfragen",
@@ -2790,11 +2784,6 @@
     "Diese Verbindung kann die Einstellungen von ",
     ["environment"],
     " ansehen, aber nicht ändern."
-  ],
-  "139f2f9796aca470": [
-    "Some settings are managed by ",
-    ["organizations"],
-    " and cannot be changed here."
   ],
   "3a062e698b951ddc": "Projekt nicht verfügbar",
   "7f82a2bdd249e4f9": "Standards verwenden",
@@ -4469,44 +4458,10 @@
   "ece7c59acc26a52f": "Deltas werden aufgelöst",
   "72ff7998c0bc5796": "Dateien werden ausgecheckt",
   "f999afca00c8768e": "Stockt",
-  "fb38fc78ab6153e2": [["organization"], " verwaltet die Updates von Understory."],
-  "3be97b3585566dd4": [
-    ["organization"],
-    " verwaltet die Updates von Understory. Nur stabile Versionen können installiert werden."
-  ],
-  "78f24f0bffc911e5": [["organization"], " beschränkt Threads auf „Beaufsichtigt“."],
-  "3d01047596ba4f86": [
-    ["organization"],
-    " beschränkt Threads auf „Änderungen automatisch annehmen“."
-  ],
-  "82c17aed007413e9": [["organization"], " beschränkt Threads auf „Auto“."],
-  "aa7a3de97e94ec43": [["organization"], " beschränkt Threads auf „Vollzugriff“."],
   "c1e039b61ec84041": "Die Claude-Einstellungen deiner Organisation schalten den Auto-Modus ab.",
   "d9d985895fec59a3": "Deine Claude-Einstellungen schalten den Auto-Modus ab.",
   "ee9ff58cbf4e181d": "Die Claude-Einstellungen dieses Projekts schalten den Auto-Modus ab.",
   "4066a6fa46581d96": "Die Claude-Einstellungen schalten den Auto-Modus ab.",
-  "38a44e5419e8155a": [
-    "Die Richtlinie von ",
-    ["organization"],
-    " erlaubt keine Verbindungen von anderen Geräten."
-  ],
-  "8844c15c57652e51": ["Die Richtlinie von ", ["organization"], " erlaubt Undrstry Connect nicht."],
-  "ce3cd163937e0408": ["Die Richtlinie von ", ["organization"], " erlaubt keine Webhook-Aufgaben."],
-  "dd55ffa14363ed2b": [
-    "Die Richtlinie von ",
-    ["organization"],
-    " erlaubt keinen Import von Browser-Cookies."
-  ],
-  "dd955cc248d3f3c2": [
-    "Die Richtlinie von ",
-    ["organization"],
-    " erlaubt nicht, die lokalen Server dieses Rechners auf anderen Geräten zu öffnen."
-  ],
-  "dd51c3de69b95eeb": [
-    "Die Richtlinie von ",
-    ["organization"],
-    " erlaubt keine Worktree-Layout-Befehle von Projekten."
-  ],
   "5d32a2f2dc3fa825": "Standard verwenden",
   "9166fb07e13f1ba7": "Wenn du zurückkommst",
   "6df173423afc9e8e": "Bevor der Cache abläuft (Beta)",
@@ -12151,13 +12106,6 @@
       "v": "v"
     }
   ],
-  "8b48abfdcbafa969": [
-    "Verwaltet von ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "d3284a7eb4a66f1b": "Aktualisiere diesen Anbieter auf dem Rechner der Umgebung.",
   "c44d11fba59128ae": [
     "Drücke lange auf die Senden-Schaltfläche, um für eine einzelne Nachricht die andere Option zu verwenden. Mit einer Hardware-Tastatur halte beim Senden ",
@@ -12290,19 +12238,10 @@
       "v": "v"
     }
   ],
-  "9a37cdfacc43fef7": [["subtitle"], " ", ["reason"]],
   "3df28e6504fad0c4": "Verwende den Filter oben, um eine verbundene Umgebung auszuwählen.",
   "5debd2174f396089": "Ausgewählte Projekt-Checkouts verwenden unterschiedliche Werte",
   "2e07ac73a545eb58": "Ausgewählte Umgebungen verwenden unterschiedliche Werte",
   "3c65f5fcf5915911": "Gemischt",
-  "373a91e6afc23b7b": [
-    "Einige Einstellungen werden von ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " verwaltet und können hier nicht geändert werden."
-  ],
   "ce2136b36f87b655": "Verbinde diese Umgebung, um ihre Einstellungen zu ändern.",
   "982f001ae8ae0e6c": "Dynamische Workflows zur mobilen App hinzufügen",
   "1b3952af39e1aec8": "Anordnung",
@@ -12603,8 +12542,6 @@
   "0014ce0aaf1bd68a": "Schreibgeschützt",
   "048b8a737af895ac": "Noch nichts in diesem Thread.",
   "d148218513d9950a": "Tritt einem Netzwerk bei, in dem es sich befindet, etwa seinem Tailscale-Netzwerk, und versuche es erneut. Du kannst hier weiterlesen.",
-  "182f9f0359f6e72d": [["denial"], " Wechsle den Modus dieses Threads, um fortzufahren."],
-  "15fbf832826c8bb5": ["Zu ", ["mode"], " wechseln"],
   "191fbce0f977ee6b": "App",
   "bdbb9f9945e2b8cf": "Vollbild beenden",
   "d3a4862f72c90c1e": "Diese App kann nicht angezeigt werden.",

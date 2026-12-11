@@ -5,7 +5,6 @@ import {
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
 import {
-  isManagedSettingPath,
   type ProviderInstanceId,
   type ProviderInstanceMutation,
   type ServerProvider,
@@ -84,12 +83,7 @@ export function ClaudeAccount(props: {
         : !provider.installed
           ? m(msg("Not installed"))
           : null;
-  const removable =
-    provider.instanceId !== DEFAULT_CLAUDE_INSTANCE_ID &&
-    !isManagedSettingPath(
-      environment.serverConfig.managedPolicy,
-      `providerInstances.${provider.instanceId}`,
-    );
+  const removable = provider.instanceId !== DEFAULT_CLAUDE_INSTANCE_ID;
   const remove = async () => {
     const choice = await showAlert(
       m(msg`Remove ${{ account: name }}?`),
@@ -250,7 +244,6 @@ function ClaudeAccountForm(props: {
     const plan = planClaudeAccountSave(
       {
         providerInstances: environment.serverConfig.settings.providerInstances,
-        policy: environment.serverConfig.managedPolicy,
         instanceId,
         draft,
       },

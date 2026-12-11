@@ -1,7 +1,6 @@
 import { resolveModelShortName } from "@undrstrytools/client-runtime/provider-clients";
 import { resolveProviderInstanceDisplayName } from "@undrstrytools/client-runtime/state/provider-instance-display";
 import {
-  isManagedDriverAllowed,
   isProviderDriverKind,
   resolveProjectProviderInstanceEnabled,
   type ModelCapabilities,
@@ -103,8 +102,6 @@ function computeModelOptions(
 ): ReadonlyArray<ModelOption> {
   const options = new Map<string, ModelOption>();
   const usable = (provider: Provider) =>
-    (!isProviderDriverKind(provider.driver) ||
-      isManagedDriverAllowed(config?.managedPolicy, provider.driver)) &&
     (config?.settings
       ? resolveProjectProviderInstanceEnabled(config.settings, projectId, provider.instanceId)
       : provider.enabled) &&
@@ -221,13 +218,6 @@ export function isModelSelectionUnavailable(
   }
   const driver =
     provider?.driver ?? config.settings?.providerInstances[selection.instanceId]?.driver;
-  if (
-    driver !== undefined &&
-    isProviderDriverKind(driver) &&
-    !isManagedDriverAllowed(config.managedPolicy, driver)
-  ) {
-    return true;
-  }
   return (
     driver === "antigravity" &&
     (!provider ||

@@ -18,7 +18,6 @@ const thinClient = {
   environmentId,
   primaryEnvironmentId: null,
   isDesktopRenderer: true,
-  primaryRunsInWsl: false,
 };
 
 describe("folderDropTarget", () => {
@@ -34,17 +33,6 @@ describe("folderDropTarget", () => {
       "local",
     ],
     [
-      "the bundled primary running in WSL",
-      {
-        ...thinClient,
-        localEnvironmentDisabled: false,
-        primaryEnvironmentId: environmentId,
-        primaryRunsInWsl: true,
-        connection: null,
-      },
-      { wslBackendId: "primary" },
-    ],
-    [
       "a saved loopback server on desktop",
       { ...thinClient, connection: savedServer("http://127.0.0.1:3773") },
       "local",
@@ -58,11 +46,6 @@ describe("folderDropTarget", () => {
       "a saved loopback server in a browser",
       { ...thinClient, isDesktopRenderer: false, connection: savedServer("http://localhost:3773") },
       "remote",
-    ],
-    [
-      "a desktop WSL backend",
-      { ...thinClient, connection: savedServer("http://127.0.0.1:3774", "local:wsl:Ubuntu") },
-      { wslBackendId: "wsl:Ubuntu" },
     ],
     [
       "a saved LAN server matching the host environment id",
@@ -100,7 +83,6 @@ describe("canFallbackLocalFileToPath", () => {
 
   it.each([
     ["local full-access", allowed, true],
-    ["WSL full-access", { ...allowed, target: { wslBackendId: "wsl:Ubuntu" } }, true],
     ["remote environment", { ...allowed, target: "remote" as const }, false],
     ["auto mode", { ...allowed, runtimeMode: "auto" as const }, false],
     ["supervised mode", { ...allowed, runtimeMode: "approval-required" as const }, false],

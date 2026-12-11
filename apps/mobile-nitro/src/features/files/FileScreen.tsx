@@ -44,7 +44,6 @@ import { ListMessage } from "../forge/ForgeUI.tsx";
 import { MessageMarkdown } from "../thread/MessageMarkdown.tsx";
 import { AudioFilePreview } from "./AudioFilePreview.tsx";
 import { DelimitedFilePreview } from "./DelimitedFilePreview.tsx";
-import { EpubFilePreview } from "./EpubFilePreview.tsx";
 import { ExternalFilePreview, FittedImage, urlMenuItems } from "./FilePreviews.tsx";
 import { ThreadFilesInspectorPane } from "./FilesScreen.tsx";
 import { PdfFilePreview } from "./PdfFilePreview.tsx";
@@ -56,7 +55,7 @@ import { isZipFile, ZipArchiveView } from "./ZipArchiveView.tsx";
 
 const isProjectReadFileError = Schema.is(ProjectReadFileError);
 
-type AssetViewKind = "image" | "pdf" | "video" | "audio" | "epub" | "zip" | "external";
+type AssetViewKind = "image" | "pdf" | "video" | "audio" | "zip" | "external";
 type FileView = AssetViewKind | "markdown" | "svg" | "text";
 
 function fileView(path: string): FileView {
@@ -67,7 +66,6 @@ function fileView(path: string): FileView {
   if (kind === "pdf" || /\.pdf$/i.test(path)) return "pdf";
   if (kind === "video") return "video";
   if (kind === "audio") return "audio";
-  if (kind === "epub") return "epub";
   if (kind === "markdown") return "markdown";
   if (isWorkspaceBrowserPreviewPath(path)) return "external";
   return "text";
@@ -259,8 +257,6 @@ function AssetFile(props: FileProps & { readonly view: AssetViewKind }) {
         <VideoFilePreview url={url} media={{ name: props.title }} />
       ) : props.view === "audio" ? (
         <AudioFilePreview url={url} />
-      ) : props.view === "epub" ? (
-        <EpubFilePreview url={url} name={props.title} />
       ) : props.view === "zip" ? (
         <ZipArchiveView name={props.title} url={url} />
       ) : (

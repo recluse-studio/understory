@@ -30,7 +30,6 @@ import { ListMessage } from "../forge/ForgeUI.tsx";
 import { Markdown } from "../markdown/Markdown.tsx";
 import { AudioFilePreview } from "./AudioFilePreview.tsx";
 import { DelimitedFilePreview } from "./DelimitedFilePreview.tsx";
-import { EpubFilePreview } from "./EpubFilePreview.tsx";
 import { ExternalFilePreview, FittedImage, urlMenuItems } from "./FilePreviews.tsx";
 import { PdfFilePreview } from "./PdfFilePreview.tsx";
 import { SourceView } from "./SourceView.tsx";
@@ -135,8 +134,6 @@ export function ThreadAttachmentScreen() {
             />
           ) : kind === "audio" ? (
             <AudioFilePreview url={url} />
-          ) : kind === "epub" ? (
-            <EpubFilePreview url={url} name={attachment.name} />
           ) : (
             <ExternalFilePreview
               url={url}

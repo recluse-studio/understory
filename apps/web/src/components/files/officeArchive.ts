@@ -1110,7 +1110,7 @@ export async function boundedArchive(
   const { bytes } = input;
   const spreadsheet = input.kind === "xlsx";
   const openDocument = input.kind === "odt" || input.kind === "ods" || input.kind === "odp";
-  const entryLimit = input.kind === "epub" ? 8192 : 2048;
+  const entryLimit = 2048;
   const { encrypted } = checkZipDirectory(bytes, entryLimit);
   const source = encrypted
     ? await readEncryptedOfficeArchive(bytes, entryLimit, password)

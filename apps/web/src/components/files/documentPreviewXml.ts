@@ -166,7 +166,7 @@ export function archivePath(base: string, href: string): string | null {
   }
   return parts.join("/");
 }
-export function previewImageSize(bytes: Uint8Array) {
+function previewImageSize(bytes: Uint8Array) {
   const size = readImageDimensions(bytes);
   return size && size.width <= 16_777_216 / size.height ? size : null;
 }

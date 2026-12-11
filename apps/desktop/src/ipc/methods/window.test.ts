@@ -1,8 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ManagedPolicyLimits } from "@undrstrytools/contracts";
 import * as HostProcess from "@undrstrytools/shared/HostProcess";
-import { ManagedPolicyFileError } from "@undrstrytools/shared/managedPolicyFile";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";
@@ -21,57 +19,49 @@ vi.mock("electron", () => ({
   BrowserWindow: { fromWebContents: ownerWindow },
 }));
 
-import * as DesktopEnvironment from "../../app/DesktopEnvironment.ts";
 import * as DesktopBackendConfiguration from "../../backend/DesktopBackendConfiguration.ts";
 import * as DesktopBackendManager from "../../backend/DesktopBackendManager.ts";
 import * as DesktopBackendPool from "../../backend/DesktopBackendPool.ts";
-import * as DesktopAppSettings from "../../settings/DesktopAppSettings.ts";
 import * as DesktopShellEnvironment from "../../shell/DesktopShellEnvironment.ts";
-import * as DesktopManagedPolicy from "../../app/DesktopManagedPolicy.ts";
-import * as DesktopWslEnvironment from "../../wsl/DesktopWslEnvironment.ts";
-import * as ElectronDialog from "../../electron/ElectronDialog.ts";
 import * as ElectronWindow from "../../electron/ElectronWindow.ts";
 import * as IpcChannels from "../channels.ts";
 import * as DesktopIpc from "../DesktopIpc.ts";
 import {
   getLocalEnvironmentBootstraps,
   installRelayTelemetryEnabled,
-  pickFolder,
   probeRemoteEditors,
   readMedia,
   syncHtmlFullscreen,
-  toLocalBackendPath,
 } from "./window.ts";
 
-const readyWslConfig: DesktopBackendManager.DesktopBackendStartConfig = {
-  executablePath: "wsl.exe",
-  args: ["-d", "Ubuntu", "--", "node", "/app/bin.mjs"],
+const readyLocalConfig: DesktopBackendManager.DesktopBackendStartConfig = {
+  executablePath: process.execPath,
+  args: ["/app/bin.mjs"],
   entryPath: "/app/bin.mjs",
   cwd: "/app",
   env: {},
-  extendEnv: false,
+  extendEnv: true,
   bootstrap: {
     mode: "desktop",
     noBrowser: true,
     port: 3774,
-    host: "0.0.0.0",
+    host: "127.0.0.1",
     desktopBootstrapToken: "bootstrap-token",
     tailscaleServeEnabled: false,
     tailscaleServePort: 443,
   },
-  bootstrapDelivery: "stdin",
+  bootstrapDelivery: "fd3",
   httpBaseUrl: new URL("http://127.0.0.1:3774"),
   captureOutput: true,
   preflightFailure: Option.none(),
-  runningDistro: "Ubuntu",
 };
 
-const defaultWslInstance: DesktopBackendManager.DesktopBackendInstance = {
-  id: DesktopBackendManager.BackendInstanceId("wsl:default"),
-  label: Effect.succeed("WSL (default distro)"),
+const defaultSecondaryInstance: DesktopBackendManager.DesktopBackendInstance = {
+  id: DesktopBackendManager.BackendInstanceId("secondary"),
+  label: Effect.succeed("Secondary"),
   start: Effect.void,
   stop: () => Effect.void,
-  currentConfig: Effect.succeedSome(readyWslConfig),
+  currentConfig: Effect.succeedSome(readyLocalConfig),
   snapshot: Effect.succeed({
     desiredRunning: true,
     ready: true,
@@ -86,8 +76,7 @@ const backendConfigurationLayer = Layer.succeed(
   DesktopBackendConfiguration.DesktopBackendConfiguration,
   {
     resolvePrimary: Effect.die("unexpected resolvePrimary"),
-    resolvePrimaryLabel: Effect.succeed("Windows"),
-    resolveWsl: () => Effect.die("unexpected resolveWsl"),
+    resolvePrimaryLabel: Effect.succeed("Local environment"),
     currentBootstrapToken: Effect.succeed("current-window-token"),
   } satisfies DesktopBackendConfiguration.DesktopBackendConfiguration["Service"],
 );
@@ -102,9 +91,8 @@ describe("getLocalEnvironmentBootstraps", () => {
 
       assert.deepEqual(result, [
         {
-          id: "wsl:default",
-          label: "WSL (Ubuntu)",
-          runningDistro: "Ubuntu",
+          id: "secondary",
+          label: "Secondary",
           httpBaseUrl: "http://127.0.0.1:3774/",
           wsBaseUrl: "ws://127.0.0.1:3774/",
           bootstrapToken: "current-window-token",
@@ -114,11 +102,11 @@ describe("getLocalEnvironmentBootstraps", () => {
       Effect.provide(
         bootstrapsLayer([
           {
-            ...defaultWslInstance,
+            ...defaultSecondaryInstance,
             currentConfig: Effect.succeedSome({
-              ...readyWslConfig,
+              ...readyLocalConfig,
               bootstrap: {
-                ...readyWslConfig.bootstrap,
+                ...readyLocalConfig.bootstrap,
                 desktopBootstrapSecret: "desktop-secret",
               },
             }),
@@ -134,9 +122,8 @@ describe("getLocalEnvironmentBootstraps", () => {
 
       assert.deepEqual(result, [
         {
-          id: "wsl:default",
-          label: "WSL (Ubuntu)",
-          runningDistro: "Ubuntu",
+          id: "secondary",
+          label: "Secondary",
           httpBaseUrl: "http://127.0.0.1:3774/",
           wsBaseUrl: "ws://127.0.0.1:3774/",
         },
@@ -145,7 +132,7 @@ describe("getLocalEnvironmentBootstraps", () => {
       Effect.provide(
         bootstrapsLayer([
           {
-            ...defaultWslInstance,
+            ...defaultSecondaryInstance,
             snapshot: Effect.succeed({
               desiredRunning: true,
               ready: false,
@@ -160,117 +147,9 @@ describe("getLocalEnvironmentBootstraps", () => {
   );
 });
 
-describe("pickFolder", () => {
-  const pick = (
-    targetEnvironmentId: string,
-    selectedFolder: string,
-    { wslOnly = false, instances = [defaultWslInstance] } = {},
-  ) =>
-    pickFolder.handler({ targetEnvironmentId }).pipe(
-      Effect.provide(
-        Layer.mergeAll(
-          Layer.succeed(DesktopEnvironment.DesktopEnvironment, {
-            platform: "win32",
-          } as unknown as DesktopEnvironment.DesktopEnvironment["Service"]),
-          Layer.mock(ElectronDialog.ElectronDialog)({
-            pickFolder: () => Effect.succeedSome(selectedFolder),
-          }),
-          Layer.mock(ElectronWindow.ElectronWindow)({ focusedMainOrFirst: Effect.succeedNone }),
-          DesktopBackendPool.layerTest(instances),
-          DesktopAppSettings.layerTest({
-            ...DesktopAppSettings.DEFAULT_DESKTOP_SETTINGS,
-            localEnvironmentEnabled: true,
-            wslBackendEnabled: true,
-            wslOnly,
-          }),
-          // Debian became the Windows default after wsl:default started on Ubuntu.
-          DesktopWslEnvironment.layerTest({
-            isAvailable: true,
-            distros: [
-              { name: "Ubuntu", isDefault: false, version: 2 },
-              { name: "Debian", isDefault: true, version: 2 },
-            ],
-          }),
-        ),
-      ),
-    );
-
-  it.effect("converts a WSL folder only for the distro the target backend runs", () =>
-    Effect.gen(function* () {
-      const debian = "\\\\wsl$\\Debian\\tmp\\demo";
-      const spaced = "\\\\wsl$\\Debian Dev\\tmp\\demo";
-      assert.strictEqual(yield* pick("wsl:default", debian), debian);
-      assert.strictEqual(yield* pick("wsl:default", spaced), spaced);
-      assert.strictEqual(
-        yield* pick("wsl:default", "\\\\wsl.localhost\\ubuntu\\tmp\\demo"),
-        "/tmp/demo",
-      );
-      // An unpooled target has no known distro, so the renderer routes the folder.
-      assert.strictEqual(yield* pick("wsl:Arch", debian), debian);
-      // WSL-only mode runs the WSL backend as the primary instance.
-      const primaryOnly = {
-        wslOnly: true,
-        instances: [
-          { ...defaultWslInstance, id: DesktopBackendManager.BackendInstanceId("primary") },
-        ],
-      };
-      assert.strictEqual(yield* pick("wsl:Ubuntu", debian, primaryOnly), debian);
-      assert.strictEqual(
-        yield* pick("wsl:Ubuntu", "\\\\wsl$\\Ubuntu\\tmp\\demo", primaryOnly),
-        "/tmp/demo",
-      );
-    }),
-  );
-});
-
-describe("toLocalBackendPath", () => {
-  const { runningDistro: _, ...windowsConfig } = readyWslConfig;
-  it.effect("converts paths through wslpath only for backends running in WSL", () =>
-    Effect.gen(function* () {
-      const convert = (backendId: string, path = "C:\\Users\\me\\project") =>
-        toLocalBackendPath.handler({ backendId, path });
-      assert.strictEqual(yield* convert("primary"), "C:\\Users\\me\\project");
-      assert.strictEqual(yield* convert("wsl:default"), "/drives/c/Users/me/project");
-      assert.strictEqual(yield* convert("wsl:missing"), null);
-      assert.strictEqual(
-        yield* convert("wsl:default", "\\\\wsl.localhost\\ubuntu\\home\\me\\repo"),
-        "/home/me/repo",
-      );
-      assert.strictEqual(yield* convert("wsl:default", "\\\\wsl$\\Debian\\home\\me\\repo"), null);
-      assert.strictEqual(
-        yield* convert("primary", "\\\\wsl$\\Debian\\home\\me\\repo"),
-        "\\\\wsl$\\Debian\\home\\me\\repo",
-      );
-    }).pipe(
-      Effect.provide(
-        Layer.mergeAll(
-          DesktopBackendPool.layerTest([
-            {
-              ...defaultWslInstance,
-              id: DesktopBackendManager.BackendInstanceId("primary"),
-              currentConfig: Effect.succeedSome(windowsConfig),
-            },
-            defaultWslInstance,
-          ]),
-          DesktopWslEnvironment.layerTest({
-            windowsToWslPath: (distro, windowsPath) =>
-              distro === "Ubuntu" && windowsPath === "C:\\Users\\me\\project"
-                ? Option.some("/drives/c/Users/me/project")
-                : Option.none(),
-          }),
-        ),
-      ),
-    ),
-  );
-});
-
 describe("installRelayTelemetryEnabled", () => {
   // The renderer reads this over sync IPC, so the answer must not wait on the filesystem.
-  const relayTelemetryEnabled = (
-    env: NodeJS.ProcessEnv,
-    policy?: Parameters<typeof DesktopManagedPolicy.layerTest>[0],
-    loginShellEnv: NodeJS.ProcessEnv = {},
-  ) =>
+  const relayTelemetryEnabled = (env: NodeJS.ProcessEnv, loginShellEnv: NodeJS.ProcessEnv = {}) =>
     Effect.gen(function* () {
       const listeners = new Map<string, DesktopIpc.DesktopIpcSyncListener>();
       const ipcMain: DesktopIpc.DesktopIpcMain = {
@@ -294,9 +173,7 @@ describe("installRelayTelemetryEnabled", () => {
           discoveryFinished: Effect.sync(() => discoveryFinished),
           updates: Stream.empty,
         }),
-        Effect.provide(
-          Layer.mergeAll(DesktopIpc.layerTest(ipcMain), DesktopManagedPolicy.layerTest(policy)),
-        ),
+        Effect.provide(DesktopIpc.layerTest(ipcMain)),
       );
       const beforeDiscovery = ask();
       // The login shell's values land in the process env after startup has installed handlers.
@@ -317,27 +194,8 @@ describe("installRelayTelemetryEnabled", () => {
         afterDiscovery: true,
       });
       assert.deepEqual(
-        yield* relayTelemetryEnabled({}, undefined, { UNDRSTRYCODE_TELEMETRY_ENABLED: "false" }),
+        yield* relayTelemetryEnabled({}, { UNDRSTRYCODE_TELEMETRY_ENABLED: "false" }),
         { beforeDiscovery: null, afterDiscovery: false },
-      );
-    }),
-  );
-
-  it.effect("turns relay tracing off when the managed policy turns telemetry off", () =>
-    Effect.gen(function* () {
-      const policy = (limits: ManagedPolicyLimits) => ({
-        schemaVersion: 1 as const,
-        organization: "Example Corp",
-        limits,
-      });
-      const after = function* (...args: Parameters<typeof relayTelemetryEnabled>) {
-        return (yield* relayTelemetryEnabled(...args)).afterDiscovery;
-      };
-      assert.isFalse(yield* after({}, policy({ telemetry: false })));
-      assert.isTrue(yield* after({}, policy({ webhookTasks: false })));
-      // A policy that cannot be read fails closed.
-      assert.isFalse(
-        yield* after({}, new ManagedPolicyFileError({ path: "/test", reason: "bad JSON" })),
       );
     }),
   );

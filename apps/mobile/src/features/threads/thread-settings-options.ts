@@ -1,12 +1,5 @@
-import {
-  managedRuntimeModeDenial,
-  providerRuntimeModeLimitMessage,
-} from "@undrstrytools/client-runtime/contract-labels";
-import type {
-  ManagedPolicySummary,
-  ProviderRuntimeModeLimit,
-  RuntimeMode,
-} from "@undrstrytools/contracts";
+import { providerRuntimeModeLimitMessage } from "@undrstrytools/client-runtime/contract-labels";
+import type { ProviderRuntimeModeLimit, RuntimeMode } from "@undrstrytools/contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -47,26 +40,9 @@ export function runtimeModeChoicesForSupportedModes(
 }
 
 export type RuntimeModeChoice = (typeof RUNTIME_MODE_CHOICES)[number] & {
-  /** Set when a managed policy caps modes below this one, or the provider cannot run it here. */
+  /** Set when the provider cannot run this mode here. */
   readonly disabledReason?: string;
 };
-
-/**
- * Marks modes above a managed runtime ceiling. A control acting on several environments is
- * managed when any of them is, so the first target that refuses a mode supplies its reason.
- */
-export function withManagedRuntimeModeLimits(
-  choices: ReadonlyArray<RuntimeModeChoice>,
-  policies: ReadonlyArray<ManagedPolicySummary | undefined>,
-  resolve: MessageResolver = m,
-): ReadonlyArray<RuntimeModeChoice> {
-  return choices.map((choice) => {
-    const reason = policies
-      .map((policy) => managedRuntimeModeDenial(policy, choice.mode, resolve))
-      .find((denial) => denial !== undefined);
-    return reason === undefined ? choice : { ...choice, disabledReason: reason };
-  });
-}
 
 /**
  * Marks modes the provider cannot run in the thread's folder. They stay listed, and a thread
@@ -85,18 +61,11 @@ export function withProviderRuntimeModeLimits(
   });
 }
 
-/**
- * A new thread's mode: the draft's choice unless the managed ceiling refuses it, then the
- * default, which the server already reads back at or below the ceiling.
- */
 export function resolveNewThreadRuntimeMode(
   draftMode: RuntimeMode | undefined,
   defaultMode: RuntimeMode,
-  policy: ManagedPolicySummary | undefined,
 ): RuntimeMode {
-  return draftMode !== undefined && managedRuntimeModeDenial(policy, draftMode) === undefined
-    ? draftMode
-    : defaultMode;
+  return draftMode ?? defaultMode;
 }
 
 export function compatibleRuntimeModeForChoices(

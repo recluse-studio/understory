@@ -104,11 +104,7 @@ export function useAttachmentDocument(input: {
   readonly attachment: FileBackedComposerAttachment | null;
 }) {
   const resolve = useMessages();
-  const richKind = filePreviewKind(input);
-  const kind =
-    richKind === "epub" && !input.attachment && input.environmentId
-      ? "epub"
-      : filePreviewKind(input, { richDocuments: false });
+  const kind = filePreviewKind(input, { richDocuments: false });
   const delimiter = filePreviewDelimiter(input);
   const shareController = useRef<AbortController | null>(null);
   // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- aborts the in-flight attachment share download when the component unmounts

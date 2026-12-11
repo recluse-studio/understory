@@ -28,7 +28,6 @@
   "518893f91e445430": ["Télécharger ", ["version"]],
   "60372d4553a730fd": "Obtenez une autre version depuis la page des versions.",
   "c53bda742e62e95f": "Ouvrir les versions",
-  "35511d9f4d46058e": "La politique gérée de votre organisation a empêché Understory de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
   "bb1d4d356f8792e4": "Understory n’a pas pu démarrer",
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
@@ -39,10 +38,6 @@
     ". Understory réessaie en arrière-plan. Journaux : ",
     ["logDir"]
   ],
-  "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
-  "f50ac3b50b1b2c4c": "Understory utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
-  "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
-  "5409f6e5a53dcc73": "Retour au backend Windows pour que Understory puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
   "30df6bb1685c7b7b": "Un autre serveur Understory, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `undrstry update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `undrstry service uninstall` puis, si besoin, réinstallez avec `undrstry service install` depuis une CLI à jour. Utilisez `npx undrstry@latest` si `undrstry` est absent ou obsolète, et passez `--base-dir` avec le home Undrstry du service à chaque commande. Rouvrez ensuite Understory. Vous pouvez aussi définir un UNDRSTRYCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
   "c811175d06c8f47e": [
     "Le service en arrière-plan de Understory utilise ce home Undrstry (PID ",

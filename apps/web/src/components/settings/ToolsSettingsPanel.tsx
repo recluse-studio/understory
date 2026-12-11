@@ -1,6 +1,5 @@
 import {
   AuthSettingsWriteScope,
-  isManagedSettingPath,
   mcpServerTransportSummary,
   suggestMcpServerName,
   type AgentMcpServer,
@@ -16,14 +15,12 @@ import { BuildingIcon, CheckIcon, EllipsisIcon, PlusIcon } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { cn } from "../../lib/utils";
-import { useManagedPolicy } from "../../state/managedPolicy";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useMcpSignInDialog } from "../chat/McpSignInDialog";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
-import { ManagedControl } from "../ManagedPolicy";
 import { McpServerIcon } from "../McpServerIcon";
 import {
   AlertDialog,
@@ -118,12 +115,8 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
       : projectScoped
         ? gt`MCP servers apply to the whole environment. Select All projects to change them.`
         : undefined;
-  const policy = useManagedPolicy(environmentId);
-  // A locked server keeps its sign-in too: removing it would sign out, then fail to save.
-  const managed = policy && gt`Managed by ${{ organization: policy.organization }}.`;
-  const lockedReason = (name: string) =>
-    isManagedSettingPath(policy, `mcpServers.${name}`) ? managed : undefined;
-  const addLockedReason = policy?.lockedSettings.includes("mcpServers") ? managed : undefined;
+  const lockedReason = (_name: string): string | undefined => undefined;
+  const addLockedReason: string | undefined = undefined;
 
   return (
     <SettingsPageContainer>
@@ -752,7 +745,7 @@ function EditControl({
   readonly children: ReactNode;
 }) {
   if (lockedReason !== undefined) {
-    return <ManagedControl reason={lockedReason}>{children}</ManagedControl>;
+    return children;
   }
   if (disabledReason === undefined) return children;
   return (

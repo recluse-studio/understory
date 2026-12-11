@@ -1,7 +1,5 @@
 import {
   isProviderAvailable,
-  managedCapabilityDenial,
-  type ManagedPolicySummary,
   type ProviderInstanceConfig,
   ProviderDriverKind,
   ProviderInstanceId,
@@ -137,13 +135,6 @@ export function welcomeOffersPhone(input: {
   readonly cloud: boolean;
   // Relay read and write access, which sharing this computer through Undrstry Connect needs.
   readonly canShare: boolean;
-  readonly policy: ManagedPolicySummary | undefined;
 }) {
-  return (
-    input.isPrimary &&
-    input.cloud &&
-    input.canShare &&
-    managedCapabilityDenial(input.policy, "remoteClients") === undefined &&
-    managedCapabilityDenial(input.policy, "connect") === undefined
-  );
+  return input.isPrimary && input.cloud && input.canShare;
 }

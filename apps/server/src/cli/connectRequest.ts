@@ -15,7 +15,7 @@ import * as EnvironmentKeys from "../cloud/environmentKeys.ts";
 import * as HostEnrollment from "../cloud/HostEnrollment.ts";
 import { hasCloudPublicConfig, relayUrlConfig } from "../cloud/publicConfig.ts";
 import { projectLocationFlags } from "./config.ts";
-import { acquireRelayClientForLink, requireConnectAllowed, runCloudCommand } from "./connect.ts";
+import { acquireRelayClientForLink, runCloudCommand } from "./connect.ts";
 import { resolveHostCliHint } from "./invocation.ts";
 import * as CliService from "./service.ts";
 
@@ -99,7 +99,6 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
   readonly json: boolean;
 }) {
   if (!hasCloudPublicConfig) return yield* fail("Undrstry Connect is unavailable in this build.");
-  yield* requireConnectAllowed;
   const address = flags.address.trim();
   if (!ADDRESS_PATTERN.test(address)) return yield* fail("Enter a valid email address.");
   // An existing link stays. Unlinking first is an explicit choice.

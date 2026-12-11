@@ -26,7 +26,6 @@
   "518893f91e445430": [["version"], " herunterladen"],
   "60372d4553a730fd": "Hol dir eine andere Version von der Release-Seite.",
   "c53bda742e62e95f": "Releases öffnen",
-  "35511d9f4d46058e": "Die verwaltete Richtlinie deiner Organisation hat den Start von Understory verhindert. Sende die folgenden Details an deinen IT-Administrator.",
   "bb1d4d356f8792e4": "Understory konnte nicht starten",
   "2a1bb6d6e945a5e9": "Details kopieren",
   "36376190a4b2e0fa": "Beenden",
@@ -37,10 +36,6 @@
     ". Understory versucht es im Hintergrund erneut. Logs: ",
     ["logDir"]
   ],
-  "4f12f349194f1c68": "Das WSL-Backend ist weiterhin nicht verfügbar",
-  "f50ac3b50b1b2c4c": "Understory verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
-  "1d2cdba7f33a334f": "Das WSL-Backend konnte nicht starten",
-  "5409f6e5a53dcc73": "Es wird auf das Windows-Backend ausgewichen, damit Understory sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
   "30df6bb1685c7b7b": "Ein anderer Understory-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `undrstry update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `undrstry service uninstall` aus und installiere ihn optional mit `undrstry service install` aus einer aktuellen CLI neu. Verwende `npx undrstry@latest`, wenn `undrstry` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem Undrstry-Home des Dienstes. Öffne Understory dann erneut. Du kannst auch ein separates UNDRSTRYCODE_HOME setzen und mit dem laufenden Server koppeln.",
   "c811175d06c8f47e": [
     "Der Understory-Hintergrunddienst verwendet dieses Undrstry-Home (PID ",

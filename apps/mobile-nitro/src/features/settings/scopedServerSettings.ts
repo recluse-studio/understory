@@ -4,7 +4,6 @@ import type {
 } from "@undrstrytools/client-runtime/connection";
 import { supportsSharedSettingsSync } from "@undrstrytools/client-runtime/state/shared-settings";
 import {
-  isManagedSettingPath,
   isNullableProjectSettingsOverride,
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
@@ -19,9 +18,6 @@ import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
 } from "@undrstrytools/shared/projectSettings";
-import { msg } from "gt-i18n";
-
-import type { MessageResolver } from "../../i18n/messages.ts";
 
 export interface ScopedSettingsEnvironment {
   readonly environmentId: EnvironmentId;
@@ -78,19 +74,6 @@ export function toggleSettingsEnvironment(
   if (next.has(toggledId)) next.delete(toggledId);
   else next.add(toggledId);
   return ids.every((id) => next.has(id)) ? null : next;
-}
-
-export function managedSettingReason(
-  targets: readonly ScopedMobileSettingsTarget[],
-  paths: readonly string[],
-  resolve: MessageResolver,
-): string | undefined {
-  const policy = targets
-    .map((target) => target.environment.serverConfig.managedPolicy)
-    .find((candidate) => paths.some((path) => isManagedSettingPath(candidate, path)));
-  return policy === undefined
-    ? undefined
-    : resolve(msg`Managed by ${{ organization: policy.organization }}.`);
 }
 
 export function resolveMobileSettingsTargets<E extends ScopedSettingsEnvironment>(

@@ -44,7 +44,6 @@ import {
 } from "./EnvironmentPicker.tsx";
 import {
   clampAutoSettleDays,
-  managedSettingReason,
   planAutoSettleSettingsSync,
   planMobileScopedSettingsClear,
   planServerSettingsWrites,
@@ -562,25 +561,11 @@ export function ServerSettingsScreen() {
     uniformMobileSetting(displayTargets, key);
   const isMixed = (key: keyof ServerSettings) =>
     displayTargets.some((entry) => entry.settings[key] !== reference.settings[key]);
-  const managed = (...keys: ReadonlyArray<keyof ServerSettings>) =>
-    managedSettingReason(displayTargets, keys, m);
   const disabledFor = (key: keyof ServerSettings) =>
     !canWrite ||
     pending ||
-    managed(key) !== undefined ||
     (projectSelected &&
       !PROJECT_SCOPED_SERVER_SETTING_KEYS.includes(key as ProjectScopedServerSettingKey));
-
-  const managedOrganizations = [
-    ...new Set(
-      displayTargets.flatMap((target) => {
-        const policy = target.environment.serverConfig.managedPolicy;
-        return policy !== undefined && policy.lockedSettings.length > 0
-          ? [policy.organization]
-          : [];
-      }),
-    ),
-  ];
 
   const hasProjectOverrides =
     projectSelected &&
@@ -620,10 +605,7 @@ export function ServerSettingsScreen() {
     const filtered =
       nullable && projectSelected ? options.filter((o) => o.value !== null) : options;
     return (
-      <GroupedSection
-        title={mixed ? `${title} · ${m(msg("Mixed"))}` : title}
-        {...footerOf(managed(key))}
-      >
+      <GroupedSection title={mixed ? `${title} · ${m(msg("Mixed"))}` : title}>
         {filtered.map((option) => (
           <ChoiceRow
             key={String(option.value)}
@@ -639,7 +621,6 @@ export function ServerSettingsScreen() {
   };
 
   const toggle = (key: BooleanSettingKey, title: string, description: string) => {
-    const lockedReason = managed(key);
     const envOnlyNote =
       projectSelected &&
       !PROJECT_SCOPED_SERVER_SETTING_KEYS.includes(key as ProjectScopedServerSettingKey)
@@ -648,7 +629,7 @@ export function ServerSettingsScreen() {
     return (
       <ToggleRow
         title={title}
-        description={lockedReason ?? envOnlyNote}
+        description={envOnlyNote}
         value={uniform(key)}
         disabled={disabledFor(key)}
         onChange={(value) => write({ [key]: value } as ServerSettingsPatch)}
@@ -670,13 +651,6 @@ export function ServerSettingsScreen() {
             )}
           </Note>
         )}
-        {managedOrganizations.length > 0 ? (
-          <Note>
-            {m(
-              msg`Some settings are managed by ${{ organizations: managedOrganizations.join(", ") }} and cannot be changed here.`,
-            )}
-          </Note>
-        ) : null}
         {projectSelected ? (
           <GroupedSection title={m(msg("Project"))}>
             <View
@@ -864,9 +838,6 @@ export function ServerSettingsScreen() {
                 prefix: disabledFor("branchNamePrefix"),
                 instructions: disabledFor("branchNameInstructions"),
               }}
-              {...footerOf(
-                managed("branchNamingMode", "branchNamePrefix", "branchNameInstructions"),
-              )}
               onChange={write}
             />
           </>
@@ -886,8 +857,6 @@ export function ServerSettingsScreen() {
     </View>
   );
 }
-
-const footerOf = (footer: string | undefined) => (footer === undefined ? {} : { footer });
 
 function MaintenanceSections(props: {
   readonly projectSelected: boolean;

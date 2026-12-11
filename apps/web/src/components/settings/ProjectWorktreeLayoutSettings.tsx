@@ -1,4 +1,3 @@
-import { managedCapabilityDenial } from "@undrstrytools/client-runtime/contract-labels";
 import { squashAtomCommandFailure } from "@undrstrytools/client-runtime/state/runtime";
 import {
   AuthTerminalOperateScope,
@@ -11,7 +10,6 @@ import { useState } from "react";
 import type { SidebarProjectGroupMember } from "../../sidebarProjectGrouping";
 import { useEnvironments } from "../../state/environments";
 import { filesystemEnvironment, useFilesystemReadAccess } from "../../state/filesystem";
-import { useManagedPolicy } from "../../state/managedPolicy";
 import { useEnvironmentQuery } from "../../state/query";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -58,11 +56,7 @@ function CheckoutWorktreeLayout({
     "connected";
   const access = useFilesystemReadAccess(environmentId);
   const canApprove = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
-  const policyDenial = managedCapabilityDenial(
-    useManagedPolicy(environmentId),
-    "worktreeLayoutCommands",
-    m,
-  );
+  const policyDenial: string | undefined = undefined;
   const query = useEnvironmentQuery(
     access.canReadFiles
       ? filesystemEnvironment.layoutCommands({ environmentId, input: { projectId: member.id } })

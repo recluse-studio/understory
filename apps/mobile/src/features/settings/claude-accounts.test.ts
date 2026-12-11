@@ -18,7 +18,6 @@ describe("planClaudeAccountSave", () => {
     const plan = (name: string, configDir: string) =>
       planClaudeAccountSave({
         providerInstances,
-        policy: undefined,
         instanceId: null,
         draft: { name, configDir },
       });
@@ -53,7 +52,6 @@ describe("planClaudeAccountSave", () => {
     const edit = (name: string, configDir: string) =>
       planClaudeAccountSave({
         providerInstances,
-        policy: undefined,
         instanceId: work,
         draft: { name, configDir },
       });
@@ -90,7 +88,6 @@ describe("planClaudeAccountSave", () => {
     expect(
       planClaudeAccountSave({
         providerInstances: { [work]: { driver: claude, config: { homePath: "~/.claude-work" } } },
-        policy: undefined,
         instanceId: work,
         draft: { name: "", configDir: "" },
       }),
