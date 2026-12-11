@@ -41,7 +41,6 @@
     "@effect/platform-node-shared": "catalog:",
     "@ff-labs/fff-node": "0.11.0",
     "@muse-code/sdk": "1.4.6",
-    "@undrstrytools/issue-tracker-jira": "workspace:*",
     "@undrstrytools/issue-tracker-linear": "workspace:*",
     "@undrstrytools/provider-acp": "workspace:*",
     "@undrstrytools/provider-acp-registry": "workspace:*",

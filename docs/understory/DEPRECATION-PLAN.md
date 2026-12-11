@@ -142,7 +142,7 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Proves Jira is cleanly excised without affecting Linear or source-control-core.
   depends: [D03]
-  status: TODO
+  status: DONE (2026-12-11; d04 + linear tests 5/5 pass, 50-package typecheck pass, check:changed format/lint/graphql/i18n/react-compiler/tests pass)
 
 - id: D05
   title: Remove ACP, ACP Registry, fx, AWS Kiro, and the ACP-based Replay dev agent & scenario harness
