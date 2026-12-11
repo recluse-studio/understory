@@ -13,8 +13,7 @@ import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@undrstrytools/share
 import { receiveCodexAuthCallback, CodexAuthCallbackError } from "./CodexAuthCallback.ts";
 import * as ElectronShell from "../electron/ElectronShell.ts";
 import { providerAuthReturnUrl } from "@undrstrytools/shared/providerAuthReturnUrl";
-import { promptLinkAppPath } from "@undrstrytools/shared/promptLinks";
-import { readPairingAppLink } from "@undrstrytools/shared/remote";
+import { readPairingAppLink, readThreadAppLinkPath } from "@undrstrytools/shared/remote";
 import * as HostProcess from "@undrstrytools/shared/HostProcess";
 import { clerkFrontendApiHostnameFromPublishableKey } from "@undrstrytools/shared/relayAuth";
 import * as ElectronApp from "../electron/ElectronApp.ts";
@@ -216,7 +215,7 @@ export const make = Effect.gen(function* () {
         return true;
       };
       const openAppLink = (value: string | undefined) => {
-        if (!value || (promptLinkAppPath(value) === null && readPairingAppLink(value) === null))
+        if (!value || (readThreadAppLinkPath(value) === null && readPairingAppLink(value) === null))
           return false;
         void runPromise(webLinks.receive(value));
         return true;

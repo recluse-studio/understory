@@ -7,8 +7,11 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
-import { promptLinkAppPath } from "@undrstrytools/shared/promptLinks";
-import { readPairingAppLink, resolveRemotePairingTarget } from "@undrstrytools/shared/remote";
+import {
+  readPairingAppLink,
+  readThreadAppLinkPath,
+  resolveRemotePairingTarget,
+} from "@undrstrytools/shared/remote";
 import { useRouter } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import { AtomRegistry } from "effect/reactivity";
@@ -210,9 +213,9 @@ export function DesktopWebLinkCoordinator() {
       await pairFromLink(pairingUrl);
       return;
     }
-    const appPath = promptLinkAppPath(url);
-    if (appPath !== null) {
-      await router.navigate({ href: appPath });
+    const threadPath = readThreadAppLinkPath(url);
+    if (threadPath !== null) {
+      await router.navigate({ href: threadPath });
       return;
     }
     const routeParams = router.state.matches.at(-1)?.params ?? {};

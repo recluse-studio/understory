@@ -771,34 +771,6 @@ it("pastes oversized local files as path chips in full access and keeps the limi
     useComposerDraftStore.getState().clearComposerContent(threadRef);
   });
 
-  // On a WSL local backend, Windows paths convert before insertion.
-  {
-    const toLocalBackendPath = vi.fn(async (_backendId: string, windowsPath: string) =>
-      windowsPath.replace(/^C:\\Users\\test\\/, "/mnt/c/Users/test/").replaceAll("\\", "/"),
-    );
-    using _bridge = stubGlobal("desktopBridge", {
-      getLocalEnvironmentEnabled: () => true,
-      getLocalEnvironmentBootstraps: () => [{ id: "primary", runningDistro: "Ubuntu" }],
-      getPathForFile: (file: File) => `C:\\Users\\test\\${file.name}`,
-      toLocalBackendPath,
-      getWindowZoomFactor: () => 1,
-    });
-    await act(() => {
-      dispatchFilePaste([archive]);
-    });
-    expect(toLocalBackendPath).toHaveBeenCalledWith(
-      "primary",
-      "C:\\Users\\test\\Fight Night Round 3 (USA).7z",
-    );
-    await expect
-      .element(
-        page.getByRole("button", {
-          name: "Preview /mnt/c/Users/test/Fight Night Round 3 (USA).7z",
-        }),
-      )
-      .toBeVisible();
-  }
-
   // Outside full access, the same local file still hits the attachment size limit error.
   await act(() => {
     useComposerDraftStore.getState().clearComposerContent(threadRef);

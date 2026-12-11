@@ -1,4 +1,3 @@
-import { canShareWithGuest } from "@undrstrytools/client-runtime/state/guest-share";
 import { threadRuntimeCanArchive } from "@undrstrytools/client-runtime/state/models";
 import { threadCanStartHandoff } from "@undrstrytools/client-runtime/state/peerLinks";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
@@ -118,7 +117,6 @@ const ACTION_ICONS: Readonly<Record<string, string>> = {
   terminal: "terminal",
   review: "doc.plaintext",
   copyThreadReference: "link",
-  shareWithGuest: "person.badge.plus",
   moveWorkspace: "folder",
   toggleSidebar: "sidebar.left",
   toggleInspector: "sidebar.right",
@@ -347,15 +345,6 @@ function CommandPaletteContent() {
     appAtomRegistry.get(serverEnvironment.configValueAtom(triageEnvironmentId))?.environment
       .capabilities.triage === true;
   const canTriage = triagePermitted && triageCapable;
-  const activeServerConfig = useAtomValue(
-    serverEnvironment.configValueAtom(activeThreadRef?.environmentId ?? null),
-  );
-  const guestSharePermitted = useAtomValue(
-    serverEnvironment.createGuestShare.permissionAtom(activeThreadRef?.environmentId ?? null),
-  );
-  const shareWithGuestAllowed =
-    activeThreadRef !== null &&
-    canShareWithGuest(guestSharePermitted, activeServerConfig ?? undefined);
   const canMoveWorkspace = useCanMoveThreadWorkspace(activeThreadRef?.environmentId ?? null);
 
   const contentMatchByKey = useMemo(
@@ -513,15 +502,6 @@ function CommandPaletteContent() {
           run: () => runCommand(command),
         })),
       );
-      if (shareWithGuestAllowed) {
-        actions.push({
-          key: "shareWithGuest",
-          kind: "action",
-          title: m(msg("Share with guest")),
-          searchTerms: ["share", "guest", "invite", "link", "teammate"],
-          run: () => openTabDetail("Chats", "ThreadGuestShare", activeThreadRef),
-        });
-      }
       if (
         canMoveWorkspace &&
         activeThread != null &&
@@ -598,7 +578,6 @@ function CommandPaletteContent() {
     activeThread,
     activeThreadRef,
     canMoveWorkspace,
-    shareWithGuestAllowed,
     canTriage,
     labelByEnvironmentId,
     m,

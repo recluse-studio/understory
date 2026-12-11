@@ -120,7 +120,7 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Proves public guest shares and prompt links are gone across server, web, mobile, and Nitro with auth pairing intact.
   depends: [D02]
-  status: TODO
+  status: DONE (2026-12-11; d03 test 1/1 pass, workspace typecheck 43/43 pass, check:changed format/lint/graphql/i18n/react-compiler/63 test files pass)
 
 - id: D04
   title: Remove Jira integration while keeping Linear and the Issues workbench

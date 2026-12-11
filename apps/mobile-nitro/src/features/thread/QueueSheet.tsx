@@ -180,7 +180,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
           {m(msg("No messages waiting in this queue."))}
         </Text>
       ) : null}
-      {queuedRuns.map(({ run, text, attachments, context, message }, index) => {
+      {queuedRuns.map(({ run, text, attachments, message }, index) => {
         const isEditing = editing?.runId === run.id;
         const busy = busyRunId !== null;
         const canSteer =
@@ -189,8 +189,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
           (run.freshContext !== true || workflow?.promoteSkipsCompaction === true);
         const canSend =
           !busy && !workspaceMissing && (canSteer || (workflow?.canSendNow ?? false)) && !isEditing;
-        const canEdit =
-          !busy && !isEditing && context?.guest === undefined && editBlockedReason === null;
+        const canEdit = !busy && !isEditing && editBlockedReason === null;
         const displayText = queuedDisplayText(text);
         const title =
           displayText ||
@@ -222,7 +221,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                     color={isEditing ? theme.muted : theme.foreground}
                     numberOfLines={1}
                   >
-                    {context?.guest === undefined ? title : `${context.guest.name}  ${title}`}
+                    {title}
                   </Text>
                 </View>
                 {isEditing ? (

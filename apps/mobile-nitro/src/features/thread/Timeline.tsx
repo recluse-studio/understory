@@ -47,7 +47,6 @@ import {
   type OrchestrationV2ProjectedTurnItem,
   type RunId,
   type ScopedThreadRef,
-  type ThreadGuestMessage,
 } from "@undrstrytools/contracts";
 import {
   assistantCitationLabel,
@@ -89,7 +88,6 @@ import {
   openQuoteAssistantMessageSheet,
 } from "./AssistantCitationSheet.tsx";
 import { ForkButton } from "./ForkButton.tsx";
-import { GuestBubbleTint, GuestMessageName } from "./guestMessageStyle.tsx";
 import { MessageMarkdown, useThreadLinkPress } from "./MessageMarkdown.tsx";
 import { useLinkedThreadReach } from "./ThreadAgentsScreen.tsx";
 import { useThreadInspectorPreviewOpener } from "./threadInspectorContext.ts";
@@ -97,7 +95,6 @@ import { userMessageMarkdown } from "./userMessageText.ts";
 import { TimelineHtmlRender } from "./HtmlRender.tsx";
 import { TimelineMcpApp } from "./McpApp.tsx";
 import { useMcpSignIn } from "./McpSignInSheet.tsx";
-import { ThreadGuestPendingMessage } from "./ThreadGuestShareBar.tsx";
 import {
   ThreadHandoffRow,
   ThreadModelSwitchDivider,
@@ -523,8 +520,6 @@ const UserMessage = memo(function UserMessage(props: {
           >
             {m(msg("Sent by Understory"))}
           </Text>
-        ) : presentation.attribution === "guest" ? (
-          <GuestMessageName name={presentation.guestName ?? m(msg("Guest"))} />
         ) : null}
         {images.length > 0 ? (
           <View layout={USER_IMAGES_LAYOUT}>
@@ -542,7 +537,6 @@ const UserMessage = memo(function UserMessage(props: {
         ) : null}
         {text.length > 0 || files.length > 0 || citations.length > 0 ? (
           <View layout={USER_BUBBLE_LAYOUT} style={styles.userBubble}>
-            {presentation.attribution === "guest" ? <GuestBubbleTint /> : null}
             {citations.length > 0 ? (
               <View layout={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
                 {citations.map((match) => (
@@ -1584,46 +1578,6 @@ function McpAppEntry(props: { readonly entry: Extract<ThreadFeedEntry, { type: "
       itemId={entry.itemId}
       revision={entry.revision}
       app={entry.app}
-    />
-  );
-}
-
-/** Pending guest message row rendered at the bottom of the feed with attachments. */
-export function PendingGuestMessageRow(props: {
-  readonly guestName: string;
-  readonly message: ThreadGuestMessage;
-}) {
-  const { threadRef } = useActions();
-  return (
-    <ThreadGuestPendingMessage
-      threadRef={threadRef}
-      guestName={props.guestName}
-      message={props.message}
-      renderAttachments={(attachments) => {
-        if (attachments.length === 0) return null;
-        const images = attachments.filter(isImage);
-        const files = attachments.filter((attachment) => !isImage(attachment));
-        return (
-          <View layout={{ gap: 6 }}>
-            {images.length > 0 ? (
-              <View layout={USER_IMAGES_LAYOUT}>
-                {images.map((attachment) => (
-                  <AttachmentImage
-                    key={attachment.id}
-                    environmentId={threadRef.environmentId}
-                    attachment={attachment}
-                    width={180}
-                    height={140}
-                  />
-                ))}
-              </View>
-            ) : null}
-            {files.map((attachment) => (
-              <AttachmentFile key={attachment.id} attachment={attachment} onBubble={false} />
-            ))}
-          </View>
-        );
-      }}
     />
   );
 }

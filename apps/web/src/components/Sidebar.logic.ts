@@ -626,7 +626,6 @@ type ThreadStatusInput = Pick<
   | "hasPendingApprovals"
   | "hasPendingUserInput"
   | "pendingSubagentRequest"
-  | "pendingGuestMessageCount"
   | "interactionMode"
   | "latestRun"
   | "runtime"
@@ -881,8 +880,7 @@ export function resolveWindowTitleThreadStatus(
   thread: ThreadListStatusInput,
   resolve: MessageResolver = m,
 ): string | null {
-  // A guest waiting doesn't hide that the agent is still working.
-  switch (resolveThreadListStatus({ ...thread, pendingGuestMessageCount: 0 })) {
+  switch (resolveThreadListStatus(thread)) {
     case "approval":
       return resolve(THREAD_STATUS_TEXT.approval);
     case "input":
@@ -1043,15 +1041,6 @@ export function resolveThreadStatusPill(input: {
       colorClass: "text-tone-request",
       dotClass: "bg-tone-request",
       breathe: true,
-    };
-  }
-
-  if ((thread.pendingGuestMessageCount ?? 0) > 0) {
-    return {
-      label: msg("Guest Request"),
-      colorClass: "text-guest-foreground",
-      dotClass: "bg-guest",
-      breathe: false,
     };
   }
 

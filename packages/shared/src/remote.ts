@@ -202,6 +202,16 @@ export const readPairingAppLink = (value: string): string | null => {
   return url.searchParams.get(PAIRING_APP_LINK_PARAM)?.trim() || null;
 };
 
+/** Reads the in-app `/threads/:env/:id` route path from a `undrstrycode://threads/...` deep link. */
+export const readThreadAppLinkPath = (value: string): string | null => {
+  const url = parseUrl(value);
+  if (!url) return null;
+  if (!APP_LINK_PROTOCOL.test(url.protocol) || url.host !== "threads") return null;
+  const segments = url.pathname.split("/").filter(Boolean);
+  if (segments.length !== 2) return null;
+  return `/threads/${segments[0]}/${segments[1]}`;
+};
+
 export const resolveRemotePairingTarget = (input: {
   readonly pairingUrl?: string;
   readonly host?: string;

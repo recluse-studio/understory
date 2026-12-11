@@ -150,23 +150,6 @@ describe("parseAppLink", () => {
     );
   });
 
-  it("extracts prompt-prefill query params for /new and /threads/:env/:id", () => {
-    expect(
-      parseAppLink(
-        "https://app.undrstry.codes/new?prompt=Fix+the+bug&repo=pingdotgg/undrstrycode&provider=codex&model=gpt-5",
-      ),
-    ).toEqual({
-      kind: "new-chat",
-      promptSearch: "prompt=Fix+the+bug&repo=pingdotgg%2Fundrstrycode&provider=codex&model=gpt-5",
-    });
-    expect(parseAppLink("undrstrycode://threads/env-1/thread-1?prompt=Follow+up")).toEqual({
-      kind: "thread",
-      environmentId: "env-1",
-      threadId: "thread-1",
-      promptSearch: "prompt=Follow+up",
-    });
-  });
-
   it("fills Add Environment from a pairing link without connecting", () => {
     const pairingUrl = "https://box.example/#token=abc";
     expect(
