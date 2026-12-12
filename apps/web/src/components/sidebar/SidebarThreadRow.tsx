@@ -1729,6 +1729,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     return (
       <li
         data-thread-item={threadKey}
+        data-environment-reachable={status === "offline" ? "false" : undefined}
+        data-calm-waiting={status === "approval" || status === "input" ? "row" : undefined}
         {...sortableRootProps}
         {...(fileDropHandlers ?? {})}
         className={cn(

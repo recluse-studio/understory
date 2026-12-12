@@ -1411,6 +1411,20 @@ html[data-theme-id]:not([data-theme-id=""]) {
 
 /* After the theme mapping and above the dark variant, so the inks win. */
 html.dark[data-theme-id="understory"] {
+  /* Woodland Look.wash(strength): bone opacity washes over #0b0b0e ground. */
+  --wash-03: rgb(236 235 230 / 3%);
+  --wash-035: rgb(236 235 230 / 3.5%);
+  --wash-06: rgb(236 235 230 / 6%);
+  --wash-07: rgb(236 235 230 / 7%);
+  --wash-10: rgb(236 235 230 / 10%);
+  --wash-11: rgb(236 235 230 / 11%);
+  --wash-13: rgb(236 235 230 / 13%);
+  --wash-14: rgb(236 235 230 / 14%);
+  --wash-16: rgb(236 235 230 / 16%);
+  --wash-20: rgb(236 235 230 / 20%);
+  --understory-drawer-surface: rgb(11 11 14 / 76%);
+  --understory-box-surface: rgb(24 24 30 / 90%);
+  --understory-waiting-halo: 0 0 28px rgb(236 235 230 / 14%);
   /* No colour for state (design book): bone waits on you, ink works or failed, mid is done. */
   --tone-caution: var(--app-theme-text);
   --tone-plan: var(--app-theme-text);
@@ -1491,6 +1505,54 @@ html.dark[data-theme-id="understory"] {
     [data-project-icon]
     > * {
     filter: none;
+  }
+
+  /* Woodland Box & Dropdown grammar: 28 px frosted boxes with zero border rules, and borderless
+     dialog footers separated by space rather than hairline dividers. */
+  & .dialog-glass {
+    border-radius: 1.75rem;
+    border-color: transparent;
+    background: var(--understory-box-surface);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  & .dropdown-glass {
+    border-color: transparent;
+    background: var(--understory-box-surface);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  & :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) {
+    border-top-color: transparent;
+    background-color: transparent;
+  }
+
+  /* Calm computing: waiting cards carry a subtle bone wash and halo; out-of-reach environments
+     recede uniformly to 0.35 grayscale and stay still. */
+  & [data-calm-waiting="card"] {
+    background-color: var(--wash-14);
+    box-shadow: var(--understory-waiting-halo);
+  }
+  & [data-environment-reachable="false"] {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+  & [data-environment-reachable="false"] * {
+    animation-play-state: paused;
+  }
+}
+
+/* Woodland Typing-Pause: active typing holds breathing indicators completely still until an idle
+   pause, and reduced motion holds waiting surfaces steady at full brightness. */
+html[data-user-typing="true"]
+  :is(.animate-breathe, .motion-safe\:animate-breathe, [data-calm-waiting]) {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dark[data-theme-id="understory"] [data-calm-waiting] {
+    animation: none;
+    opacity: 1;
   }
 }
 
