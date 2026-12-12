@@ -38,7 +38,7 @@ import {
   type CliAuthLocationFlags,
   resolveCliAuthConfig,
 } from "./config.ts";
-import { readSettingsObject, resolveSettingsPaths, updateSettingsFile } from "./theme.ts";
+import { readSettingsObject, resolveSettingsPaths, updateSettingsFile } from "./settingsFile.ts";
 
 /**
  * Links live in this environment's database and secret store, so these

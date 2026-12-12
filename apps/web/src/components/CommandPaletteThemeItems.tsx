@@ -3,17 +3,13 @@ import { msg, T, useGT, useMessages } from "gt-react";
 import { MonitorIcon, MoonIcon, PaletteIcon, SunIcon } from "lucide-react";
 
 import { m } from "../i18n/messages";
-import { useCustomThemes } from "../hooks/useCustomThemes";
-import { useEnvironmentThemeDefinitions } from "../hooks/useEnvironmentTheme";
 import { useTheme } from "../hooks/useTheme";
 import { getThemeDefinition } from "../themePalette";
 import {
   ADDON_ICON_CLASS,
   ITEM_ICON_CLASS,
-  type CommandPaletteActionItem,
   type CommandPaletteSubmenuItem,
 } from "./CommandPalette.logic";
-import { toggleThemeEditorForTheme } from "./settings/themeEditorStore";
 import {
   STANDARD_THEME_CARDS,
   getThemeCardDefinition,
@@ -37,23 +33,10 @@ export function notifyThemeSaveFailure(): void {
   );
 }
 
-// Reads its own source hooks so the compiler caches the cards on them. Taking the
-// sources as arguments would leave it hook-free, and the compiler would cache nothing.
-function useThemeCards() {
-  const customThemes = useCustomThemes();
-  const environmentThemes = useEnvironmentThemeDefinitions();
-  const seen = new Set<string>();
-  return [
-    ...STANDARD_THEME_CARDS.map((card) => ({ ...card, id: null })),
-    ...[...BUILT_IN_THEMES, ...customThemes, ...environmentThemes]
-      .filter((definition) => {
-        if (seen.has(definition.id)) return false;
-        seen.add(definition.id);
-        return true;
-      })
-      .map(getThemeCardDefinition),
-  ];
-}
+const THEME_CARDS = [
+  ...STANDARD_THEME_CARDS.map((card) => ({ ...card, id: null })),
+  ...BUILT_IN_THEMES.map(getThemeCardDefinition),
+];
 
 export function useCommandPaletteThemeItems() {
   const {
@@ -65,7 +48,7 @@ export function useCommandPaletteThemeItems() {
     setTheme,
     setThemeHalf,
   } = useTheme();
-  const themeCards = useThemeCards();
+  const themeCards = THEME_CARDS;
   const gt = useGT();
   const messages = useMessages();
 
@@ -156,21 +139,5 @@ export function useCommandPaletteThemeItems() {
     ],
   };
 
-  const themeEditorItem: CommandPaletteActionItem = {
-    kind: "action",
-    value: "action:theme-editor",
-    searchTerms: ["theme", "appearance", "colors", "palette", "customize"],
-    title: gt`Toggle theme editor`,
-    icon: <PaletteIcon className={ITEM_ICON_CLASS} />,
-    shortcutCommand: "themeEditor.toggle",
-    run: async () => {
-      toggleThemeEditorForTheme({
-        theme,
-        themeHalves,
-        initialAppearance: resolvedTheme,
-      });
-    },
-  };
-
-  return { changeThemeItem, changeAppearanceItem, themeEditorItem };
+  return { changeThemeItem, changeAppearanceItem };
 }

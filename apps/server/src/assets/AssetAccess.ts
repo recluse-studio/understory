@@ -56,7 +56,6 @@ import * as AssetSigner from "./AssetSigner.ts";
 import { makeIsServerInternalPath } from "../auth/serverInternalPaths.ts";
 import { parseAttachmentFileExtension, resolveAttachmentPathById } from "../attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
-import { findThemeBackground } from "../environmentTheme.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import { expandHomePath } from "@undrstrytools/provider-core/server/pathExpansion";
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
@@ -1133,21 +1132,7 @@ export const resolveAsset = Effect.fn("AssetAccess.resolveAsset")(function* (
   }
 
   if (claims.kind === "environment-theme-background") {
-    const config = yield* ServerConfig.ServerConfig;
-    const fileSystem = yield* FileSystem.FileSystem;
-    // The themes directory may be a symlink; openMediaFile refuses any path that is not canonical.
-    const themesDir = yield* fileSystem
-      .realPath(config.environmentThemesDir)
-      .pipe(Effect.orElseSucceed(() => null));
-    const background = themesDir === null ? null : findThemeBackground(themesDir, claims.themeId);
-    if (background === null) return null;
-    const file = yield* openMediaFile(background.path).pipe(
-      Effect.tapError((cause) =>
-        Effect.logError("Failed to open theme background.", { path: background.path, cause }),
-      ),
-      Effect.orElseSucceed(() => null),
-    );
-    return file ? ({ kind: "file", path: background.path, file } satisfies ResolvedAsset) : null;
+    return null;
   }
 
   if (claims.kind === "native-app-icon") {

@@ -265,7 +265,7 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Removes ~9.4k lines while keeping Understory's built-in dark and light look untouched.
   depends: [D07]
-  status: TODO
+  status: DONE (2026-12-12; retired openVsxThemes.ts, vscodeThemeImport.ts, ThemeEditorPanel/Host/Store/Inspector, ThemeImportDialog, ThemeSearchSection, server environmentTheme.ts, cli/theme.ts, and mcp/toolkits/theme; simplified ThemeSettings and CommandPaletteThemeItems to built-in Understory dark/light + maintainer themes; d08-custom-themes.test.ts + contracts/shared/server/web typecheck pass)
 
 - id: D09
   title: Remove automatic upstream updater, nightly channel, and rollback service launcher
