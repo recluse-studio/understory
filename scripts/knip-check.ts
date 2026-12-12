@@ -41,13 +41,7 @@ const EXPORT_WORKSPACES = [
   "packages/source-control-core",
   "packages/source-control-cursor-origin",
   "packages/source-control-definitions",
-  "packages/source-control-azure-devops",
-  "packages/source-control-bitbucket",
-  "packages/source-control-forgejo",
-  "packages/source-control-gitcafe",
   "packages/source-control-github",
-  "packages/source-control-gitlab",
-  "packages/source-control-tanstack-source",
   "packages/source-control-testing",
 ];
 

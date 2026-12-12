@@ -9,7 +9,6 @@ import {
   type ThreadPullRequestSnapshot,
   type ThreadPullRequestStack,
 } from "@undrstrytools/contracts";
-import { canonicalizeGitCafePullRequestUrl } from "@undrstrytools/source-control-definitions/registry";
 import { makeDrainableWorker } from "@undrstrytools/shared/DrainableWorker";
 import * as KeyedLock from "@undrstrytools/shared/KeyedLock";
 import {
@@ -352,7 +351,7 @@ function siblingChangeRequestUrl(url: string, number: number): string | null {
 
 /** The host's address for the pull request, when it differs from the one the link was given. */
 function hostUrlFor(link: ThreadPullRequestLink, summary: PullRequestSummary): string | null {
-  const url = canonicalizeGitCafePullRequestUrl(summary.url);
+  const url = summary.url;
   if (url === link.url) return null;
   return sourceControlDefinitions.parseChangeRequestUrl(url)?.link.number === link.number
     ? url

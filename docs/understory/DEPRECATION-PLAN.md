@@ -214,7 +214,7 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Removes ~31.1k lines across 6 packages without disrupting GitHub, Cursor Origin, or Linear.
   depends: [D05]
-  status: TODO
+  status: DONE (2026-12-11; retired source-control-{gitlab,azure-devops,forgejo,tanstack-source,bitbucket,gitcafe} and unwired them from source-control-definitions, server, contracts, shared, client-runtime, web, mobile, mobile-nitro, and docs; kept source-control-github, source-control-cursor-origin, source-control-core, and issue-tracker-linear; d06 test + 31/31 targeted test files (433 tests) + 18/18 check:changed test files + 41-package typecheck + lint/format/i18n/graphql/react-compiler pass)
 
 - id: D07
   title: Remove the Pull Requests workbench, reactors, AI guides, and PR MCP toolkit

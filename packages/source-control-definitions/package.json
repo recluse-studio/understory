@@ -12,14 +12,8 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@undrstrytools/source-control-azure-devops": "workspace:*",
-    "@undrstrytools/source-control-bitbucket": "workspace:*",
     "@undrstrytools/source-control-core": "workspace:*",
     "@undrstrytools/source-control-cursor-origin": "workspace:*",
-    "@undrstrytools/source-control-forgejo": "workspace:*",
-    "@undrstrytools/source-control-gitcafe": "workspace:*",
-    "@undrstrytools/source-control-github": "workspace:*",
-    "@undrstrytools/source-control-gitlab": "workspace:*",
-    "@undrstrytools/source-control-tanstack-source": "workspace:*"
+    "@undrstrytools/source-control-github": "workspace:*"
   }
 }

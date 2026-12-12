@@ -14,7 +14,6 @@ import {
   usageLimitBlockedRun,
 } from "@undrstrytools/shared/orchestrationV2ThreadError";
 import { threadIssueKeysEqual } from "@undrstrytools/contracts";
-import { canonicalizeGitCafePullRequestUrl } from "@undrstrytools/source-control-definitions/registry";
 import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
 import {
   normalizeThreadPullRequestKey,
@@ -983,7 +982,7 @@ function legacyPullRequestLink(
   return withPullRequestWatch(
     {
       ...key,
-      url: canonicalizeGitCafePullRequestUrl(linked.url),
+      url: linked.url,
       source: "manual",
       linkedAt: DateTime.formatIso(now),
       snapshot: null,
@@ -5479,7 +5478,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
             if (existing && !undismisses) return thread;
             // A synced link carries the host's URL, whose path can give another key for the
             // same pull request (a forge served under a subpath).
-            const url = canonicalizeGitCafePullRequestUrl(command.url);
+            const url = command.url;
             if (
               !existing &&
               links.some((link) => link.source !== "stack-dismissed" && link.url === url)
@@ -5525,7 +5524,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
                 ? [
                     {
                       ...branchKey,
-                      url: canonicalizeGitCafePullRequestUrl(branch.url),
+                      url: branch.url,
                       source: "manual" as const,
                       linkedAt: DateTime.formatIso(now),
                       snapshot: null,
@@ -5581,7 +5580,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
                     host: key.host,
                     repository: key.repository,
                     ...(command.url !== undefined && {
-                      url: canonicalizeGitCafePullRequestUrl(command.url),
+                      url: command.url,
                     }),
                     snapshot: command.snapshot,
                     stack: command.stack,
@@ -5676,7 +5675,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
                   ...linked.filter((link) => !threadPullRequestKeysEqual(link, key)),
                   {
                     ...key,
-                    url: canonicalizeGitCafePullRequestUrl(command.link.url),
+                    url: command.link.url,
                     ...((command.link.repositoryWebUrl ?? dismissed?.repositoryWebUrl) !==
                       undefined && {
                       repositoryWebUrl:

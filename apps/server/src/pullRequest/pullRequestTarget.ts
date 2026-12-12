@@ -2,7 +2,6 @@ import type {
   OrchestrationProjectShell,
   SourceControlProviderKind,
 } from "@undrstrytools/contracts";
-import { canonicalizeGitCafePullRequestUrl } from "@undrstrytools/source-control-definitions/registry";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -124,7 +123,7 @@ export const resolveTarget = Effect.fn("PullRequestsToolkit.resolveTarget")(func
     }
     return {
       ...normalizeThreadPullRequestKey(parsed),
-      url: canonicalizeGitCafePullRequestUrl(input.url),
+      url: input.url,
     } satisfies ResolvedTarget;
   }
   if (input.repository === undefined || input.number === undefined) {
@@ -152,10 +151,7 @@ export const resolveTarget = Effect.fn("PullRequestsToolkit.resolveTarget")(func
   const repository = (own?.repository ?? input.repository).toLowerCase();
   // Without a URL, a public forge host says what shape its change request URLs take;
   // any other host is taken to run the project's own forge.
-  const recognizedKind = sourceControlDefinitions.recognizeRemote(`https://${host}`)?.kind;
-  const kind =
-    sourceControlDefinitions.findByPublicHost(host)?.kind ??
-    (recognizedKind === "gitcafe" ? recognizedKind : projectHost.kind);
+  const kind = sourceControlDefinitions.findByPublicHost(host)?.kind ?? projectHost.kind;
   const definition = kind === null ? null : sourceControlDefinitions.get(kind);
   const url =
     definition?.changeRequestUrl({
@@ -172,6 +168,6 @@ export const resolveTarget = Effect.fn("PullRequestsToolkit.resolveTarget")(func
   }
   return {
     ...normalizeThreadPullRequestKey({ host, repository, number: input.number, url }),
-    url: canonicalizeGitCafePullRequestUrl(url),
+    url,
   } satisfies ResolvedTarget;
 });
