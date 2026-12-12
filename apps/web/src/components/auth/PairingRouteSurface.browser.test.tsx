@@ -12,9 +12,6 @@ vi.mock("../../environments/primary", () => ({
   stripPairingTokenFromUrl: () => undefined,
   submitServerAuthCredential: () => Promise.resolve(),
 }));
-vi.mock("../../hostedPairing", () => ({
-  readHostedPairingRequest: () => ({ host: "backend.example.com", token: "one-time", label: "" }),
-}));
 
 import { HostedPairingRouteSurface } from "./PairingRouteSurface";
 

@@ -86,8 +86,6 @@ import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { type ServerClientSessionRecord } from "~/environments/primary";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { useUiStateStore } from "~/uiStateStore";
-import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { RemoveUndrstryConnectEnvironmentDialog } from "../clerk/RemoveUndrstryConnectEnvironmentDialog";
 import { authEnvironment } from "~/state/auth";
 import { environmentCatalog } from "~/connection/catalog";
 import {
@@ -697,13 +695,7 @@ function ConnectionsSettingsContent({
 
   // Removing a Undrstry Connect route preserves account registration; use a separate dialog pointing to
   // deregistration.
-  const [pendingUndrstryConnectRemoval, setPendingUndrstryConnectRemoval] =
-    useState<EnvironmentPresentation | null>(null);
   const handleRemoveSavedBackend = async (environment: EnvironmentPresentation) => {
-    if (environment.relayManaged && hasCloudPublicConfig()) {
-      setPendingUndrstryConnectRemoval(environment);
-      return;
-    }
     const confirmed = await requestConfirmDialog(
       gt`Remove ${{ environment: environment.label }} from this device?
 This forgets its pairing, credentials, and cached threads here. Switch it off instead to keep it saved.`,
@@ -1472,18 +1464,6 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
           </>
         )}
       </SettingsSection>
-      {hasCloudPublicConfig() ? (
-        <RemoveUndrstryConnectEnvironmentDialog
-          environmentLabel={pendingUndrstryConnectRemoval?.label ?? null}
-          environmentId={pendingUndrstryConnectRemoval?.environmentId ?? null}
-          onCancel={() => setPendingUndrstryConnectRemoval(null)}
-          onConfirm={() => {
-            if (!pendingUndrstryConnectRemoval) return;
-            setPendingUndrstryConnectRemoval(null);
-            void removeSavedBackend(pendingUndrstryConnectRemoval);
-          }}
-        />
-      ) : null}
       {environmentsView === "list"
         ? peerLinkHosts.map((environment, index) => (
             <LinkedEnvironmentsSettings

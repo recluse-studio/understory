@@ -117,7 +117,6 @@ import {
 import { isModelPickerOpen } from "../modelPickerVisibility";
 import { isMacPlatform } from "~/lib/utils";
 import { readLocalApi } from "../localApi";
-import { configuredHostedAppUrl } from "../hostedPairing";
 import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
 import { SidebarFolderDrop } from "./sidebar/SidebarFolderDrop";
 import {
@@ -1064,24 +1063,24 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const allProjectConfigsReady = useAtomValue(environmentProjects.projectConfigsReadyAtom);
   // Safari may click after Ctrl+click opens settings; suppress that selection until the picker reopens.
   const suppressNextScopeChangeRef = useRef(false);
-  const highlightedProjectScopeKeyRef = useRef<string | null>(null);
+  const highlightedProjectScopeKeyRef = useRef<string | null>(undefined);
   // Hold dropped rows until server placement is confirmed; block another pickup from replacing the hold.
-  const [optimisticDrop, setOptimisticDrop] = useState<SidebarOptimisticDrop | null>(null);
-  const threadSearchInputRef = useRef<HTMLInputElement>(null);
+  const [optimisticDrop, setOptimisticDrop] = useState<SidebarOptimisticDrop | null>(undefined);
+  const threadSearchInputRef = useRef<HTMLInputElement>(undefined);
   const [threadSearchQuery, setThreadSearchQuery] = useState("");
-  const [searchHighlightKey, setSearchHighlightKey] = useState<string | null>(null);
+  const [searchHighlightKey, setSearchHighlightKey] = useState<string | null>(undefined);
   const [scrollActiveSearchResult, setScrollActiveSearchResult] = useState(true);
   const connectedEnvironmentIds = useConnectedEnvironmentIds();
   const queuePendingFileDrop = useSidebarPendingFileDropStore((s) => s.queuePendingFileDrop);
   const clearPendingFileDrop = useSidebarPendingFileDropStore((s) => s.clearPendingFileDrop);
-  const [renamingThreadRef, setRenamingThreadRef] = useState<ScopedThreadRef | null>(null);
+  const [renamingThreadRef, setRenamingThreadRef] = useState<ScopedThreadRef | null>(undefined);
   const canOperateRenamingThread = useEnvironmentScope(
     renamingThreadRef?.environmentId ?? null,
     AuthOrchestrationOperateScope,
   );
   // Losing operate access cancels the rename without committing the title, so
   // the editor does not return and take focus when access comes back.
-  if (renamingThreadRef !== null && !canOperateRenamingThread) setRenamingThreadRef(null);
+  if (renamingThreadRef !== null && !canOperateRenamingThread) setRenamingThreadRef(undefined);
   const renamingThreadKey =
     renamingThreadRef !== null && canOperateRenamingThread
       ? scopedThreadKey(renamingThreadRef)
@@ -1089,12 +1088,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const [renamingTitle, setRenamingTitle] = useState("");
   const renamingOriginalTitleRef = useRef("");
   const settlingThreadKeysRef = useRef(new Set<string>());
-  const threadListRef = useRef<HTMLUListElement | null>(null);
-  const searchResultsListRef = useRef<HTMLUListElement | null>(null);
-  const sidebarContentRef = useRef<HTMLDivElement | null>(null);
+  const threadListRef = useRef<HTMLUListElement | null>(undefined);
+  const searchResultsListRef = useRef<HTMLUListElement | null>(undefined);
+  const sidebarContentRef = useRef<HTMLDivElement | null>(undefined);
   const dragLabelOffsetRef = useRef(0);
-  const listMotionRef = useRef<ReturnType<typeof createSidebarListMotion> | null>(null);
-  const shiftGuardRef = useRef<ReturnType<typeof createSidebarShiftGuard> | null>(null);
+  const listMotionRef = useRef<ReturnType<typeof createSidebarListMotion> | null>(undefined);
+  const shiftGuardRef = useRef<ReturnType<typeof createSidebarShiftGuard> | null>(undefined);
   const [dragState, setDragState] = useState<{
     readonly activeKey: string;
     readonly activeSection: SidebarSection;
@@ -1102,14 +1101,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     readonly activationY: number | null;
     readonly targetSection: SidebarSection | null;
     readonly contextDrag: boolean;
-  } | null>(null);
-  const dragSensorRef = useRef<SidebarPointerSensor | null>(null);
-  const contextDragKeyRef = useRef<string | null>(null);
-  const dragScrollRef = useRef<{ readonly viewport: Element; readonly top: number } | null>(null);
+  } | null>(undefined);
+  const dragSensorRef = useRef<SidebarPointerSensor | null>(undefined);
+  const contextDragKeyRef = useRef<string | null>(undefined);
+  const dragScrollRef = useRef<{ readonly viewport: Element; readonly top: number } | null>(
+    undefined,
+  );
   const [actionSweep, setActionSweep] = useState<{
     action: SidebarSweepAction;
     keys: ReadonlySet<string>;
-  } | null>(null);
+  } | null>(undefined);
   const snoozingThreadKeysRef = useRef(new Set<string>());
   const removeFromSelection = useThreadSelectionStore((s) => s.removeFromSelection);
   const openAddProjectCommandPalette = () => {
@@ -1221,9 +1222,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     setPersistedProjectScopeKeys([]);
   }, [clearSelection, revealWidensScope, setPersistedProjectScopeKeys]);
   const revealActiveRow = useActiveRowReveal(routeReveal, routeRevealKey, routeKeyInPlace);
-  const [departingThreadKey, setDepartingThreadKey] = useState<string | null>(null);
+  const [departingThreadKey, setDepartingThreadKey] = useState<string | null>(undefined);
   if (departingThreadKey !== null && departingThreadKey !== routeThreadKey) {
-    setDepartingThreadKey(null);
+    setDepartingThreadKey(undefined);
   }
   const departRouteThread = (threadKey: string) => setDepartingThreadKey(threadKey);
   const stayOnRouteThread = (threadKey: string) =>
@@ -1468,7 +1469,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const serverMatchByKey = new Map(
     rankedServerMatches.map((match) => [threadSearchMatchKey(match), match] as const),
   );
-  const [shownMessageOrder, setShownMessageOrder] = useState<ShownOrder | null>(null);
+  const [shownMessageOrder, setShownMessageOrder] = useState<ShownOrder | null>(undefined);
   const messageOrder = nextShownOrder(
     shownMessageOrder,
     threadSearch.query,
@@ -1612,7 +1613,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     useSearchQueryHistoryStore.getState().remember(threadSearchQuery);
     setThreadSearchQuery("");
     setScrollActiveSearchResult(true);
-    setSearchHighlightKey(null);
+    setSearchHighlightKey(undefined);
   };
   const selectThreadSearchResult = (thread: EnvironmentThreadShell) => {
     useSearchQueryHistoryStore.getState().remember(threadSearchQuery);
@@ -1660,13 +1661,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     setRenamingTitle(title);
     renamingOriginalTitleRef.current = title;
   });
-  const cancelThreadRename = () => setRenamingThreadRef(null);
+  const cancelThreadRename = () => setRenamingThreadRef(undefined);
   const commitThreadRename = (threadRef: ScopedThreadRef, title: string) => {
     const originalTitle = renamingOriginalTitleRef.current;
     void (async () => {
       if (!readEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope)) return;
       const trimmed = title.trim();
-      setRenamingThreadRef(null);
+      setRenamingThreadRef(undefined);
       if (trimmed.length === 0) {
         toastManager.add({ type: "warning", title: gt`Thread title cannot be empty` });
         return;
@@ -1900,7 +1901,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     endThreadContextDrag();
     if (started) {
       listMotionRef.current?.release();
-      setDragState(null);
+      setDragState(undefined);
     }
   };
   const attachDragSensor = (sensor: SidebarPointerSensor) => {
@@ -2001,7 +2002,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           onAttach: () => {},
           onFinish: () => {
             dragSensorRef.current = null;
-            setActionSweep(null);
+            setActionSweep(undefined);
           },
         },
         onPending: () => {},
@@ -2037,7 +2038,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       now: snoozeNow,
     })
   ) {
-    setOptimisticDrop(null);
+    setOptimisticDrop(undefined);
   }
   const attemptPin = (threadRef: ScopedThreadRef) => {
     void (async () => {
@@ -3066,9 +3067,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             }
             return;
           case "copy-thread":
-            void copyThreadReference(
-              threadChipCopyTarget(threadRef, thread.title, configuredHostedAppUrl(), m),
-            );
+            void copyThreadReference(threadChipCopyTarget(threadRef, thread.title, null, m));
             return;
           case "copy-thread-id":
             copyThreadIdToClipboard(thread.id, { threadId: thread.id });
@@ -3520,7 +3519,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               onSearchQueryChange={(value) => {
                 setThreadSearchQuery(value);
                 setScrollActiveSearchResult(true);
-                setSearchHighlightKey(null);
+                setSearchHighlightKey(undefined);
               }}
               onSearchKeyDown={handleThreadSearchKeyDown}
               isSearching={isSearchingThreads}

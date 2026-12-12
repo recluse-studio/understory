@@ -18,10 +18,7 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
 import packageJson from "../../package.json" with { type: "json" };
-import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { resolveServerInstallation } from "../cli/invocation.ts";
-import { readAlwaysOn } from "../cloud/alwaysOn.ts";
-import { readAgentActivityPublishingActive } from "../cloud/config.ts";
 import * as ServerConfig from "../config.ts";
 import { databaseMigrationHead } from "../persistence/databaseMigrationHead.ts";
 import * as ProcessRunner from "../processRunner.ts";
@@ -190,7 +187,7 @@ const makeIdentity = Effect.gen(function* () {
 export const make = Effect.gen(function* () {
   const path = yield* Path.Path;
   const serverConfig = yield* ServerConfig.ServerConfig;
-  const secrets = yield* ServerSecretStore.ServerSecretStore;
+  // ServerSecretStore no longer needed after D10
   const identity = yield* ServerEnvironmentIdentity;
   const hostPlatform = yield* HostProcess.Platform;
   const hostArchitecture = yield* HostProcess.Architecture;
@@ -317,9 +314,9 @@ export const make = Effect.gen(function* () {
   // so they are read per request. The descriptor is the clients' liveness probe: when file I/O
   // stalls, answer with the last values read and keep one shared read in flight instead of hanging.
   const scope = yield* Effect.scope;
-  const readRuntimeFields = Effect.all({
-    agentActivityPublishing: readAgentActivityPublishingActive(secrets),
-    alwaysOn: readAlwaysOn(secrets),
+  const readRuntimeFields = Effect.succeed({
+    agentActivityPublishing: false as boolean,
+    alwaysOn: undefined as undefined,
   });
   type RuntimeFields = Effect.Success<typeof readRuntimeFields>;
   let lastRuntimeFields: RuntimeFields = { agentActivityPublishing: false, alwaysOn: undefined };

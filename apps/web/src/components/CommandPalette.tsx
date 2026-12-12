@@ -116,7 +116,6 @@ import {
 import { useClientSettings } from "../hooks/useSettings";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { readLocalApi } from "../localApi";
-import { configuredHostedAppUrl } from "../hostedPairing";
 import { filesystemEnvironment, useFilesystemReadAccess } from "../state/filesystem";
 import { projectEnvironment } from "../state/projects";
 import { useEnvironmentQuery } from "../state/query";
@@ -323,7 +322,7 @@ export function CommandPalette({ children }: { children: ReactNode }) {
   const setOpen = (open: boolean) => dispatchCommandPalette({ _tag: "SetOpen", open });
   const openChildSearch = (mode: "files" | "content", context: CommandPaletteReturnContext) =>
     dispatchCommandPalette({ _tag: "OpenChildSearch", mode, context });
-  const composerHandleRef = useRef<ChatComposerHandle | null>(null);
+  const composerHandleRef = useRef<ChatComposerHandle | null>(undefined);
 
   return (
     <ComposerHandleContext value={composerHandleRef}>
@@ -480,23 +479,23 @@ function OpenCommandPaletteDialog(props: {
   const setQuery = (query: string) => dispatchSearch({ type: "query", query });
   const deferredQuery = useDeferredValue(query);
   const isActionsOnly = deferredQuery.startsWith(">");
-  const [highlightedItemValue, setHighlightedItemValue] = useState<string | null>(null);
-  const [interactedSearchQuery, setInteractedSearchQuery] = useState<string | null>(null);
-  const resultListRef = useRef<LegendListRef | null>(null);
+  const [highlightedItemValue, setHighlightedItemValue] = useState<string | null>(undefined);
+  const [interactedSearchQuery, setInteractedSearchQuery] = useState<string | null>(undefined);
+  const resultListRef = useRef<LegendListRef | null>(undefined);
   // A pushed view drops the typed highlight until the user moves it again.
   const highlightClearedRef = useRef(viewStack.length > 0);
   // Entering or leaving browse mode remounts the input; carry the caret across it.
-  const remountSelectionRef = useRef<PendingInputSelection | null>(null);
+  const remountSelectionRef = useRef<PendingInputSelection | null>(undefined);
   function clearTypedHighlight(): void {
     highlightClearedRef.current = true;
-    setHighlightedItemValue(null);
+    setHighlightedItemValue(undefined);
   }
   const clientSettings = useClientSettings(selectCommandPaletteClientSettings);
   const moveWorkspace = useAtomCommand(projectEnvironment.moveThreadWorkspace, {
     reportFailure: false,
   });
   const [workspaceFolderPending, setWorkspaceFolderPending] = useState(false);
-  const [workspaceFolderError, setWorkspaceFolderError] = useState<string | null>(null);
+  const [workspaceFolderError, setWorkspaceFolderError] = useState<string | null>(undefined);
   const workspaceFolderSubmitting = useRef(false);
   const createProject = useAtomCommand(projectEnvironment.create, {
     reportFailure: false,
@@ -553,7 +552,7 @@ function OpenCommandPaletteDialog(props: {
             pullRequests: activeThread?.pullRequests,
             linkedPullRequestUrl:
               activeThread?.linkedPullRequest?.url ?? activeThread?.branchPullRequest?.url ?? null,
-            hostedAppUrl: configuredHostedAppUrl(),
+            hostedAppUrl: undefined as unknown as string,
           },
           messages,
         );
@@ -575,7 +574,7 @@ function OpenCommandPaletteDialog(props: {
   if (previousThreadSearchQuery !== threadSearchQuery) {
     setPreviousThreadSearchQuery(threadSearchQuery);
     if (interactedSearchQuery !== null) {
-      setInteractedSearchQuery(null);
+      setInteractedSearchQuery(undefined);
     }
   }
   const [browseGeneration, setBrowseGeneration] = useState(0);
@@ -584,14 +583,16 @@ function OpenCommandPaletteDialog(props: {
     null,
   );
   const [isPickingProjectFolder, setIsPickingProjectFolder] = useState(false);
-  const [addProjectCloneFlow, setAddProjectCloneFlow] = useState<AddProjectCloneFlow | null>(null);
+  const [addProjectCloneFlow, setAddProjectCloneFlow] = useState<AddProjectCloneFlow | null>(
+    undefined,
+  );
   const [newProjectFlow, setNewProjectFlow] = useState<{
     readonly environmentId: EnvironmentId;
     readonly sourcesEnvironmentId: EnvironmentId | null;
-  } | null>(null);
+  } | null>(undefined);
   const [newProjectPublishes, setNewProjectPublishes] = useState(false);
   const [newProjectPublishKind, setNewProjectPublishKind] =
-    useState<SourceControlProviderKind | null>(null);
+    useState<SourceControlProviderKind | null>(undefined);
   const [isCreatingNewProject, setIsCreatingNewProject] = useState(false);
   // State lags a render behind, so a repeated Enter could start a second create.
   const newProjectSubmittingRef = useRef(false);
@@ -1096,7 +1097,7 @@ function OpenCommandPaletteDialog(props: {
     browseNavigation.invalidate();
     dispatchSearch({ type: "push", view });
     highlightClearedRef.current = true;
-    setHighlightedItemValue(null);
+    setHighlightedItemValue(undefined);
   });
 
   const popView = useStableCallback((): void => {
@@ -1104,15 +1105,15 @@ function OpenCommandPaletteDialog(props: {
     browseNavigation.invalidate();
     cloneLookupGeneration.current += 1;
     setIsRemoteProjectLookingUp(false);
-    setAddProjectCloneFlow(null);
-    setNewProjectFlow(null);
+    setAddProjectCloneFlow(undefined);
+    setNewProjectFlow(undefined);
     if (viewStack.length <= 1) {
-      setAddProjectEnvironmentId(null);
+      setAddProjectEnvironmentId(undefined);
     } else if (newProjectFlow?.sourcesEnvironmentId) {
       setAddProjectEnvironmentId(newProjectFlow.sourcesEnvironmentId);
     }
     dispatchSearch({ type: "back" });
-    setHighlightedItemValue(null);
+    setHighlightedItemValue(undefined);
   });
 
   function handleQueryChange(nextQuery: string, source: EventTarget | null): void {
@@ -1160,7 +1161,7 @@ function OpenCommandPaletteDialog(props: {
           : Promise.resolve(),
       () => {
         setAddProjectEnvironmentId(environmentId);
-        setAddProjectCloneFlow(null);
+        setAddProjectCloneFlow(undefined);
         pushPaletteView(view);
       },
     );
@@ -1192,10 +1193,10 @@ function OpenCommandPaletteDialog(props: {
     sourcesEnvironmentId: EnvironmentId | null,
   ): void => {
     setAddProjectEnvironmentId(environmentId);
-    setAddProjectCloneFlow(null);
+    setAddProjectCloneFlow(undefined);
     setNewProjectFlow({ environmentId, sourcesEnvironmentId });
     setNewProjectPublishes(false);
-    setNewProjectPublishKind(null);
+    setNewProjectPublishKind(undefined);
     pushPaletteView({
       addonIcon: <FolderGit2Icon className={ADDON_ICON_CLASS} />,
       groups: [],
@@ -1328,7 +1329,7 @@ function OpenCommandPaletteDialog(props: {
       return;
     }
     setAddProjectEnvironmentId(environmentId);
-    setAddProjectCloneFlow(null);
+    setAddProjectCloneFlow(undefined);
     pushPaletteView({
       addonIcon: <FolderPlusIcon className={ADDON_ICON_CLASS} />,
       groups: buildAddProjectSourceGroups(
@@ -1461,7 +1462,7 @@ function OpenCommandPaletteDialog(props: {
     const defaultOption = newProjectEnvironmentOptions.toSorted(
       compareAddProjectEnvironmentBaseOrder,
     )[0];
-    if (defaultOption) startNewProject(defaultOption.environmentId, null);
+    if (defaultOption) startNewProject(defaultOption.environmentId, undefined);
   };
 
   const actionItems: Array<CommandPaletteActionItem | CommandPaletteSubmenuItem> = [];
@@ -2014,7 +2015,7 @@ function OpenCommandPaletteDialog(props: {
   };
   // Submitting a folder whose add is still pending reuses that add; a second create
   // would fail on the claimed folder and supersede the add that succeeds.
-  const addProjectSubmission = useRef<AddProjectSubmission | null>(null);
+  const addProjectSubmission = useRef<AddProjectSubmission | null>(undefined);
   const pendingAddProjects = useRef(new Map<string, AddProjectSubmission>());
   const handleAddProjectForEnvironment = async (
     input: AddProjectInput,
@@ -2222,7 +2223,7 @@ function OpenCommandPaletteDialog(props: {
       const isCurrent = captureProjectViewCurrent();
       workspaceFolderSubmitting.current = true;
       setWorkspaceFolderPending(true);
-      setWorkspaceFolderError(null);
+      setWorkspaceFolderError(undefined);
       const result = await moveWorkspace({
         environmentId: workspaceFolder.thread.environmentId,
         input: {
@@ -2382,7 +2383,7 @@ function OpenCommandPaletteDialog(props: {
           repository: null,
           remoteUrl,
         });
-        setHighlightedItemValue(null);
+        setHighlightedItemValue(undefined);
         setQuery(destinationPath);
         setBrowseGeneration((generation) => generation + 1);
         return;
@@ -2426,7 +2427,7 @@ function OpenCommandPaletteDialog(props: {
         repository,
         remoteUrl,
       });
-      setHighlightedItemValue(null);
+      setHighlightedItemValue(undefined);
       setQuery(destinationPath);
       setBrowseGeneration((generation) => generation + 1);
       return;
@@ -2556,7 +2557,7 @@ function OpenCommandPaletteDialog(props: {
     await browseNavigation.run(
       () => prefetchBrowsePath(getBrowseDirectoryPath(nextQuery)),
       () => {
-        setHighlightedItemValue(null);
+        setHighlightedItemValue(undefined);
         setQuery(nextQuery);
         setBrowseGeneration((generation) => generation + 1);
       },
@@ -2573,7 +2574,7 @@ function OpenCommandPaletteDialog(props: {
     await browseNavigation.run(
       () => prefetchBrowsePath(parentPath),
       () => {
-        setHighlightedItemValue(null);
+        setHighlightedItemValue(undefined);
         setQuery(nextQuery);
         setBrowseGeneration((generation) => generation + 1);
       },
@@ -2995,7 +2996,7 @@ function OpenCommandPaletteDialog(props: {
         void browseTo(completion.name);
       } else if (completion && !pinnedCloneDirectoryName) {
         claimTab();
-        setHighlightedItemValue(null);
+        setHighlightedItemValue(undefined);
         setQuery(`${browsePath.directoryPath}${completion.name}`);
       } else if (isBrowsePending) {
         // Nothing to complete yet; keep Tab so a fast typist is not thrown out while entries load.

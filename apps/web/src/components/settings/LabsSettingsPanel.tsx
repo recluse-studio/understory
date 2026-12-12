@@ -1,5 +1,4 @@
 import { msg } from "gt-react";
-import { useAuth } from "@clerk/react";
 import { Link } from "@tanstack/react-router";
 import {
   AgentFeedbackMode,
@@ -8,9 +7,6 @@ import {
 } from "@undrstrytools/contracts";
 import { T, useGT, useMessages } from "gt-react";
 
-import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { useUndrstryConnectAuthPrompt } from "../clerk/useUndrstryConnectAuthPrompt";
-import { Button } from "../ui/button";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Switch } from "../ui/switch";
@@ -37,8 +33,7 @@ export function LabsSettingsPanel() {
     <SettingsPageContainer>
       <SettingsSection id="beta" title={gt`Beta`}>
         <BoringSidebarRow />
-        {/* Clerk is only mounted when this build has Undrstry Connect. */}
-        {hasCloudPublicConfig() ? <GuestLinksRowWithSignIn /> : <GuestLinksRow />}
+        <GuestLinksRow />
         <LinkedEnvironmentsRow />
         <WorkflowsRow />
         <WorkflowSkippedRunsRow />
@@ -98,27 +93,6 @@ function BoringSidebarMultilineRow() {
           }
           aria-label={gt`Two-line folder rows`}
         />
-      }
-    />
-  );
-}
-
-/** Signed out of Undrstry Connect, the row offers to sign in instead of its switch. */
-function GuestLinksRowWithSignIn() {
-  const searchableSetting = useSearchableSetting();
-  const gt = useGT();
-  const { isSignedIn } = useAuth();
-  const { openAuthPrompt } = useUndrstryConnectAuthPrompt();
-  // `isSignedIn` is undefined until Clerk loads.
-  if (isSignedIn !== false) return <GuestLinksRow />;
-  return (
-    <SettingsRow
-      {...searchableSetting("guest-links")}
-      description={gt`Share a thread with a guest who watches it live in a browser and sends messages you approve. Sign in to Undrstry Connect to use guest links.`}
-      control={
-        <Button size="sm" variant="outline" onClick={openAuthPrompt}>
-          <T>Sign in</T>
-        </Button>
       }
     />
   );

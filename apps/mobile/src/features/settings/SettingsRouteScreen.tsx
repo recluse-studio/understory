@@ -14,7 +14,14 @@ import {
 } from "../layout/workspace/WorkspaceTabsContext";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { EmptyState } from "../../components/ui/EmptyState";
-import { useAuth, useUser } from "@clerk/expo";
+const getDisabledAuth = () => ({
+  isLoaded: true,
+  isSignedIn: false,
+  userId: null,
+  getToken: async () => null,
+  signOut: async () => {},
+});
+const getDisabledUser = () => ({ isLoaded: true, isSignedIn: false, user: null });
 import { useNavigation, useNavigationState } from "@react-navigation/native";
 import { use, type ComponentProps } from "react";
 import { Platform, View } from "react-native";
@@ -113,8 +120,8 @@ interface SettingsListSection {
 function ConfiguredSettingsRouteScreen() {
   const gt = useGT();
   const navigation = useNavigation();
-  const { isLoaded, isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
-  const { user } = useUser();
+  const { isLoaded, isSignedIn } = getDisabledAuth({ treatPendingAsSignedOut: false });
+  const { user } = getDisabledUser();
   const { savedConnectionsById } = useSavedRemoteConnections();
   const accountLabel = !isLoaded
     ? gt`Checking`

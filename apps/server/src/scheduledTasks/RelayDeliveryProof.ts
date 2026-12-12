@@ -13,8 +13,11 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
-import { CLOUD_MINT_PUBLIC_KEY, RELAY_ISSUER_SECRET, RELAY_URL_SECRET } from "../cloud/config.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
+
+const CLOUD_MINT_PUBLIC_KEY = "cloud_mint_public_key";
+const RELAY_ISSUER_SECRET = "relay_issuer";
+const RELAY_URL_SECRET = "relay_url";
 
 /** Covers the relay's 24-hour hold plus a margin. */
 const MAX_PROOF_AGE = "25 hours";

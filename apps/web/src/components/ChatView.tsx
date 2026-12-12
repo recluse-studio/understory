@@ -13,7 +13,6 @@ import { queuedRunEditBlockedReason } from "@undrstrytools/client-runtime/queued
 import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./chat/TimelineOverlays";
 import { usePasteToFocusComposer } from "./chat/usePasteToFocusComposer";
 import { useFocusComposerOnThreadOpen } from "./chat/useFocusComposerOnThreadOpen";
-import { configuredHostedAppUrl } from "../hostedPairing";
 import {
   announcedRun,
   isDetailBehindShell,
@@ -649,7 +648,7 @@ export default function ChatView(props: ChatViewProps) {
           lastVisitedAt: fallbackLastVisitedAt,
         });
   const promptRef = useRef("");
-  const localComposerRef = useRef<ChatComposerHandle | null>(null);
+  const localComposerRef = useRef<ChatComposerHandle | null>(undefined);
   const composerRef = useComposerHandleContext() ?? localComposerRef;
   const queuedRunEdit = useQueuedRunEdit({
     environmentId,
@@ -790,7 +789,7 @@ export default function ChatView(props: ChatViewProps) {
   const composerImagesRef = useRef<ComposerImageAttachment[]>([]);
   const composerFilesRef = useRef<ComposerFileAttachment[]>([]);
   const composerTerminalContextsRef = useRef<TerminalContextDraft[]>([]);
-  const branchToolbarRef = useRef<BranchToolbarHandle>(null);
+  const branchToolbarRef = useRef<BranchToolbarHandle>(undefined);
   const citeAssistantText = (
     citation: AssistantCitation,
     sourceAnchor: AssistantCitationSourceAnchor,
@@ -839,7 +838,9 @@ export default function ChatView(props: ChatViewProps) {
       applyOptimisticUserMessagesAction(state, threadId, action),
     );
   // Draft ids survive promotion and expire on navigation, keeping the pending resend scoped correctly.
-  const [workLocallyResendDraftId, setWorkLocallyResendDraftId] = useState<DraftId | null>(null);
+  const [workLocallyResendDraftId, setWorkLocallyResendDraftId] = useState<DraftId | null>(
+    undefined,
+  );
   const [feedbackSubmissionsByThreadKey, setFeedbackSubmissionsByThreadKey] = useState<
     Record<string, ReadonlyArray<CodexFeedbackSubmission>>
   >({});
@@ -876,26 +877,30 @@ export default function ChatView(props: ChatViewProps) {
   const isMobileViewport = useMediaQuery("max-sm");
   // Focusing the composer without a tap raises the on-screen keyboard on touch devices.
   const isCoarsePointer = useMediaQuery({ pointer: "coarse" });
-  const [workspaceLayoutElement, setWorkspaceLayoutElement] = useState<HTMLDivElement | null>(null);
-  const threadPanelPopoverAnchorRef = useRef<HTMLElement | null>(null);
+  const [workspaceLayoutElement, setWorkspaceLayoutElement] = useState<HTMLDivElement | null>(
+    undefined,
+  );
+  const threadPanelPopoverAnchorRef = useRef<HTMLElement | null>(undefined);
   const [terminalUiLaunchContext, setTerminalUiLaunchContext] =
-    useState<TerminalLaunchContext | null>(null);
+    useState<TerminalLaunchContext | null>(undefined);
   // Overrides chosen before a server thread's first turn; they belong to that thread only.
   const [pendingServerThreadEnvModeEntry, setPendingServerThreadEnvModeEntry] = useState<{
     readonly threadId: ThreadId;
     readonly mode: DraftThreadEnvMode;
-  } | null>(null);
+  } | null>(undefined);
   const [pendingServerThreadBranchEntry, setPendingServerThreadBranchEntry] = useState<{
     readonly threadId: ThreadId;
     readonly branch: string | null;
-  } | null>(null);
+  } | null>(undefined);
   const [
     pendingServerThreadStartFromOriginByThreadId,
     setPendingServerThreadStartFromOriginByThreadId,
   ] = useState<Record<string, boolean>>({});
-  const legendListRef = useRef<LegendListRef | null>(null);
+  const legendListRef = useRef<LegendListRef | null>(undefined);
   const conversationArea = workspaceAreaProps("conversation", 1, gt`Conversation`);
-  const [composerOverlayElement, setComposerOverlayElement] = useState<HTMLDivElement | null>(null);
+  const [composerOverlayElement, setComposerOverlayElement] = useState<HTMLDivElement | null>(
+    undefined,
+  );
   const [composerTimelineInset, setComposerTimelineInset] = useState(0);
   const composerTimelineInsetRef = useRef(0);
   const [composerReservedHeight, setComposerReservedHeight] = useState(0);
@@ -1776,7 +1781,7 @@ export default function ChatView(props: ChatViewProps) {
   const activeRunPreparing = activeActivityRun?.status === "preparing";
   const sendQueuesBehindSetup =
     isServerThread && (activeRunPreparing || activeActivityRun?.status === "starting");
-  const [setupQueueSendThreadKey, setSetupQueueSendThreadKey] = useState<string | null>(null);
+  const [setupQueueSendThreadKey, setSetupQueueSendThreadKey] = useState<string | null>(undefined);
   const downloadFileAttachment = async (attachment: ChatFileAttachment) => {
     const connection = readPreparedConnection(environmentId);
     if (!connection) {
@@ -1896,7 +1901,9 @@ export default function ChatView(props: ChatViewProps) {
     userMessages: timelineMessages.filter((message) => message.role === "user"),
   });
   const onCancelWorktreeSetupStable = useStableCallback(() => void cancelWorktreeSetup());
-  const [dockedDraftHeroThreadKey, setDockedDraftHeroThreadKey] = useState<string | null>(null);
+  const [dockedDraftHeroThreadKey, setDockedDraftHeroThreadKey] = useState<string | null>(
+    undefined,
+  );
   const draftHeroDockRequested =
     activeThreadKey !== null && dockedDraftHeroThreadKey === activeThreadKey;
   const isDraftHeroState = resolveDraftHeroState({
@@ -2212,7 +2219,7 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const sendAppMessageStable = useStableCallback(sendAppMessage);
-  const queuedRunsControlRef = useRef<QueuedRunsControlHandle>(null);
+  const queuedRunsControlRef = useRef<QueuedRunsControlHandle>(undefined);
   const steerNextQueuedMessage = (repeat = false) =>
     routeKind !== "draft" && queuedRunsControlRef.current?.steerNext(repeat) === true;
   const steerNextQueuedMessageStable = useStableCallback(steerNextQueuedMessage);
@@ -2516,8 +2523,8 @@ export default function ChatView(props: ChatViewProps) {
     !canOverrideServerThreadEnvMode &&
     (pendingServerThreadEnvModeEntry !== null || pendingServerThreadBranchEntry !== null)
   ) {
-    setPendingServerThreadEnvModeEntry(null);
-    setPendingServerThreadBranchEntry(null);
+    setPendingServerThreadEnvModeEntry(undefined);
+    setPendingServerThreadBranchEntry(undefined);
   }
   const pendingServerThreadEnvMode =
     pendingServerThreadEnvModeEntry !== null &&
@@ -2675,7 +2682,7 @@ export default function ChatView(props: ChatViewProps) {
             openPanelPullRequestUrl,
             pullRequests: activeThread?.pullRequests,
             linkedPullRequestUrl: null,
-            hostedAppUrl: configuredHostedAppUrl(),
+            hostedAppUrl: undefined as unknown as string,
           },
           messages,
         );
@@ -3057,7 +3064,7 @@ export default function ChatView(props: ChatViewProps) {
         }) === terminalUiLaunchContext.cwd &&
         (activeThreadWorktreePath ?? null) === terminalUiLaunchContext.worktreePath))
   ) {
-    setTerminalUiLaunchContext(null);
+    setTerminalUiLaunchContext(undefined);
   }
 
   const getShortcutContext = (eventTarget: EventTarget | null = document.activeElement) => ({
@@ -3098,7 +3105,7 @@ export default function ChatView(props: ChatViewProps) {
     }
   });
 
-  const rightPanelTabsRef = useRef<RightPanelTabsHandle>(null);
+  const rightPanelTabsRef = useRef<RightPanelTabsHandle>(undefined);
   const closeActiveRightPanelSurfaceStable = useStableCallback(() => {
     if (rightPanelTabsRef.current?.closeSelectedTabs()) return;
     if (activeRightPanelSurface) closeRightPanelSurface(activeRightPanelSurface);
@@ -3518,7 +3525,7 @@ export default function ChatView(props: ChatViewProps) {
       </>
     ) : null;
   const resendAfterWorkLocally = () => {
-    setWorkLocallyResendDraftId(null);
+    setWorkLocallyResendDraftId(undefined);
     void onComposerSendStable();
   };
   const resendAfterWorkLocallyStable = useStableCallback(resendAfterWorkLocally);

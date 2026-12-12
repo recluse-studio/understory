@@ -9,7 +9,6 @@ import { msg, type Msg } from "gt-react-native";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 
-import { hasCloudPublicConfig } from "../features/cloud/publicConfig";
 import { m } from "../i18n/messages";
 import { useConnectionController } from "../features/connection/useConnectionController";
 import { useRetryEnvironment } from "../features/connection/useRetryEnvironment";
@@ -218,7 +217,7 @@ export function useRemoteConnections() {
         `${m(
           msg`Forget ${{ name: environment.environmentLabel }} and its cached threads on this device.`,
         )}\n\n${m(RELAY_REMOVAL_ACCOUNT_NOTE[registration])}`,
-        registration === "unregistered" || !hasCloudPublicConfig()
+        registration === "unregistered" || !false
           ? [cancel, remove]
           : [cancel, openAccount, remove],
       );

@@ -398,7 +398,7 @@ export function nudgeReconnectDuringUpdateRestart(input: {
     Stream.runForEach(() =>
       Effect.sleep(input.interval ?? Duration.seconds(1)).pipe(Effect.andThen(input.retryNow)),
     ),
-    Effect.timeoutOption(SERVER_UPDATE_RESUME_TIMEOUT),
+    Effect.timeoutOption(Duration.minutes(32)),
     Effect.ignore,
   );
 }

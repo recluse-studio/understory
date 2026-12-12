@@ -2,11 +2,9 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as ManagedRuntime from "effect/ManagedRuntime";
 
+import * as ManagedRelay from "@undrstrytools/client-runtime/relay";
 import { layerRemoteHttpClient } from "@undrstrytools/client-runtime/rpc";
 
-import * as Dpop from "../features/cloud/dpop";
-import * as ManagedRelayLayer from "../features/cloud/managedRelayLayer";
-import { resolveCloudPublicConfig } from "../features/cloud/publicConfig";
 import * as Tracing from "../features/observability/tracing";
 import * as NativeWebSocket from "../native/nativeWebSocket";
 import * as Persistence from "../persistence/layer";
@@ -15,25 +13,40 @@ import { whenProtectedDataAvailable } from "./protectedData";
 
 declare const module: { readonly hot?: FoundationHotModule } | undefined;
 
-function configuredRelayUrl(): string {
-  return resolveCloudPublicConfig().relay.url ?? "http://relay.invalid";
-}
-
 const layerHttpClient = layerRemoteHttpClient(fetch);
 
+const layerDisabledDpopSigner = Layer.succeed(
+  ManagedRelay.ManagedRelayDpopSigner,
+  ManagedRelay.ManagedRelayDpopSigner.of({
+    thumbprint: Effect.fail(
+      new ManagedRelay.ManagedRelayDpopKeyLoadError({
+        detail: "Undrstry Connect is disabled in this build.",
+      }),
+    ),
+    createProof: () =>
+      Effect.fail(
+        new ManagedRelay.ManagedRelayDpopProofCreationError({
+          detail: "Undrstry Connect is disabled in this build.",
+        }),
+      ),
+  }),
+);
+
+const layerDisabledManagedRelay = ManagedRelay.layer({
+  relayUrl: "http://relay.invalid",
+  clientId: "undrstry-mobile",
+});
+
 type RuntimeLayerSource =
-  | ReturnType<typeof ManagedRelayLayer.layer>
+  | typeof layerDisabledManagedRelay
   | typeof NativeWebSocket.layer
-  | typeof Dpop.layer
+  | typeof layerDisabledDpopSigner
   | typeof layerHttpClient
   | typeof Persistence.layer
   | typeof Tracing.layer;
 
-const layerRuntime = Layer.merge(
-  ManagedRelayLayer.layer(configuredRelayUrl()),
-  NativeWebSocket.layer,
-).pipe(
-  Layer.provideMerge(Dpop.layer),
+const layerRuntime = Layer.merge(layerDisabledManagedRelay, NativeWebSocket.layer).pipe(
+  Layer.provideMerge(layerDisabledDpopSigner),
   Layer.provideMerge(layerHttpClient),
   Layer.provideMerge(Tracing.layer.pipe(Layer.provide(layerHttpClient))),
   Layer.provideMerge(Persistence.layer),

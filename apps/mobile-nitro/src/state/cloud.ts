@@ -20,7 +20,6 @@ import {
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import type { RelayHostRequest } from "@undrstrytools/contracts/relay";
 import { useAtomValue } from "@effect/atom-react";
-import { UndrstryClerk } from "app-undrstryclerk";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom } from "effect/reactivity";
 import type { ViewController } from "nitro-ui-renderer";
@@ -111,8 +110,9 @@ export function useManagedRelayHostRequests() {
   };
 }
 
-let clerk: UndrstryClerk | undefined;
-const nativeClerk = () => (clerk ??= new UndrstryClerk());
+const nativeClerk = (): never => {
+  throw new Error("Undrstry Connect is disabled in this build.");
+};
 
 let started: Promise<void> | undefined;
 let retryOnActiveInstalled = false;

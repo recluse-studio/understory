@@ -5,9 +5,6 @@ import type {
 import type { Discovery } from "@undrstrytools/client-runtime/relay";
 import type { RelayManagedEndpoint } from "@undrstrytools/contracts/relay";
 
-import { msg } from "gt-react";
-
-import { isManagedTunnelActive, undrstryConnectMcpUrl } from "~/cloud/undrstryConnectState";
 import { m, type MessageResolver } from "~/i18n/messages";
 
 type Unreachable = Extract<EnvironmentConnectReachability, { readonly status: "unreachable" }>;
@@ -54,7 +51,7 @@ export function resolveMcpGate(
     /** A check run for this gate: its answer, "checking" until it has one, or null if it failed. */
     readonly reachability: EnvironmentConnectReachability | "checking" | null;
   },
-  resolve: MessageResolver = m,
+  _resolve: MessageResolver = m,
 ): McpGate {
   if (input.signedIn === undefined) return { kind: "checking" };
   if (!input.signedIn) return { kind: "sign-in" };
@@ -79,27 +76,7 @@ export function resolveMcpGate(
   if (input.linkStateError !== null) return { kind: "error", message: input.linkStateError };
   const { linkState } = input;
   if (linkState === null) return { kind: "checking" };
-  // This machine reports its own tunnel and the probe proves it; the list speaks for saved ones.
-  const endpoint = !input.thisMachine && relay.status === "listed" ? relay.endpoint : undefined;
-  if (!isManagedTunnelActive(linkState, endpoint?.providerKind)) return { kind: "turn-on" };
-  if (!input.thisMachine) {
-    if (relay.status === "loading") return { kind: "checking" };
-    if (relay.status === "failed")
-      return { kind: "error", message: resolve(msg("Could not reach Undrstry Connect.")) };
-    if (endpoint === undefined) return { kind: "turn-on" };
-  }
-  const { reachability } = input;
-  if (reachability === "checking") return { kind: "checking" };
-  const mcpUrl = undrstryConnectMcpUrl({
-    thisMachine: input.thisMachine,
-    tunnelHostname: linkState.tunnelHostname,
-    relayEndpoint: endpoint,
-  });
-  if (reachability?.status === "reachable" && mcpUrl !== null) return { kind: "open", mcpUrl };
-  return {
-    kind: "offline",
-    reachability: reachability?.status === "unreachable" ? reachability : null,
-  };
+  return { kind: "turn-on" };
 }
 
 /**

@@ -1,12 +1,4 @@
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-  type ComponentType,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import {
   ArchiveIcon,
   FlaskConicalIcon,
@@ -81,17 +73,6 @@ const SnapShotIcon = createLucideIcon("snap-shot", [
   ["rect", { width: "10", height: "8", x: "7", y: "8", rx: "2", key: "window" }],
   ["circle", { cx: "12", cy: "12", r: "1.5", key: "lens" }],
 ]);
-
-const UndrstryConnectSidebarSignIn = lazy(() =>
-  import("../clerk/UndrstryConnectSidebarSignIn").then((module) => ({
-    default: module.UndrstryConnectSidebarSignIn,
-  })),
-);
-const UndrstryConnectSidebarAvatar = lazy(() =>
-  import("../clerk/UndrstryConnectSidebarSignIn").then((module) => ({
-    default: module.UndrstryConnectSidebarAvatar,
-  })),
-);
 
 const SETTINGS_SECTION_ICONS: Readonly<
   Record<SettingsPath, ComponentType<{ className?: string }>>
@@ -468,14 +449,7 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
           </div>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter className="max-md:hidden">
-        <Suspense fallback={null}>
-          <UndrstryConnectSidebarSignIn />
-        </Suspense>
-        <Suspense fallback={null}>
-          <UndrstryConnectSidebarAvatar />
-        </Suspense>
-      </SidebarFooter>
+      <SidebarFooter className="max-md:hidden" />
     </nav>
   );
 }

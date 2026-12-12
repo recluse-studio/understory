@@ -10,26 +10,10 @@ import * as CliError from "effect/cli/CliError";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
-import * as BootService from "../cloud/bootService.ts";
-import * as CliState from "../cloud/CliState.ts";
-import { CLOUD_ENDPOINT_RUNTIME_CONFIG, CLOUD_LINK_REVOKED } from "../cloud/config.ts";
-import { hasCloudPublicConfig } from "../cloud/publicConfig.ts";
-import { compareExactServiceVersions } from "../cloud/serviceProtocol.ts";
+import * as BootService from "../service/bootService.ts";
+import { compareExactServiceVersions } from "../service/serviceProtocol.ts";
 import * as ServerConfig from "../config.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
-import {
-  connectSubcommands,
-  disconnectCloud,
-  headlessFlag,
-  linkEnvironmentForConnect,
-  runCloudCommand,
-  waitForReachability,
-} from "./connect.ts";
-import {
-  connectRequestCommand,
-  hostRequestFlags,
-  requestHostEnrollment,
-} from "./connectRequest.ts";
 import { resolveHostCliCommand } from "./invocation.ts";
 import * as CliService from "./service.ts";
 
@@ -55,7 +39,7 @@ interface Setup {
  */
 export const connectEnabled = (link: {
   readonly cliDesired: boolean;
-  readonly cliMode: CliState.CliDesiredLinkMode;
+  readonly cliMode: "managed" | "publish_only";
   readonly managedTunnel: boolean;
   readonly revoked: boolean;
 }) =>
@@ -70,17 +54,8 @@ const readSetup = Effect.fn("cli.up.read_setup")(function* () {
   const lan = yield* Config.Boolean("UNDRSTRYCODE_LAN")
     .pipe(Config.option)
     .parse(ConfigProvider.fromEnv({ env: entries }));
-  const secrets = yield* ServerSecretStore.ServerSecretStore;
-  const connectRevoked =
-    hasCloudPublicConfig && Option.isSome(yield* secrets.get(CLOUD_LINK_REVOKED));
-  const connect = hasCloudPublicConfig
-    ? connectEnabled({
-        cliDesired: yield* CliState.readCliDesiredCloudLink,
-        cliMode: yield* CliState.readCliDesiredLinkMode,
-        managedTunnel: Option.isSome(yield* secrets.get(CLOUD_ENDPOINT_RUNTIME_CONFIG)),
-        revoked: connectRevoked,
-      })
-    : null;
+  const connectRevoked = false;
+  const connect: boolean | null = null;
   // Another home's service doesn't read this home's service.env.
   const servesThisHome = service.installed && service.otherBaseDir === undefined;
   return {
@@ -249,11 +224,6 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
   }
 
   const current = { connect: before.connect === true, lan: before.lan };
-  // A publish-only link is not "on", but a rollback must put it back.
-  const priorPublishOnly =
-    hasCloudPublicConfig &&
-    (yield* CliState.readCliDesiredCloudLink) &&
-    (yield* CliState.readCliDesiredLinkMode) === "publish_only";
   const plan = planRoutes({ ...before, installed: before.service.installed }, flags);
   const interactive = !flags.yes && interactiveTerminal();
   let routes = plan.routes;
@@ -285,9 +255,6 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
   }
   // Nothing to run in the background, but a route left on still gets turned off.
   if (!before.service.installed && !routes.connect && !routes.lan) {
-    if (current.connect || before.connectRevoked) {
-      yield* disconnectCloud({ clearAuthorization: false });
-    }
     if (current.lan) yield* CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: "false" });
     return yield* Console.log(formatNextSteps(routes, false, hints));
   }
@@ -318,21 +285,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     if (!confirmed) return yield* Console.log("Nothing changed.");
   }
 
-  if (routes.connect && !current.connect) {
-    const linked = yield* linkEnvironmentForConnect({
-      headless: flags.headless,
-      installRelayClient: true,
-    });
-    if (linked === null) return;
-    yield* Console.log(
-      `✓ Signed in to Undrstry Connect${linked.identity ? ` as ${linked.identity}` : ""}`,
-    );
-  }
-  // A running server unlinks live; when that fails, only a restart stops its tunnel.
-  const unlinkFailed =
-    !routes.connect && (current.connect || before.connectRevoked)
-      ? (yield* disconnectCloud({ clearAuthorization: false })).status === "failed"
-      : false;
+  const unlinkFailed = false;
   const previousLan = (yield* CliService.readServiceEnv(baseDir)).entries.UNDRSTRYCODE_LAN;
   // Also with no service manager: the file records the choice that `undrstry status` shows.
   yield* CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: String(routes.lan) });
@@ -341,15 +294,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
   // A new Undrstry Connect link is undone too, with any tunnel the failed start saved, so a
   // rerun sees it as a change and restarts. The sign-in stays.
   const restoreServiceEnv = before.service.installed
-    ? CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: previousLan }).pipe(
-        Effect.andThen(
-          !routes.connect || current.connect
-            ? Effect.void
-            : priorPublishOnly
-              ? CliState.setCliDesiredCloudLink(true, "publish_only")
-              : disconnectCloud({ clearAuthorization: false }).pipe(Effect.asVoid),
-        ),
-      )
+    ? CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: previousLan })
     : Effect.void;
   // A failed update or restart may still have started the service with the new
   // settings, so restart it once more on the old ones.
@@ -438,7 +383,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
       }
     }
   }
-  if (started && routes.connect && !current.connect) yield* waitForReachability();
+  if (started && routes.connect && !current.connect) yield* Effect.succeed({ ok: false as const });
 
   const after = yield* readSetup();
   yield* Console.log(
@@ -471,7 +416,7 @@ export const upCommand = Command.make("up", {
     ),
     Flag.withDefault(false),
   ),
-  headless: headlessFlag,
+  headless: Flag.Boolean("headless").pipe(Flag.withDefault(false)),
 }).pipe(
   Command.withShortDescription("Set up remote access and the Understory background service."),
   Command.withDescription(
@@ -488,53 +433,32 @@ export const upCommand = Command.make("up", {
     { command: "undrstry up --yes", description: "Take the defaults with no questions." },
     { command: "undrstry status --json", description: "Read the settings from a script." },
   ]),
-  Command.withHandler((flags) => runCloudCommand(flags, setUp(flags), { quietLogs: true })),
+  Command.withHandler((flags) =>
+    Effect.gen(function* () {
+      const config = yield* resolveCliAuthConfig(flags, yield* GlobalFlag.LogLevel, {
+        quietLogs: true,
+      });
+      return yield* setUp(flags).pipe(
+        Effect.provide(
+          Layer.merge(CliService.layer(config), ServerSecretStore.layer).pipe(
+            Layer.provideMerge(ServerConfig.layer(config)),
+          ),
+        ),
+      );
+    }),
+  ),
 );
 
-export const connectCommand = Command.make("connect", {
-  ...projectLocationFlags,
-  headless: headlessFlag,
-  ...hostRequestFlags,
-}).pipe(
-  Command.withDescription(
-    "Set up Undrstry Connect for this machine. Same as `undrstry up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
-  ),
-  Command.withExamples([
-    { command: "undrstry connect", description: "Sign in here and turn on Undrstry Connect." },
-    {
-      command: "undrstry connect --for you@example.com --json",
-      description: "Ask to join that account. Approve from a signed-in device, even hours later.",
-    },
-    { command: "undrstry connect request status", description: "Check that request." },
-  ]),
-  Command.withHandler((flags) =>
-    runCloudCommand(
-      flags,
-      Effect.gen(function* () {
-        if (Option.isSome(flags.for)) {
-          return yield* requestHostEnrollment({
-            baseDir: flags.baseDir,
-            address: flags.for.value,
-            json: flags.json,
-          });
-        }
-        if (flags.json) {
-          return yield* new CliError.UserError({
-            cause: "connect",
-            userMessage: "--json needs --for.",
-          });
-        }
-        return yield* setUp({
-          ...flags,
-          connect: Option.some(true),
-          lan: Option.none(),
-          yes: false,
-        });
+export const connectCommand = Command.make("connect", { ...projectLocationFlags }).pipe(
+  Command.withDescription("Undrstry Connect is unavailable in this build."),
+  Command.withHandler(() =>
+    Effect.fail(
+      new CliError.UserError({
+        cause: "connect",
+        userMessage: "Undrstry Connect is unavailable in this build.",
       }),
-      { quietLogs: true },
     ),
   ),
-  Command.withSubcommands([...connectSubcommands, connectRequestCommand]),
 );
 
 /** `undrstry status --json`, for scripts and agents. */

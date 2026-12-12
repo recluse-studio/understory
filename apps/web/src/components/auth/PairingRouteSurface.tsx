@@ -10,7 +10,6 @@ import {
   stripPairingTokenFromUrl,
   submitServerAuthCredential,
 } from "../../environments/primary";
-import { readHostedPairingRequest } from "../../hostedPairing";
 import { resolveRemotePairingTarget } from "@undrstrytools/shared/remote";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -146,7 +145,7 @@ export function HostedPairingRouteSurface() {
   const connectPairingEnvironment = useAtomCommand(connectPairing, {
     reportFailure: false,
   });
-  const [request] = useState(readHostedPairingRequest);
+  const request: { readonly host: string; readonly token: string } | null = null;
   // The origin shows the scheme along with the host.
   const [origin] = useState(() => {
     if (!request) return null;

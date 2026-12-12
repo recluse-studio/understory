@@ -324,7 +324,7 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Removes ~45k lines and all Clerk/cloud relay coupling while preserving direct local, LAN, Tailscale, and SSH access.
   depends: [D09]
-  status: TODO
+  status: DONE
 
 - id: D11
   title: Remove eleven non-English interface translations and unwrap gt-* i18n runtime (English-only, zero dead code)
