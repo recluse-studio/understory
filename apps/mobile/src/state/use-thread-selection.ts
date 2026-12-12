@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useRoute, type RouteProp } from "@react-navigation/native";
 import { useState } from "react";
-import { useMessages } from "gt-react-native";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import {
   EnvironmentId,
   ThreadId,

@@ -5,7 +5,7 @@ import {
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import { resolveAutoFeatureBranchName } from "@undrstrytools/shared/git";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useCallback, useMemo } from "react";
 import { View } from "react-native";
 

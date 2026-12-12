@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useEffectEvent, useState } from "react";
 import { View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

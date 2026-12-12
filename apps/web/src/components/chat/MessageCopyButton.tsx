@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { memo, useRef } from "react";
 import { CheckIcon, CopyIcon, type LucideIcon } from "lucide-react";
 import { Button } from "../ui/button";

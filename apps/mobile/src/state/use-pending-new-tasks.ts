@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { AuthOrchestrationOperateScope } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
-import { useMessages } from "gt-react-native";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import { useMemo } from "react";
 import { threadKey } from "@undrstrytools/client-runtime/state/entities";
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";

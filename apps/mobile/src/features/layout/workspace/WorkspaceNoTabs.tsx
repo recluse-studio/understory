@@ -1,5 +1,5 @@
 import { useNavigation } from "@react-navigation/native";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { View } from "react-native";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { openSettings } from "../../settings/settings-navigation";

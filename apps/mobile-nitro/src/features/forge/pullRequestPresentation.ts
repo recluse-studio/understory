@@ -7,7 +7,7 @@ import type {
   PullRequestListEntry,
   PullRequestMergeMethod,
 } from "@undrstrytools/contracts";
-import { msg, plural, part, select } from "gt-i18n";
+import { msg, plural, part, select } from "@undrstrytools/shared/en";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 import type { Theme } from "../../ui/theme.ts";

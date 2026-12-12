@@ -28,7 +28,7 @@ import { deriveSubagentElapsedMs } from "@undrstrytools/shared/orchestrationTimi
 import { formatDuration } from "@undrstrytools/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useMemo, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

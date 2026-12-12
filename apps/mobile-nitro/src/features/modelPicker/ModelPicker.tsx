@@ -19,7 +19,7 @@ import {
 } from "@undrstrytools/shared/serverSettings";
 import { UndrstryUIKit } from "app-undrstryuikit";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import {
   createContext,
   Fragment,

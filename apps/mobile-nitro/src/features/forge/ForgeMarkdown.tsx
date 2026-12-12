@@ -9,7 +9,7 @@ import {
 } from "@undrstrytools/client-runtime/pull-request-markdown";
 import type { EnvironmentId, ProjectId } from "@undrstrytools/contracts";
 import { normalizeMarkdownLinkDestination } from "@undrstrytools/shared/markdownLinks";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { createContext, memo, useCallback, useContext, useMemo, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Image, Text, View } from "nitro-ui-renderer";

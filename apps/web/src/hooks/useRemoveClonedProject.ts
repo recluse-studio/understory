@@ -2,7 +2,7 @@ import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { useRouter } from "@tanstack/react-router";
 import { squashAtomCommandFailure } from "@undrstrytools/client-runtime/state/runtime";
 import type { ScopedProjectRef } from "@undrstrytools/contracts";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { useComposerDraftStore } from "../composerDraftStore";
 import { resolveThreadRouteTarget } from "../threadRoutes";

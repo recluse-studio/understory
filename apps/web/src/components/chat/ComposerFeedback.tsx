@@ -2,7 +2,7 @@ import {
   codexFeedbackNotice,
   type CodexFeedbackSubmission,
 } from "@undrstrytools/client-runtime/state/threads";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { MessageSquareIcon } from "lucide-react";
 
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";

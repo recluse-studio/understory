@@ -14,7 +14,7 @@ import {
   type ProjectTrackedFolder,
   type WorkspaceFolderState,
 } from "@undrstrytools/contracts";
-import { msg, T, useGT, useMessages, type Msg } from "gt-react-native";
+import { msg, T, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Pressable } from "react-native";
 

@@ -23,7 +23,7 @@ import {
   type ScopedThreadRef,
   type TaskFolder,
 } from "@undrstrytools/contracts";
-import { msg, T, useGT, useMessages, plural, part } from "gt-react-native";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { memo, useState } from "react";
 
 import { AppText as Text } from "../../../components/ui/AppText";

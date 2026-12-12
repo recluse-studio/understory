@@ -34,7 +34,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { AgentCursorMark } from "~/components/preview/AgentBrowserCursor";
 import { CommandBlock } from "~/components/CommandBlock";

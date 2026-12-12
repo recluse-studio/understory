@@ -6,7 +6,7 @@ import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import type { AttachPreviewFile, MediaActionsSource } from "../lib/mediaActionsSource";
 import { useNavigation } from "@react-navigation/native";
-import { msg, useGT } from "gt-react-native";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import {
   formatFilePathForClipboard,

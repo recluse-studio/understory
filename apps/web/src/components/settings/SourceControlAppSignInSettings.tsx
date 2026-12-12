@@ -8,7 +8,7 @@ import {
 } from "@undrstrytools/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
-import { msg, T, useGT, Var } from "gt-react";
+import { msg, T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { CheckIcon, ExternalLinkIcon, CopyIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 

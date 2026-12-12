@@ -14,7 +14,7 @@ import {
   type RefObject,
   useState,
 } from "react";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 
 import { Button } from "~/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/input-group";

@@ -6,7 +6,7 @@ import {
   type ResolvedKeybindingsConfig,
 } from "@undrstrytools/contracts";
 import { RegistryContext } from "@effect/atom-react";
-import { T, useGT, plural, part } from "gt-react";
+import { T, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import {
   createContext,
   memo,

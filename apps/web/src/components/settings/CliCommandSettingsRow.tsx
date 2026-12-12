@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
-import { msg, T, useMessages } from "gt-react";
+import { msg, T, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import {

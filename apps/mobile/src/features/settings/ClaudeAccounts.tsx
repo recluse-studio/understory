@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import type { MenuAction } from "@react-native-menu/menu";
 import {
   isAtomCommandInterrupted,

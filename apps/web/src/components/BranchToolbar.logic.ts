@@ -9,7 +9,7 @@ import {
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import type { ThreadStructureRuntime } from "@undrstrytools/client-runtime/state/shell";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { foldRefSearchText, sanitizeNewRefName } from "@undrstrytools/shared/git";
 import { workspaceRelativeFilePath } from "@undrstrytools/shared/path";
 import { toSortableTimestamp } from "@undrstrytools/client-runtime/state/thread-sort";

@@ -7,7 +7,7 @@ import {
   TurnItemId,
 } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import type { ComponentRef } from "react";
 import { Platform } from "nitro-ui-core";
 import type { NavigationContainer } from "nitro-ui-navigation";

@@ -1,4 +1,4 @@
-import { T, useGT, useMessages, select } from "gt-react";
+import { T, useGT, useMessages, select } from "@undrstrytools/client-runtime/en";
 import { BookmarkIcon, CheckIcon, ChevronDownIcon, PlusIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type * as Schema from "effect/Schema";

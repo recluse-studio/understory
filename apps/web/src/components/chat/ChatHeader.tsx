@@ -15,7 +15,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { ChevronDownIcon } from "lucide-react";
 import {
   memo,

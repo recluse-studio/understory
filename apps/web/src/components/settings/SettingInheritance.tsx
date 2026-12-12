@@ -11,7 +11,15 @@ import {
 } from "@undrstrytools/contracts";
 import { CheckIcon, ChevronRightIcon, LayersIcon } from "lucide-react";
 import * as Equal from "effect/Equal";
-import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
+import {
+  msg,
+  T,
+  useGT,
+  useMessages,
+  plural,
+  part,
+  type Msg,
+} from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import { cn } from "../../lib/utils";

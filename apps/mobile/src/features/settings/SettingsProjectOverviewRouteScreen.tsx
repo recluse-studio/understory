@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
-import { T, useGT, plural, part } from "gt-react-native";
+import { T, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { AppText as Text, AppTextInput } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";

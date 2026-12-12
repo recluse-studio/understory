@@ -1,7 +1,7 @@
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
 import { useOpenLink } from "~/browser/useOpenLink";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { ExternalLinkIcon } from "lucide-react";
 
 import { Button } from "../ui/button";

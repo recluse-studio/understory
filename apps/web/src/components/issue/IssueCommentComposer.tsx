@@ -7,7 +7,7 @@ import {
 } from "@undrstrytools/client-runtime/state/issues";
 import { squashAtomCommandFailure } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentId, IssueCommentAudience, IssueRef } from "@undrstrytools/contracts";
-import { msg, useGT } from "gt-react";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { ArrowUpIcon, ChevronDownIcon } from "lucide-react";
 import { useContext, useRef } from "react";
 import { flushSync } from "react-dom";

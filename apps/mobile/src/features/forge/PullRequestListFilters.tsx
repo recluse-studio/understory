@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages, plural, part, type Msg } from "gt-react-native";
+import { msg, useGT, useMessages, plural, part, type Msg } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { Platform, ScrollView } from "react-native";
 import type { MenuProps } from "../../components/ui/Menu.types";

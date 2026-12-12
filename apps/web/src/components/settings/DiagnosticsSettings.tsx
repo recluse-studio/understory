@@ -20,7 +20,7 @@ import {
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
 import { useRef, useState, type ReactNode } from "react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import type { MessageResolver } from "../../i18n/messages";
 import type {
   ServerProcessDiagnosticsEntry,

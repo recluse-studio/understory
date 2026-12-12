@@ -1,4 +1,4 @@
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { CheckIcon, CopyIcon, ExternalLinkIcon } from "lucide-react";
 import { useId, useRef, useState } from "react";
 

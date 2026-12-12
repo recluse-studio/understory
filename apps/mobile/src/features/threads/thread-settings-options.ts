@@ -1,6 +1,6 @@
 import { providerRuntimeModeLimitMessage } from "@undrstrytools/client-runtime/contract-labels";
 import type { ProviderRuntimeModeLimit, RuntimeMode } from "@undrstrytools/contracts";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

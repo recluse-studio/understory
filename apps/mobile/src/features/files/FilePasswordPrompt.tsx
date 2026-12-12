@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Keyboard, View } from "react-native";
 

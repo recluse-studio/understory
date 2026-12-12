@@ -1,6 +1,6 @@
 import { sessionHasLegacyPermissions, type EnvironmentId } from "@undrstrytools/contracts";
 import type { AnyRouter } from "@tanstack/react-router";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";
 

@@ -5,7 +5,7 @@ import { useSearch } from "@tanstack/react-router";
 import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
 import { useAtom } from "@effect/atom-react";
 import { Fragment, type ReactNode, useState } from "react";
-import { T, useGT, useMessages, plural, part } from "gt-react";
+import { T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import {
   AuthAccessReadScope,
   AuthAccessWriteScope,

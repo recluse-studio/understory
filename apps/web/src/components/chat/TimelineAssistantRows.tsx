@@ -9,7 +9,7 @@ import { shouldPreserveAssistantLineBreaks } from "@undrstrytools/shared/assista
 import { MessageId, type TurnItemId } from "@undrstrytools/contracts";
 import { canForkProjectedAssistantItem } from "@undrstrytools/client-runtime/state/thread-workflows";
 import { agentWorkingDirectories } from "@undrstrytools/client-runtime/workspace-basename-lookup";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../types";
 import ChatMarkdown from "../ChatMarkdown";

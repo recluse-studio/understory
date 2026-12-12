@@ -17,7 +17,7 @@ import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 import { useNavigation } from "@react-navigation/native";
-import { msg, useGT, useMessages, type Msg } from "gt-react-native";
+import { msg, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

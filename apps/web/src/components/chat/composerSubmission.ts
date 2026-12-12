@@ -1,6 +1,6 @@
 import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@undrstrytools/contracts";
 import { expandAssistantCitationsForProvider } from "@undrstrytools/shared/assistantCitations";
-import { msg, plural, part } from "gt-react";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 

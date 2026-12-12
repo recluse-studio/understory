@@ -1,7 +1,7 @@
 import { trimAsciiWhitespace } from "@undrstrytools/contracts";
 import { sanitizeFeatureBranchName } from "@undrstrytools/shared/git";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { SheetHeader } from "../../../components/ui/SheetHeader";

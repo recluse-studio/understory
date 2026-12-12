@@ -1,7 +1,7 @@
 import { findSearchTokenRanges, splitSearchText } from "@undrstrytools/shared/paletteSearch";
 import type { EnvironmentThreadSearchMatch } from "@undrstrytools/client-runtime/state/thread-search";
 
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { cn } from "../../lib/cn";

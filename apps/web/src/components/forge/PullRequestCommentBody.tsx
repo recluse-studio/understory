@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useId, useRef, useState, type ComponentProps } from "react";
 
 import { cn } from "~/lib/utils";

@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../i18n/messages";
 import { ThreadContextDragGhost } from "./chat/ThreadContextDragGhost";
 import { threadPullRequestLinkMode } from "@undrstrytools/client-runtime/thread-pull-request-compatibility";

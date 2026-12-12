@@ -1,5 +1,5 @@
 import type { EnvironmentId, SecretReference, UnifiedSettings } from "@undrstrytools/contracts";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { useId, useState } from "react";
 
 import { useUpdateEnvironmentSettings } from "../../hooks/useSettings";

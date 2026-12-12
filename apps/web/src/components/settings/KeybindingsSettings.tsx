@@ -24,7 +24,7 @@ import {
   useState,
 } from "react";
 import { flushSync } from "react-dom";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,

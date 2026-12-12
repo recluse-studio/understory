@@ -1,5 +1,5 @@
 import type { ProviderDriverKind } from "@undrstrytools/contracts";
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 
 /** What turning on usage access lets Understory read for this agent. Keep in step with its usage reader. */
 export function UsageAccessReads({ driver }: { readonly driver: ProviderDriverKind }) {

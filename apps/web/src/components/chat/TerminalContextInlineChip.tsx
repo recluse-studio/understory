@@ -1,4 +1,4 @@
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { TerminalIcon } from "lucide-react";
 
 import type { ContextPresentationCapability } from "../contextPresentationRegistry";

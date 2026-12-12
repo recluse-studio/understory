@@ -24,7 +24,7 @@ import {
   type ContextMenuSource,
 } from "@undrstrytools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useRef, useState, type ReactElement } from "react";
 
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";

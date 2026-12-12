@@ -6,8 +6,8 @@ import {
 } from "@undrstrytools/contracts/settings";
 
 import type { EnvironmentThreadShell, PendingSubagentRequest } from "./models.ts";
-import { mFallback, msg, plural, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 interface SettlementRunLike {
   readonly turnId?: unknown;

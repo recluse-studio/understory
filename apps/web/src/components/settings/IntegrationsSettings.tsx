@@ -40,7 +40,7 @@ import { PREVIEW_VIEWPORT_PRESETS } from "@undrstrytools/shared/previewViewport"
 import { MoreVertical, Plus as PlusIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { useRef, useState } from "react";
-import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
+import { msg, T, useGT, useMessages, Var, type Msg } from "@undrstrytools/client-runtime/en";
 import { m as resolveNow, type MessageResolver } from "../../i18n/messages";
 
 import { ScreenRotationIcon } from "~/browser/ScreenRotationIcon";

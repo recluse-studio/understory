@@ -1,11 +1,11 @@
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { Link } from "@tanstack/react-router";
 import {
   AgentFeedbackMode,
   DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT,
   MAX_WORKFLOW_SKIPPED_RUNS_KEPT,
 } from "@undrstrytools/contracts";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";

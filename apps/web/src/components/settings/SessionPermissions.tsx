@@ -3,7 +3,7 @@ import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
 } from "@undrstrytools/shared/authScopeOptions";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEnvironmentSessionState } from "~/state/session";
 
 export function SessionPermissions({

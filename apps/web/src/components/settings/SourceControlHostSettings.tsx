@@ -1,7 +1,7 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import type { SourceControlDefinition } from "@undrstrytools/client-runtime/source-control-clients";
 import * as Equal from "effect/Equal";
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { useEnvironmentSettings } from "../../hooks/useSettings";

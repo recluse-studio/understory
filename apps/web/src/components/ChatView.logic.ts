@@ -1,7 +1,7 @@
 import { toServerClock } from "@undrstrytools/client-runtime/clock";
 import { deriveThreadTitleSeed } from "@undrstrytools/client-runtime/operations";
 import { replaceComposerContextReferences } from "@undrstrytools/shared/composerContextReferences";
-import { msg, plural, part } from "gt-react";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../i18n/messages";
 import {
   findProviderHandoffAtRewindBoundary,

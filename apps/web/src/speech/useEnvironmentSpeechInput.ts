@@ -20,7 +20,7 @@ import { resolveProjectSettings } from "@undrstrytools/shared/projectSettings";
 import { chooseSetupSpeechModel } from "@undrstrytools/shared/speech";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
-import { msg, useGT } from "gt-react";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";

@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useCallback } from "react";
 
 import { m } from "../../i18n/messages";

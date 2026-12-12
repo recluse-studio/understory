@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { MoonIcon, SunIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import {

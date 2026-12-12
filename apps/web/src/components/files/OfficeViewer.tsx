@@ -4,7 +4,7 @@ import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attach
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import type { OfficePreviewKind } from "@undrstrytools/shared/filePreview";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
 import { m } from "~/i18n/messages";
 

@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/client-runtime/workflows";
 import { EnvironmentId } from "@undrstrytools/contracts";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

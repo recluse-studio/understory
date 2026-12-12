@@ -1,4 +1,4 @@
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useId } from "react";
 
 import { Button } from "~/components/ui/button";

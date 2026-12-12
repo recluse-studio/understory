@@ -25,7 +25,7 @@ import {
 import { restoreAttachmentOnlyBootstrapPrompt } from "@undrstrytools/shared/composerContextReferences";
 import { trimMessageText } from "@undrstrytools/shared/model";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m as mNow } from "../i18n/messages.ts";
 import { randomUUID } from "../platform/native.ts";

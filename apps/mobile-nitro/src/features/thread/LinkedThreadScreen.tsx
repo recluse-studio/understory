@@ -12,7 +12,7 @@ import {
 } from "@undrstrytools/client-runtime/work-log/thread-feed";
 import { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import * as Cause from "effect/Cause";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

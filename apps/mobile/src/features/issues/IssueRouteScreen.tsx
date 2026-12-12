@@ -15,7 +15,7 @@ import type {
   IssueSummary,
 } from "@undrstrytools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { T, useGT, useMessages, Var, plural, part } from "gt-react-native";
+import { T, useGT, useMessages, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import { useContext, useState } from "react";
 import { Platform, Pressable, Share, View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";

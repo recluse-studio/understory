@@ -6,7 +6,7 @@ import {
   formatAttachmentSize,
 } from "@undrstrytools/client-runtime/state/attachments";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 

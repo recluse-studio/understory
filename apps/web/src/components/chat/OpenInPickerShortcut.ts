@@ -4,7 +4,7 @@ import {
   type EnvironmentId,
   type ResolvedKeybindingsConfig,
 } from "@undrstrytools/contracts";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useEffect } from "react";
 
 import { usePreferredEditor } from "../../editorPreferences";

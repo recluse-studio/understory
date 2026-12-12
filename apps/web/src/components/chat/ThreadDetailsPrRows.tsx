@@ -12,7 +12,7 @@ import {
   resolveThreadPullRequestChains,
   threadPullRequestKeyOf,
 } from "@undrstrytools/client-runtime/thread-pull-requests";
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import type { ComponentProps, MouseEvent as ReactMouseEvent } from "react";
 
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";

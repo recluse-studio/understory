@@ -1,5 +1,5 @@
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { resolvePullRequestAuthorFilter } from "@undrstrytools/contracts";
 import type {

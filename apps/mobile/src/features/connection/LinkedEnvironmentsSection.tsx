@@ -1,4 +1,4 @@
-import { useGT, plural, part } from "gt-react-native";
+import { useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { RegistryContext } from "@effect/atom-react";
 import { offersLinkedEnvironments } from "@undrstrytools/client-runtime/link-request";
 import { peerLinkHealth } from "@undrstrytools/client-runtime/state/peerLinks";

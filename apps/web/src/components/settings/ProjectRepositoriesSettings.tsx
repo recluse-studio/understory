@@ -16,7 +16,7 @@ import {
   type WorkspaceFolderState,
 } from "@undrstrytools/contracts";
 import { FolderIcon, PlusIcon } from "lucide-react";
-import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
+import { msg, T, useGT, useMessages, Var, type Msg } from "@undrstrytools/client-runtime/en";
 import { useId, useState } from "react";
 
 import { checkProjectAccess, reportProjectFailure } from "../../hooks/useProjectGroupUpdate";

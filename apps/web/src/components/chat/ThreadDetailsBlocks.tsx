@@ -10,7 +10,7 @@ import {
 } from "@dnd-kit/core";
 import { restrictToFirstScrollableAncestor, restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { SortableContext, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { GripVerticalIcon } from "lucide-react";
 import { memo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";

@@ -1,4 +1,4 @@
-import { msg, T, useGT, useMessages, type Msg } from "gt-react-native";
+import { msg, T, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { useAtomValue } from "@effect/atom-react";
 import type { ToolCallVisibility } from "@undrstrytools/contracts/settings";
 import { AsyncResult } from "effect/reactivity";

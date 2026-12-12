@@ -8,7 +8,7 @@ import {
   threadPullRequestKeyOf,
   type PullRequestListLine,
 } from "@undrstrytools/client-runtime/thread-pull-requests";
-import { useGT, useMessages, select, part, plural } from "gt-react-native";
+import { useGT, useMessages, select, part, plural } from "@undrstrytools/client-runtime/en";
 import { memo, useMemo } from "react";
 import { Pressable, useWindowDimensions, View } from "react-native";
 

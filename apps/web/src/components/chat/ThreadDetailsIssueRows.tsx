@@ -3,7 +3,7 @@ import {
   type ScopedThreadRef,
   type ThreadIssueLink,
 } from "@undrstrytools/contracts";
-import { useGT, useLocale, plural, part } from "gt-react";
+import { useGT, useLocale, plural, part } from "@undrstrytools/client-runtime/en";
 import { MessageSquareIcon } from "lucide-react";
 import type { MouseEvent } from "react";
 

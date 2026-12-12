@@ -6,7 +6,7 @@ import {
   type StrokeGeometry,
 } from "~/lib/annotationStroke";
 import type { PreviewAnnotationPoint, PreviewAnnotationRect } from "@undrstrytools/contracts";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { EraserIcon, MoveUpRightIcon, PencilIcon, TypeIcon, Undo2Icon } from "lucide-react";
 import { use, useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
 

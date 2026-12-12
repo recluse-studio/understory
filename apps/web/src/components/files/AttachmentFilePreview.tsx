@@ -27,7 +27,7 @@ import {
   EyeIcon,
   Table2Icon,
 } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { m, type MessageResolver } from "~/i18n/messages";

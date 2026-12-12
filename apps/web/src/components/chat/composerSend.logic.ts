@@ -1,5 +1,5 @@
 import type { EnvironmentId, ThreadContextRecord } from "@undrstrytools/contracts";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { collectInlineContextIds } from "../../lib/composerContextReferences";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";

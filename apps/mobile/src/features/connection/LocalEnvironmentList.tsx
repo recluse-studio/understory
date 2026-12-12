@@ -1,4 +1,4 @@
-import { T } from "gt-react-native";
+import { T } from "@undrstrytools/client-runtime/en";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import type { ComponentProps } from "react";
 import { View } from "react-native";

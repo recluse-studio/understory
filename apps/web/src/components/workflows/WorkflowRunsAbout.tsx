@@ -5,7 +5,7 @@ import {
 } from "@undrstrytools/client-runtime/workflows";
 import type { EnvironmentId, WorkflowRunsAboutInput } from "@undrstrytools/contracts";
 import { Link } from "@tanstack/react-router";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";

@@ -5,7 +5,7 @@ import type {
   DesktopUpdateState,
 } from "@undrstrytools/contracts";
 import { acceptsTrackSwitchRelease } from "@undrstrytools/shared/cliRelease";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

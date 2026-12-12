@@ -1,5 +1,5 @@
 import type { ServerProviderUsageWindow } from "@undrstrytools/contracts";
-import { mFallback } from "gt-i18n";
+import { mFallback } from "@undrstrytools/shared/en";
 import { describe, expect, it } from "vite-plus/test";
 
 import { paceTickFraction, refillLabel, resetLabels } from "./limitLabels.ts";

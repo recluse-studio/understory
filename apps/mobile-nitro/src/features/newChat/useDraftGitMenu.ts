@@ -8,7 +8,7 @@ import {
 } from "@undrstrytools/client-runtime/state/vcs";
 import { AuthSourceControlWriteScope, type VcsStatusResult } from "@undrstrytools/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";

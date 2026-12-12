@@ -12,7 +12,7 @@ import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { XIcon } from "lucide-react";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { deviceSimlockIdentityCheck } from "../../state/device";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";

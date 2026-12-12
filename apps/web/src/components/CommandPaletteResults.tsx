@@ -5,7 +5,7 @@ import { type ResolvedKeybindingsConfig } from "@undrstrytools/contracts";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { ChevronRightIcon } from "lucide-react";
 import { type RefObject, useState } from "react";
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { shortcutLabelForCommand } from "../keybindings";

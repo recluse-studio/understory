@@ -1,7 +1,7 @@
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import type { VcsStatusResult } from "@undrstrytools/contracts";
 import { splitsSurrogatePair } from "@undrstrytools/shared/assistantCitations";
-import { msg, part, plural } from "gt-react-native";
+import { msg, part, plural } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

@@ -7,7 +7,7 @@ import {
   resolveEnvironmentMachineKind,
 } from "@undrstrytools/contracts";
 import * as DateTime from "effect/DateTime";
-import { T, useGT, useMessages, plural, part, n } from "gt-react";
+import { T, useGT, useMessages, plural, part, n } from "@undrstrytools/client-runtime/en";
 import { ArrowRightIcon, ClockAlertIcon, PlusIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { LegendList } from "@legendapp/list/react";
 import { type ReactNode, useRef, useState } from "react";

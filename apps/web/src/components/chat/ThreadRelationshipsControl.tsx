@@ -58,7 +58,7 @@ import {
   SquareIcon,
   UnplugIcon,
 } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { MessageResolver } from "~/i18n/messages";
 

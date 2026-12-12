@@ -9,7 +9,7 @@ import type {
   RelayEnvironmentStatusResponse,
 } from "@undrstrytools/contracts/relay";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
-import { useMessages } from "gt-react-native";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import * as Option from "effect/Option";
 import { useMemo } from "react";
 

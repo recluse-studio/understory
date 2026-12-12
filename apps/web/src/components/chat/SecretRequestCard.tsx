@@ -26,7 +26,7 @@ import {
 } from "@undrstrytools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { hasFeatureFlag } from "@undrstrytools/client-runtime/state/server";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import {
   CheckIcon,
   ExternalLinkIcon,

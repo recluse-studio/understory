@@ -7,7 +7,7 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   type ScopedThreadRef,
 } from "@undrstrytools/contracts";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { m } from "../../i18n/messages";

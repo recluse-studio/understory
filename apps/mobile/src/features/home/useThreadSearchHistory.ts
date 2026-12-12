@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { rememberSearchQuery } from "@undrstrytools/client-runtime/search-query-history";
 import { AsyncResult } from "effect/reactivity";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import type { AppBarMenu } from "../../components/ui/AppBar.types";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
 import { useAtomCommand } from "../../state/use-atom-command";

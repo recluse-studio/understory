@@ -11,7 +11,7 @@ import {
 } from "@undrstrytools/client-runtime/state/thread-requests";
 import { buildPendingUserInputAnswers } from "@undrstrytools/client-runtime/state/pending-user-input";
 import type { ProviderApprovalOption, ScopedThreadRef } from "@undrstrytools/contracts";
-import { msg, plural, part as gtPart } from "gt-i18n";
+import { msg, plural, part as gtPart } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { Text, TextInput, View } from "nitro-ui-renderer";
 

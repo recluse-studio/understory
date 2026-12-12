@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { cn } from "../../lib/cn";
 import { MOBILE_MOTION, MOBILE_SHAPE } from "../../lib/designTokens";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useState } from "react";

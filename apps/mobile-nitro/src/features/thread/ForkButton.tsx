@@ -10,7 +10,7 @@ import {
   type ScopedThreadRef,
   ThreadId,
 } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { memo, useMemo, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 

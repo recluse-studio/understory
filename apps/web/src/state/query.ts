@@ -4,7 +4,7 @@ import * as Cause from "effect/Cause";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useContext } from "react";
 
 import { m, type MessageResolver } from "../i18n/messages";

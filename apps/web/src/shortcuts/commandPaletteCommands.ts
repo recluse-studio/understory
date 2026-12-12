@@ -1,5 +1,5 @@
 import type { AnyRouter } from "@tanstack/react-router";
-import { msg, select } from "gt-react";
+import { msg, select } from "@undrstrytools/client-runtime/en";
 
 import {
   dispatchCommandPalette,

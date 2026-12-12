@@ -1,5 +1,5 @@
 import type { parseDelimitedPreview } from "@undrstrytools/shared/delimitedPreview";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 
 import { useMessages } from "../../i18n/messages.ts";

@@ -28,7 +28,7 @@ import {
   resolveCustomSnooze,
   type CustomSnoozeInput,
 } from "@undrstrytools/client-runtime/state/thread-settled";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState, type ReactNode } from "react";
 import { StandaloneStack } from "../layout/nested-stacks";
 import { ScrollView, useWindowDimensions, View } from "react-native";

@@ -1,5 +1,5 @@
 import { WS_METHODS } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { translatableDetail } from "../errors/translatable.ts";
 import { withRelayClientTracing } from "@undrstrytools/shared/relayTracing";
 import * as Cause from "effect/Cause";

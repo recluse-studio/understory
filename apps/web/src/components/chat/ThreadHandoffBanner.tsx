@@ -10,7 +10,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import { Navigate, useNavigate } from "@tanstack/react-router";
-import { msg, useGT } from "gt-react";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { ArrowUpRightIcon, MonitorUpIcon, TriangleAlertIcon } from "lucide-react";
 import { useState } from "react";
 

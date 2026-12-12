@@ -1,4 +1,4 @@
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { MarkedText, messageFromError, translatableMessage } from "../errors/translatable.ts";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import type { RelayHostRequest } from "@undrstrytools/contracts/relay";

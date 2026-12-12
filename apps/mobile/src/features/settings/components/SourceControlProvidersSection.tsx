@@ -14,7 +14,7 @@ import {
 import type { EnvironmentId, SettingsSecretValue } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import { useNavigation } from "@react-navigation/native";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Platform, View } from "react-native";
 import { tryOpenExternalUrl } from "../../../lib/openExternalUrl";

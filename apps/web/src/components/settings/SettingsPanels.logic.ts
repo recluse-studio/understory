@@ -21,7 +21,7 @@ import {
 } from "@undrstrytools/shared/backgroundActivitySettings";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

@@ -7,7 +7,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { useRouter } from "@tanstack/react-router";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { currentClientMetadata } from "~/connection/platform";

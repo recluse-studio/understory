@@ -1,4 +1,4 @@
-import { useGT, useLocale, useMessages } from "gt-react-native";
+import { useGT, useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { Toolbar } from "./Toolbar";
 import { AppActivityIndicator } from "./AppActivityIndicator";

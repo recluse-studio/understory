@@ -5,7 +5,7 @@ import type {
 } from "@undrstrytools/contracts";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 
 import { useEnvironmentSettings, useUpdateEnvironmentSettings } from "../../hooks/useSettings";
 import type { EnvironmentPresentation } from "../../state/environments";

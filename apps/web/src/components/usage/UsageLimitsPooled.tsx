@@ -12,7 +12,7 @@ import {
   remainingPercent,
   type ResetCreditChoice,
 } from "@undrstrytools/shared/usageLimits";
-import { T, Var, useGT, useMessages, plural, part } from "gt-react";
+import { T, Var, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { normalizeProviderAccentColor } from "@undrstrytools/client-runtime/state/provider-instance-display";
 import { AlertTriangleIcon, ExternalLinkIcon, TicketIcon } from "lucide-react";

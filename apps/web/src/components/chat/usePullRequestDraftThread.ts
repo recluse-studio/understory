@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "~/i18n/messages";
 import type { EnvironmentProject } from "@undrstrytools/client-runtime/state/shell";
 import type { UnifiedSettings } from "@undrstrytools/contracts";

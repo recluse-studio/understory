@@ -10,7 +10,7 @@ import type {
   ThreadId,
 } from "@undrstrytools/contracts";
 import { Link2Icon, Link2OffIcon, MessageSquareIcon } from "lucide-react";
-import { msg, T, useGT, plural, part } from "gt-react";
+import { msg, T, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 
 import { openCommandPalette } from "~/commandPaletteBus";

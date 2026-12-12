@@ -6,7 +6,7 @@ import {
   issueCommentDraftAtom,
 } from "@undrstrytools/client-runtime/state/issues";
 import type { EnvironmentId, IssueCommentAudience } from "@undrstrytools/contracts";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useContext, useRef, useState } from "react";
 import { Platform, View } from "react-native";
 import Animated from "react-native-reanimated";

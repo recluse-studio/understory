@@ -7,7 +7,7 @@ import {
   type PreviewStreamInput,
 } from "@undrstrytools/client-runtime/preview/server-browser-stream";
 import type { EnvironmentId, PreviewStreamHostSetup } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { Text, View } from "nitro-ui-renderer";
 

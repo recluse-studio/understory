@@ -46,7 +46,7 @@ import {
 } from "@undrstrytools/contracts";
 import { formatModelSlugName } from "@undrstrytools/shared/model";
 import * as DateTime from "effect/DateTime";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

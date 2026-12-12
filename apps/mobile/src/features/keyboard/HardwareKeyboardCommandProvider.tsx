@@ -1,5 +1,5 @@
 import { StackActions, useNavigation } from "@react-navigation/native";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { Platform } from "react-native";
 import { resolveThreadReferenceCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
 import {

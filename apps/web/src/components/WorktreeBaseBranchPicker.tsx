@@ -1,6 +1,6 @@
 import { trimAsciiWhitespace, type EnvironmentId } from "@undrstrytools/contracts";
 import type { AsyncResult } from "effect/reactivity";
-import { useGT, useMessages, plural, part } from "gt-react";
+import { useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { ChevronDownIcon, GitBranchIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState } from "react";
 

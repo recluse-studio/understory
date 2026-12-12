@@ -1,4 +1,4 @@
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { Button } from "~/components/ui/button";

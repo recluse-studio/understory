@@ -6,7 +6,7 @@ import {
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useEffect, useEffectEvent, useId } from "react";
 
 import { m } from "../../i18n/messages";

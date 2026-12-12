@@ -1,4 +1,4 @@
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 const SIDEBAR_ROW_LINES = ["top", "middle", "bottom", "hidden"] as const;
 export type SidebarRowLine = (typeof SIDEBAR_ROW_LINES)[number];

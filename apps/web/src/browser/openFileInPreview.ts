@@ -31,7 +31,7 @@ import {
 } from "~/rightPanelStore";
 
 import { resolveBrowserDefaults } from "./browserDefaults";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "~/i18n/messages";
 
 export const isBrowserPreviewFile = (path: string): boolean => /\.(?:html?|pdf)$/i.test(path);

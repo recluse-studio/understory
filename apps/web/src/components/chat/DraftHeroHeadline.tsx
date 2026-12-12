@@ -3,7 +3,7 @@ import { useComposerDraftStore } from "~/composerDraftStore";
 import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@undrstrytools/contracts";
 import { scopedProjectKey, scopeProjectRef } from "@undrstrytools/client-runtime/environment";
 import { isScratchProject } from "@undrstrytools/client-runtime/state/projects";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { FolderPlusIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { useRef, useState } from "react";

@@ -1,4 +1,4 @@
-import { T, useGT, useMessages, plural, part } from "gt-react-native";
+import { T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { cloudSpeechDisclosure } from "@undrstrytools/shared/speechCopy";
 import { setCloudSpeechKey } from "@undrstrytools/client-runtime/voice-input";

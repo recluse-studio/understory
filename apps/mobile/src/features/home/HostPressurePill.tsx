@@ -18,7 +18,7 @@ import {
 } from "@undrstrytools/contracts";
 import { formatBytes } from "@undrstrytools/shared/formatBytes";
 import { AsyncResult } from "effect/reactivity";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 

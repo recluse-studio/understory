@@ -10,7 +10,15 @@ import type {
   ProviderInstanceId,
   ServerProvider,
 } from "@undrstrytools/contracts";
-import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
+import {
+  msg,
+  T,
+  useGT,
+  useMessages,
+  plural,
+  part,
+  type Msg,
+} from "@undrstrytools/client-runtime/en";
 import { ChevronDownIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 

@@ -1,5 +1,5 @@
 import type { EnvironmentId, ProjectId } from "@undrstrytools/contracts";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { reviewCommentRangeText } from "~/lib/composerContextRecords";
 import { isMacPlatform } from "~/lib/utils";
 import { MessageCircle, Trash2 } from "lucide-react";

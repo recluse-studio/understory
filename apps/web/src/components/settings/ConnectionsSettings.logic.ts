@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import * as DateTime from "effect/DateTime";
 import type { TimestampFormat } from "@undrstrytools/contracts/settings";
-import { msg, plural, part as gtPart } from "gt-react";
+import { msg, plural, part as gtPart } from "@undrstrytools/client-runtime/en";
 
 import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls";
 import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@undrstrytools/shared/remote";

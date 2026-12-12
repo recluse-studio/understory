@@ -1,6 +1,6 @@
 import type { ProviderDriverKind, ProviderOptionDescriptor } from "@undrstrytools/contracts";
 import { getProviderOptionCurrentValue } from "@undrstrytools/shared/model";
-import { msg, T } from "gt-react";
+import { msg, T } from "@undrstrytools/client-runtime/en";
 import { ZapIcon } from "lucide-react";
 import { m, type MessageResolver } from "~/i18n/messages";
 import { UltrafastIcon } from "../Icons";

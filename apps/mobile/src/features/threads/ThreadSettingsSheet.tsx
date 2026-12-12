@@ -2,7 +2,7 @@ import {
   getPromptControlledTraits,
   getTraitSelectChange,
 } from "@undrstrytools/client-runtime/model-traits";
-import { T, useGT, useLocale, useMessages, plural, part } from "gt-react-native";
+import { T, useGT, useLocale, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import * as Dialog from "../../components/ui/Dialog";
 import { createV5StackNavigator as createNativeStackNavigator } from "../../native/createV5StackNavigator";
 import { useSheetStackOptions } from "../layout/nested-stacks";

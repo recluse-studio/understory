@@ -21,7 +21,7 @@ import {
   type ServerProvider,
 } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { type ReactNode, useMemo } from "react";
 import { Text, View } from "nitro-ui-renderer";
 

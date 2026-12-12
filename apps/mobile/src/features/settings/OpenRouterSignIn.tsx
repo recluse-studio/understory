@@ -4,7 +4,7 @@ import {
   getOpenRouterSignInStatus,
   startOpenRouterSignIn,
 } from "@undrstrytools/client-runtime/voice-input";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useState } from "react";
 import { AppState, TextInput, View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";

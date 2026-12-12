@@ -1,6 +1,6 @@
 // @effect-diagnostics globalTimers:off - Initial share check defers past cold launch.
 import type { EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m } from "../../i18n/messages.ts";
 import {

@@ -1,5 +1,5 @@
 import type { OrchestrationV2UserMessageInputIntent } from "@undrstrytools/contracts";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

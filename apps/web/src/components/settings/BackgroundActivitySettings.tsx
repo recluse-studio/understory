@@ -1,6 +1,6 @@
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { SettingsIcon } from "lucide-react";
-import { msg, T, useGT, useMessages, type Msg } from "gt-react";
+import { msg, T, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 import { type BackgroundActivityProfile } from "@undrstrytools/contracts";
 import { DEFAULT_UNIFIED_SETTINGS } from "@undrstrytools/contracts/settings";

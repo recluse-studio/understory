@@ -14,7 +14,7 @@ import {
 } from "@undrstrytools/contracts";
 import { projectCloneProgressSummary } from "@undrstrytools/client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../i18n/messages";
 import { useNewThreadHandler } from "../hooks/useHandleNewThread";

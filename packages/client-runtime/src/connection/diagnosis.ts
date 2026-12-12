@@ -11,8 +11,8 @@ import type {
   ConnectionHop,
   SupervisorConnectionState,
 } from "./model.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export type ConnectionHopResult = "ok" | "failed" | "unchecked";
 

@@ -1,7 +1,7 @@
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/models";
 import { resolveProviderInstanceDisplayName } from "@undrstrytools/client-runtime/state/provider-instance-display";
 import { CircleAlertIcon, GitBranchIcon } from "lucide-react";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import type { useProject } from "~/state/entities";

@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { msg, T, useGT, useMessages, type Msg } from "gt-react";
+import { msg, T, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { useId, useRef, useState } from "react";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";

@@ -1,6 +1,6 @@
 import type { UsageProviderKind, UsageSummary } from "@undrstrytools/contracts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 interface UsageProgressEnvironment {
   readonly label: string;

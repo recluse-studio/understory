@@ -3,7 +3,7 @@ import { m } from "~/i18n/messages";
 import * as Schema from "effect/Schema";
 import type { DeviceHubAccess } from "@undrstrytools/client-runtime/state/deviceHubAccess";
 import { useAtomMount, useAtomSet, useAtomValue } from "@effect/atom-react";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { AndroidFoldError, setAndroidFold, type AndroidFoldPosture } from "./deviceFold";

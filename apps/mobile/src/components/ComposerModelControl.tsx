@@ -1,5 +1,5 @@
 import type { ModelSelection, ProviderDriverKind } from "@undrstrytools/contracts";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import {
   buildTraitsTriggerDisplay,
   getPromptControlledTraits,

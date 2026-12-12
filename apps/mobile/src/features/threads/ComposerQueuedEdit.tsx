@@ -1,7 +1,7 @@
 import { Button } from "../../components/ui/Button";
 import type { ChatAttachment, EnvironmentId } from "@undrstrytools/contracts";
 import { Image } from "expo-image";
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { Pressable, ScrollView, View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";

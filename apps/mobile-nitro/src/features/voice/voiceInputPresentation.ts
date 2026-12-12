@@ -1,5 +1,5 @@
 import type { VoiceInputState } from "@undrstrytools/client-runtime/voice-input";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m, type MessageResolver } from "../../i18n/messages.ts";
 

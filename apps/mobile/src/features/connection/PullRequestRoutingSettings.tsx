@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages, type Msg } from "gt-react-native";
+import { msg, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { ListChoiceRow } from "../../components/ui/ListChoiceRow";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";

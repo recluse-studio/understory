@@ -10,7 +10,7 @@ import {
   type TurnItemId,
 } from "@undrstrytools/contracts";
 import { withoutRemoteUrlCredentials } from "@undrstrytools/shared/cloneUrl";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

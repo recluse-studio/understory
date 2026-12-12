@@ -7,7 +7,7 @@ import { canSnooze } from "@undrstrytools/client-runtime/state/thread-settled";
 import { AuthOrchestrationOperateScope } from "@undrstrytools/contracts";
 import * as Cause from "effect/Cause";
 import * as Haptics from "expo-haptics";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useRef } from "react";
 
 import { withThreadDismissal } from "./thread-dismissal";

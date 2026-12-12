@@ -8,7 +8,7 @@ import {
   type TextDirection,
 } from "@undrstrytools/shared/textDirection";
 import { useNavigation } from "@react-navigation/native";
-import { Plural, T, useGT, Var, plural, part } from "gt-react-native";
+import { Plural, T, useGT, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import { useRef } from "react";
 import { Platform, Pressable, ScrollView, View, type LayoutChangeEvent } from "react-native";
 import Animated, {

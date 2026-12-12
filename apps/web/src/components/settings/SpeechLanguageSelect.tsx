@@ -1,6 +1,6 @@
 import type { EnvironmentSpeechStatus } from "@undrstrytools/contracts";
 import { effectiveSpeechLanguage } from "@undrstrytools/shared/speech";
-import { useGT, useLocale } from "gt-react";
+import { useGT, useLocale } from "@undrstrytools/client-runtime/en";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 

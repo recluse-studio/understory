@@ -13,7 +13,16 @@ import {
 } from "@undrstrytools/client-runtime/state/thread-settled";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
-import { msg, T, useGT, useLocale, useMessages, Var, plural, type Msg } from "gt-react";
+import {
+  msg,
+  T,
+  useGT,
+  useLocale,
+  useMessages,
+  Var,
+  plural,
+  type Msg,
+} from "@undrstrytools/client-runtime/en";
 import { PlusIcon, XIcon } from "lucide-react";
 
 import { useNowMinute } from "../../hooks/useNowMinute";

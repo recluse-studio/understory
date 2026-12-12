@@ -2,7 +2,7 @@ import {
   addProjectRemoteSourceLabel,
   parseAddProjectRemoteSource,
 } from "@undrstrytools/client-runtime/operations/projects";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { createStackNavigator } from "nitro-ui-navigation";
 
 import type { MessageResolver } from "../../i18n/messages.ts";

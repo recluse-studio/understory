@@ -1,5 +1,5 @@
 import { ArrowDownIcon, ArrowUpIcon, PencilIcon, PlusIcon, StarIcon, XIcon } from "lucide-react";
-import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { memo, useEffect, useRef, useState } from "react";
 import {
   ProviderDriverKind,

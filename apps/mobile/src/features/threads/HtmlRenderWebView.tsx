@@ -11,7 +11,7 @@ import {
   type HtmlRenderReference,
   type HtmlRenderTheme,
 } from "@undrstrytools/shared/htmlRender";
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef, useState } from "react";
 import { Platform, Pressable, View, type ColorValue } from "react-native";
 import { WebView, type WebViewMessageEvent } from "react-native-webview";

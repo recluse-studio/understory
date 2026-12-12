@@ -14,7 +14,16 @@ import {
 } from "@undrstrytools/contracts";
 import { formatModelSlugName } from "@undrstrytools/shared/model";
 import { formatDuration } from "@undrstrytools/shared/orchestrationTimingCopy";
-import { msg, T, useGT, useMessages, Var, ordinal, part as gtPart, plural } from "gt-react";
+import {
+  msg,
+  T,
+  useGT,
+  useMessages,
+  Var,
+  ordinal,
+  part as gtPart,
+  plural,
+} from "@undrstrytools/client-runtime/en";
 import {
   ArrowLeftIcon,
   ArrowUpRightIcon,

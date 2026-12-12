@@ -3,7 +3,7 @@ import type { DevicePlatform, DeviceServiceState, EnvironmentId } from "@undrstr
 import { Check, CircleAlert } from "lucide-react";
 import { AuthSettingsWriteScope } from "@undrstrytools/contracts";
 import { useAtomMount } from "@effect/atom-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { Button } from "~/components/ui/button";

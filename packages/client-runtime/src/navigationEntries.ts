@@ -1,4 +1,4 @@
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 export const OPTIONAL_NAVIGATION_ENTRIES = ["pullRequests", "issues", "usage"] as const;
 

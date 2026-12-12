@@ -4,7 +4,7 @@ import {
   PUSH_HOOKS_APPROVAL_LABEL,
   PUSH_HOOKS_APPROVAL_QUESTION,
 } from "@undrstrytools/client-runtime/state/thread-requests";
-import { msg, T, useMessages, type Msg } from "gt-react";
+import { msg, T, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { ShieldIcon } from "lucide-react";
 import { memo, use } from "react";
 import { type PendingApproval } from "../../session-logic";

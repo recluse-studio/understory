@@ -1,4 +1,4 @@
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { searchMatchHintLabel } from "@undrstrytools/shared/paletteSearchCopy";
 import {
   findSearchTokenRanges,

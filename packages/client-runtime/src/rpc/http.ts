@@ -1,5 +1,5 @@
 import { MarkedText, markedTextEnglish, translatableMessage } from "../errors/translatable.ts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import {
   EnvironmentHttpApi,
   EnvironmentHttpCommonError,

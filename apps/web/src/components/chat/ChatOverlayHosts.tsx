@@ -7,7 +7,7 @@ import type {
 } from "@undrstrytools/contracts";
 import { rewindFileRestore } from "@undrstrytools/client-runtime/state/thread-repositories";
 import { useAtomValue } from "@effect/atom-react";
-import { T, Var } from "gt-react";
+import { T, Var } from "@undrstrytools/client-runtime/en";
 import { Atom } from "effect/reactivity";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";

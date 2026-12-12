@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Platform } from "nitro-ui-core";
 import { Text, View } from "nitro-ui-renderer";
 

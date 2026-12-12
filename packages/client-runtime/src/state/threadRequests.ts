@@ -19,8 +19,8 @@ import type { EnvironmentThreadShell } from "./models.ts";
 import * as DateTime from "effect/DateTime";
 import type { AtomCommandResult } from "./runtime.ts";
 import type { ThreadStructure, ThreadStructureVisibleTurnItem } from "./models.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export type ApprovalResponder = (
   requestId: RuntimeRequestId,

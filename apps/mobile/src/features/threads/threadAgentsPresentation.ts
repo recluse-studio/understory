@@ -14,7 +14,7 @@ import { REASONING_EFFORT_OPTION_IDS } from "@undrstrytools/client-runtime/state
 import type { OrchestrationV2Subagent, ServerProvider } from "@undrstrytools/contracts";
 import { copySorted } from "@undrstrytools/shared/Array";
 import { resolveSelectableModel } from "@undrstrytools/shared/model";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

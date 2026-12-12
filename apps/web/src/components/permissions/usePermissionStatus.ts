@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useState, useSyncExternalStore } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";

@@ -3,7 +3,7 @@ import type { ChangeRequestTerminology } from "@undrstrytools/client-runtime/sou
 import type { PullRequestActor } from "@undrstrytools/contracts";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import { Image } from "expo-image";
-import { useGT, select } from "gt-react-native";
+import { useGT, select } from "@undrstrytools/client-runtime/en";
 import { View } from "react-native";
 import { useResolveClassNames } from "uniwind";
 

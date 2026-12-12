@@ -1,4 +1,4 @@
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import { type ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { type TimestampFormat } from "@undrstrytools/contracts/settings";

@@ -15,7 +15,7 @@ import {
   type PullRequestCompletionSupport,
   type PullRequestComposerTrigger,
 } from "@undrstrytools/shared/pullRequestComposerTrigger";
-import { msg, useMessages } from "gt-react";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { CircleCheckIcon, CircleDotIcon } from "lucide-react";
 import { useId, useState, type Ref } from "react";
 import { flushSync } from "react-dom";

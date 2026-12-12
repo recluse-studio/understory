@@ -29,7 +29,7 @@ import {
   projectAtomOrNone,
 } from "../../state/threads.ts";
 import type { MenuItem } from "../../ui/NavigationBar.tsx";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import {
   resolvePreferredThreadWorktreePath,
   stagePendingTerminalLaunch,

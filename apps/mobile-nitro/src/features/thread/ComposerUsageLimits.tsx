@@ -13,7 +13,7 @@ import {
   remainingPercent,
 } from "@undrstrytools/shared/usageLimits";
 import { limitsNotice } from "@undrstrytools/shared/usageLimitsCopy";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { type ReactNode, useState } from "react";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 

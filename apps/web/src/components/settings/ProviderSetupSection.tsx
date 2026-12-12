@@ -13,7 +13,7 @@ import {
   type ProviderInstanceId,
   type ServerProvider,
 } from "@undrstrytools/contracts";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 import { Trash2Icon } from "lucide-react";
 

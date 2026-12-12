@@ -1,5 +1,5 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
-import { mFallback, msg, type M } from "gt-i18n";
+import { mFallback, msg, type M } from "@undrstrytools/shared/en";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 import { effectiveSnoozed } from "./threadSettled.ts";

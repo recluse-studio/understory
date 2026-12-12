@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/client-runtime/workflows";
 import type { EnvironmentId, WorkflowRunsAboutInput } from "@undrstrytools/contracts";
 import { StackActions, useNavigation } from "@react-navigation/native";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { Pressable, View } from "react-native";
 
 import { SymbolView } from "../../components/ui/AppSymbol";

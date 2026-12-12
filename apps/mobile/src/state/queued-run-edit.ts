@@ -8,7 +8,7 @@ import type {
 } from "@undrstrytools/contracts";
 import * as Equal from "effect/Equal";
 import { useAtomValue } from "@effect/atom-react";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import {
   replaceComposerContextReferences,
   stripAttachmentOnlyBootstrapPrompt,

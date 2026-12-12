@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { videoMimeType } from "@undrstrytools/shared/video";
-import { T, useGT, useMessages } from "gt-react-native";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { Modal, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

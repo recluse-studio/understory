@@ -8,7 +8,7 @@ import {
 } from "@pierre/diffs";
 import type { FileDiffMetadata } from "@pierre/diffs/types";
 import type { ThemeSyntax } from "@undrstrytools/shared/themePalettes";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useSyncExternalStore } from "react";
 
 import { m, type MessageResolver } from "../i18n/messages";

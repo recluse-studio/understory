@@ -1,7 +1,7 @@
 import type { OrchestrationV2Run, OrchestrationV2RunStatus, RunId } from "@undrstrytools/contracts";
 import { latestExecutedRun } from "@undrstrytools/shared/orchestrationV2ThreadError";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export type ThreadActivityStatus = "working" | "approval" | "input" | "idle";
 

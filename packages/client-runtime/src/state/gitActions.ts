@@ -4,8 +4,8 @@ import type {
   VcsStatusResult,
 } from "@undrstrytools/contracts";
 import { type ChangeRequestTerminology, sourceControlClients } from "../sourceControlClients.ts";
-import { mFallback, msg, select, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, select, part } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export type GitActionIconName = "commit" | "push" | "pr";
 

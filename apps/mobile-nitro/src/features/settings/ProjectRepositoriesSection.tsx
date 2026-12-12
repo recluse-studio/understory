@@ -17,7 +17,7 @@ import {
   type WorkspaceFolderState,
 } from "@undrstrytools/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg, type Msg } from "gt-i18n";
+import { msg, type Msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
 

@@ -1,6 +1,6 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { T, Var } from "gt-react";
+import { T, Var } from "@undrstrytools/client-runtime/en";
 import type { ComponentProps } from "react";
 
 import { cn } from "~/lib/utils";

@@ -5,7 +5,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { T, useGT, Var } from "gt-react-native";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { useEnvironmentScope } from "../../state/session";
 import { ScrollView, View } from "react-native";

@@ -7,7 +7,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { T, useGT, plural, part } from "gt-react-native";
+import { T, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { useEffect, useState } from "react";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { encodeComposerContextFragment } from "@undrstrytools/shared/composerContextClipboard";

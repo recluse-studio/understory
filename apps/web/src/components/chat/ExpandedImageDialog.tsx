@@ -1,6 +1,6 @@
 import { memo, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,

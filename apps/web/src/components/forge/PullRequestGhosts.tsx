@@ -13,7 +13,16 @@ import {
   UserPlusIcon,
   UsersIcon,
 } from "lucide-react";
-import { msg, T, useGT, useMessages, Var, select, plural, part } from "gt-react";
+import {
+  msg,
+  T,
+  useGT,
+  useMessages,
+  Var,
+  select,
+  plural,
+  part,
+} from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import {
   sourceControlClients,

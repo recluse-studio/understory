@@ -1,6 +1,6 @@
 import { readAloudShownText } from "@undrstrytools/shared/read-aloud";
 import { useRef, useState, useSyncExternalStore } from "react";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { View, type ViewInstance } from "react-native";
 import type {
   HighlightLayoutEvent,

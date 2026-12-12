@@ -16,7 +16,7 @@ import {
 import type { EnvironmentConnectionPhase } from "@undrstrytools/client-runtime/connection";
 import type { EnvironmentId, ProjectId } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 
 import { m } from "../../i18n/messages.ts";

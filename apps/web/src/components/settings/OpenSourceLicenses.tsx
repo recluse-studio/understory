@@ -7,7 +7,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { FetchHttpClient, HttpClient } from "effect/http";
 import { Atom } from "effect/reactivity";
-import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import {

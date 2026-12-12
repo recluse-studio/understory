@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { normalizePreviewUrl } from "@undrstrytools/shared/preview";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

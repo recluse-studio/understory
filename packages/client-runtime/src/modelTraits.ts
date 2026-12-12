@@ -6,8 +6,8 @@ import {
   isClaudeUltrathinkPrompt,
 } from "@undrstrytools/shared/model";
 import { REASONING_EFFORT_OPTION_IDS } from "./state/threadExecution.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 const REASONING_DESCRIPTOR_IDS: ReadonlySet<string> = new Set([
   ...REASONING_EFFORT_OPTION_IDS,

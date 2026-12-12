@@ -27,7 +27,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m as mNow } from "../i18n/messages.ts";
 import { undrstryPlatform } from "../platform/native.ts";

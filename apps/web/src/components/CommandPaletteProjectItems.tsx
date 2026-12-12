@@ -1,7 +1,7 @@
 import type { EnvironmentId, EnvironmentMachineKind } from "@undrstrytools/contracts";
 import { groupIconFallbacks } from "@undrstrytools/client-runtime/state/project-grouping";
 import { projectSearchPathTerm } from "@undrstrytools/shared/paletteSearch";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../i18n/messages";
 import type { SidebarProjectSnapshot } from "../sidebarProjectGrouping";

@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { InlineButton } from "../ui/button";
 import { useId, useState } from "react";

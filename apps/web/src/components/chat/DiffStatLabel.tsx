@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { memo } from "react";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { cn } from "~/lib/utils";

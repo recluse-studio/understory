@@ -1,4 +1,4 @@
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { translatableDetail } from "../errors/translatable.ts";
 import type {
   AuthClientPresentationMetadata,

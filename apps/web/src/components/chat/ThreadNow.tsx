@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { observeResize } from "~/lib/observeResize";
 import { threadSyncLabel, type ThreadSyncPhase } from "../../threadSync";
 import { cn } from "~/lib/utils";
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 
 /** A line of thread state for the end of the timeline. */
 export interface ThreadNowItem {

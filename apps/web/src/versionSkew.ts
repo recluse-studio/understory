@@ -7,7 +7,7 @@ import type {
 import type { ServerUpdateState } from "@undrstrytools/client-runtime/state/server";
 import { compareSemverVersions, parseSemver } from "@undrstrytools/shared/semver";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { APP_VERSION } from "./branding";
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";

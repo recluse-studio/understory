@@ -3,7 +3,7 @@ import {
   type EasDeviceHostConfig as EasDeviceHostConfigType,
 } from "@undrstrytools/contracts";
 import * as Schema from "effect/Schema";
-import { msg, plural, part } from "gt-react";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

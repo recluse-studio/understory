@@ -14,7 +14,7 @@ import {
 } from "@undrstrytools/client-runtime/state/thread-list";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import type { SnoozePresetSetting } from "@undrstrytools/contracts/settings";
-import { useLocale, useMessages } from "gt-react-native";
+import { useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { scopedProjectKey, scopedThreadKey } from "../../lib/scopedEntities";

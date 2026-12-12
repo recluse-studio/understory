@@ -1,5 +1,5 @@
 import type { EnvironmentMachineKind } from "@undrstrytools/contracts";
-import { msg, useMessages, type Msg } from "gt-react-native";
+import { msg, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";
 

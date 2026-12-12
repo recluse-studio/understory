@@ -4,7 +4,7 @@ import {
   type ServerSettings,
 } from "@undrstrytools/contracts";
 import { describe, expect, it } from "@effect/vitest";
-import { mFallback } from "gt-i18n";
+import { mFallback } from "@undrstrytools/shared/en";
 
 import { planClaudeAccountSave } from "./claudeAccounts.ts";
 

@@ -6,7 +6,7 @@ import {
   type EnvironmentId,
 } from "@undrstrytools/contracts";
 import * as Effect from "effect/Effect";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 
 import { connectionAtomRuntime } from "../connection/runtime";

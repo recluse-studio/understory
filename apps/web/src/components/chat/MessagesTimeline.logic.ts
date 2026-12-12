@@ -1,5 +1,5 @@
 import * as DateTime from "effect/DateTime";
-import { msg, plural, part } from "gt-react";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 import {
   selectRetainedTurnFoldAssistantIds,
   turnItemFoldReplyEntry,

@@ -1,5 +1,5 @@
 import type { RelayAgentActivityAggregateState } from "@undrstrytools/contracts/relay";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 
 import { m, type MessageResolver } from "../i18n/messages.ts";
 

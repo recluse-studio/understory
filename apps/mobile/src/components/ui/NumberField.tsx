@@ -14,7 +14,7 @@ import {
   tag,
   tint,
 } from "@expo/ui/swift-ui/modifiers";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { NativeThemeHost } from "./NativeThemeHost";

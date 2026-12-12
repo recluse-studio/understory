@@ -4,7 +4,7 @@ import { pipe } from "effect/Function";
 import { ChevronsLeftRightEllipsisIcon, PlusIcon, TerminalIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import {
   type DesktopDiscoveredSshHost,
   type DesktopSshEnvironmentTarget,

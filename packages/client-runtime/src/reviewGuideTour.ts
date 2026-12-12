@@ -5,8 +5,8 @@ import type {
   PullRequestReviewGuideStop,
 } from "@undrstrytools/contracts";
 import { quoteGitPatchPath } from "@undrstrytools/shared/gitPatchPath";
-import { mFallback, msg, plural, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 /** The saved guide, whether one is being written, and whether it predates the current head. */
 export function reviewGuideState(data: PullRequestReviewGuideResult | null) {

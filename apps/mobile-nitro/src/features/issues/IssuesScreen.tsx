@@ -18,7 +18,7 @@ import type {
   IssueListSort,
   IssueListState,
 } from "@undrstrytools/contracts";
-import { msg, type Msg } from "gt-i18n";
+import { msg, type Msg } from "@undrstrytools/shared/en";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

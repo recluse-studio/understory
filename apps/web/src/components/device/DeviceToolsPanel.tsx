@@ -2,7 +2,7 @@ import type { DeviceHubAccess } from "@undrstrytools/client-runtime/state/device
 import type { DevicePermission, DeviceSummary, DeviceTextSize } from "@undrstrytools/contracts";
 import { ChevronDown, X } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { Button } from "~/components/ui/button";

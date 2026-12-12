@@ -1,7 +1,7 @@
 import type { EnvironmentId, ProviderInstanceId, RuntimeMode } from "@undrstrytools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { use } from "react";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { shortcutLabelForCommand } from "../keybindings";
 import {

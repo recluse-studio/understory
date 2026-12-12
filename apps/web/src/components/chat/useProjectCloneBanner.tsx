@@ -1,4 +1,4 @@
-import { T, msg, useGT, useMessages } from "gt-react";
+import { T, msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useStableCallback } from "../../hooks/useStableCallback";

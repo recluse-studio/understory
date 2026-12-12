@@ -22,7 +22,7 @@ import {
 } from "@undrstrytools/shared/cloneUrl";
 import { ArrowRightIcon } from "lucide-react";
 import { useId, useState } from "react";
-import { T, useGT, Var, plural, part } from "gt-react";
+import { T, useGT, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import { create } from "zustand";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";

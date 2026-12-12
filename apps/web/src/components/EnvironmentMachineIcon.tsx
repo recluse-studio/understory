@@ -1,5 +1,5 @@
 import type { EnvironmentMachineKind } from "@undrstrytools/contracts";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type LucideProps } from "lucide-react";
 import type { FunctionComponent, SVGProps } from "react";
 import { LinuxIcon } from "./Icons";

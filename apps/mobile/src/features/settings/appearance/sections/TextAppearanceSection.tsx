@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages, type Msg } from "gt-react-native";
+import { msg, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { Platform } from "react-native";
 
 import { Menu } from "../../../../components/ui/Menu";

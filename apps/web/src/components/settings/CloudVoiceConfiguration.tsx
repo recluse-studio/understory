@@ -32,7 +32,7 @@ import * as Schema from "effect/Schema";
 import type { HttpClient } from "effect/http";
 import { Atom, AsyncResult } from "effect/reactivity";
 import { useId, useState } from "react";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import {
   inEnvironmentSpeechRuntime,
   runEnvironmentSpeech,

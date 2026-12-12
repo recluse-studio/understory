@@ -27,7 +27,7 @@ import {
   type CustomSnoozeInput,
 } from "@undrstrytools/client-runtime/state/thread-settled";
 import { requireNativeModule } from "expo";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEffect, useState } from "react";
 import { AppState, useWindowDimensions } from "react-native";
 

@@ -8,7 +8,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import type { ProjectId } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

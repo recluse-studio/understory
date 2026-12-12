@@ -3,7 +3,7 @@ import {
   type ProviderSubagentStatus,
 } from "@undrstrytools/client-runtime/state/thread-execution";
 import { isOrchestrationV2WorkActive } from "@undrstrytools/contracts";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";
 

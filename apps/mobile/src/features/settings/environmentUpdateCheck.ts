@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../../i18n/messages";
 import { findEnvironmentUpdate } from "./environment-maintenance";

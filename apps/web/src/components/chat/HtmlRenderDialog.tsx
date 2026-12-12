@@ -4,7 +4,7 @@ import {
   htmlRenderFrameHeight,
   type HtmlRenderReference,
 } from "@undrstrytools/shared/htmlRender";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { MinusIcon, PlusIcon, XIcon } from "lucide-react";
 import { useRef, useState } from "react";
 

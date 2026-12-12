@@ -12,7 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { create } from "zustand";
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey } from "@undrstrytools/client-runtime/environment";

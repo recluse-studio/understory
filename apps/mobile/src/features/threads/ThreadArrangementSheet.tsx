@@ -8,7 +8,7 @@ import {
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
 } from "@undrstrytools/client-runtime/state/thread-inbox";
-import { msg, T, useGT, useMessages, plural, part } from "gt-react-native";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Modal, Pressable, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";

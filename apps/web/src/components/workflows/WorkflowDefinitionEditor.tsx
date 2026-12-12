@@ -8,7 +8,7 @@ import {
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
 import { useBlocker } from "@tanstack/react-router";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { FileCode2Icon, PlusIcon } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";

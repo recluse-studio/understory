@@ -9,7 +9,7 @@ import type {
 } from "@undrstrytools/contracts/relay";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Platform } from "nitro-ui-core";
 
 import { loadDeviceId, loadOrCreateDeviceId } from "../../connection/backgroundActivity.ts";

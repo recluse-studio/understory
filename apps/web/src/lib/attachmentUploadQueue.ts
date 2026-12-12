@@ -1,4 +1,4 @@
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,

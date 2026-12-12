@@ -1,5 +1,5 @@
-import { mFallback, msg, plural, part as gtPart, select } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part as gtPart, select } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 import type { AgentFeedbackPreview, OrchestrationV2TurnItem } from "@undrstrytools/contracts";
 
 export type FeedbackRequestItem = Extract<

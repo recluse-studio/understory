@@ -8,8 +8,8 @@ import {
 } from "@undrstrytools/contracts";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export function resolveUsageAccess(
   input: {

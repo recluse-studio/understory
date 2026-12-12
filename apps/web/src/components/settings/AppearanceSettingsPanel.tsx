@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { msg, useGT, useMessages, type Msg } from "gt-react";
+import { msg, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import {
   DEFAULT_ENVIRONMENT_IDENTIFICATION_MODE,
   DEFAULT_UNIFIED_SETTINGS,

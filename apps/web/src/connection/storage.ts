@@ -22,7 +22,7 @@ import {
   makeThreadCacheWriteOrder,
 } from "@undrstrytools/client-runtime/platform";
 import { TokenStore } from "@undrstrytools/client-runtime/authorization";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import {
   ConnectionTransientError,
   ConnectionBlockedError,

@@ -1,6 +1,6 @@
 import type { ProjectScript } from "@undrstrytools/contracts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "./en";
+import type { M } from "./en";
 
 /** @public */
 export function projectScriptMenuLabel(script: ProjectScript, resolve: M = mFallback): string {

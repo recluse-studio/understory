@@ -24,7 +24,7 @@ import {
   UserRoundIcon,
   type LucideIcon,
 } from "lucide-react";
-import { msg, useGT, useMessages, type Msg } from "gt-react";
+import { msg, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { type ComposerSlashCommand, type ComposerTriggerKind } from "../../composer-logic";

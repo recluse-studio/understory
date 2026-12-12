@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useId, useState } from "react";
 import { Image, Pressable, View } from "react-native";
 

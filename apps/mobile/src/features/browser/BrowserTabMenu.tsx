@@ -11,7 +11,7 @@ import {
   type PreviewViewportSetting,
 } from "@undrstrytools/contracts";
 import { PREVIEW_VIEWPORT_PRESETS } from "@undrstrytools/shared/previewViewport";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { ControlPill } from "../../components/ui/ControlPill";
 import { Menu } from "../../components/ui/Menu";

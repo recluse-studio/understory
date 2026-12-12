@@ -15,7 +15,7 @@ import * as DateTime from "effect/DateTime";
 import { AsyncResult } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 import { useEffect, useRef, useState } from "react";
-import { msg, plural, part } from "gt-react";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { readLocalStorageValue, writeLocalStorageValue } from "../hooks/useLocalStorage";
 import { m } from "../i18n/messages";

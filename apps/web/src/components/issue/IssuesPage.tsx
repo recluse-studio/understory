@@ -37,7 +37,7 @@ import {
   UsersIcon,
 } from "lucide-react";
 import { Atom } from "effect/reactivity";
-import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import {
   Fragment,
   useEffect,

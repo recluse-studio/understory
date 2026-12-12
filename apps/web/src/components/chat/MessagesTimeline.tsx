@@ -2,7 +2,7 @@ import { readAloudController } from "../../speech/readAloud";
 import { setReadAloudRevealer } from "../../speech/readAloudHighlight";
 import { readAloudSourceAt } from "../../speech/readAloudHighlight";
 import { toastReadAloudError } from "./ReadAloudButton";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import type { SideThreadOpenIntent } from "@undrstrytools/client-runtime/side-thread";
 import type { ThreadRunSummary } from "@undrstrytools/client-runtime/state/models";
 import {

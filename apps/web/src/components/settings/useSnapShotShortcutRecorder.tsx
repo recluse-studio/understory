@@ -6,7 +6,7 @@ import {
   type SnapShotShortcut,
 } from "@undrstrytools/contracts";
 import { parseKeybindingShortcut } from "@undrstrytools/shared/keybindings";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { getDesktopSnapShotBridge } from "../../lib/desktopSnapShot";
 import {

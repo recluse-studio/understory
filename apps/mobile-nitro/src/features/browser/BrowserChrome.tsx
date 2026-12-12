@@ -1,5 +1,5 @@
 import { isDarkThemeColor, themeColorWithAlpha } from "@undrstrytools/shared/mobileTheme";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import type { ReactNode } from "react";
 import { Platform } from "nitro-ui-core";
 import { LiquidGlassView } from "nitro-ui-glass";

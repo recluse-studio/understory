@@ -9,7 +9,7 @@ import {
   proposedPlanTitle,
   stripDisplayedPlanMarkdown,
 } from "@undrstrytools/shared/proposedPlanText";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { m } from "../../i18n/messages";
 import { useRef, useState, type ReactNode } from "react";
 import { View } from "react-native";

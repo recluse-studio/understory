@@ -5,7 +5,7 @@ import {
 import { isProviderSkillUserInvocable } from "@undrstrytools/client-runtime/providerSkills";
 import { filePreviewKind } from "@undrstrytools/shared/filePreview";
 import { videoMimeType } from "@undrstrytools/shared/video";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import {
   assistantCitationLabel,

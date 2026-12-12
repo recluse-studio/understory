@@ -18,7 +18,7 @@ import { markdownMathRanges } from "@undrstrytools/shared/markdownMath";
 import { UndrstryUIKit } from "app-undrstryuikit";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";
-import { msg, plural, part } from "gt-i18n";
+import { msg, plural, part } from "@undrstrytools/shared/en";
 import { useEffect, useRef, useState } from "react";
 import { renderRoot, Text, View, ViewController } from "nitro-ui-renderer";
 

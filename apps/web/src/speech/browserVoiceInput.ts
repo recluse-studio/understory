@@ -23,7 +23,7 @@ import * as Schema from "effect/Schema";
 import { readAppleSpeechLocales, resolveAppleSpeechLocale } from "./appleSpeech";
 import { createBrowserPcmCapture } from "./browserPcmCapture";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);

@@ -1,5 +1,5 @@
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import type { ComponentType } from "react";
 import { Platform } from "nitro-ui-core";
 

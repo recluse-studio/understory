@@ -2,7 +2,7 @@ import { useIsFocused } from "@react-navigation/native";
 import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attachments";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { useAudioPlayerStatus } from "expo-audio";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useContext, useEffect, useRef, useState } from "react";
 import { AppState, Pressable, View } from "react-native";
 import type { FilePreviewSource } from "../../components/ui/FilePreviewModal";

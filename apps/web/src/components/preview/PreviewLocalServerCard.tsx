@@ -1,5 +1,5 @@
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
-import { msg, useMessages } from "gt-react";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 
 import type { MessageResolver } from "../../i18n/messages";
 import { DiscoveryListRow } from "../ui/discovery-list";

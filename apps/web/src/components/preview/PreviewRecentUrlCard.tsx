@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
 import { X } from "lucide-react";
 

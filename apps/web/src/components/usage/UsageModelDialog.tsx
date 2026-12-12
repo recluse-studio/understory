@@ -1,4 +1,4 @@
-import { T, useGT, useLocale, Var, plural, part } from "gt-react";
+import { T, useGT, useLocale, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import { formatPercent, formatTokens, formatUsd } from "@undrstrytools/shared/usageFormat";
 import { isModelCostUnknown, type ModelTotals } from "@undrstrytools/shared/usageMerge";
 

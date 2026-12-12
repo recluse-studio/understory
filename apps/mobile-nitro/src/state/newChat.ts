@@ -16,7 +16,7 @@ import {
 import { resolveProjectSettings } from "@undrstrytools/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@undrstrytools/shared/usageLimits";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { buildModelOptions, findModelOption } from "../features/modelPicker/modelOptions.ts";
 import { armLiveActivityForLocalWork } from "../features/notifications/pushRegistration.ts";

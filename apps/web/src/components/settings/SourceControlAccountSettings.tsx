@@ -1,7 +1,7 @@
 import type { EnvironmentId, SourceControlProviderAuth } from "@undrstrytools/contracts";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import { useState } from "react";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 
 import { useEnvironmentSettings } from "../../hooks/useSettings";
 import { serverEnvironment } from "../../state/server";

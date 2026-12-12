@@ -1,7 +1,7 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../i18n/messages";
 

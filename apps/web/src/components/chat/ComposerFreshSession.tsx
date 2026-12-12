@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { EraserIcon } from "lucide-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

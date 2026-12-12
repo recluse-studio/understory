@@ -1,6 +1,6 @@
 import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
-import { useGT, useMessages, plural, part as gtPart } from "gt-react";
+import { useGT, useMessages, plural, part as gtPart } from "@undrstrytools/client-runtime/en";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
 import {
   draftRuntimeModeLimitsInstance,

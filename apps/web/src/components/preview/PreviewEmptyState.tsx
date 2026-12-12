@@ -1,4 +1,4 @@
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import type { EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
 import { parseUrl } from "@undrstrytools/shared/url";
 import { Globe, History, RadioTower } from "lucide-react";

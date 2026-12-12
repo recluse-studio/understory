@@ -1,8 +1,8 @@
 import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@undrstrytools/contracts";
 import { compareSemverVersions, parseSemver } from "@undrstrytools/shared/semver";
-import { mFallback, msg, select, part } from "gt-i18n";
+import { mFallback, msg, select, part } from "@undrstrytools/shared/en";
 import { formatConjunctionList } from "./listFormat.ts";
-import type { M } from "gt-i18n";
+import type { M } from "@undrstrytools/shared/en";
 
 const CLAUDE_CODE_NAME = "Claude Code";
 

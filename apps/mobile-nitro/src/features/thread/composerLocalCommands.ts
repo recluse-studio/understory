@@ -26,7 +26,7 @@ import {
 import { orchestrationV2WorktreePending } from "@undrstrytools/shared/orchestrationV2ThreadError";
 import { hasProviderUsageLimits } from "@undrstrytools/shared/usageLimits";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { useThreadPicks } from "../modelPicker/ModelPicker.tsx";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";

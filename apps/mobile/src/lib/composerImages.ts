@@ -14,7 +14,7 @@ import {
 } from "@undrstrytools/contracts";
 import type { AttachmentUploadStatus } from "@undrstrytools/client-runtime/state/attachment-uploads";
 import type { DocumentPickerResult } from "expo-document-picker";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import { estimateBase64ByteSize } from "./base64";
 import {

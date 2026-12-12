@@ -22,7 +22,7 @@ import {
   type ProjectId,
 } from "@undrstrytools/contracts";
 import * as Result from "effect/Result";
-import { T, msg, useGT, useMessages } from "gt-react-native";
+import { T, msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 import { View, type ColorValue } from "react-native";
 

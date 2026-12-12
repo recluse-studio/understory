@@ -5,7 +5,7 @@ import {
   terminalOutputSpans,
   UNDERSTORY_TERMINAL_PALETTE,
 } from "@undrstrytools/shared/terminalOutput";
-import { T, Var } from "gt-react";
+import { T, Var } from "@undrstrytools/client-runtime/en";
 import { useLayoutEffect, useRef } from "react";
 
 import { useTheme } from "../../hooks/useTheme";

@@ -3,7 +3,7 @@ import { EnvironmentId, ThreadId, TurnItemId } from "@undrstrytools/contracts";
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import { turnItemDetailRevision } from "@undrstrytools/client-runtime/work-log/item-detail";
 import { mcpAppFromToolItem } from "@undrstrytools/shared/toolOutput";
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

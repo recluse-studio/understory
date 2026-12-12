@@ -22,7 +22,7 @@ import {
   UserRoundIcon,
   UserRoundXIcon,
 } from "lucide-react";
-import { msg, useGT, useMessages, plural, part, type Msg } from "gt-react";
+import { msg, useGT, useMessages, plural, part, type Msg } from "@undrstrytools/client-runtime/en";
 import { Children, type CSSProperties, isValidElement, type ReactNode, useState } from "react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

@@ -6,7 +6,7 @@ import type {
 import { buildProjectGroups } from "@undrstrytools/client-runtime/state/project-grouping";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useMemo } from "react";
 
 import { useLocale, useMessages } from "../../i18n/messages.ts";

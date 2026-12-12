@@ -1,7 +1,7 @@
 import * as HostProcess from "@undrstrytools/shared/HostProcess";
 import type { Certificate, Session, WebContents } from "electron";
 import { app, BrowserWindow, session, systemPreferences } from "electron";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Digest from "effect/crypto/Digest";

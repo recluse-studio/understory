@@ -7,7 +7,7 @@ import type {
   EnvironmentId,
   SOURCE_CONTROL_MEDIA_ASSET,
 } from "@undrstrytools/contracts";
-import { msg, useGT, useMessages } from "gt-react";
+import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { TriangleAlertIcon } from "lucide-react";
 import {
   createContext,

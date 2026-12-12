@@ -1,4 +1,4 @@
-import { T, msg, useGT, useMessages } from "gt-react";
+import { T, msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { type MessageResolver } from "~/i18n/messages";
 import { type WorktreeSetupSnapshot, type WorktreeSetupStage } from "@undrstrytools/contracts";
 import { worktreeSetupStageLabel } from "@undrstrytools/client-runtime/contract-labels";

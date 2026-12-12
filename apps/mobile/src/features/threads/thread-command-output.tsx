@@ -1,4 +1,4 @@
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import type { EnvironmentId, ThreadId, TurnItemId } from "@undrstrytools/contracts";
 import { TERMINAL_PALETTES, terminalOutputSpans } from "@undrstrytools/shared/terminalOutput";
 import type React from "react";

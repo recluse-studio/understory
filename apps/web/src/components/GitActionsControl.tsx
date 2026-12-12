@@ -1,6 +1,6 @@
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { sourceControlInstallHintText } from "@undrstrytools/client-runtime/contract-labels";
-import { msg, T, useGT, useMessages, Var, select } from "gt-react";
+import { msg, T, useGT, useMessages, Var, select } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./forge/changeRequestTerm";
 import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";

@@ -19,7 +19,7 @@ import {
   filePreviewKind,
   hostPreviewMimeTypeFromExtension,
 } from "@undrstrytools/shared/filePreview";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 import { useEffect, useRef, useState } from "react";
 import { ScrollView, ScrollViewContent, Text, TextInput, View } from "nitro-ui-renderer";
 

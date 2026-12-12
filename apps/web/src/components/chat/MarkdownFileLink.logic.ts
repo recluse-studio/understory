@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { splitFilePathPosition } from "@undrstrytools/shared/fileLinks";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../../i18n/messages";
 

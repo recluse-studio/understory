@@ -5,7 +5,7 @@ import type {
   ServerObservability,
 } from "@undrstrytools/contracts";
 import { useEffect, useEffectEvent, useState } from "react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../../i18n/messages";
 
 import { serverEnvironment } from "../../state/server";

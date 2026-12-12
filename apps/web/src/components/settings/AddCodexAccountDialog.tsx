@@ -7,7 +7,7 @@ import {
   type EnvironmentId,
   type ServerProvider,
 } from "@undrstrytools/contracts";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useState, type ReactNode } from "react";
 import { usesChatGptSharing } from "@undrstrytools/shared/usageLimits";
 

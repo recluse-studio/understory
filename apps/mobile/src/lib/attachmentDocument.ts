@@ -6,7 +6,7 @@ import {
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
 import * as Dialog from "../components/ui/Dialog";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import {
   filePreviewDelimiter,

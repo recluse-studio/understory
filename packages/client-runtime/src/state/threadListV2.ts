@@ -2,7 +2,7 @@
 import type { EnvironmentId, ProjectId, ScopedProjectRef } from "@undrstrytools/contracts";
 import type { SnoozePresetSetting } from "@undrstrytools/contracts/settings";
 import { foldSearchQuery } from "@undrstrytools/shared/paletteSearch";
-import { mFallback, msg, type M } from "gt-i18n";
+import { mFallback, msg, type M } from "@undrstrytools/shared/en";
 
 import { resolveThreadProviderStack, type EnvironmentThreadShell } from "./models.ts";
 import { createInboxReturnTracker } from "./threadInbox.ts";

@@ -1,5 +1,5 @@
 import type { FileReadExcerpt } from "@undrstrytools/client-runtime/work-log/item-detail";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { memo } from "react";
 
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";

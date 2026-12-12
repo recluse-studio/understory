@@ -35,7 +35,7 @@ import {
 } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, type Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { type ReactNode, useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

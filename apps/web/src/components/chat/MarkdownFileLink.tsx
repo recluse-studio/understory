@@ -9,7 +9,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { ContextMenuSource, EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
 import { memo, useState, type MouseEvent as ReactMouseEvent } from "react";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { FolderIcon } from "lucide-react";
 
 import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../../contextMenuSource";

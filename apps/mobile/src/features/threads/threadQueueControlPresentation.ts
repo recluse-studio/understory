@@ -1,5 +1,5 @@
 import type { EnvironmentId, RunId, ThreadId } from "@undrstrytools/contracts";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { assistantCitationsToPlainText } from "@undrstrytools/shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,

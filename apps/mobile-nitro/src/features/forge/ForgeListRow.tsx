@@ -1,6 +1,6 @@
 import { pullRequestLabelColor } from "@undrstrytools/client-runtime/pull-request-list";
 import type { PullRequestActor } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { memo, type ReactNode, useEffect } from "react";
 import { Text, View } from "nitro-ui-renderer";
 

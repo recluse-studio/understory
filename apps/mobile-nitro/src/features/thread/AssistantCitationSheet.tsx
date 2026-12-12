@@ -13,7 +13,7 @@ import {
 } from "@undrstrytools/shared/assistantCitations";
 import { UndrstryUIKit } from "app-undrstryuikit";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { renderRoot, Text, TextInput, View, ViewController } from "nitro-ui-renderer";
 

@@ -1,6 +1,6 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { ArrowDownUpIcon, LanguagesIcon, SearchIcon } from "lucide-react";
-import { T, useGT, useLocale } from "gt-react";
+import { T, useGT, useLocale } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Button } from "../ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";

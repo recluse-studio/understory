@@ -4,7 +4,7 @@ import {
 } from "@undrstrytools/contracts";
 import { scopedThreadKey } from "@undrstrytools/client-runtime/environment";
 import { useState } from "react";
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { Platform, ScrollView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useOpenLinkedThread } from "../features/threads/useOpenLinkedThread";

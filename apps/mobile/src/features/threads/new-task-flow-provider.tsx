@@ -1,7 +1,7 @@
 import { ActiveNewTaskContext } from "../../state/active-new-task";
 import { orderPinnedEnvironmentsFirst } from "@undrstrytools/client-runtime/state/presentation";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { resolveNewThreadModelSelection } from "@undrstrytools/shared/usageLimits";
 import { trimMessageText } from "@undrstrytools/shared/model";
 import { subscribeAppActive } from "../../lib/appState";

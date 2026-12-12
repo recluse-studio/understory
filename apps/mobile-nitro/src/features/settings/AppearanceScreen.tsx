@@ -6,7 +6,7 @@ import {
   type MobileThemeAppearance,
 } from "@undrstrytools/shared/mobileTheme";
 import { mixThemePreviewBase } from "@undrstrytools/shared/themePreview";
-import { msg, type Msg } from "gt-i18n";
+import { msg, type Msg } from "@undrstrytools/shared/en";
 import { Platform } from "nitro-ui-core";
 import { Text, View } from "nitro-ui-renderer";
 

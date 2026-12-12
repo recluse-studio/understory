@@ -9,7 +9,7 @@ import {
   IssueTrackerKind,
 } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { useMessages } from "../../i18n/messages.ts";
 import type { DetailRoutes } from "../../routes.ts";

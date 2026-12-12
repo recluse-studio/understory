@@ -3,7 +3,7 @@ import {
   rankSearchItems,
   scoreSearchTerms,
 } from "@undrstrytools/shared/paletteSearch";
-import { msg, type Msg } from "gt-react-native";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

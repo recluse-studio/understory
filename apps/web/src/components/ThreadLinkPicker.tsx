@@ -2,7 +2,7 @@ import { scopedProjectKey, scopeProjectRef } from "@undrstrytools/client-runtime
 import { filterSearchableThreads } from "@undrstrytools/client-runtime/state/thread-search";
 import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import { CheckIcon, MessageSquareIcon } from "lucide-react";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { useProjects, useVisibleThreadShells } from "~/state/entities";

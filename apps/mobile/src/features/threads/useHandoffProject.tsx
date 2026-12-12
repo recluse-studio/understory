@@ -10,7 +10,7 @@ import {
   type TurnItemId,
 } from "@undrstrytools/contracts";
 import { withoutRemoteUrlCredentials } from "@undrstrytools/shared/cloneUrl";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { ListChoiceRow } from "../../components/ui/ListChoiceRow";

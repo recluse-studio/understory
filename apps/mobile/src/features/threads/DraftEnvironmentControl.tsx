@@ -1,4 +1,4 @@
-import { T, useGT, Var } from "gt-react-native";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { Pressable } from "react-native";
 import type { EnvironmentMachineKind } from "@undrstrytools/contracts";
 import type { EnvironmentConnectionPhase } from "@undrstrytools/client-runtime/connection";

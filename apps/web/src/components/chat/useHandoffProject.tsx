@@ -4,7 +4,7 @@ import type {
   ScopedThreadRef,
   ThreadHandoffProjectChoice,
 } from "@undrstrytools/contracts";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { useAddProjectTargets } from "~/hooks/useAddProjectTargets";

@@ -1,7 +1,7 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { CHATGPT_USAGE_URL } from "@undrstrytools/shared/usageLimits";
 import { collectExternalUsageLinks } from "@undrstrytools/shared/usageLimitsCopy";
-import { T, useMessages, Var } from "gt-react-native";
+import { T, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { use } from "react";
 import { Pressable, View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";

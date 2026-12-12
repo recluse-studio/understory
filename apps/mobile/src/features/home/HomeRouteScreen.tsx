@@ -5,7 +5,7 @@ import { NativePrimaryColumnContext } from "../../native/v5-workspace-context";
 import { useNavigation } from "@react-navigation/native";
 import { useMemo, useState } from "react";
 import { Platform } from "react-native";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import { pickableProjectGroups } from "@undrstrytools/client-runtime/state/project-grouping";

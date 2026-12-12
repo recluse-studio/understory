@@ -13,7 +13,7 @@ import {
   executeAtomQuery,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import type { AssetResource, EnvironmentId } from "@undrstrytools/contracts";
 import * as Clock from "effect/Clock";

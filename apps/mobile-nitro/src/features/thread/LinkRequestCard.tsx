@@ -24,7 +24,7 @@ import {
   type OrchestrationV2ProjectedTurnItem,
 } from "@undrstrytools/contracts";
 import { UndrstryUIKit } from "app-undrstryuikit";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 import * as Result from "effect/Result";

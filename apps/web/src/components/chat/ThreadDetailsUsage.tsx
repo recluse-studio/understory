@@ -16,7 +16,7 @@ import {
 } from "@undrstrytools/shared/usageLimits";
 import { formatDuration, limitsNotice } from "@undrstrytools/shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
-import { msg, useGT, useLocale, useMessages } from "gt-react";
+import { msg, useGT, useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import { useId, useState, type ReactNode } from "react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";

@@ -3,7 +3,7 @@ import {
   type EnvironmentId,
   resolveEnvironmentMachineKind,
 } from "@undrstrytools/contracts";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";
 import { useClientSettings } from "../hooks/useSettings";

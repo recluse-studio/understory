@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import * as Option from "effect/Option";
 import * as Speech from "expo-speech";
-import { plural, part, T, useGT } from "gt-react-native";
+import { plural, part, T, useGT } from "@undrstrytools/client-runtime/en";
 import { ScrollView, TextInput, View } from "react-native";
 import {
   AuthSettingsWriteScope,

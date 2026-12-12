@@ -48,7 +48,7 @@ import {
 } from "@undrstrytools/shared/composerTrigger";
 import { isUsageLimitsCommand } from "@undrstrytools/shared/usageLimits";
 import { trimMessageText } from "@undrstrytools/shared/model";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import * as Cause from "effect/Cause";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";

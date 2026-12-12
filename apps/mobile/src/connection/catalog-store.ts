@@ -5,7 +5,7 @@ import {
 } from "@undrstrytools/client-runtime/platform";
 import { ConnectionTransientError } from "@undrstrytools/client-runtime/connection";
 import * as Effect from "effect/Effect";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";

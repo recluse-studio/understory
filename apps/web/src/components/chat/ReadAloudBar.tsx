@@ -1,6 +1,6 @@
 import { READ_ALOUD_SPEEDS } from "@undrstrytools/contracts";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { ArrowDownIcon, ArrowUpIcon, PauseIcon, PlayIcon, SquareIcon } from "lucide-react";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";

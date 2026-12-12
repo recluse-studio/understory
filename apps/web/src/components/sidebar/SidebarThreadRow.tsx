@@ -75,7 +75,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { msg, T, useGT, useMessages, Var, plural, part, n } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part, n } from "@undrstrytools/client-runtime/en";
 
 import type { MessageResolver } from "../../i18n/messages";
 

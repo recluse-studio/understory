@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import type { SourceControlSignInPrompt } from "@undrstrytools/contracts";
 import {
   readHostCredentialSettings,

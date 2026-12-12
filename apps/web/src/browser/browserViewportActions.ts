@@ -5,7 +5,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { PreviewViewportSetting, ScopedThreadRef } from "@undrstrytools/contracts";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { toastManager } from "~/components/ui/toast";
 import { m } from "~/i18n/messages";

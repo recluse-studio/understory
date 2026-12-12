@@ -7,7 +7,7 @@ import type { ScopedThreadRef } from "@undrstrytools/contracts";
 import type { ClientSettings } from "@undrstrytools/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
-import { onCurrentMessagesChange } from "gt-react";
+import { onCurrentMessagesChange } from "@undrstrytools/client-runtime/en";
 
 import { applyAppearanceContrast } from "./appearanceContrast";
 import { applyAppearanceFontVariables, TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "./appearanceFonts";

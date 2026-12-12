@@ -2,7 +2,7 @@ import {
   type SideThreadOpenIntent,
   sideThreadOpenIntentOf,
 } from "@undrstrytools/client-runtime/side-thread";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { createContext, use, type KeyboardEvent, type MouseEvent } from "react";
 
 import { contextMenuSourceOf } from "../contextMenuSource";

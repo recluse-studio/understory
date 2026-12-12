@@ -1,4 +1,4 @@
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@undrstrytools/client-runtime/environment";
 import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";

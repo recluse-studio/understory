@@ -1,5 +1,5 @@
 import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@undrstrytools/contracts";
-import { T, useLocale, Var } from "gt-react";
+import { T, useLocale, Var } from "@undrstrytools/client-runtime/en";
 
 import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { compareLanguageLabels, languageLabel } from "./SpeechLanguageSelect";

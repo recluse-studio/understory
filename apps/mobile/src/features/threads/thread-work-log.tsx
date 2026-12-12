@@ -18,7 +18,7 @@ import {
   userInputRequestQuestions,
 } from "@undrstrytools/client-runtime/work-log/user-input";
 import * as Haptics from "expo-haptics";
-import { T, useGT, useMessages, plural, part } from "gt-react-native";
+import { T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { Image } from "expo-image";
 import { type AppSymbolName, SymbolView } from "../../components/ui/AppSymbol";
 import { MaskedView } from "@expo/ui/community/masked-view";

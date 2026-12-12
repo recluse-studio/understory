@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { videoMimeType } from "@undrstrytools/shared/video";
 import * as Effect from "effect/Effect";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import * as Equal from "effect/Equal";
 import * as Hash from "effect/Hash";

@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 export type WizardNavigation =
   | { readonly kind: "navigate"; readonly step: number }

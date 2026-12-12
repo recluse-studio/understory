@@ -9,7 +9,7 @@ import {
   getSelectedReviewCommentLines,
 } from "@undrstrytools/shared/reviewCommentFormat";
 import { AsyncResult } from "effect/reactivity";
-import { msg, plural, part } from "gt-i18n";
+import { msg, plural, part } from "@undrstrytools/shared/en";
 import { useMemo, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

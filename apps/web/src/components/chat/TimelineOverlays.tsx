@@ -1,4 +1,4 @@
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import { ChevronDownIcon, PaperclipIcon } from "lucide-react";
 
 import { Button } from "../ui/button";

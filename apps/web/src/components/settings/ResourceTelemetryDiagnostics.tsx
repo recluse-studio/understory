@@ -36,7 +36,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../../i18n/messages";
 
 import {

@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
 import { Image } from "expo-image";
-import { msg, T, useMessages } from "gt-react-native";
+import { msg, T, useMessages } from "@undrstrytools/client-runtime/en";
 import { View } from "react-native";
 
 import { AppText as Text } from "./ui/AppText";

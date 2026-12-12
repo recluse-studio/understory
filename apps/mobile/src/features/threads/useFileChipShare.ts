@@ -9,7 +9,7 @@ import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 import * as Haptics from "expo-haptics";
-import { msg, useGT } from "gt-react-native";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { m } from "../../i18n/messages";
 import { useEffect, useRef } from "react";
 import { AccessibilityInfo, Platform, ToastAndroid } from "react-native";

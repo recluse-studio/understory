@@ -1,8 +1,8 @@
 import type { ServerConfig } from "@undrstrytools/contracts";
 import { isLocalLoopbackHost } from "@undrstrytools/shared/hostClassification";
 import * as Option from "effect/Option";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 import { type MarkedText, resolveMarkedText } from "../errors/translatable.ts";
 import type { ConnectionCatalogEntry } from "./catalog.ts";

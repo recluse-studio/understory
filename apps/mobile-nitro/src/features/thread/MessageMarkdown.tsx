@@ -19,7 +19,7 @@ import {
   type ThreadLink,
   threadLinkCandidates,
 } from "@undrstrytools/shared/threadLinks";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Image, Text, View } from "nitro-ui-renderer";

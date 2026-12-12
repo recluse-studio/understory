@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 export const PREVIEW_RECENT_URL_LIMIT = 10;
 

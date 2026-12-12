@@ -11,7 +11,7 @@ import {
   type OrchestrationMessageContext,
   resolveEnvironmentMachineKind,
 } from "@undrstrytools/contracts";
-import { msg, part, select } from "gt-i18n";
+import { msg, part, select } from "@undrstrytools/shared/en";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

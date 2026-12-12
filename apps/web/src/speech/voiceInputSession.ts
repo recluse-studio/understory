@@ -32,7 +32,7 @@ import {
 } from "./browserVoiceInput";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
 import { bindAudioGrant, readCleanupGrant } from "./voiceConsent";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 
 const isEnvironmentInternalError = Schema.is(EnvironmentInternalError);

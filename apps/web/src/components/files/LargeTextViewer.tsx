@@ -1,4 +1,4 @@
-import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { toastManager } from "~/components/ui/toast";

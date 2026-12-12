@@ -1,4 +1,4 @@
-import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react-native";
+import { msg, T, useGT, useMessages, Var, type Msg } from "@undrstrytools/client-runtime/en";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";

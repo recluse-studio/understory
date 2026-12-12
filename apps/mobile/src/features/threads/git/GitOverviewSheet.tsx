@@ -16,7 +16,7 @@ import {
   useNavigation,
   type StaticScreenProps,
 } from "@react-navigation/native";
-import { useGT, useMessages, plural, part, select } from "gt-react-native";
+import { useGT, useMessages, plural, part, select } from "@undrstrytools/client-runtime/en";
 import { use, useEffect, useState } from "react";
 import { RefreshControl } from "../../../components/ui/RefreshControl";
 import { NativeScrollView } from "../../../native/NativeScrollViewMarker";

@@ -1,6 +1,6 @@
 import { resolveEnvironmentMachineKind, type EnvironmentId } from "@undrstrytools/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { ChevronRightIcon, LayersIcon } from "lucide-react";
 import type { ReactNode } from "react";
 

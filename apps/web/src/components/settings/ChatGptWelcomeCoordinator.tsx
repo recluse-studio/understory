@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { usesChatGptSharing } from "@undrstrytools/shared/usageLimits";
-import { T, Var } from "gt-react";
+import { T, Var } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { environmentPresentations } from "../../state/presentation";
 import { OpenAI } from "../Icons";

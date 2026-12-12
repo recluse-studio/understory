@@ -7,7 +7,7 @@ import type {
   ProjectId,
 } from "@undrstrytools/contracts";
 import { FolderGit2Icon, LayersIcon, ListFilterIcon, TagIcon, UserIcon } from "lucide-react";
-import { T, useGT, plural, part } from "gt-react";
+import { T, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { useState, type ReactNode } from "react";
 
 import { Button } from "~/components/ui/button";

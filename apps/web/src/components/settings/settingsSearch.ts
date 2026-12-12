@@ -10,7 +10,7 @@ import {
 } from "@undrstrytools/client-runtime/source-control-clients";
 import { DEFAULT_KEYBINDINGS } from "@undrstrytools/shared/keybindings";
 import * as Schema from "effect/Schema";
-import { mFallback, msg, useMessages, type Msg } from "gt-react";
+import { mFallback, msg, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
 import { writeLocalStorageValue } from "../../hooks/useLocalStorage";
 import type { MessageResolver } from "../../i18n/messages";

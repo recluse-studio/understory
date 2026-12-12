@@ -1,4 +1,4 @@
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { useId, useState, type KeyboardEvent } from "react";
 
 import { Button } from "../ui/button";

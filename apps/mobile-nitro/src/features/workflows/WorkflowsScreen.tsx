@@ -14,7 +14,7 @@ import {
 import type { EnvironmentId, WorkflowRunsSnapshot } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
-import { msg, type Msg } from "gt-i18n";
+import { msg, type Msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";

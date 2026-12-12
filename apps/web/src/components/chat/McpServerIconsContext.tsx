@@ -1,6 +1,6 @@
 import type { EnvironmentId, ToolActivityIcon } from "@undrstrytools/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import { createContext, type ReactNode, use } from "react";
 
 import { useEnvironmentQuery } from "../../state/query";

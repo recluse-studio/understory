@@ -31,7 +31,7 @@ import { speechModelDownloadPercent } from "@undrstrytools/shared/speech";
 import { cloudSpeechDisclosure } from "@undrstrytools/shared/speechCopy";
 import { AsyncResult } from "effect/reactivity";
 import * as Schema from "effect/Schema";
-import { msg, part, plural, type Msg } from "gt-i18n";
+import { msg, part, plural, type Msg } from "@undrstrytools/shared/en";
 import { useEffect, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

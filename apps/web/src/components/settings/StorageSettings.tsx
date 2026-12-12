@@ -21,7 +21,7 @@ import { useDebouncedValue } from "../../state/queries";
 import { AnimatedHeight } from "../AnimatedHeight";
 import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
-import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../../i18n/messages";
 
 import { Input } from "../ui/input";

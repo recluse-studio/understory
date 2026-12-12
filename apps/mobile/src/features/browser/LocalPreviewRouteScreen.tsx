@@ -1,7 +1,7 @@
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { EnvironmentId } from "@undrstrytools/contracts";
 import { normalizePreviewUrl } from "@undrstrytools/shared/preview";
-import { msg, useGT } from "gt-react-native";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";

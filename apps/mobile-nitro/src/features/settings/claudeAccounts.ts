@@ -10,7 +10,7 @@ import {
   type ProviderInstanceMutation,
   type ServerSettings,
 } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 

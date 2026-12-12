@@ -9,8 +9,8 @@ import { formatModelSlugName, resolveSelectableModel } from "@undrstrytools/shar
 import { fileDisplayName } from "@undrstrytools/shared/path";
 import { resolveModelShortName } from "../providerClients.ts";
 import { isTerminalSubagentStatus } from "./subagentRuntime.ts";
-import { mFallback, msg, plural, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export function subagentGroupSummary(
   members: ReadonlyArray<{ readonly status: OrchestrationV2TurnItemStatus }>,

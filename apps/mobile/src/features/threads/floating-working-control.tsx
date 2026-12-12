@@ -1,6 +1,6 @@
 import type { SubagentPillSegment } from "@undrstrytools/client-runtime/state/thread-subagents";
 import { GlassContainer, GlassView } from "expo-glass-effect";
-import { useGT, plural, part } from "gt-react-native";
+import { useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { type LayoutChangeEvent, Pressable, useWindowDimensions, View } from "react-native";
 import Animated, {

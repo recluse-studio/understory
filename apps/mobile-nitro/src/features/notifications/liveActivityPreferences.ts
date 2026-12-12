@@ -26,7 +26,7 @@ import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { RELAY_URL } from "../../cloud/config.ts";
 import { loadOrCreateDeviceId } from "../../connection/backgroundActivity.ts";

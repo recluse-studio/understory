@@ -15,7 +15,7 @@ import {
 import { filePreviewKind } from "@undrstrytools/shared/filePreview";
 import { imageMimeType } from "@undrstrytools/shared/image";
 import { videoMimeType } from "@undrstrytools/shared/video";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 /** The working row while Understory's own compaction runs. */
 export const IDLE_COMPACTING_LABELS = {

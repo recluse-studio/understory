@@ -16,7 +16,16 @@ import {
   type VcsRef,
   type ThreadId,
 } from "@undrstrytools/contracts";
-import { msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
+import {
+  msg,
+  T,
+  useGT,
+  useMessages,
+  Var,
+  plural,
+  part,
+  select,
+} from "@undrstrytools/client-runtime/en";
 import { GitBranchIcon } from "lucide-react";
 import {
   useEffect,

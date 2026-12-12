@@ -1,7 +1,7 @@
 import type { RunId, ScreenReaderAnnouncements } from "@undrstrytools/contracts";
 import * as DateTime from "effect/DateTime";
 import { searchToolLabelParts } from "@undrstrytools/shared/toolActivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../../i18n/messages";
 import type { TimelineEntry, WorkLogEntry } from "../../session-logic";

@@ -2,7 +2,7 @@ import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import type { DesktopSnapShotState } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import { Atom, type AtomRegistry } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../i18n/messages";
 import { getDesktopSnapShotBridge } from "../lib/desktopSnapShot";

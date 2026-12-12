@@ -7,7 +7,7 @@ import type {
   ScopedThreadRef,
 } from "@undrstrytools/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef } from "react";
 
 import { resolveSpeechPresentation } from "~/components/chat/ComposerSpeechButton";

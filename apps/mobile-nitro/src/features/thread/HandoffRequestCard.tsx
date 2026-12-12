@@ -27,7 +27,7 @@ import {
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import * as Result from "effect/Result";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useRef, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
 

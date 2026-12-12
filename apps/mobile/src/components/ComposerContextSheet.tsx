@@ -1,4 +1,4 @@
-import { T, useGT, useMessages, Var, select } from "gt-react-native";
+import { T, useGT, useMessages, Var, select } from "@undrstrytools/client-runtime/en";
 
 import { Button } from "./ui/Button";
 import * as Dialog from "./ui/Dialog";

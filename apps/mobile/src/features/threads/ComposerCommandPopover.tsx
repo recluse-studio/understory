@@ -12,7 +12,7 @@ import type {
 } from "@undrstrytools/contracts";
 import type { ComposerTriggerKind } from "@undrstrytools/shared/composerTrigger";
 import { formatProviderSkillDisplayName } from "@undrstrytools/shared/inlineSkills";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 

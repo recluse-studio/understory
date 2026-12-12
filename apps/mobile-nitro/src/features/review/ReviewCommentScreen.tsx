@@ -3,7 +3,7 @@ import {
   getReviewUnifiedLineNumber,
   getSelectedReviewCommentLines,
 } from "@undrstrytools/shared/reviewCommentFormat";
-import { msg, plural, part } from "gt-i18n";
+import { msg, plural, part } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, TextInput, View } from "nitro-ui-renderer";

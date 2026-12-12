@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { Platform } from "react-native";
 
 import { AppBar } from "../../../components/ui/AppBar";

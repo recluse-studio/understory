@@ -19,7 +19,7 @@ import {
   type ProjectId,
 } from "@undrstrytools/contracts";
 import * as Result from "effect/Result";
-import { T, msg, useGT, useMessages } from "gt-react";
+import { T, msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { CheckIcon, LockIcon, MinusIcon, MonitorUpIcon } from "lucide-react";
 import { useRef, useState } from "react";
 

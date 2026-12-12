@@ -11,7 +11,7 @@ import {
   wasBootstrapThreadNotCreated,
 } from "@undrstrytools/client-runtime/errors";
 import { Atom } from "effect/reactivity";
-import { msg, plural, part } from "gt-react";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,

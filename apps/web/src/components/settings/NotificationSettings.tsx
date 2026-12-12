@@ -1,5 +1,5 @@
 import { settlePromise } from "@undrstrytools/client-runtime/state/runtime";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import {

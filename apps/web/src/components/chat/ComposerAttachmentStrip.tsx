@@ -7,7 +7,7 @@ import type {
 } from "@undrstrytools/contracts";
 import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { T, useGT, useMessages, plural, part } from "gt-react";
+import { T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import {
   CircleAlertIcon,
   FileIcon,

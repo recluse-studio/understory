@@ -1,7 +1,7 @@
 import { ProjectMonogramText } from "@undrstrytools/contracts";
 import { countProjectMonogramGraphemes } from "@undrstrytools/shared/projectMonogram";
 import * as Schema from "effect/Schema";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 import { lucideIconNames } from "./lib/lucideIconByName";
 export { PROJECT_ICON_COLORS, projectIconColorClassName } from "./projectIconColors";
 

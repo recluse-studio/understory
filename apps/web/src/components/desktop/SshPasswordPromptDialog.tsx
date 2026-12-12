@@ -3,7 +3,7 @@ import { settlePromise } from "@undrstrytools/client-runtime/state/runtime";
 import type { DesktopSshPasswordPromptRequest } from "@undrstrytools/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
-import { msg, T, useGT, Var } from "gt-react";
+import { msg, T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 
 import { m } from "../../i18n/messages";

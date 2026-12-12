@@ -19,7 +19,16 @@ import {
   type ThreadPullRequestLink,
   type VcsStatusResult,
 } from "@undrstrytools/contracts";
-import { msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
+import {
+  msg,
+  T,
+  useGT,
+  useMessages,
+  Var,
+  plural,
+  part,
+  select,
+} from "@undrstrytools/client-runtime/en";
 import { FolderGit2Icon, TerminalIcon } from "lucide-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { useEnvironment, usePrimaryEnvironmentId } from "../state/environments";

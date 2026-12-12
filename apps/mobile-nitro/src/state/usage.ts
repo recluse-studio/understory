@@ -14,7 +14,7 @@ import {
   type MergedUsage,
 } from "@undrstrytools/shared/usageMerge";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { mFallback, msg } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
 import { useMemo } from "react";
 
 import { useMessages } from "../i18n/messages.ts";

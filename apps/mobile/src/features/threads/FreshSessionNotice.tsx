@@ -1,4 +1,4 @@
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { View } from "react-native";
 
 import { Notice } from "../../components/ui/Notice";

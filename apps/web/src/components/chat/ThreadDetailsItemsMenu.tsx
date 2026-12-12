@@ -1,4 +1,4 @@
-import { T, useMessages } from "gt-react";
+import { T, useMessages } from "@undrstrytools/client-runtime/en";
 import {
   getClientSettings,
   updateClientSettings,

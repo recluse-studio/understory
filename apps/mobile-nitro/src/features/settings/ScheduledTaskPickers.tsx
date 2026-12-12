@@ -11,7 +11,7 @@ import {
 } from "@undrstrytools/contracts";
 import { foldRefSearchText, sanitizeNewRefName } from "@undrstrytools/shared/git";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

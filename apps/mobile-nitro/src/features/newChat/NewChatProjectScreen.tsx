@@ -18,7 +18,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@undrstrytools/client-runtime/state/shell";
 import type { EnvironmentId } from "@undrstrytools/contracts";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

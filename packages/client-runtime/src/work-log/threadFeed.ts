@@ -88,7 +88,7 @@ import {
   mcpAppFromToolItem,
 } from "@undrstrytools/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
-import { mFallback, msg, plural, part, type M, type Msg } from "gt-i18n";
+import { mFallback, msg, plural, part, type M, type Msg } from "@undrstrytools/shared/en";
 import { runStopReasonLabel } from "../contractLabels.ts";
 import { IDLE_COMPACTION_TITLES, IDLE_COMPACTING_LABELS } from "../userMessage.ts";
 

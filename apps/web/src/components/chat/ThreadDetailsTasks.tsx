@@ -1,6 +1,6 @@
 import type { OrchestrationV2PlanStep } from "@undrstrytools/contracts";
 import { CheckIcon, ChevronDownIcon, CircleDotIcon, CircleIcon } from "lucide-react";
-import { msg, useGT, useMessages, type Msg } from "gt-react";
+import { msg, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { cn } from "../../lib/utils";

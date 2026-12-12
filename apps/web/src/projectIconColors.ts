@@ -1,5 +1,5 @@
 import type { ProjectIconColor } from "@undrstrytools/contracts";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 
 export const PROJECT_ICON_COLORS: ReadonlyArray<{
   readonly value: ProjectIconColor;

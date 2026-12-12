@@ -12,7 +12,7 @@ import {
   managedRelaySessionAtom,
 } from "@undrstrytools/client-runtime/relay";
 import * as Clock from "effect/Clock";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -28,7 +28,7 @@ import {
 } from "@undrstrytools/client-runtime/scheduled-task-webhook";
 import { scheduleTimeZoneLabel } from "@undrstrytools/client-runtime/scheduled-task-time-zone";
 import type { TimestampFormat } from "@undrstrytools/contracts/settings";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 
 import {
   resolveProjectSettings,

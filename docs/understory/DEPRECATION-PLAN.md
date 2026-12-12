@@ -347,5 +347,5 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Drops ~15 MB of catalogs plus the entire gt-* runtime and wrapper layer; keeps clean English UI across all surfaces.
   depends: [D10]
-  status: TODO
+  status: DONE
 ```

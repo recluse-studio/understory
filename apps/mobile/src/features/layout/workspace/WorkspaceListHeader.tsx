@@ -1,4 +1,4 @@
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useRef } from "react";
 import type { SearchBarCommands } from "react-native-screens";
 

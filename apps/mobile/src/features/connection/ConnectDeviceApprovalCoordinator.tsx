@@ -1,4 +1,4 @@
-import { msg, plural, part } from "gt-react-native";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,

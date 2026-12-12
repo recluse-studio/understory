@@ -1,5 +1,5 @@
 import type { ResolvedKeybindingsConfig } from "@undrstrytools/contracts";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { PinIcon, PinOffIcon } from "lucide-react";
 import type { KeyboardEvent } from "react";
 

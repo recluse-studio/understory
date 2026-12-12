@@ -21,7 +21,7 @@ import {
 } from "@undrstrytools/contracts";
 import { sanitizeFeatureBranchName } from "@undrstrytools/shared/git";
 import * as Cause from "effect/Cause";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import { AsyncResult } from "effect/reactivity";
 

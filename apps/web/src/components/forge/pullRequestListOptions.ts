@@ -11,7 +11,7 @@ import {
   PenLineIcon,
   UserLockIcon,
 } from "lucide-react";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 
 import type { MessageResolver, Unresolved } from "~/i18n/messages";
 

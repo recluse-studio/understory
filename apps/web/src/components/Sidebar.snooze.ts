@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import type { TimestampFormat } from "@undrstrytools/contracts/settings";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import {
   pickSnoozePreset as pickSharedSnoozePreset,
   resolveSnoozePresets as resolveSharedSnoozePresets,

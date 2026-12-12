@@ -1,5 +1,5 @@
 import type { TimestampFormat } from "@undrstrytools/contracts/settings";
-import { msg, T, Var, plural, part } from "gt-react";
+import { msg, T, Var, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { useClientSettings } from "../hooks/useSettings";
 import { m } from "../i18n/messages";

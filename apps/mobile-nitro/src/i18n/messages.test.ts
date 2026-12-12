@@ -1,4 +1,4 @@
-import { msg, part, plural, select } from "gt-i18n";
+import { msg, part, plural, select } from "@undrstrytools/shared/en";
 import { afterEach, describe, expect, it } from "@effect/vitest";
 
 import { applyLanguage, m } from "./messages.ts";

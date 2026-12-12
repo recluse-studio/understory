@@ -3,7 +3,7 @@ import {
   type LinkableMachine,
   linkDestination,
 } from "@undrstrytools/client-runtime/link-request";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useId } from "react";
 
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";

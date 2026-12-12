@@ -1,7 +1,7 @@
 import { Spinner } from "~/components/ui/spinner";
 
 import { Toast } from "@base-ui/react/toast";
-import { msg, useGT } from "gt-react";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import {
   useEffect,
   useState,

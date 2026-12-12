@@ -1,4 +1,4 @@
-import { msg, useGT, useMessages, select } from "gt-react-native";
+import { msg, useGT, useMessages, select } from "@undrstrytools/client-runtime/en";
 
 import * as Dialog from "../../components/ui/Dialog";
 import { useOpenPullRequest } from "../../native/useOpenPullRequest";

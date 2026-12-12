@@ -9,7 +9,7 @@ import {
   useNavigation,
 } from "@react-navigation/native";
 import { createNativeStackScreen } from "@react-navigation/native-stack";
-import { msg, T, useGT, useMessages, type Msg } from "gt-react-native";
+import { msg, T, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions } from "react-native";
 import { useResolveClassNames } from "uniwind";

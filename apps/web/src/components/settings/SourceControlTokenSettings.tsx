@@ -4,7 +4,7 @@ import {
   type SecretReference,
   type SettingsSecretValue,
 } from "@undrstrytools/contracts";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { ExternalLinkIcon } from "lucide-react";
 import { useState } from "react";
 

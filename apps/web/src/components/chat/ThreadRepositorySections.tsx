@@ -28,7 +28,7 @@ import {
   PinOffIcon,
   PlusIcon,
 } from "lucide-react";
-import { msg, T, useGT } from "gt-react";
+import { msg, T, useGT } from "@undrstrytools/client-runtime/en";
 import { memo, useState } from "react";
 
 import { m } from "~/i18n/messages";

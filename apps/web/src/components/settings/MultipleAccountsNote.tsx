@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId, ProviderDriverKind } from "@undrstrytools/contracts";
-import { T, Var } from "gt-react";
+import { T, Var } from "@undrstrytools/client-runtime/en";
 import { InfoIcon } from "lucide-react";
 
 import { serverEnvironment } from "../../state/server";

@@ -1,6 +1,6 @@
 import type { UsageSource } from "@undrstrytools/contracts";
-import { mFallback, msg, plural, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part } from "./en";
+import type { M } from "./en";
 
 import {
   formatRelativeHourShort as formatRelativeHourShortWith,

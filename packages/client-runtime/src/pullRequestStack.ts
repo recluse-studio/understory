@@ -3,7 +3,7 @@ import type {
   PullRequestStack,
   ThreadPullRequestLink,
 } from "@undrstrytools/contracts";
-import { mFallback, msg, part, plural, type M } from "gt-i18n";
+import { mFallback, msg, part, plural, type M } from "@undrstrytools/shared/en";
 
 /** Why a stack cannot merge through a layer; each client words it. */
 export type PullRequestStackMergeBlocker =

@@ -1,6 +1,6 @@
 import { wholeUploadPercent } from "@undrstrytools/client-runtime/upload-progress";
 import type { ChatAttachment, EnvironmentId } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Image, ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 import { ImageLoader } from "nitro-ui-renderer/hybrids";
 

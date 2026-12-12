@@ -15,7 +15,7 @@ import {
 } from "@undrstrytools/client-runtime/workflows";
 import type { EnvironmentId, WorkflowQuestion } from "@undrstrytools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, TextInput, type TextInputRef, View } from "nitro-ui-renderer";

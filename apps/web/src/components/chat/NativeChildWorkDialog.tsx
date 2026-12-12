@@ -5,7 +5,7 @@ import type {
   OrchestrationV2NativeChildWork,
   ThreadId,
 } from "@undrstrytools/contracts";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { ListTreeIcon } from "lucide-react";
 import { useState } from "react";
 

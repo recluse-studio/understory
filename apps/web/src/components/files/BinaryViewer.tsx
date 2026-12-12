@@ -3,7 +3,7 @@ import { FilePasswordPrompt } from "./FilePasswordPrompt";
 import { decodeFilePreviewText, filePreviewKind } from "@undrstrytools/shared/filePreview";
 import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attachments";
 import { ChevronLeftIcon, ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react";
-import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useFormattingLocale } from "~/i18n/I18nProvider";

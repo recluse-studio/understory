@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export const SAVED_VIEW_NAME_MAX_LENGTH = 80;
 

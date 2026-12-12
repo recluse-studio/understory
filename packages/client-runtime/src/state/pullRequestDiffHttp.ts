@@ -1,4 +1,4 @@
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { type MarkedText, markedTextEnglish } from "../errors/translatable.ts";
 import {
   EnvironmentAuthInvalidError,

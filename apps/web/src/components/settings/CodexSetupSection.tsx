@@ -20,7 +20,7 @@ import { codexAuthHandoffUrl } from "@undrstrytools/shared/codexAuthHandoff";
 import { providerAuthReturnUrl } from "@undrstrytools/shared/providerAuthReturnUrl";
 import { ChevronRightIcon, ExternalLinkIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { ensureLocalApi } from "../../localApi";
 import { useEnvironmentQuery } from "../../state/query";

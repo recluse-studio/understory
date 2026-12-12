@@ -28,7 +28,7 @@ import {
   sanitizeFeatureBranchName,
 } from "@undrstrytools/shared/git";
 import { Atom, AsyncResult } from "effect/reactivity";
-import { msg, select } from "gt-i18n";
+import { msg, select } from "@undrstrytools/shared/en";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 
 import { m, useMessages } from "../../../i18n/messages.ts";

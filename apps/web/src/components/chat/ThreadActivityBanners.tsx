@@ -20,7 +20,7 @@ import { childThreadInputsTitle } from "@undrstrytools/client-runtime/state/thre
 import { commandDisplayText } from "@undrstrytools/client-runtime/work-log/command-label";
 import { formatDuration } from "@undrstrytools/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
-import { msg, T, Var } from "gt-react";
+import { msg, T, Var } from "@undrstrytools/client-runtime/en";
 import {
   CircleDashedIcon,
   CircleStopIcon,

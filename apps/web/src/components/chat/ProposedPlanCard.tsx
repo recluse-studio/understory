@@ -2,7 +2,7 @@ import {
   proposedPlanTitle,
   stripDisplayedPlanMarkdown,
 } from "@undrstrytools/shared/proposedPlanText";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { memo, useState, useId, type ComponentProps } from "react";
 import { AssistantCitationSource } from "./AssistantCitationSource";
 import { findRevealRef } from "./markdownFindContext";

@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { useState } from "react";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import type { AssistantCitation } from "@undrstrytools/contracts";
 import { parseAssistantCitationHref } from "@undrstrytools/shared/assistantCitations";
 import { AssistantCitationSheet } from "../components/AssistantCitationSheet";

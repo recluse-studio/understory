@@ -11,8 +11,8 @@ import {
 import { builtInSecretProviderDefinitions } from "@undrstrytools/secret-provider-definitions/registry";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { mFallback, msg, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, type Msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export type SecretRequestItem = Extract<
   OrchestrationV2TurnItem,

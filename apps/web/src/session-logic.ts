@@ -2,7 +2,7 @@ import type {
   ThreadStructure,
   ThreadStructureRuntime,
 } from "@undrstrytools/client-runtime/state/shell";
-import { msg, plural, part } from "gt-react";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 import { resolveThreadWorkingStartedAt } from "@undrstrytools/client-runtime/state/models";
 import {
   type AssetResource,

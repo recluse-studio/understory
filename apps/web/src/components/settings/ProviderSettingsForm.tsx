@@ -12,7 +12,7 @@ import {
   type ProviderSettingsFormSchemaAnnotation,
   type SecretReference,
 } from "@undrstrytools/contracts";
-import { msg, T, useGT, useMessages, type Msg } from "gt-react";
+import { msg, T, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { PlusIcon, XIcon } from "lucide-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

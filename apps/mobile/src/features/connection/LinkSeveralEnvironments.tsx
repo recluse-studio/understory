@@ -16,7 +16,7 @@ import {
   type EnvironmentId,
 } from "@undrstrytools/contracts";
 import * as Result from "effect/Result";
-import { T, useGT, useMessages, plural, part, n } from "gt-react-native";
+import { T, useGT, useMessages, plural, part, n } from "@undrstrytools/client-runtime/en";
 import { useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

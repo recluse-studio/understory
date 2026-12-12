@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { buildProjectGroups } from "@undrstrytools/client-runtime/state/project-grouping";
-import { useLocale, useMessages } from "gt-react-native";
+import { useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import {
   createContext,
   useContext,

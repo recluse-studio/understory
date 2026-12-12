@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/client-runtime/state/revisionedQuery";
 import { Atom } from "effect/reactivity";
 import { useContext, useMemo } from "react";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { deriveThreadCheckpointSummaries } from "@undrstrytools/client-runtime/state/thread-checkpoints";
 import type { EnvironmentId, ReviewDiffPreviewSource, ThreadId } from "@undrstrytools/contracts";

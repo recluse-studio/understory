@@ -5,7 +5,7 @@ import {
   RouterProvider,
   type AnyRouter,
 } from "@tanstack/react-router";
-import { getTranslationsSnapshot, GTProvider } from "gt-react";
+import { getTranslationsSnapshot, GTProvider } from "@undrstrytools/client-runtime/en";
 import { act as reactAct, createContext, use, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { vi } from "vite-plus/test";

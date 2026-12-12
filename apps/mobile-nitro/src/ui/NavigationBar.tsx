@@ -4,7 +4,7 @@ import {
   type NavigationFilter,
   type NavigationMenuItem,
 } from "app-undrstryuikit";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useRef } from "react";
 import { Platform } from "nitro-ui-core";
 import { registerView, type SharedViewProps, viewPropsSetters } from "nitro-ui-renderer";

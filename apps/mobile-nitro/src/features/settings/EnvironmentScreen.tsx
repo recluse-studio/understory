@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { AuthEnvironmentMaintainScope, sessionGrantsScope } from "@undrstrytools/contracts";
 import { sessionPermissionsUnavailableMessage } from "@undrstrytools/shared/authScopeOptions";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

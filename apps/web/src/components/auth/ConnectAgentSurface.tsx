@@ -12,7 +12,7 @@ import { EyeIcon, type LucideIcon } from "lucide-react";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
+import { msg, T, useGT, useMessages, Var, type Msg } from "@undrstrytools/client-runtime/en";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { m } from "../../i18n/messages";

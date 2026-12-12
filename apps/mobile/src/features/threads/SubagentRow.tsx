@@ -10,7 +10,7 @@ import {
 } from "@undrstrytools/client-runtime/state/subagent-display";
 import { formatSubagentEffort } from "@undrstrytools/client-runtime/state/thread-execution";
 import type { EnvironmentId, OrchestrationV2Subagent } from "@undrstrytools/contracts";
-import { msg, T, useMessages, Var } from "gt-react-native";
+import { msg, T, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 

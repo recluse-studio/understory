@@ -14,7 +14,7 @@ import type {
 } from "@undrstrytools/contracts";
 import { UndrstryUIKit } from "app-undrstryuikit";
 import * as DateTime from "effect/DateTime";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Atom } from "effect/reactivity";
 import { useRef, useState } from "react";
 import { renderRoot, Text, ViewController } from "nitro-ui-renderer";

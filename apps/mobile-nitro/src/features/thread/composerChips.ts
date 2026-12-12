@@ -21,7 +21,7 @@ import {
 } from "@undrstrytools/shared/mobileTheme";
 import { fileDisplayName } from "@undrstrytools/shared/path";
 import { videoMimeType } from "@undrstrytools/shared/video";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { currentFormattingLocale, m as mNow, type MessageResolver } from "../../i18n/messages.ts";
 

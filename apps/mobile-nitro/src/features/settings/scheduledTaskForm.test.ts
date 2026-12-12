@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { mFallback } from "gt-i18n";
+import { mFallback } from "@undrstrytools/shared/en";
 
 import {
   DEFAULT_SCHEDULE,

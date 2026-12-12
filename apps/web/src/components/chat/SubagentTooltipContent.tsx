@@ -14,7 +14,7 @@ import {
 import { readSelectedEffortValue } from "@undrstrytools/client-runtime/state/thread-execution";
 import { resolveSelectableModel } from "@undrstrytools/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import {
   BotIcon,

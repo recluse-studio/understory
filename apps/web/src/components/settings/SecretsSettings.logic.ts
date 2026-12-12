@@ -11,7 +11,7 @@ import {
 } from "@undrstrytools/contracts";
 import { getProviderClient } from "@undrstrytools/client-runtime/provider-clients";
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

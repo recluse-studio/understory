@@ -5,7 +5,7 @@ import {
   hostPressureCulprit,
   hostPressureRanking,
 } from "@undrstrytools/contracts";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { TriangleAlertIcon } from "lucide-react";
 
 import { environmentHostPressureAtom, environmentPresentations } from "../../state/presentation";

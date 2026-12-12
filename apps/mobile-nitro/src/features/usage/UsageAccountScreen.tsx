@@ -17,7 +17,7 @@ import {
   type ResetCreditChoice,
 } from "@undrstrytools/shared/usageLimits";
 import { resetCreditChoices } from "@undrstrytools/shared/usageLimitsCopy";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { type ReactNode, useState } from "react";
 import { useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

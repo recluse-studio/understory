@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { EnvironmentId, ProviderInstanceId } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
 import { useSettingsScope } from "../components/settings/SettingsScopeContext";

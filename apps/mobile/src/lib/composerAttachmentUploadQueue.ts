@@ -1,7 +1,7 @@
 import { EnvironmentId, type ServerConfig } from "@undrstrytools/contracts";
 import { clampFileAttachmentUploadBytes } from "@undrstrytools/client-runtime/state/attachments";
 import type { AttachmentUploadStatus } from "@undrstrytools/client-runtime/state/attachment-uploads";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../i18n/messages";
 
 import { parseLegacyNewTaskDraftKey } from "../state/new-task-draft-key";

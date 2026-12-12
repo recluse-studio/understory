@@ -18,7 +18,7 @@ import {
   type MergedUsage,
 } from "@undrstrytools/shared/usageMerge";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { mFallback, msg, useMessages } from "gt-react-native";
+import { mFallback, msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { use, useCallback, useMemo } from "react";
 
 import { useAtomValueWhileVisible } from "../features/home/home-route-visibility";

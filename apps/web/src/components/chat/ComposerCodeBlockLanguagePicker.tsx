@@ -1,4 +1,4 @@
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { useState } from "react";
 

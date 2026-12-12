@@ -3,7 +3,7 @@ import {
   rankSearchItems,
   scoreSearchTerms,
 } from "@undrstrytools/shared/paletteSearch";
-import type { Msg } from "gt-i18n";
+import type { Msg } from "@undrstrytools/shared/en";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 

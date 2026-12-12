@@ -3,7 +3,7 @@ import {
   type EnvironmentConnectionPhase,
   type EnvironmentConnectionPresentation,
 } from "@undrstrytools/client-runtime/connection";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Text, View } from "nitro-ui-renderer";
 
 import { type MessageResolver, useMessages } from "../i18n/messages.ts";

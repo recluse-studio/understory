@@ -1,8 +1,8 @@
 import { EnvironmentId } from "@undrstrytools/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
-import { mFallback } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 import {
   BearerConnectionProfile,

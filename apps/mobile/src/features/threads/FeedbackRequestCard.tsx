@@ -1,4 +1,4 @@
-import { T, msg, useMessages, useGT } from "gt-react-native";
+import { T, msg, useMessages, useGT } from "@undrstrytools/client-runtime/en";
 import { pipe } from "effect/Function";
 import {
   feedbackCardPreview,

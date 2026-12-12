@@ -1,6 +1,6 @@
 import { providerClients } from "@undrstrytools/client-runtime/provider-clients";
 import type { EnvironmentId, UsageLimitsReport } from "@undrstrytools/contracts";
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { Pressable, ScrollView, View } from "react-native";
 
 import { SymbolView } from "../../components/ui/AppSymbol";

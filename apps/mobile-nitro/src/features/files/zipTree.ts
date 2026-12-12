@@ -1,4 +1,4 @@
-import { msg, part as gtPart, plural } from "gt-i18n";
+import { msg, part as gtPart, plural } from "@undrstrytools/shared/en";
 
 import { m, type MessageResolver } from "../../i18n/messages.ts";
 

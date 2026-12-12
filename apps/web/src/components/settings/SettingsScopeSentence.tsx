@@ -3,7 +3,7 @@ import { resolveEnvironmentMachineKind } from "@undrstrytools/contracts";
 import { fileDisplayName } from "@undrstrytools/shared/path";
 import { CheckIcon, ChevronDownIcon, FolderIcon, LayersIcon } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 
 import {
   handleHighlightedPinKeyDown,

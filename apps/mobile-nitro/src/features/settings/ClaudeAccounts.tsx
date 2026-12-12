@@ -9,7 +9,7 @@ import {
   type ProviderInstanceMutation,
   type ServerProvider,
 } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useRef, useState } from "react";
 import { Text, TextInput, View } from "nitro-ui-renderer";
 

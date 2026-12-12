@@ -14,8 +14,8 @@ import {
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
 } from "@undrstrytools/contracts";
 import type { IdleCompactionMode } from "@undrstrytools/contracts/settings";
-import { mFallback, msg, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, type Msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 // Contracts decides each stage's English label; this table only makes that text translatable.
 const WORKTREE_SETUP_STAGE_LABELS: Readonly<Record<string, string>> = {

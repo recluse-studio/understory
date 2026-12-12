@@ -6,7 +6,7 @@ import {
 import { createModelSelection, pickModelSelection } from "@undrstrytools/shared/model";
 import { resolveProjectSettings } from "@undrstrytools/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { useClientSettings } from "../../hooks/useSettings";
 import {

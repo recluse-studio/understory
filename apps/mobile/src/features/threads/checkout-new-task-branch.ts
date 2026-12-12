@@ -13,7 +13,7 @@ import type {
 import { deriveLocalBranchNameFromRemoteRef } from "@undrstrytools/shared/git";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../../i18n/messages";
 

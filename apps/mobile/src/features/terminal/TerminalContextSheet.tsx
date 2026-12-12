@@ -6,7 +6,7 @@ import {
   type ThreadId,
 } from "@undrstrytools/contracts";
 import { formatComposerContextReference } from "@undrstrytools/shared/composerContextReferences";
-import { msg, T, useGT } from "gt-react-native";
+import { msg, T, useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

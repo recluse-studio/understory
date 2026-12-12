@@ -22,7 +22,7 @@ import {
   resolveEnvironmentMachineKind,
 } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
-import { msg, type Msg } from "gt-i18n";
+import { msg, type Msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { Text, TextInput, View } from "nitro-ui-renderer";
 

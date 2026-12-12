@@ -61,7 +61,7 @@ import {
 } from "@undrstrytools/shared/proposedPlanText";
 import { hostedThreadLink } from "@undrstrytools/shared/threadLinks";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg, plural, part } from "gt-i18n";
+import { msg, plural, part } from "@undrstrytools/shared/en";
 import { createContext, memo, useContext, useEffect, useRef, useState } from "react";
 import { useSecondClock } from "../../lib/useSecondClock.ts";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

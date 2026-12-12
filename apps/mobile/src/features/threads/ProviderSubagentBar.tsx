@@ -7,7 +7,7 @@ import {
   type EnvironmentId,
   type ThreadId,
 } from "@undrstrytools/contracts";
-import { T, useGT, useMessages, Var } from "gt-react-native";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { View } from "react-native";
 

@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { msg, plural, part } from "gt-react";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

@@ -6,7 +6,7 @@ import {
   htmlRenderFrameHeight,
   type HtmlRenderReference,
 } from "@undrstrytools/shared/htmlRender";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { Maximize2Icon } from "lucide-react";
 import { useEffect, useState } from "react";
 

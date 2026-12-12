@@ -14,7 +14,7 @@ import {
   type EnvironmentId,
 } from "@undrstrytools/contracts";
 import * as Result from "effect/Result";
-import { T, useGT, useMessages, plural, part, n } from "gt-react";
+import { T, useGT, useMessages, plural, part, n } from "@undrstrytools/client-runtime/en";
 import { useId, useRef, useState } from "react";
 
 import { useEnvironments } from "~/state/environments";

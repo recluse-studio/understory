@@ -29,7 +29,7 @@ import {
   useEnvironmentScope,
   useEnvironmentsWithScope,
 } from "./session";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 
 const EMPTY_KNOWN_TERMINAL_SESSIONS = Object.freeze<ReadonlyArray<KnownTerminalSession>>([]);

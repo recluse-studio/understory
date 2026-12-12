@@ -1,6 +1,6 @@
 import { UndrstryUIKit } from "app-undrstryuikit";
 import * as Base64 from "effect/encoding/Base64";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Platform } from "nitro-ui-core";
 
 import { m } from "../i18n/messages.ts";

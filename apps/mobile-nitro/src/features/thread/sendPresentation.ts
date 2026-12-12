@@ -2,7 +2,7 @@ import {
   type ActiveTurnComposerAction,
   alternateComposerDispatchAction,
 } from "@undrstrytools/client-runtime/state/composer-dispatch";
-import { msg, type Msg } from "gt-i18n";
+import { msg, type Msg } from "@undrstrytools/shared/en";
 
 import { m as mNow, type MessageResolver } from "../../i18n/messages.ts";
 

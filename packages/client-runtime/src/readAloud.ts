@@ -32,7 +32,7 @@ import {
   type SpeakMath,
 } from "@undrstrytools/shared/read-aloud";
 import { prepareReadAloudEmoji } from "./readAloudEmoji.ts";
-import { mFallback, msg, type M } from "gt-i18n";
+import { mFallback, msg, type M } from "@undrstrytools/shared/en";
 
 const WARM_INTERVAL_MS = 4 * 60_000;
 

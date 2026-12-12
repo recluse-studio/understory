@@ -1,4 +1,4 @@
-import { msg, select, part, type Msg } from "gt-i18n";
+import { msg, select, part, type Msg } from "@undrstrytools/shared/en";
 
 /**
  * Whole sentences for each Undrstry MCP tool row, keyed by the tool's labels from

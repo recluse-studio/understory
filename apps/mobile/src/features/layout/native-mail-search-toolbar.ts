@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import type { HeaderBarButtonMailSearchToolbarItem } from "react-native-screens";
 
 import { m, type MessageResolver } from "../../i18n/messages";

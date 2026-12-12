@@ -1,7 +1,7 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { isZipError } from "@undrstrytools/client-runtime/zip/error";
 import { ZIP_ERROR_MESSAGES } from "@undrstrytools/client-runtime/zip/error-messages";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "~/i18n/messages";
 

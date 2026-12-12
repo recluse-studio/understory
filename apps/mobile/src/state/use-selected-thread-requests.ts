@@ -1,5 +1,5 @@
 import * as Dialog from "../components/ui/Dialog";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import { useServerConfigs } from "./entities";
 import {

@@ -3,7 +3,7 @@ import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import { resolveMobileMarkdownMediaSource } from "../../lib/markdownMediaSource";
 import { getBrowseDirectoryPath } from "@undrstrytools/client-runtime/state/projects";
 import { maskMarkdownFrontmatter } from "@undrstrytools/shared/markdownFrontmatter";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import { View } from "react-native";

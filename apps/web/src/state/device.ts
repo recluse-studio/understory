@@ -12,7 +12,7 @@ import {
   WS_METHODS,
 } from "@undrstrytools/contracts";
 import * as Effect from "effect/Effect";
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 

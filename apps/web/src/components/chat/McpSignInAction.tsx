@@ -1,6 +1,6 @@
 import type { EnvironmentId, ProviderThreadId, ThreadId } from "@undrstrytools/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { type KeyboardEvent } from "react";
 
 import { formatEnvironmentQueryError } from "../../state/query";

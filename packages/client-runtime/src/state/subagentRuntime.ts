@@ -11,8 +11,8 @@ import {
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
 } from "@undrstrytools/contracts";
-import { mFallback, msg, plural, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export type RuntimeSubagentStatus =
   | "pending"

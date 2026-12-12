@@ -1,5 +1,5 @@
 import { vcsActionLabelText } from "@undrstrytools/client-runtime/state/vcs";
-import { useMessages } from "gt-react-native";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import { useMemo } from "react";
 
 import { dedupeRemoteBranchesWithLocalMatches } from "@undrstrytools/shared/git";

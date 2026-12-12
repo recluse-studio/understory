@@ -1,4 +1,4 @@
-import { isMsg, mFallback, type M, type Msg } from "gt-i18n";
+import { isMsg, mFallback, type M, type Msg } from "@undrstrytools/shared/en";
 import * as Schema from "effect/Schema";
 
 /** What `msg()` returns: plain text, or an object that carries the text's values or context. */

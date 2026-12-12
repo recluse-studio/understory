@@ -1,4 +1,4 @@
-import { T, msg, useGT } from "gt-react";
+import { T, msg, useGT } from "@undrstrytools/client-runtime/en";
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { m, type MessageResolver } from "~/i18n/messages";
 import {

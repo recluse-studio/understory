@@ -45,7 +45,7 @@ import {
 import { type EnvironmentId, type EnvironmentMachineKind } from "@undrstrytools/contracts";
 import type { SnoozePresetSetting } from "@undrstrytools/contracts/settings";
 import { findSearchTokenRanges, splitSearchText } from "@undrstrytools/shared/paletteSearch";
-import { msg, type Msg } from "gt-i18n";
+import { msg, type Msg } from "@undrstrytools/shared/en";
 import { memo } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

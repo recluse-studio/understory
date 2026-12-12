@@ -1,5 +1,5 @@
 import type { IssueListEntry } from "@undrstrytools/contracts";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { ExternalLinkIcon } from "lucide-react";
 
 import { formatRelativeTimeLabel } from "~/timestampFormat";

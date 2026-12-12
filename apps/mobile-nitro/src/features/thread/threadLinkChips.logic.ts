@@ -2,7 +2,7 @@ import type { EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
 import { normalizeMarkdownLinkDestination } from "@undrstrytools/shared/markdownLinks";
 import { parseThreadLinkHref } from "@undrstrytools/shared/threadLinks";
 import { relabelThreadLinks } from "@undrstrytools/shared/threadLinksCopy";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 import { type MarkdownLinkEntry, markdownLinkUrls } from "../markdown/markdownDocument.ts";

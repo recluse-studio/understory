@@ -5,7 +5,7 @@ import type {
 } from "@undrstrytools/contracts";
 import { appSignInTargetForRemote } from "@undrstrytools/client-runtime/source-control-clients";
 import type { AtomCommandResult } from "@undrstrytools/client-runtime/state/runtime";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 
 import * as Dialog from "../../components/ui/Dialog";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 import type { IssueComment, IssueEvent } from "@undrstrytools/contracts";
-import { mFallback } from "gt-i18n";
+import { mFallback } from "@undrstrytools/shared/en";
 
 import { issueStatus, issueTimeline } from "./issuePresentation.ts";
 

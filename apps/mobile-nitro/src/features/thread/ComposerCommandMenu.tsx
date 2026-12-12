@@ -60,7 +60,7 @@ import {
 } from "@undrstrytools/shared/searchRanking";
 import { USAGE_LIMITS_COMMAND } from "@undrstrytools/shared/usageLimits";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { memo, useEffect, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { LiquidGlassView } from "nitro-ui-glass";

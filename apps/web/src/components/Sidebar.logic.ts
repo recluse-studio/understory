@@ -17,7 +17,7 @@ import {
 import { backgroundWorkHoldsCompletion } from "@undrstrytools/shared/orchestrationV2PendingBackgroundWork";
 import { threadPullRequestSearchTerms } from "@undrstrytools/shared/threadPullRequests";
 import * as React from "react";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../i18n/messages";
 import {
   isAtomCommandInterrupted,

@@ -30,7 +30,7 @@ import {
 import { themeColorWithAlpha } from "@undrstrytools/shared/mobileTheme";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import type { ReactNode } from "react";
 import { Text, View } from "nitro-ui-renderer";
 

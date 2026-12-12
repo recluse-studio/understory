@@ -1,4 +1,4 @@
-import { T } from "gt-react-native";
+import { T } from "@undrstrytools/client-runtime/en";
 import { ScrollView, type StyleProp, type TextStyle, View } from "react-native";
 
 import { AppText as Text } from "../../../../components/ui/AppText";

@@ -2,7 +2,7 @@ import { foldRefSearchText, sanitizeNewRefName } from "@undrstrytools/shared/git
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { resolveSendEnvMode } from "@undrstrytools/shared/projectSettings";
-import { msg, select, part } from "gt-react-native";
+import { msg, select, part } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import type { ComposerDraftWorkspaceSelection } from "../../state/use-composer-drafts";

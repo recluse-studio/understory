@@ -1,8 +1,8 @@
 import { isListedThreadLineage } from "@undrstrytools/contracts";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
-import { mFallback, msg, plural, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export function planProjectRemoval<
   Thread extends Pick<EnvironmentThreadShell, "environmentId" | "projectId" | "lineage">,

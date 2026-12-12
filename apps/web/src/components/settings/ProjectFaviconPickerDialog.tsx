@@ -3,7 +3,7 @@ import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { isWindowsAbsolutePath } from "@undrstrytools/shared/path";
-import { msg, useGT, useMessages } from "gt-react";
+import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import type { MessageResolver } from "~/i18n/messages";

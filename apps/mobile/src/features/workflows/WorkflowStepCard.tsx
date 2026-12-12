@@ -22,7 +22,7 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { T, Var, useGT } from "gt-react-native";
+import { T, Var, useGT } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 

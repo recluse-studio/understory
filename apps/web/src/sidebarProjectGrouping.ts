@@ -11,7 +11,7 @@ import {
   selectGroupDefaultProject,
   type ProjectGroupingSettings,
 } from "@undrstrytools/client-runtime/state/project-grouping";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "./i18n/messages";
 import type { Project } from "./types";

@@ -10,7 +10,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@undrstrytools/shared/keybindings";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { useUndrstryProjectFileState } from "../../hooks/useUndrstryProjectFileScripts";
 import { useEnvironments } from "../../state/environments";

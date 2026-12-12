@@ -84,7 +84,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { msg, useGT, useMessages, plural, part } from "gt-react";
+import { msg, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { flushSync } from "react-dom";
 import {
   clampCollapsedComposerCursor,

@@ -1,7 +1,7 @@
 import { workflowReferenceThreadId } from "@undrstrytools/client-runtime/workflows";
 import { EnvironmentId, type WorkflowRunSubject } from "@undrstrytools/contracts";
 import { Link, useNavigate, useRouter, useSearch } from "@tanstack/react-router";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { FileCode2Icon } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from "react";
 

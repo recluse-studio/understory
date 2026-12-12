@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { squashAtomCommandFailure } from "@undrstrytools/client-runtime/state/runtime";
 import { AuthFilesystemReadScope, type EnvironmentId } from "@undrstrytools/contracts";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { resolveAssetUrl } from "~/assets/assetUrls";
 import { m } from "~/i18n/messages";

@@ -2,7 +2,7 @@ import * as Dialog from "../../components/ui/Dialog";
 import { sessionHasLegacyPermissions } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
 import * as SecureStore from "expo-secure-store";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../../i18n/messages";
 import { whenProtectedDataAvailable } from "../../lib/protectedData";

@@ -24,7 +24,7 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import * as Option from "effect/Option";
 import {
   AuthOrchestrationOperateScope,

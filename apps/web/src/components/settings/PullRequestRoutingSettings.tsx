@@ -5,7 +5,7 @@ import {
   pullRequestRoutingPermissionFor,
   type PullRequestRoutingPermission,
 } from "@undrstrytools/client-runtime/connection";
-import { msg, T, useGT, useMessages, type Msg } from "gt-react";
+import { msg, T, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { environmentCatalog } from "~/connection/catalog";

@@ -6,7 +6,7 @@ import {
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

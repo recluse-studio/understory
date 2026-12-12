@@ -21,7 +21,7 @@ import type {
   IssueListState,
 } from "@undrstrytools/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg, useGT, useMessages, type Msg } from "gt-react-native";
+import { msg, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { use, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Keyboard, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

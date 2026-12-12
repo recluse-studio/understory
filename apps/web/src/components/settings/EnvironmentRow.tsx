@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/client-runtime/connection";
 import type { DesktopSshEnvironmentTarget, EnvironmentMachineKind } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
-import { msg, useMessages } from "gt-react";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 
 import { cn } from "~/lib/utils";

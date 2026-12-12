@@ -1,7 +1,7 @@
 import { FilePasswordPrompt } from "./FilePasswordPrompt";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import type { OfficePreviewKind } from "@undrstrytools/shared/filePreview";
-import { msg, T, useGT } from "gt-react";
+import { msg, T, useGT } from "@undrstrytools/client-runtime/en";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { m } from "~/i18n/messages";
 import {

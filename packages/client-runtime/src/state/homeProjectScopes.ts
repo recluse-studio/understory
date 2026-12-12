@@ -7,7 +7,7 @@ import type {
 } from "@undrstrytools/contracts";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
-import { mFallback, type M } from "gt-i18n";
+import { mFallback, type M } from "@undrstrytools/shared/en";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import {

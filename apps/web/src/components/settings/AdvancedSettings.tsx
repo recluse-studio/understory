@@ -1,4 +1,4 @@
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import { ChevronRightIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 

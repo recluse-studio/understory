@@ -21,7 +21,7 @@ import {
   threadRecentUse,
 } from "@undrstrytools/shared/paletteSearch";
 import { searchMatchHintLabel } from "@undrstrytools/shared/paletteSearchCopy";
-import { T, useGT, useMessages } from "gt-react-native";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   KeyboardAvoidingView,

@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/contracts";
 import { parseKeybindingShortcut } from "@undrstrytools/shared/keybindings";
 import { FileDiff } from "@pierre/diffs/react";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { parseDiffFromFile } from "@pierre/diffs";
 import { settlePromise } from "@undrstrytools/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";

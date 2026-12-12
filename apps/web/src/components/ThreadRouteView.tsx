@@ -5,7 +5,7 @@ import { threadErrorText, visibilityParentKey } from "@undrstrytools/client-runt
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
 import { Link, Navigate, useNavigate, useRouterState } from "@tanstack/react-router";
-import { T, useMessages } from "gt-react";
+import { T, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEffect, useState } from "react";
 
 import ChatView from "./ChatView";

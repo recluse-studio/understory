@@ -12,7 +12,7 @@ import {
   type AtomCommandResult,
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentProject } from "@undrstrytools/client-runtime/state/shell";
-import { msg, plural, part } from "gt-i18n";
+import { msg, plural, part } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

@@ -10,7 +10,7 @@ import {
 import type { EnvironmentProject } from "@undrstrytools/client-runtime/state/shell";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import type { AtomRegistry } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useContext } from "react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";

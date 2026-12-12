@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { Volume2Icon } from "lucide-react";
 import { useClientSettings } from "../../hooks/useSettings";
 import { readAloudButtonAction } from "@undrstrytools/client-runtime/read-aloud";

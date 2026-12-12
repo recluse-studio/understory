@@ -1,6 +1,6 @@
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { cancelPreparingComposerImages } from "../components/chat/preparingComposerImages";
 import {

@@ -5,7 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Discovery } from "@undrstrytools/client-runtime/relay";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import * as Cause from "effect/Cause";
-import { msg, type Msg } from "gt-react-native";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 

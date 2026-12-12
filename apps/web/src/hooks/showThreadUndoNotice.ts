@@ -4,7 +4,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { msg, plural, part, type Msg } from "gt-react";
+import { msg, plural, part, type Msg } from "@undrstrytools/client-runtime/en";
 import { create } from "zustand";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";

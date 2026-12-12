@@ -9,7 +9,7 @@ import {
   retainPendingPullRequestReactions,
 } from "@undrstrytools/client-runtime/pull-request-reactions";
 import type { PullRequestReaction, PullRequestReactionContent } from "@undrstrytools/contracts";
-import { useGT, useLocale, useMessages } from "gt-react-native";
+import { useGT, useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { SymbolView } from "../../components/ui/AppSymbol";

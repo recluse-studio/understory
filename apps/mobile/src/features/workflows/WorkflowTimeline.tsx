@@ -12,7 +12,7 @@ import {
   type WorkflowRunNode,
 } from "@undrstrytools/client-runtime/workflows";
 import type { WorkflowQuestion } from "@undrstrytools/contracts";
-import { useGT, useMessages, plural, part as gtPart } from "gt-react-native";
+import { useGT, useMessages, plural, part as gtPart } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";

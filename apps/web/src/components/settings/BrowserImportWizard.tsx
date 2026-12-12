@@ -4,7 +4,7 @@ import { browserImportFailureMessage } from "@undrstrytools/client-runtime/contr
 import type { BROWSER_IMPORT_FAILURE_COPY, BrowserImportSource } from "@undrstrytools/contracts";
 import { ArrowDownIcon, ArrowRightIcon, CheckIcon, HardDriveIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import type { MessageResolver } from "~/i18n/messages";
 
 import { cn, randomUUID } from "~/lib/utils";

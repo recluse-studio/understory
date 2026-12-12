@@ -1,6 +1,6 @@
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { useGT, useMessages, select } from "gt-react-native";
+import { useGT, useMessages, select } from "@undrstrytools/client-runtime/en";
 import { memo } from "react";
 import { Pressable, View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";

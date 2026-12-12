@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import type { UsageModelPriceOverride } from "@undrstrytools/contracts";
 
 export const USAGE_PRICE_FIELDS = [

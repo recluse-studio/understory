@@ -7,7 +7,7 @@ import {
   type SidebarRowToken,
 } from "@undrstrytools/client-runtime/thread-row-layout";
 import * as Haptics from "expo-haptics";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEffectEvent, useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";

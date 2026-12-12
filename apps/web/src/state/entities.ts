@@ -1,5 +1,5 @@
 import type * as DateTime from "effect/DateTime";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { delegatedChildIsWorking } from "@undrstrytools/client-runtime/state/models";
 import { useAtomValue } from "@effect/atom-react";
 import type {

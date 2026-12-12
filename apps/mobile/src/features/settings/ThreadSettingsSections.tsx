@@ -1,4 +1,4 @@
-import { T, useGT, msg, useMessages } from "gt-react-native";
+import { T, useGT, msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { Button } from "../../components/ui/Button";
 import {
   type AgentFeedbackMode,

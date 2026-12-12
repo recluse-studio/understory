@@ -10,7 +10,7 @@ import {
   themeColorWithContrast,
 } from "@undrstrytools/shared/mobileTheme";
 import { proseFontFamily } from "@undrstrytools/shared/understoryMobile";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Platform } from "nitro-ui-core";
 
 import type { MessageResolver } from "../../i18n/messages.ts";

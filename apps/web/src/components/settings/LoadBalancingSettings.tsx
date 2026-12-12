@@ -1,5 +1,5 @@
 import { resolveEnvironmentMachineKind } from "@undrstrytools/contracts";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import {
   useClientSettings,

@@ -2,7 +2,7 @@ import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { MICROPHONE_PERMISSION_ERROR } from "@undrstrytools/client-runtime/voice-input";
 import { MicIcon, PauseIcon, PlayIcon, RotateCcwIcon, SquareIcon, XIcon } from "lucide-react";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";

@@ -12,8 +12,8 @@ import {
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";
-import { mFallback, msg, plural, part, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part, type Msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 import {
   createAtomCommandScheduler,

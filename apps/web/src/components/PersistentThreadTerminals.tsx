@@ -8,7 +8,7 @@ import {
 import { scopeProjectRef } from "@undrstrytools/client-runtime/environment";
 import { projectScriptCwd, projectScriptRuntimeEnv } from "@undrstrytools/shared/projectScripts";
 import { resolveTerminalSessionLabel } from "@undrstrytools/shared/terminalLabelsCopy";
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import { memo, useEffect } from "react";
 import { useComposerDraftStore } from "../composerDraftStore";
 import { useStableCallback } from "../hooks/useStableCallback";

@@ -11,7 +11,7 @@ import {
   presentPendingBackgroundWork,
 } from "@undrstrytools/client-runtime/state/thread-execution";
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

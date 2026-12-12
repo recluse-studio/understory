@@ -1,4 +1,4 @@
-import { useLocale, useMessages } from "gt-react";
+import { useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import {
   deriveTimelineEntriesFromVisibleTurnItemsWithState,

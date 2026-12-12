@@ -1,4 +1,4 @@
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import type { DeviceToolVersions as ToolVersions } from "@undrstrytools/contracts";
 import { InlineButton } from "~/components/ui/button";

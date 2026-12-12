@@ -31,7 +31,7 @@ import {
   previewPdfAssetUrl,
   resolveSearchUrlTemplate,
 } from "@undrstrytools/shared/preview";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import {

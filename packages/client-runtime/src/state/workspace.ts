@@ -1,6 +1,6 @@
 import type { EnvironmentId, ServerConfig } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
-import { mFallback, msg, part, plural, type M } from "gt-i18n";
+import { mFallback, msg, part, plural, type M } from "@undrstrytools/shared/en";
 
 import type { NetworkStatus } from "../connection/model.ts";
 import {

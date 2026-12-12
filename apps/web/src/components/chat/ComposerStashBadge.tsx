@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { BookmarkIcon } from "lucide-react";
 import { memo } from "react";
 

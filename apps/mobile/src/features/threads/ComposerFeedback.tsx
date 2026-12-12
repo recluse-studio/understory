@@ -3,7 +3,7 @@ import {
   codexFeedbackNotice,
   type CodexFeedbackSubmission,
 } from "@undrstrytools/client-runtime/state/threads";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { Pressable, View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";

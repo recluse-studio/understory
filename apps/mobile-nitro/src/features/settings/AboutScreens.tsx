@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { formatBytes } from "@undrstrytools/shared/formatBytes";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { useNavigation, useRoute } from "nitro-ui-navigation";

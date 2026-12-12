@@ -6,7 +6,7 @@ import {
   worstHostPressureLevel,
 } from "@undrstrytools/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { useGT, plural, part } from "gt-react";
+import { useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { use, useState, useSyncExternalStore } from "react";
 
 import { formatBytes } from "../../lib/formatBytes";

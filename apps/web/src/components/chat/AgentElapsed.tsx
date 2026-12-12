@@ -1,7 +1,7 @@
 import type { RuntimeSubagent } from "@undrstrytools/client-runtime/state/subagentRuntime";
 import { isOrchestrationV2WorkActive } from "@undrstrytools/contracts";
 import { deriveSubagentElapsedMs } from "@undrstrytools/shared/orchestrationTiming";
-import { msg, useMessages } from "gt-react";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import type { MessageResolver } from "~/i18n/messages";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { tickTextContent } from "~/lib/tickTextContent";

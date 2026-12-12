@@ -5,7 +5,7 @@ import {
 } from "@undrstrytools/client-runtime/media-reference";
 import { makePullRequestMediaKindAtom } from "@undrstrytools/client-runtime/pull-request-markdown";
 import { fetch } from "expo/fetch";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { createContext, useContext, useState } from "react";
 import {
   pullRequestMediaSource,

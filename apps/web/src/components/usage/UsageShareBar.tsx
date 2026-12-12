@@ -1,5 +1,5 @@
 import { formatPercent } from "@undrstrytools/shared/usageFormat";
-import { useLocale, useMessages, type Msg } from "gt-react";
+import { useLocale, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

@@ -40,7 +40,7 @@ import * as DesktopState from "./DesktopState.ts";
 import * as DesktopSnapShot from "../snapShot/DesktopSnapShot.ts";
 import * as DesktopRendererHistory from "../telemetry/DesktopRendererHistory.ts";
 import * as HostProcess from "@undrstrytools/shared/HostProcess";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { m } from "../i18n/messages.ts";
 
 const DEFAULT_DESKTOP_BACKEND_PORT = 3773;

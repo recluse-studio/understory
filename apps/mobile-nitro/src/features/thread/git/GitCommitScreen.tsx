@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { formatDiffCount } from "@undrstrytools/client-runtime/diff-count";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, TextInput, View } from "nitro-ui-renderer";

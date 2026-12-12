@@ -1,4 +1,4 @@
-import { useMessages, type Msg } from "gt-react";
+import { useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 
 import { WizardSteps } from "../ui/wizard";
 import {

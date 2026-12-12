@@ -8,7 +8,7 @@ import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { StarIcon } from "lucide-react";
 
 import { environmentCatalog } from "../connection/catalog";

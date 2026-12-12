@@ -1,7 +1,7 @@
 import { EDITORS, type EditorId } from "@undrstrytools/contracts";
 
 import { getLocalFileManagerName } from "~/lib/utils";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "./i18n/messages";
 

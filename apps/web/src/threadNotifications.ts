@@ -1,6 +1,6 @@
 import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import type { ClientSettings } from "@undrstrytools/contracts/settings";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 
 import completionUrl from "./assets/notification-completion.mp3";
 import inputUrl from "./assets/notification-input.mp3";

@@ -15,7 +15,7 @@ import {
   type ReviewRenderableFile,
   type ReviewRenderableLineRow,
 } from "./reviewModel.ts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m } from "../../i18n/messages.ts";
 import { resolveHighlightLanguage } from "../../lib/highlightLanguage.ts";

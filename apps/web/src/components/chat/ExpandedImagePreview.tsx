@@ -9,7 +9,7 @@ import type {
   ScopedThreadRef,
 } from "@undrstrytools/contracts";
 import { videoMimeType } from "@undrstrytools/shared/video";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "~/i18n/messages";
 import { resolveMediaSource } from "@undrstrytools/client-runtime/media-source";
 import { resolveAssetUrl } from "@undrstrytools/client-runtime/state/assets";

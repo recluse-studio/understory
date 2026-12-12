@@ -1,4 +1,4 @@
-import { getCurrentMessages, mFallback, type M, type Msg } from "gt-react";
+import { getCurrentMessages, mFallback, type M, type Msg } from "@undrstrytools/client-runtime/en";
 
 import { DEFAULT_LOCALE } from "./locales";
 

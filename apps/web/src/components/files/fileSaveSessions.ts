@@ -6,7 +6,7 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useEffect } from "react";
 
 import { toastManager } from "~/components/ui/toast";

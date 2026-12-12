@@ -1,5 +1,5 @@
-import { mFallback, msg, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, type Msg } from "./en";
+import type { M } from "./en";
 
 import type { SearchMatchHintField } from "./paletteSearch.ts";
 

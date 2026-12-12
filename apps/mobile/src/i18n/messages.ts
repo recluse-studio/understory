@@ -1,4 +1,4 @@
-import { getCurrentMessages, mFallback, type M } from "gt-react-native";
+import { getCurrentMessages, mFallback, type M } from "@undrstrytools/client-runtime/en";
 
 export type MessageResolver = M;
 

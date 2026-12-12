@@ -3,7 +3,7 @@ import {
   resolveEnvironmentMachineKind,
 } from "@undrstrytools/contracts";
 
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { useEnvironment } from "~/state/environments";
 import { ContextChip, ContextChipLabel } from "./ContextChip";

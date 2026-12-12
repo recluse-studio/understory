@@ -1,6 +1,6 @@
 import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@undrstrytools/contracts";
 import { createModelSelection } from "@undrstrytools/shared/model";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { type ComponentProps, memo, use, useId, useRef, useState } from "react";
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";

@@ -1,4 +1,4 @@
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import { HistoryIcon } from "lucide-react";
 
 import { MiddleTruncate } from "./ui/middle-truncate";

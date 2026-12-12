@@ -5,7 +5,7 @@ import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@undrstrytools/c
 import { useAtomValue } from "@effect/atom-react";
 import { useRouter } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import {
   resolveChangeRequestLinkTarget,

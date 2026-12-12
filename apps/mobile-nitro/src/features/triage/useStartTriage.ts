@@ -5,7 +5,7 @@ import {
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { AuthClientPresentationMetadata, EnvironmentId } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Platform } from "nitro-ui-core";
 
 import { m as mNow } from "../../i18n/messages.ts";

@@ -2,7 +2,7 @@ import { orderDiffFilesForReview } from "@undrstrytools/client-runtime/diff-file
 import type { ChangeRequestTerminology } from "@undrstrytools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import type { PullRequestDiffResult } from "@undrstrytools/contracts";
-import { msg, select } from "gt-react-native";
+import { msg, select } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import {

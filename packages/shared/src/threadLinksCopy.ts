@@ -1,6 +1,6 @@
 import type { EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "./en";
+import type { M } from "./en";
 
 import {
   formatThreadLink,

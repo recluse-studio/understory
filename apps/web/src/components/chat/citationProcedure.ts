@@ -3,7 +3,7 @@ import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import { sentMessageFromToolItem } from "@undrstrytools/shared/toolOutput";
 import type * as Effect from "effect/Effect";
 import { Atom, type AtomRegistry } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../../i18n/messages";
 import type { TimelineEntry } from "../../session-logic";
 import { environmentThreadDetails, threadEnvironment } from "../../state/threads";

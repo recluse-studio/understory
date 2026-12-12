@@ -53,7 +53,7 @@ import {
   THREAD_JUMP_KEYBINDING_COMMANDS,
 } from "@undrstrytools/contracts";
 import { foldSearchQuery, rankMessageMatches } from "@undrstrytools/shared/paletteSearch";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Platform } from "nitro-ui-core";
 import { useNavigation } from "nitro-ui-navigation";

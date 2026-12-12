@@ -1,7 +1,7 @@
 import { Button } from "../../components/ui/Button";
 import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@undrstrytools/contracts";
 import { projectCloneProgressSummary } from "@undrstrytools/client-runtime/contract-labels";
-import { T, useGT, useMessages, Var } from "gt-react-native";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { View } from "react-native";
 
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";

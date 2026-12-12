@@ -12,7 +12,7 @@ import {
 } from "@undrstrytools/contracts";
 import { deriveSubagentElapsedMs } from "@undrstrytools/shared/orchestrationTiming";
 import { formatDuration } from "@undrstrytools/shared/orchestrationTimingCopy";
-import { T, useGT, useMessages, select } from "gt-react-native";
+import { T, useGT, useMessages, select } from "@undrstrytools/client-runtime/en";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 

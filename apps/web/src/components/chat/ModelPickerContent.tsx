@@ -1,4 +1,4 @@
-import { T, useGT, useLocale, useMessages, plural, part } from "gt-react";
+import { T, useGT, useLocale, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { useLegendListRef } from "~/hooks/useLegendListRef";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,

@@ -3,7 +3,7 @@ import {
   type WorkflowRunNode,
   type WorkflowRunTone,
 } from "@undrstrytools/client-runtime/workflows";
-import { useGT, useMessages } from "gt-react";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { cn } from "../../lib/utils";
 

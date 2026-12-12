@@ -12,7 +12,7 @@ import {
   MIN_TERMINAL_FONT_SIZE,
 } from "@undrstrytools/contracts/settings";
 import * as Schema from "effect/Schema";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 import { isMacPlatform } from "../../lib/utils";

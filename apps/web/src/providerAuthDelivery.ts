@@ -1,7 +1,7 @@
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import { readCodexAuthDelivery } from "@undrstrytools/shared/codexAuthHandoff";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { toastManager } from "./components/ui/toast";
 import { m } from "./i18n/messages";

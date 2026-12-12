@@ -28,7 +28,7 @@ import type {
   ThreadContextRecord,
   ThreadId,
 } from "@undrstrytools/contracts";
-import { mFallback, msg, plural as gtPlural, part, select } from "gt-react";
+import { mFallback, msg, plural as gtPlural, part, select } from "@undrstrytools/client-runtime/en";
 import { upgradeLegacyContextMessage } from "@undrstrytools/shared/composerContextLegacy";
 import { encodeComposerContextFragment } from "@undrstrytools/shared/composerContextClipboard";
 import {

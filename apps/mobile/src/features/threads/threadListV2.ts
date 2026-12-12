@@ -1,4 +1,4 @@
-import { msg, plural, part as gtPart } from "gt-react-native";
+import { msg, plural, part as gtPart } from "@undrstrytools/client-runtime/en";
 import {
   canSnooze,
   effectiveSnoozed,

@@ -1,7 +1,7 @@
 import { collectComposerModelMentions } from "@undrstrytools/client-runtime/composer-model-mentions";
 import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@undrstrytools/contracts";
 import { formatProviderSkillDisplayName } from "@undrstrytools/shared/inlineSkills";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import { matchInlineSkills } from "@undrstrytools/shared/inlineSkills";
 

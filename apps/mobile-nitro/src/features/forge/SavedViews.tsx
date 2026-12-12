@@ -3,7 +3,7 @@ import {
   type SavedViewIdentity,
   savedViewNameError,
 } from "@undrstrytools/client-runtime/saved-views";
-import { msg, select } from "gt-i18n";
+import { msg, select } from "@undrstrytools/shared/en";
 import { useState } from "react";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";

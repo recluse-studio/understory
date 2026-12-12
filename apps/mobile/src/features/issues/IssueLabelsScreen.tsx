@@ -9,7 +9,7 @@ import {
 } from "@undrstrytools/client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@undrstrytools/client-runtime/pull-request-selection";
 import type { IssueLabelCandidate } from "@undrstrytools/contracts";
-import { msg, useGT } from "gt-react-native";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useState } from "react";
 
 import { m } from "../../i18n/messages";

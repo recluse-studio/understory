@@ -20,7 +20,7 @@ import {
   type DailyTotals,
   type MergedUsage,
 } from "@undrstrytools/shared/usageMerge";
-import { msg, part, plural, type Msg } from "gt-i18n";
+import { msg, part, plural, type Msg } from "@undrstrytools/shared/en";
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Platform } from "nitro-ui-core";
 import { useNavigation } from "nitro-ui-navigation";

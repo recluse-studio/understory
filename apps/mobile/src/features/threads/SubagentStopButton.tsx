@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { resolveSubagentStopTarget } from "@undrstrytools/client-runtime/state/thread-subagents";
 import type { EnvironmentId, OrchestrationV2Subagent } from "@undrstrytools/contracts";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { View } from "react-native";
 

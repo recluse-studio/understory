@@ -11,7 +11,7 @@ import {
   type EnvironmentId,
 } from "@undrstrytools/contracts";
 import * as Schema from "effect/Schema";
-import { msg, T, useGT, Var } from "gt-react";
+import { msg, T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { type ReactNode, useState } from "react";
 
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";

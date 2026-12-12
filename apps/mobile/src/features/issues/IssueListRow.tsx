@@ -1,5 +1,5 @@
 import type { EnvironmentIssueEntry } from "@undrstrytools/client-runtime/issue-list";
-import { useGT, plural, part } from "gt-react-native";
+import { useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { memo } from "react";
 import { Pressable, View } from "react-native";
 

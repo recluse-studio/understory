@@ -1,5 +1,5 @@
 import { downloadAttachmentForPreview } from "./attachmentDownload";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 
 export function isPdfPreviewUri(uri: string): boolean {

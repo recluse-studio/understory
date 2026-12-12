@@ -1,5 +1,5 @@
 import { type TimestampFormat } from "@undrstrytools/contracts/settings";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { DEFAULT_LOCALE } from "./i18n/locales";
 import { getActiveLocale, m, type MessageResolver } from "./i18n/messages";

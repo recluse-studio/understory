@@ -1,5 +1,5 @@
-import { mFallback, msg, plural, part, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part, type Msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 import { formatConjunctionList } from "./listFormat.ts";
 import type {
   PullRequestComment,

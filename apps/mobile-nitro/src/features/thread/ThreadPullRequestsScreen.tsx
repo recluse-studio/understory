@@ -26,7 +26,7 @@ import {
   type ScopedThreadRef,
   type ThreadPullRequestLink,
 } from "@undrstrytools/contracts";
-import { msg, select } from "gt-i18n";
+import { msg, select } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

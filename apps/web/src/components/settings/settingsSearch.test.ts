@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { mFallback, type Msg } from "gt-react";
+import { mFallback, type Msg } from "@undrstrytools/client-runtime/en";
 
 import {
   filterAvailableSettingsSearchItems,

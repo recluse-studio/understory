@@ -6,8 +6,8 @@ import {
 } from "@undrstrytools/contracts";
 import { copySorted } from "@undrstrytools/shared/Array";
 import { isSlashCommand } from "@undrstrytools/shared/composerTrigger";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 import { compactionBlocksSteering } from "./composerDispatch.ts";
 import type { ThreadStructure } from "./models.ts";

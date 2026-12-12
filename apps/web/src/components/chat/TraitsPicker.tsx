@@ -22,7 +22,7 @@ import {
   isClaudeUltrathinkPrompt,
   resolveSelectableModel,
 } from "@undrstrytools/shared/model";
-import { msg, T, useMessages, type Msg } from "gt-react";
+import { msg, T, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { memo } from "react";
 import { GaugeIcon } from "lucide-react";
 import {

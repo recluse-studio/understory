@@ -1,5 +1,5 @@
 import type { LineAnnotation, SelectedLineRange } from "@pierre/diffs";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "~/i18n/messages";
 
 export interface FileCommentAnnotationEntry {

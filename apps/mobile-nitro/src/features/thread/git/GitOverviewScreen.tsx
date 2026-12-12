@@ -4,7 +4,7 @@ import {
   type GitActionMenuItem,
   getGitActionDisabledReason,
 } from "@undrstrytools/client-runtime/state/vcs";
-import { msg, plural, part, select } from "gt-i18n";
+import { msg, plural, part, select } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

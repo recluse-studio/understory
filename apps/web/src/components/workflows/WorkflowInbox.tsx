@@ -26,7 +26,7 @@ import {
   WorkflowRequestError,
   type WorkflowStep,
 } from "@undrstrytools/contracts";
-import { part, plural, T, useGT, Var } from "gt-react";
+import { part, plural, T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import {
   ArrowLeftIcon,
   CheckIcon,

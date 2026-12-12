@@ -1,7 +1,7 @@
 import type { ServerProviderUsageWindow } from "@undrstrytools/contracts";
 import { resetCountdown } from "@undrstrytools/shared/usageLimits";
 import { formatDuration } from "@undrstrytools/shared/usageLimitsCopy";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 

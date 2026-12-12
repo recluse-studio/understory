@@ -1,5 +1,5 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
-import { T, useGT, useLocale, Var } from "gt-react-native";
+import { T, useGT, useLocale, Var } from "@undrstrytools/client-runtime/en";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
 import {

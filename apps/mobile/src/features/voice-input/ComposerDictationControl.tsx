@@ -1,5 +1,5 @@
 import type { VoiceInputPhase, VoiceInputState } from "@undrstrytools/client-runtime/voice-input";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { memo, useEffect, useEffectEvent, useRef, useState, type ReactNode, type Ref } from "react";
 import {
   AccessibilityInfo,

@@ -6,7 +6,7 @@ import {
 import type { EnvironmentProject } from "@undrstrytools/client-runtime/state/shell";
 import { trimAsciiWhitespace } from "@undrstrytools/contracts";
 import { FolderGitIcon } from "lucide-react";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { Fragment, memo, useEffect, useEffectEvent, useState } from "react";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "../composerDraftStore";

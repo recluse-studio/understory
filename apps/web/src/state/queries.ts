@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import {
   type CheckpointDiffTarget,
   type ComposerPathSearchTarget,

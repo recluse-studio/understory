@@ -3,7 +3,7 @@ import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { scopeProjectRef } from "@undrstrytools/client-runtime/environment";
 import { squashAtomCommandFailure } from "@undrstrytools/client-runtime/state/runtime";
 import type { ProjectId, ScopedThreadRef } from "@undrstrytools/contracts";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { FolderXIcon } from "lucide-react";
 import { useState } from "react";
 

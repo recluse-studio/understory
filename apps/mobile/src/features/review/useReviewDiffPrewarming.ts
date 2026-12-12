@@ -1,4 +1,4 @@
-import { useLocale } from "gt-react-native";
+import { useLocale } from "@undrstrytools/client-runtime/en";
 import { useEffect } from "react";
 
 import { getCachedNativeReviewDiffData } from "./nativeReviewDiffAdapter";

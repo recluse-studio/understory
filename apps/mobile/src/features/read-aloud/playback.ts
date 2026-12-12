@@ -8,7 +8,7 @@ import {
 import { speakSpeechMath } from "@undrstrytools/client-runtime/voice-input";
 import { markdownMathRanges } from "@undrstrytools/shared/markdownMath";
 import { spokenWordAt, type SpeakMath } from "@undrstrytools/shared/read-aloud";
-import { getLocale } from "gt-react-native";
+import { getLocale } from "@undrstrytools/client-runtime/en";
 import { AsyncResult } from "effect/reactivity";
 import { createAudioPlayer } from "expo-audio";
 import * as Speech from "expo-speech";

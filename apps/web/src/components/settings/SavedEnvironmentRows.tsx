@@ -21,7 +21,7 @@ import {
   type ConnectionCatalogEntry,
 } from "@undrstrytools/client-runtime/connection";
 import * as Option from "effect/Option";
-import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../../i18n/messages";
 
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";

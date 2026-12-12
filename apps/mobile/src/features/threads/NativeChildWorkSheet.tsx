@@ -4,7 +4,7 @@ import type {
   OrchestrationV2NativeChildWork,
   ThreadId,
 } from "@undrstrytools/contracts";
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

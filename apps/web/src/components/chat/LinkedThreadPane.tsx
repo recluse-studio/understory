@@ -3,7 +3,7 @@ import {
   linkedThreadFailure,
 } from "@undrstrytools/client-runtime/linked-thread";
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { EyeIcon, PlugIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 

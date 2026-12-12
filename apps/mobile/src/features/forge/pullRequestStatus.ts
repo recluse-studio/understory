@@ -6,7 +6,7 @@ import type {
   PullRequestListEntry,
   PullRequestMergeability,
 } from "@undrstrytools/contracts";
-import { msg, plural, part, type Msg } from "gt-react-native";
+import { msg, plural, part, type Msg } from "@undrstrytools/client-runtime/en";
 
 import type { AppSymbolName } from "../../components/ui/AppSymbol";
 import { m, type MessageResolver } from "../../i18n/messages";

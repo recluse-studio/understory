@@ -15,7 +15,7 @@ import {
 } from "@undrstrytools/client-runtime/operations";
 import { splitsSurrogatePair } from "@undrstrytools/shared/assistantCitations";
 import { trimCutPrefix } from "@undrstrytools/shared/String";
-import { msg, plural, part } from "gt-react-native";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../i18n/messages";
 import type { UploadedMobileAttachment } from "./attachmentUpload";

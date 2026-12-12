@@ -1,6 +1,6 @@
 import { AuthTerminalOperateScope, type EnvironmentId } from "@undrstrytools/contracts";
 import { isLoopbackHost } from "@undrstrytools/shared/preview";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { isElectron } from "~/env";
 import { m } from "~/i18n/messages";

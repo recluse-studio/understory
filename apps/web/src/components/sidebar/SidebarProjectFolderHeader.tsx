@@ -3,7 +3,7 @@ import { scopedThreadKey, scopeThreadRef } from "@undrstrytools/client-runtime/e
 import { groupIconFallbacks } from "@undrstrytools/client-runtime/state/project-grouping";
 import type { ContextMenuSource } from "@undrstrytools/contracts";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { memo } from "react";
 
 import { cn } from "~/lib/utils";

@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@undrstrytools/contracts";
 import { Link } from "@tanstack/react-router";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";

@@ -4,7 +4,7 @@ import {
   type ProviderOptionDescriptor,
 } from "@undrstrytools/contracts";
 import { type CustomModelDefinition, createModelCapabilities } from "@undrstrytools/shared/model";
-import { mFallback, msg, type M, type Msg } from "gt-react";
+import { mFallback, msg, type M, type Msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

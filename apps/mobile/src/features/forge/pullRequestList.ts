@@ -16,7 +16,7 @@ import {
   type PullRequestListResult,
   type PullRequestListStatsInput,
 } from "@undrstrytools/contracts";
-import { msg, plural, part } from "gt-react-native";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 import { compareTimestamps } from "../../lib/time";
 import { m, type MessageResolver } from "../../i18n/messages";
 

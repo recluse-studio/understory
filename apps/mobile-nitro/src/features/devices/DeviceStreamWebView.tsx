@@ -1,6 +1,6 @@
 import type { DeviceStreamStatus } from "@undrstrytools/client-runtime/device/stream";
 import { isMarked, type Marked } from "@undrstrytools/client-runtime/errors";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { Platform } from "nitro-ui-core";
 import { Text, View } from "nitro-ui-renderer";

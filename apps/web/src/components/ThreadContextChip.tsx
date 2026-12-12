@@ -2,7 +2,7 @@ import { scopeProjectRef } from "@undrstrytools/client-runtime/environment";
 import type { ThreadContextRecord, ProjectId } from "@undrstrytools/contracts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { resolveThreadOpenRoute } from "~/lib/sideChatPane";
 import { buildThreadRouteParams } from "~/threadRoutes";

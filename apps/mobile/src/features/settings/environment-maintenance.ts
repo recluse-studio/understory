@@ -12,7 +12,7 @@ import {
   newestCliReleaseVersion,
 } from "@undrstrytools/shared/cliRelease";
 import { compareSemverVersions } from "@undrstrytools/shared/semver";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import * as Schema from "effect/Schema";
 
 import { m } from "../../i18n/messages";

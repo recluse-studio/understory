@@ -1,4 +1,4 @@
-import { useMessages } from "gt-react-native";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 

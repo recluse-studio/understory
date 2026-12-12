@@ -2,7 +2,7 @@ import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { contextMenuSourceOf } from "../contextMenuSource";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import {
   isAtomCommandInterrupted,

@@ -5,7 +5,7 @@ import {
   serializeAssistantCitation,
 } from "@undrstrytools/shared/assistantCitations";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { PencilIcon, QuoteIcon } from "lucide-react";
 import {
   useEffect,

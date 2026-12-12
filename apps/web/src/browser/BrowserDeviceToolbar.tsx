@@ -10,7 +10,7 @@ import {
 } from "@undrstrytools/shared/previewViewport";
 import { Link2, Unlink2, X } from "lucide-react";
 import { useState } from "react";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";

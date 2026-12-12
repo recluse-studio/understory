@@ -1,6 +1,6 @@
 import { Text, View } from "nitro-ui-renderer";
 
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { useMessages } from "../i18n/messages.ts";
 import { openUrl } from "../platform/native.ts";

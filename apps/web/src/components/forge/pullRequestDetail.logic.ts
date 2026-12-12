@@ -51,7 +51,7 @@ import {
   visibleThreadPullRequests,
 } from "@undrstrytools/client-runtime/thread-pull-requests";
 
-import { msg, select } from "gt-react";
+import { msg, select } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "~/i18n/messages";
 import { inferReviewCommentFenceLanguage, type ReviewCommentContext } from "~/reviewCommentContext";

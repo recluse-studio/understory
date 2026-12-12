@@ -1,6 +1,6 @@
 import type { ContextMenuItem } from "@undrstrytools/contracts";
 import type { SnoozePreset } from "@undrstrytools/client-runtime/state/thread-settled";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../i18n/messages";
 

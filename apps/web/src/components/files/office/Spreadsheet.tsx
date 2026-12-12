@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 import { observeResize } from "~/lib/observeResize";
-import { msg, useGT, plural, part } from "gt-react";
+import { msg, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { m } from "~/i18n/messages";
 import {

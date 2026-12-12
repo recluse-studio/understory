@@ -16,7 +16,7 @@ import {
   hostPressureRanking,
 } from "@undrstrytools/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import { T, useGT, plural, part } from "gt-react";
+import { T, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { TriangleAlertIcon, XIcon } from "lucide-react";
 import { memo } from "react";
 

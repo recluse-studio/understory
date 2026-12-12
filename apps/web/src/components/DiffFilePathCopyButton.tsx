@@ -1,5 +1,5 @@
 import { formatFilePathForClipboard } from "@undrstrytools/client-runtime/media-actions";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef } from "react";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";

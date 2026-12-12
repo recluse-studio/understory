@@ -1,5 +1,5 @@
 import { Atom, type AtomRegistry } from "effect/reactivity";
-import { msg, plural, part } from "gt-react-native";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../../i18n/messages";
 import type { DraftComposerAttachment } from "../../lib/composerImages";

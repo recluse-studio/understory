@@ -10,7 +10,7 @@ import {
 import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@undrstrytools/contracts";
 import type { EnvironmentThread } from "@undrstrytools/client-runtime/state/shell";
 import { Atom } from "effect/reactivity";
-import { T, useGT, useMessages } from "gt-react-native";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 

@@ -29,7 +29,7 @@ import {
   turnItemNeedsDetailFetch,
 } from "@undrstrytools/client-runtime/work-log/item-detail";
 import { claudeSkillInvocation } from "@undrstrytools/shared/toolActivity";
-import { msg, T, useGT, useMessages, Var, select, part } from "gt-react";
+import { msg, T, useGT, useMessages, Var, select, part } from "@undrstrytools/client-runtime/en";
 import { memo, use, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   workEntryDisplayIndicatesToolFailure,

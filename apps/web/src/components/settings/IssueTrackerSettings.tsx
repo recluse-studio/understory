@@ -10,7 +10,7 @@ import {
   issueTrackerSummary,
 } from "@undrstrytools/client-runtime/state/issue-trackers";
 import { squashAtomCommandFailure } from "@undrstrytools/client-runtime/state/runtime";
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { ChevronDownIcon, ExternalLinkIcon, PlusIcon, XIcon } from "lucide-react";
 import { useState, type ElementType } from "react";
 import type {

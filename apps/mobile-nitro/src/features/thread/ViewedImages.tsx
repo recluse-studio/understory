@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { resolveViewedImageAsset } from "@undrstrytools/client-runtime/work-log/presentation";
 import type { EnvironmentId, ScopedThreadRef } from "@undrstrytools/contracts";
 import { fileBasename } from "@undrstrytools/shared/path";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Image, Text, View } from "nitro-ui-renderer";
 

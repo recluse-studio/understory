@@ -85,8 +85,8 @@ import {
   type ServerConfigProjection,
   withoutEnvironmentThemes,
 } from "./serverConfigProjection.ts";
-import { mFallback, msg, select, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, select, type Msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 import { bumpMcpGatewayRevision, mcpGatewayRevision } from "./mcpGatewayRevision.ts";
 
 export type { ServerConfigProjection } from "./serverConfigProjection.ts";

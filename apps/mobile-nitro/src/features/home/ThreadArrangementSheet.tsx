@@ -17,7 +17,7 @@ import {
 } from "@undrstrytools/client-runtime/state/thread-order";
 import { effectiveSnoozed } from "@undrstrytools/client-runtime/state/thread-settled";
 import { sortSettledThreads } from "@undrstrytools/client-runtime/state/thread-sort";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import {

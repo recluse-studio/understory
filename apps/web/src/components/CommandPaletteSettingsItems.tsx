@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { mFallback, useGT, useMessages } from "gt-react";
+import { mFallback, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { SettingsIcon } from "lucide-react";
 
 import { ITEM_ICON_CLASS, type CommandPaletteActionItem } from "./CommandPalette.logic";

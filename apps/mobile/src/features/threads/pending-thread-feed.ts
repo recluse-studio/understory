@@ -6,7 +6,7 @@ import {
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { threadHasCaughtUpTo } from "@undrstrytools/client-runtime/state/threads";
 import { resolveUserMessageGrouping } from "@undrstrytools/client-runtime/user-message";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import type {

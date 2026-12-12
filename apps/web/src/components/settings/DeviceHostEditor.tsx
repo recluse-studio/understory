@@ -1,4 +1,4 @@
-import { T, useGT, plural, part } from "gt-react";
+import { T, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import * as Option from "effect/Option";
 import type { SshDeviceHostConfig } from "@undrstrytools/contracts";

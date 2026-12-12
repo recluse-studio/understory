@@ -13,7 +13,7 @@ import type {
 import { parseGitRemoteRepository } from "@undrstrytools/shared/git";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { mFallback, msg, type M } from "gt-i18n";
+import { mFallback, msg, type M } from "@undrstrytools/shared/en";
 
 import { sourceControlInstallHintText } from "./contractLabels.ts";
 

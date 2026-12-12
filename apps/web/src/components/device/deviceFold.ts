@@ -1,7 +1,7 @@
 import type { DeviceHubAccess } from "@undrstrytools/client-runtime/state/deviceHubAccess";
 import { withDeviceHubQuery } from "@undrstrytools/client-runtime/state/deviceHubAccess";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "~/i18n/messages";
 

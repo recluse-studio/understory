@@ -5,7 +5,7 @@ import {
   hostPressureCulprit,
   hostPressureRanking,
 } from "@undrstrytools/contracts";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { Pressable } from "react-native";
 
 import { SymbolView } from "../../components/ui/AppSymbol";

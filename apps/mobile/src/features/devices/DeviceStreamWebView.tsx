@@ -9,7 +9,7 @@ import {
   type Ref,
 } from "react";
 import { isMarked, type Marked } from "@undrstrytools/client-runtime/errors";
-import { msg, useGT } from "gt-react-native";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { Platform, View } from "react-native";
 import { WebView } from "react-native-webview";
 import type { DeviceStreamStatus } from "@undrstrytools/client-runtime/device/stream";

@@ -10,7 +10,7 @@ import { quoteGitPatchPath } from "@undrstrytools/shared/gitPatchPath";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
 import * as Order from "effect/Order";
-import { msg, plural, part } from "gt-react-native";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

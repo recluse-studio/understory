@@ -1,5 +1,5 @@
 import type { EnvironmentId, UnifiedSettings } from "@undrstrytools/contracts";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 

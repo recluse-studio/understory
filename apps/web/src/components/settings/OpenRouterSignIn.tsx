@@ -4,7 +4,7 @@ import {
   getOpenRouterSignInStatus,
   startOpenRouterSignIn,
 } from "@undrstrytools/client-runtime/voice-input";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useId, useState } from "react";
 import { ensureLocalApi } from "../../localApi";
 import { runEnvironmentSpeech } from "../../speech/runEnvironmentSpeech";

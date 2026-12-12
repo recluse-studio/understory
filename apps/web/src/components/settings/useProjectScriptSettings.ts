@@ -18,7 +18,7 @@ import { resolveProjectScripts } from "@undrstrytools/shared/projectScripts";
 import { clearProjectSettingsOverrides } from "@undrstrytools/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 
 import {

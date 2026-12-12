@@ -9,7 +9,7 @@ import type {
   WorkflowRunSubject,
 } from "@undrstrytools/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import { CircleCheckIcon, CircleDotIcon, ExternalLinkIcon, LinkIcon } from "lucide-react";
 
 import { isElectron } from "~/env";

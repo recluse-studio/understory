@@ -1,4 +1,4 @@
-import { msg, useGT, plural, part } from "gt-react";
+import { msg, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { composerTargetKey, type ComposerThreadTarget } from "../../composerDraftStore";
 import { m, type MessageResolver } from "../../i18n/messages";

@@ -1,5 +1,5 @@
 import { LoaderCircleIcon, PauseIcon, PlayIcon, TriangleAlertIcon } from "lucide-react";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { createContext, useContext, useRef, useState } from "react";
 import { audioMimeTypeFromExtension } from "@undrstrytools/shared/mediaPreview";
 

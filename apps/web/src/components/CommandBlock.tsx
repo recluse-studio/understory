@@ -1,4 +1,4 @@
-import { msg, useGT } from "gt-react";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { CheckIcon, CopyIcon } from "lucide-react";
 
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";

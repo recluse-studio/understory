@@ -4,7 +4,7 @@ import {
   SOURCE_CONTROL_MEDIA_ASSET,
 } from "@undrstrytools/contracts";
 import * as Schema from "effect/Schema";
-import { msg, useGT } from "gt-react-native";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import * as Dialog from "./Dialog";
 import { useContext, useEffect, useEffectEvent, useState, type ComponentType } from "react";
 

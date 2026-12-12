@@ -11,7 +11,7 @@ import type {
   ProjectId,
   ScopedProjectRef,
 } from "@undrstrytools/contracts";
-import { msg, plural, part, type Msg } from "gt-react";
+import { msg, plural, part, type Msg } from "@undrstrytools/client-runtime/en";
 import { create } from "zustand";
 
 import { m } from "../i18n/messages";

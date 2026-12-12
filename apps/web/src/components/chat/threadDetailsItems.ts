@@ -1,6 +1,6 @@
 import type { ClientSettings } from "@undrstrytools/contracts";
 import { arrayMove } from "@dnd-kit/sortable";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 // Ids are stored in client settings, so never rename one.
 export const THREAD_DETAILS_ITEMS = [

@@ -15,7 +15,7 @@ import {
   type SecretProviderId,
   type SettingsSecretValue,
 } from "@undrstrytools/contracts";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";

@@ -1,6 +1,6 @@
 import type { VoiceInputState } from "@undrstrytools/client-runtime/voice-input";
 import { speechModelDownloadPercent } from "@undrstrytools/shared/speech";
-import { msg, useGT, useMessages } from "gt-react";
+import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { CheckIcon, MicIcon, XIcon } from "lucide-react";
 import { useEffect, useState, type PointerEvent, type ReactElement } from "react";
 

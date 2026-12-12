@@ -15,7 +15,7 @@ import * as ThreadUndo from "@undrstrytools/client-runtime/state/thread-undo";
 import { AuthOrchestrationOperateScope } from "@undrstrytools/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m } from "../../i18n/messages.ts";
 import { readPreferences } from "../../state/preferences.ts";

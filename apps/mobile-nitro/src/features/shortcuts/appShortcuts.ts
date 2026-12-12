@@ -1,6 +1,6 @@
 import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import type { AppShortcutItem } from "app-undrstryplatform";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m, type MessageResolver } from "../../i18n/messages.ts";
 

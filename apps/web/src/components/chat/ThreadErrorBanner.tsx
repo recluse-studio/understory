@@ -4,7 +4,7 @@ import {
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
 } from "@undrstrytools/shared/usageLimits";
-import { msg, T, useGT } from "gt-react";
+import { msg, T, useGT } from "@undrstrytools/client-runtime/en";
 import { memo } from "react";
 import { m } from "../../i18n/messages";
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";

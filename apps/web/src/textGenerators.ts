@@ -15,7 +15,7 @@ import {
   type TextGeneratorModel,
 } from "@undrstrytools/contracts";
 import * as Effect from "effect/Effect";
-import { msg, useMessages } from "gt-react";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

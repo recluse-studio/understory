@@ -1,5 +1,5 @@
 import { CollapsibleUserMessageBody } from "./CollapsibleUserMessageBody";
-import { msg, T, useGT, useLocale, useMessages } from "gt-react-native";
+import { msg, T, useGT, useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import { m } from "../../i18n/messages";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { toServerClock } from "@undrstrytools/client-runtime/clock";

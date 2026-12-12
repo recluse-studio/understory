@@ -26,7 +26,7 @@ import {
   seededPreviewRandom,
 } from "@undrstrytools/client-runtime/thread-row-preview-threads";
 import { EnvironmentId, ProviderDriverKind, ProviderInstanceId } from "@undrstrytools/contracts";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { Fragment, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
 

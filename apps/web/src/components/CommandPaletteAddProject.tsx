@@ -6,7 +6,7 @@ import { sourceControlClients } from "@undrstrytools/client-runtime/source-contr
 import type { SourceControlProviderKind } from "@undrstrytools/contracts";
 import { FolderGit2Icon, LinkIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 
 import { sourceControlIcon } from "~/sourceControlPresentation";
 import { ITEM_ICON_CLASS } from "./CommandPalette.logic";

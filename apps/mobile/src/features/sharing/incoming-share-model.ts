@@ -11,7 +11,7 @@ import {
 } from "@undrstrytools/contracts";
 import * as Schema from "effect/Schema";
 import type { ResolvedSharePayload, SharePayload } from "expo-sharing";
-import { msg, plural, part } from "gt-react-native";
+import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../../i18n/messages";
 

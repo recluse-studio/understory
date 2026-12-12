@@ -1,5 +1,5 @@
 import type { ProviderDriverKind, ProviderInstanceId } from "@undrstrytools/contracts";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 import {

@@ -7,7 +7,7 @@ import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import { AuthOrchestrationOperateScope } from "@undrstrytools/contracts";
 import * as Haptics from "expo-haptics";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import * as Dialog from "../../components/ui/Dialog";
 import { m } from "../../i18n/messages";

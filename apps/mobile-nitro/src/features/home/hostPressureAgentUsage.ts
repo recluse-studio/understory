@@ -1,6 +1,6 @@
 import type { HostPressureAgent } from "@undrstrytools/contracts";
 import { formatBytes } from "@undrstrytools/shared/formatBytes";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 

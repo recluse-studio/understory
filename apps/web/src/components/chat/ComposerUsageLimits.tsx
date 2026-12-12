@@ -1,7 +1,7 @@
 import type { EnvironmentId, UsageLimitsReport } from "@undrstrytools/contracts";
 import type { TimestampFormat } from "@undrstrytools/contracts/settings";
 import { limitsNotice } from "@undrstrytools/shared/usageLimitsCopy";
-import { msg, T, useGT, useMessages, plural, part } from "gt-react";
+import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { GaugeIcon } from "lucide-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

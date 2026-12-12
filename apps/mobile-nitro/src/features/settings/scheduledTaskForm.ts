@@ -12,7 +12,7 @@ import {
   type ScheduledTaskUpsertSchedule,
   type ScheduledTaskWebhookSignature,
 } from "@undrstrytools/contracts";
-import { msg, part, plural, select } from "gt-i18n";
+import { msg, part, plural, select } from "@undrstrytools/shared/en";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 

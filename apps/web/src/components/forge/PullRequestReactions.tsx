@@ -5,7 +5,7 @@ import type {
   PullRequestReactionContent,
   PullRequestRef,
 } from "@undrstrytools/contracts";
-import { msg, useGT, useLocale, useMessages } from "gt-react";
+import { msg, useGT, useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import { SmilePlusIcon } from "lucide-react";
 import { useState } from "react";
 

@@ -1,6 +1,6 @@
 import { type EnvironmentConnectionPhase } from "@undrstrytools/client-runtime/connection";
 import type { EnvironmentThreadStatus } from "@undrstrytools/client-runtime/state/threads";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

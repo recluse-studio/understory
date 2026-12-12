@@ -1,5 +1,5 @@
 import type { Action } from "expo-quick-actions";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import type { NavigationState } from "@react-navigation/native";
 import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@undrstrytools/contracts";
 

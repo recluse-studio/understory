@@ -26,7 +26,7 @@ import {
   limitsNotice,
   resetCreditChoices,
 } from "@undrstrytools/shared/usageLimitsCopy";
-import { msg, T, useGT, useMessages, Var } from "gt-react-native";
+import { msg, T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { type ReactNode, use, useContext, useRef, useState } from "react";
 import { Atom } from "effect/reactivity";
 import { Pressable, View } from "react-native";

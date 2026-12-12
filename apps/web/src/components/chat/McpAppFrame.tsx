@@ -19,7 +19,7 @@ import {
   mcpAppFileName,
   type McpAppReference,
 } from "@undrstrytools/shared/mcpApp";
-import { msg, T, useGT, Var } from "gt-react";
+import { msg, T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { Minimize2Icon } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent, type ToggleEvent } from "react";
 import { flushSync } from "react-dom";

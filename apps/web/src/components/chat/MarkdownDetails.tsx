@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { ChevronRightIcon } from "lucide-react";
 import { flushSync } from "react-dom";
 import {

@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef } from "react";
 import type { PhoneViewer } from "@undrstrytools/client-runtime/device/phone-viewer";
 import type {

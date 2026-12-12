@@ -5,7 +5,7 @@ import { nextTerminalId } from "@undrstrytools/shared/terminalLabels";
 import { resolveTerminalSessionLabel } from "@undrstrytools/shared/terminalLabelsCopy";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

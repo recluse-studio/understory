@@ -2,7 +2,7 @@ import {
   type ApprovalTextPart,
   approvalTextParts,
 } from "@undrstrytools/client-runtime/state/thread-requests";
-import { T, useGT, plural, part as gtPart } from "gt-react";
+import { T, useGT, plural, part as gtPart } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { observeResize } from "~/lib/observeResize";
 import { cn } from "~/lib/utils";

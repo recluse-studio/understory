@@ -1,5 +1,5 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import type {
   SidebarProjectGroupMember,

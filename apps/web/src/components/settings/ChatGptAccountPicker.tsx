@@ -1,4 +1,4 @@
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import type { ProviderAuthMethod } from "@undrstrytools/contracts";
 import { RadioGroup, Radio } from "../ui/radio-group";

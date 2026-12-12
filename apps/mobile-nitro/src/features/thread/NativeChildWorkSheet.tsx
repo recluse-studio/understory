@@ -3,7 +3,7 @@ import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import type { OrchestrationV2NativeChildWork } from "@undrstrytools/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

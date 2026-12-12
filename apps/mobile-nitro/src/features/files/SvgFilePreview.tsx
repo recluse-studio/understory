@@ -1,4 +1,4 @@
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useMemo, useState } from "react";
 import { View } from "nitro-ui-renderer";
 

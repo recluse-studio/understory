@@ -1,4 +1,4 @@
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useRef } from "react";
 
 import { useMessages } from "../../i18n/messages.ts";

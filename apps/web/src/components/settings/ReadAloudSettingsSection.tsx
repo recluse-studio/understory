@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { plural, part, T, useGT, useLocale, Var } from "gt-react";
+import { plural, part, T, useGT, useLocale, Var } from "@undrstrytools/client-runtime/en";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 import {

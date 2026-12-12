@@ -16,7 +16,7 @@ import {
   unansweredUsageAccessRequests,
 } from "@undrstrytools/client-runtime/state/usage-access";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 
 import {

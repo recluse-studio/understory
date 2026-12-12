@@ -1,6 +1,6 @@
 import { readHostedPairingRequest } from "@undrstrytools/shared/remote";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../../i18n/messages";
 

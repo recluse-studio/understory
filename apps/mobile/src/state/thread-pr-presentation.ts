@@ -17,7 +17,7 @@ import {
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
 } from "@undrstrytools/client-runtime/thread-pull-requests";
-import { msg, select, part, plural } from "gt-react-native";
+import { msg, select, part, plural } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../i18n/messages";
 

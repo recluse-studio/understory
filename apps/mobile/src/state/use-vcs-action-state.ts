@@ -8,7 +8,7 @@ import {
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
 import { Atom } from "effect/reactivity";
 import * as Haptics from "expo-haptics";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { useSyncExternalStore } from "react";
 
 import type { MessageResolver } from "../i18n/messages";

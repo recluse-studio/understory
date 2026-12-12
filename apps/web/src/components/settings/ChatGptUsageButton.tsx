@@ -1,4 +1,4 @@
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import type { ComponentProps } from "react";
 import { ExternalLinkIcon } from "lucide-react";
 import { CHATGPT_USAGE_URL } from "@undrstrytools/shared/usageLimits";

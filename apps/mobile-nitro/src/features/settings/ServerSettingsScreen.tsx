@@ -19,7 +19,7 @@ import {
   type ThreadEnvMode,
   type WorktreeSubmodules,
 } from "@undrstrytools/contracts";
-import { msg, part, plural, type Msg } from "gt-i18n";
+import { msg, part, plural, type Msg } from "@undrstrytools/shared/en";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

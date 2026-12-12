@@ -36,7 +36,15 @@ import { shouldRecedeThreadListRow } from "@undrstrytools/client-runtime/state/t
 import { threadChipCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
 import type { MenuAction } from "@react-native-menu/menu";
 import { StackActions, useNavigation } from "@react-navigation/native";
-import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react-native";
+import {
+  msg,
+  T,
+  useGT,
+  useMessages,
+  plural,
+  part,
+  type Msg,
+} from "@undrstrytools/client-runtime/en";
 import { memo, useCallback, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import {
   Platform,

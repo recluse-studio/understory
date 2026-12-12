@@ -1,6 +1,6 @@
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import { useNavigation } from "@react-navigation/native";
-import { useGT, select } from "gt-react-native";
+import { useGT, select } from "@undrstrytools/client-runtime/en";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 
 import * as Dialog from "../../components/ui/Dialog";

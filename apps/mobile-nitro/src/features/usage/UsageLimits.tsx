@@ -19,7 +19,7 @@ import {
   cursorUsageWindowDetails,
 } from "@undrstrytools/shared/usageLimitsCopy";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

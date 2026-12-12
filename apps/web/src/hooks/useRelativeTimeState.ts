@@ -1,4 +1,4 @@
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import { useSyncExternalStore } from "react";
 
 import {

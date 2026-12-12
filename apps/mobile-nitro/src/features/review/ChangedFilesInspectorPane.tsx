@@ -1,5 +1,5 @@
 import { fileBasename } from "@undrstrytools/shared/path";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 import { createContext, useContext, useEffect, useState } from "react";
 import {
   createListDataSource,

@@ -5,7 +5,7 @@ import type {
 } from "@undrstrytools/contracts";
 import { mediaFileReference } from "@undrstrytools/client-runtime/media-reference";
 import { isHostPath, workspaceRelativeFilePath } from "@undrstrytools/shared/path";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "~/i18n/messages";
 

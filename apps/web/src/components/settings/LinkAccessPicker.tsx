@@ -1,5 +1,5 @@
 import { AuthMcpClientAccess } from "@undrstrytools/contracts";
-import { T, useMessages } from "gt-react";
+import { T, useMessages } from "@undrstrytools/client-runtime/en";
 import { useId } from "react";
 
 import { accessConfig } from "../auth/ConnectAgentSurface";

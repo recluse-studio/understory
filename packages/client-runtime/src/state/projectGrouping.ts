@@ -10,8 +10,8 @@ import type { ClientSettings } from "@undrstrytools/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 import { normalizeProjectPathForComparison, preferredPathSeparator } from "./projects.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 const SCRATCH_PROJECT_SCOPE_KEY = "\0no-project";
 

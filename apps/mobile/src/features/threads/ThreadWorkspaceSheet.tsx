@@ -5,7 +5,7 @@ import { threadCanStartHandoff } from "@undrstrytools/client-runtime/state/peerL
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import { squashAtomCommandFailure } from "@undrstrytools/client-runtime/state/runtime";
 import type { EnvironmentId, ProjectId, ThreadId } from "@undrstrytools/contracts";
-import { T, useGT, useMessages } from "gt-react-native";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

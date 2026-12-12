@@ -5,7 +5,7 @@ import {
   type ServerConfig,
 } from "@undrstrytools/contracts";
 import { useRef, useState } from "react";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 
 import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
 import { useEnvironmentScope } from "~/state/session";

@@ -1,8 +1,8 @@
 import type { RepositoryIdentity } from "@undrstrytools/contracts";
 
 import { sourceControlClients, type ChangeRequestTerminology } from "./sourceControlClients.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 const PULL_REQUEST_NUMBER_PATTERN = /^#?(\d+)$/;
 

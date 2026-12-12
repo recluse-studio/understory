@@ -7,7 +7,7 @@ import { composerContextEditorTokens, composerSkillLabels } from "../lib/compose
 import { DEFAULT_COMPOSER_ENTER_BEHAVIOR } from "../lib/composerEnterBehavior";
 import { useComposerModelTokens } from "./useComposerModelTokens";
 import { requireNativeView } from "expo";
-import { useMessages } from "gt-react-native";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import { TextInputWrapper } from "expo-paste-input";
 import {
   useCallback,

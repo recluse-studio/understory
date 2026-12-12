@@ -1,4 +1,4 @@
-import { T, Var, msg, useGT, useLocale } from "gt-react";
+import { T, Var, msg, useGT, useLocale } from "@undrstrytools/client-runtime/en";
 import { m } from "~/i18n/messages";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import {

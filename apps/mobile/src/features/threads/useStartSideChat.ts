@@ -20,7 +20,7 @@ import {
   type ScopedThreadRef,
 } from "@undrstrytools/contracts";
 import * as SecureStore from "expo-secure-store";
-import { msg, useGT } from "gt-react-native";
+import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { m } from "../../i18n/messages";
 
 import * as Dialog from "../../components/ui/Dialog";

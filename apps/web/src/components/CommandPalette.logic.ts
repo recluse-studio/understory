@@ -37,7 +37,7 @@ import {
 } from "@undrstrytools/contracts";
 import { filterFilesystemBrowseEntries } from "@undrstrytools/client-runtime/state/filesystem";
 import { type ReactNode } from "react";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../i18n/messages";
 import { formatRelativeTimeLabel } from "../timestampFormat";
 import { type Project, type SidebarThreadSummary, type Thread } from "../types";

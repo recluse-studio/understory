@@ -17,7 +17,7 @@ import type { PeerLinkHealth } from "@undrstrytools/client-runtime/state/peerLin
 import { AuthAccessWriteScope, type EnvironmentId } from "@undrstrytools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
-import { useGT, useMessages, plural, part, n } from "gt-react";
+import { useGT, useMessages, plural, part, n } from "@undrstrytools/client-runtime/en";
 import {
   AppWindowIcon,
   ArrowUpDownIcon,

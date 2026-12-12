@@ -1,5 +1,5 @@
 import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";

@@ -1,6 +1,6 @@
 import type { ModelSelection, ProjectId, ServerProvider } from "@undrstrytools/contracts";
 import type { UnifiedSettings } from "@undrstrytools/contracts/settings";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { resolveEffectiveDefaultModelSelection } from "../../modelSelection";
 import {

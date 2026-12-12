@@ -1,5 +1,5 @@
 import { DEFAULT_UNIFIED_SETTINGS } from "@undrstrytools/contracts/settings";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { AdvancedSettings } from "./AdvancedSettings";
 import { BranchNamingSettings } from "./BranchNamingSettings";

@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import { threadAwaitsAdoption } from "@undrstrytools/client-runtime/state/peerLinks";
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
-import { useGT } from "gt-react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useEffectEvent, useState } from "react";
 import { View } from "react-native";
 

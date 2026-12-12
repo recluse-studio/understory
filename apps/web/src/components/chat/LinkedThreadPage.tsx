@@ -1,7 +1,7 @@
 import { scopeThreadRef } from "@undrstrytools/client-runtime/environment";
 import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import { Navigate } from "@tanstack/react-router";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { isElectron } from "~/env";
 import { linkedThreadSurface } from "../../linkedThreadSurface";

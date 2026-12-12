@@ -4,7 +4,7 @@ import {
   issueLabelsAfterPicks,
 } from "@undrstrytools/client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@undrstrytools/client-runtime/pull-request-selection";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

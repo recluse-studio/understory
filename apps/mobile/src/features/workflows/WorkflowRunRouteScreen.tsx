@@ -14,7 +14,7 @@ import {
 } from "@undrstrytools/client-runtime/workflows";
 import { EnvironmentId, type WorkflowQuestion } from "@undrstrytools/contracts";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { T, Var, useGT, useMessages } from "gt-react-native";
+import { T, Var, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

@@ -1,4 +1,4 @@
-import { msg, useMessages } from "gt-react";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { m } from "~/i18n/messages";
 import type {
   EnvironmentId,

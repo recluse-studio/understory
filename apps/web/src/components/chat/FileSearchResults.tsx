@@ -1,7 +1,7 @@
 import type { OrchestrationV2FileSearchResult } from "@undrstrytools/contracts";
 import { groupFileSearchResults } from "@undrstrytools/client-runtime/work-log/item-detail";
 import { splitSearchText, type SearchRange } from "@undrstrytools/shared/paletteSearch";
-import { useGT, plural, part as gtPart } from "gt-react";
+import { useGT, plural, part as gtPart } from "@undrstrytools/client-runtime/en";
 
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import { cn } from "../../lib/utils";

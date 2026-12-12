@@ -1,4 +1,4 @@
-import { useGT, plural, part } from "gt-react-native";
+import { useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { resolveEnvironmentMachineKind } from "@undrstrytools/contracts";
 
 import type { AppBarMenu } from "../../../components/ui/AppBar.types";

@@ -9,7 +9,7 @@ import {
 import { scopeThreadRef } from "@undrstrytools/client-runtime/environment";
 import type { ThreadStructure } from "@undrstrytools/client-runtime/state/shell";
 import { backgroundWorkHoldsCompletion } from "@undrstrytools/shared/orchestrationV2PendingBackgroundWork";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
 import type { CommandOutputView } from "@undrstrytools/client-runtime/state/command-output";
 

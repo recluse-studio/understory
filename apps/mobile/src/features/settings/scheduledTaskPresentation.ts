@@ -1,4 +1,4 @@
-import { msg, plural, part, select } from "gt-react-native";
+import { msg, plural, part, select } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

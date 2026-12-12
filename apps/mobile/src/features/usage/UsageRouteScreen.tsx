@@ -41,7 +41,7 @@ import {
   plural,
   part,
   type Msg,
-} from "gt-react-native";
+} from "@undrstrytools/client-runtime/en";
 import { use, useRef, useState, type ReactNode } from "react";
 import { View } from "react-native";
 import { RefreshControl } from "../../components/ui/RefreshControl";

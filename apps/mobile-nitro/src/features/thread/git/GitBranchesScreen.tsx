@@ -3,7 +3,7 @@ import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import { trimAsciiWhitespace, type VcsRef } from "@undrstrytools/contracts";
 import { sanitizeFeatureBranchName } from "@undrstrytools/shared/git";
 import { Atom, AsyncResult } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useMemo, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

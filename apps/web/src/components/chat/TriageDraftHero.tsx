@@ -1,4 +1,4 @@
-import { msg, T, Var } from "gt-react";
+import { msg, T, Var } from "@undrstrytools/client-runtime/en";
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { TRIAGE_CLI_COMMAND } from "~/hooks/useStartTriage";
 

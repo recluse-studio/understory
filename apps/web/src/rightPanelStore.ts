@@ -4,7 +4,7 @@ import {
   scopeThreadRef,
 } from "@undrstrytools/client-runtime/environment";
 import { EnvironmentId, RunId, ThreadId, type ScopedThreadRef } from "@undrstrytools/contracts";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

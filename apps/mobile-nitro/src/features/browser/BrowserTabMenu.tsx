@@ -10,7 +10,7 @@ import {
   type PreviewViewportSetting,
 } from "@undrstrytools/contracts";
 import { PREVIEW_VIEWPORT_PRESETS } from "@undrstrytools/shared/previewViewport";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m as resolveNow, useMessages } from "../../i18n/messages.ts";
 import { previewEnvironment, useEnvironmentPreviewTunnelOff } from "../../state/preview.ts";

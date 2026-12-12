@@ -1,4 +1,4 @@
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import {
   deriveAvailableInstanceId,
   deriveInstanceId,

@@ -1,7 +1,7 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 
 import { useFileMetadata } from "../../hooks/useFileMetadata";
 import { TooltipPath } from "../ui/tooltip";

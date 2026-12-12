@@ -7,8 +7,8 @@ import { threadContextRecord } from "@undrstrytools/shared/composerContextRefere
 import { hostedThreadLink } from "@undrstrytools/shared/threadLinks";
 
 import { resolveThreadCurrentPullRequestLink } from "./threadPullRequests.ts";
-import { mFallback, msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg } from "@undrstrytools/shared/en";
+import type { M } from "@undrstrytools/shared/en";
 
 export interface ThreadReferenceCopyTarget {
   readonly kind: "pull-request" | "thread";

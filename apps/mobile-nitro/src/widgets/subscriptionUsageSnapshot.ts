@@ -7,7 +7,7 @@ import {
   type LimitPoolWindow,
   type LimitPresentations,
 } from "@undrstrytools/shared/usageLimits";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 
 import { m, type MessageResolver } from "../i18n/messages.ts";
 import type { WidgetTheme } from "./widgetTheme.ts";

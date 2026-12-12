@@ -1,5 +1,5 @@
 import type { ProviderDriverKind } from "@undrstrytools/contracts";
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import { FolderGit2Icon, FolderIcon, GitBranchIcon } from "lucide-react";
 import { ProjectFavicon, type ProjectFaviconProject } from "./ProjectFavicon";
 import { ProviderInstanceIcon } from "./chat/ProviderInstanceIcon";

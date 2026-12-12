@@ -1,4 +1,4 @@
-import { T, msg, useMessages } from "gt-react";
+import { T, msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { pipe } from "effect/Function";
 import {
   feedbackCardPreview,

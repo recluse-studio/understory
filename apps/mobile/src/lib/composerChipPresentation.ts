@@ -1,7 +1,7 @@
 import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attachments";
 import { imageMimeType } from "@undrstrytools/shared/image";
 import { videoMimeType } from "@undrstrytools/shared/video";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../i18n/messages";
 

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { useGT, useMessages, plural, part } from "gt-react-native";
+import { useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import { scopeThreadRef } from "@undrstrytools/client-runtime/environment";
 import {

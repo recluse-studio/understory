@@ -16,7 +16,7 @@ import {
 } from "@undrstrytools/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useMemo } from "react";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

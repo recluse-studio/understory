@@ -4,7 +4,7 @@ import {
   THREAD_LIST_SETTLED_PAGE_COUNT,
   type ProjectFolderDot,
 } from "@undrstrytools/client-runtime/state/thread-list";
-import { msg, plural, part } from "gt-i18n";
+import { msg, plural, part } from "@undrstrytools/shared/en";
 import { Text, View } from "nitro-ui-renderer";
 
 import { useMessages } from "../../i18n/messages.ts";

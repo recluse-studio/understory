@@ -3,7 +3,7 @@ import {
   textGeneratorForSelection,
   type UnifiedSettings,
 } from "@undrstrytools/contracts";
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { mergeEnvironmentSettings } from "../../hooks/useSettings";
 import {

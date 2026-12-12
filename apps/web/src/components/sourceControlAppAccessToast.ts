@@ -1,7 +1,7 @@
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { appSignInTargetForRemote } from "@undrstrytools/client-runtime/source-control-clients";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../i18n/messages";
 import { appAtomRegistry } from "../rpc/atomRegistry";

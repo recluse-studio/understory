@@ -1,5 +1,5 @@
 import * as ThreadUndo from "@undrstrytools/client-runtime/state/thread-undo";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m } from "../../i18n/messages.ts";
 import { hideToast, showToast } from "../../ui/uikit.ts";

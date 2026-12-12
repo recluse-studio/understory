@@ -7,7 +7,7 @@ import {
 import { readFilePreviewSize } from "@undrstrytools/client-runtime/file-preview";
 import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attachments";
 
-import { T, useGT, useMessages } from "gt-react";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { Spinner } from "~/components/ui/spinner";
 import { Button } from "~/components/ui/button";

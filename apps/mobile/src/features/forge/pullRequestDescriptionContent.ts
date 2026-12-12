@@ -1,6 +1,6 @@
 import { mediaReferenceFileName } from "@undrstrytools/client-runtime/media-reference";
 import type { PullRequestBodySegment } from "@undrstrytools/client-runtime/pull-request-markdown";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 import type { MarkdownNode } from "../../lib/markdownDocument";
 import { m, type MessageResolver } from "../../i18n/messages";
 

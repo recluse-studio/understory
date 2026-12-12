@@ -6,7 +6,7 @@ import {
   subagentGroupSummary,
   summarizeSubagentStatuses,
 } from "@undrstrytools/client-runtime/state/subagent-display";
-import { useGT, useMessages, plural, part } from "gt-react";
+import { useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { memo, use, useState } from "react";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "~/lib/utils";

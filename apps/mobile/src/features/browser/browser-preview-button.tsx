@@ -1,4 +1,4 @@
-import { Select, T, useGT, Var, plural, part } from "gt-react-native";
+import { Select, T, useGT, Var, plural, part } from "@undrstrytools/client-runtime/en";
 import { Pressable, View } from "react-native";
 
 import { AppText } from "../../components/ui/AppText";

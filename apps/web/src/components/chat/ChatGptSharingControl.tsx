@@ -1,6 +1,6 @@
 import { usesChatGptSharing } from "@undrstrytools/shared/usageLimits";
 import type { ServerProvider } from "@undrstrytools/contracts";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useId } from "react";
 import { OpenAI } from "../Icons";
 import { ChatGptUsageButton } from "../settings/ChatGptUsageButton";

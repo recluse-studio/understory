@@ -8,7 +8,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@undrstrytools/contracts";
 import { threadContextRecord } from "@undrstrytools/shared/composerContextReferences";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { Trash2Icon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 

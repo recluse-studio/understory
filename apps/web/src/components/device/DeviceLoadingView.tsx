@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { Smartphone } from "lucide-react";
 

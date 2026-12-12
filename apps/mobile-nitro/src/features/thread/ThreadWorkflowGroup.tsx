@@ -13,7 +13,7 @@ import {
 } from "@undrstrytools/contracts";
 import { deriveSubagentElapsedMs } from "@undrstrytools/shared/orchestrationTiming";
 import { formatDuration } from "@undrstrytools/shared/orchestrationTimingCopy";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useState, type ReactNode } from "react";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 

@@ -22,7 +22,7 @@ import {
 } from "@undrstrytools/contracts";
 import { formatBytes } from "@undrstrytools/shared/formatBytes";
 import { Atom } from "effect/reactivity";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Platform } from "nitro-ui-core";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";

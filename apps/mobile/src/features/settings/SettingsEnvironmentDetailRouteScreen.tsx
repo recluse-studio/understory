@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { serverUpdateFailureText } from "@undrstrytools/client-runtime/state/server";
-import { T, useGT, useMessages, Var } from "gt-react-native";
+import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";

@@ -103,7 +103,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { useGT, useMessages, plural, part } from "gt-react-native";
+import { useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { m } from "../../i18n/messages";
 import {
   AppState,

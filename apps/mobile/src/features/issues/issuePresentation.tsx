@@ -6,7 +6,7 @@ import {
 } from "@undrstrytools/client-runtime/state/runtime";
 import type { IssueDetail, IssueLabel, IssueState } from "@undrstrytools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { msg, useMessages } from "gt-react-native";
+import { msg, useMessages } from "@undrstrytools/client-runtime/en";
 import { View } from "react-native";
 
 import type { AppSymbolName } from "../../components/ui/AppSymbol";

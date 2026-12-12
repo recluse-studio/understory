@@ -1,4 +1,4 @@
-import { GTProvider } from "gt-react";
+import { GTProvider } from "@undrstrytools/client-runtime/en";
 import { useSyncExternalStore, type ReactNode } from "react";
 
 import { getFormattingLocale, getI18nSnapshot, subscribeI18n } from "./runtime";

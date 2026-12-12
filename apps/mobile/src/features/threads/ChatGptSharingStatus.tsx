@@ -1,7 +1,7 @@
 import * as Dialog from "../../components/ui/Dialog";
 import type { ServerProvider } from "@undrstrytools/contracts";
 import { CHATGPT_USAGE_URL, usesChatGptSharing } from "@undrstrytools/shared/usageLimits";
-import { T, useGT } from "gt-react-native";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { Pressable, View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import { AppText as Text } from "../../components/ui/AppText";

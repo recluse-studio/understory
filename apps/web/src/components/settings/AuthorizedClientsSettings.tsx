@@ -3,7 +3,7 @@ import { m as resolveMessage } from "~/i18n/messages";
 import { AUTH_SCOPE_OPTIONS as PAIRING_SCOPE_OPTIONS } from "@undrstrytools/shared/authScopeOptions";
 import { PlugIcon, PlusIcon, QrCodeIcon } from "lucide-react";
 import { type ReactNode, memo, useId, useRef, useState } from "react";
-import { T, useGT, useMessages, plural, part } from "gt-react";
+import { T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import {
   AuthAccessWriteScope,
   AuthDiagnosticsReadScope,

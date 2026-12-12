@@ -1,4 +1,4 @@
-import { msg, T, useGT, useMessages, type Msg } from "gt-react-native";
+import { msg, T, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { BranchNamingMode, type ServerSettingsPatch } from "@undrstrytools/contracts";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { View } from "react-native";

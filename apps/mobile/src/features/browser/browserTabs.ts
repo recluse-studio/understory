@@ -1,6 +1,6 @@
 import type { PreviewSessionSnapshot } from "@undrstrytools/contracts";
 import { isLoopbackHost } from "@undrstrytools/shared/preview";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

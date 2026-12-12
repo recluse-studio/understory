@@ -13,7 +13,7 @@ import {
 } from "@undrstrytools/client-runtime/workflows";
 import type { WorkflowQuestion } from "@undrstrytools/contracts";
 import { themeColorWithAlpha } from "@undrstrytools/shared/mobileTheme";
-import { msg, plural, part } from "gt-i18n";
+import { msg, plural, part } from "@undrstrytools/shared/en";
 import type { ReactNode } from "react";
 import { Text, View } from "nitro-ui-renderer";
 

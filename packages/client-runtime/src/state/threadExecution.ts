@@ -54,9 +54,9 @@ import {
 } from "./models.ts";
 import { commandDisplayText } from "../work-log/commandLabel.ts";
 import { formatSubagentDisplayTitle } from "./subagentDisplay.ts";
-import { mFallback, msg, plural, part, type Msg } from "gt-i18n";
+import { mFallback, msg, plural, part, type Msg } from "@undrstrytools/shared/en";
 import { markedTextEnglish } from "../errors/translatable.ts";
-import type { M } from "gt-i18n";
+import type { M } from "@undrstrytools/shared/en";
 
 const ACTIVITY_RUN_STATUSES = new Set(["preparing", "starting", "running", "waiting"]);
 const INTERRUPTIBLE_RUN_STATUSES = new Set(["preparing", "starting", "running"]);

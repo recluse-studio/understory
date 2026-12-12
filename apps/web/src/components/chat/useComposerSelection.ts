@@ -1,6 +1,6 @@
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/shell";
 import type { UnifiedSettings } from "@undrstrytools/contracts";
-import { useMessages } from "gt-react";
+import { useMessages } from "@undrstrytools/client-runtime/en";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget, DraftSessionState } from "../../composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";

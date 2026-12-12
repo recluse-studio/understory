@@ -11,7 +11,7 @@ import {
 } from "@undrstrytools/client-runtime/state/thread-subagents";
 import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import * as Haptics from "expo-haptics";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

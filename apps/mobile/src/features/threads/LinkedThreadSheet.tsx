@@ -21,7 +21,7 @@ import {
   type ThreadHistoryAutoLoadState,
 } from "@undrstrytools/client-runtime/state/threads";
 import { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
-import { T, useGT, useLocale, useMessages } from "gt-react-native";
+import { T, useGT, useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import type * as React from "react";
 import { AppState, Pressable, ScrollView, View } from "react-native";

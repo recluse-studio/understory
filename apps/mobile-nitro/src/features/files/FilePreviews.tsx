@@ -1,7 +1,7 @@
 import type { AssetResource, EnvironmentId } from "@undrstrytools/contracts";
 import { imageMimeType } from "@undrstrytools/shared/image";
 import { videoMimeType } from "@undrstrytools/shared/video";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { useCallback, useEffect, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { useRoute } from "nitro-ui-navigation";

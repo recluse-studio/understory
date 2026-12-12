@@ -11,7 +11,7 @@ import {
   type EnvironmentId,
 } from "@undrstrytools/contracts";
 import { AsyncResult } from "effect/reactivity";
-import { msg, part, plural } from "gt-i18n";
+import { msg, part, plural } from "@undrstrytools/shared/en";
 import { Fragment, useEffect, useRef } from "react";
 
 import { m } from "../../i18n/messages.ts";

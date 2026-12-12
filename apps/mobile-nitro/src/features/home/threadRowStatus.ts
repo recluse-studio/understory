@@ -1,4 +1,4 @@
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 
 import { m as mNow, type MessageResolver } from "../../i18n/messages.ts";
 

@@ -4,8 +4,8 @@ import type {
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
 } from "@undrstrytools/contracts";
-import { mFallback, msg, plural, part, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mFallback, msg, plural, part, type Msg } from "./en";
+import type { M } from "./en";
 
 import {
   collectExternalUsageLinks as collectExternalUsageLinksWith,

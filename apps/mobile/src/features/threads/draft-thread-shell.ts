@@ -8,7 +8,7 @@ import type {
   ProviderInteractionMode,
 } from "@undrstrytools/contracts";
 import * as DateTime from "effect/DateTime";
-import { msg } from "gt-react-native";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

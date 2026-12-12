@@ -1,4 +1,4 @@
-import { T } from "gt-react";
+import { T } from "@undrstrytools/client-runtime/en";
 import { cn } from "~/lib/utils";
 
 import { CommandBlock } from "./CommandBlock";

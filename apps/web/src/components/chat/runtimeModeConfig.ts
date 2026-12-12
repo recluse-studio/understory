@@ -1,6 +1,6 @@
 import { providerRuntimeModeLimitMessage } from "@undrstrytools/client-runtime/contract-labels";
 import type { ProviderRuntimeModeLimit, RuntimeMode } from "@undrstrytools/contracts";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "~/i18n/messages";
 import {
   type LucideIcon,

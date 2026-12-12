@@ -23,7 +23,7 @@ import {
   type ThreadPullRequestLink,
 } from "@undrstrytools/contracts";
 import * as Clipboard from "expo-clipboard";
-import { useGT, select } from "gt-react-native";
+import { useGT, select } from "@undrstrytools/client-runtime/en";
 
 import * as Dialog from "../../components/ui/Dialog";
 import { m } from "../../i18n/messages";

@@ -2,7 +2,7 @@ import { MessageId, ProjectId, ThreadId } from "@undrstrytools/contracts";
 import { isMacPlatform } from "@undrstrytools/shared/keybindings";
 import { type CxOptions, cx } from "class-variance-authority";
 import * as Hex from "effect/encoding/Hex";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { extendTailwindMerge } from "tailwind-merge";
 import { DraftId } from "../composerDraftStore";
 import { m, type MessageResolver } from "../i18n/messages";

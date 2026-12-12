@@ -20,7 +20,7 @@ import {
   captureSetupShortcutReady,
   type CaptureSetupStep,
 } from "./SnapShotSetupDialog.logic";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 
 const SETUP_STEPS = [
   { id: "access", label: msg({ context: "setup step: capture permissions" })`Access` },

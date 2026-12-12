@@ -1,6 +1,6 @@
 import type { OrchestrationV2TurnItem } from "@undrstrytools/contracts";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
-import { msg } from "gt-react";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../i18n/messages";
 import { getRenderablePatch, resolveFileDiffPath } from "./diffRendering";

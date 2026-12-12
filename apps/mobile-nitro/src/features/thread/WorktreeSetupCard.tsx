@@ -14,7 +14,7 @@ import {
 import { formatDuration } from "@undrstrytools/shared/orchestrationTimingCopy";
 import { UndrstryUIKit } from "app-undrstryuikit";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { msg, type Msg } from "gt-i18n";
+import { msg, type Msg } from "@undrstrytools/shared/en";
 import { useState } from "react";
 import { renderRoot, Text, View, ViewController } from "nitro-ui-renderer";
 

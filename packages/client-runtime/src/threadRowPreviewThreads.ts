@@ -11,7 +11,7 @@ import {
   ThreadId,
 } from "@undrstrytools/contracts";
 import * as DateTime from "effect/DateTime";
-import { mFallback, msg, type M } from "gt-i18n";
+import { mFallback, msg, type M } from "@undrstrytools/shared/en";
 
 /** The states a sample thread can be in; each maps to the status the sidebar row derives. */
 export type PreviewStatus =

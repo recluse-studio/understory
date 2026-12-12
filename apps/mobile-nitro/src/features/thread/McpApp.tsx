@@ -24,7 +24,7 @@ import {
 } from "@undrstrytools/shared/mcpApp";
 import { mcpAppFromToolItem } from "@undrstrytools/shared/toolOutput";
 import * as Predicate from "effect/Predicate";
-import { msg } from "gt-i18n";
+import { msg } from "@undrstrytools/shared/en";
 import { AsyncResult } from "effect/reactivity";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

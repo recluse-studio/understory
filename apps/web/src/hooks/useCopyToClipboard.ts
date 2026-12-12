@@ -5,7 +5,7 @@ import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
 } from "@undrstrytools/shared/composerContextClipboard";
-import { msg, type Msg } from "gt-react";
+import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 
 import { m } from "../i18n/messages";
 import { useStableCallback } from "./useStableCallback";

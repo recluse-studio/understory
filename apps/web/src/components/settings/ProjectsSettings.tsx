@@ -1,6 +1,6 @@
 import { EnvironmentId } from "@undrstrytools/contracts";
 import { Link } from "@tanstack/react-router";
-import { T, useGT } from "gt-react";
+import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { LayersIcon } from "lucide-react";
 
 import { Button } from "../ui/button";

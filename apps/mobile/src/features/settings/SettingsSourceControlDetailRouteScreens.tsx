@@ -15,7 +15,7 @@ import {
   type SourceControlProviderKind,
 } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
-import { T, useGT, useMessages } from "gt-react-native";
+import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

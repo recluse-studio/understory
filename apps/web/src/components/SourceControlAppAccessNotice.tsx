@@ -4,7 +4,7 @@ import {
   sourceControlClients,
 } from "@undrstrytools/client-runtime/source-control-clients";
 import { ExternalLinkIcon } from "lucide-react";
-import { T, Var } from "gt-react";
+import { T, Var } from "@undrstrytools/client-runtime/en";
 
 import { useEnvironmentSettings } from "../hooks/useSettings";
 import { cn } from "../lib/utils";

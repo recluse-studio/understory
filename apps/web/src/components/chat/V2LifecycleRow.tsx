@@ -1,4 +1,4 @@
-import { T, Var, msg, useGT, useMessages, type Msg } from "gt-react";
+import { T, Var, msg, useGT, useMessages, type Msg } from "@undrstrytools/client-runtime/en";
 import { runStopReasonLabel } from "@undrstrytools/client-runtime/contract-labels";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";

@@ -7,7 +7,7 @@ import { resolveLatestMergeBackRun } from "@undrstrytools/client-runtime/state/t
 import { resolveQuickAction } from "@undrstrytools/client-runtime/state/vcs";
 import type { ScopedThreadRef, VcsStatusResult } from "@undrstrytools/contracts";
 import { splitsSurrogatePair } from "@undrstrytools/shared/assistantCitations";
-import { msg, plural, part, select } from "gt-i18n";
+import { msg, plural, part, select } from "@undrstrytools/shared/en";
 import { useRef } from "react";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 

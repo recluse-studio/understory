@@ -1,4 +1,4 @@
-import { useGT } from "gt-react";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef } from "react";
 import type { DuoViewer } from "@undrstrytools/client-runtime/device/duo-viewer";
 import type { DeviceModelSource } from "@undrstrytools/client-runtime/device/model";
