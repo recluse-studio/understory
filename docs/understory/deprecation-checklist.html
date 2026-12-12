@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Understory — Deprecation Checklist</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg-l: #f8f7f3;
+        --bg-d: #141614;
+        --card-l: #ffffff;
+        --card-d: #1c1f1c;
+        --line-l: #e2dfd6;
+        --line-d: #2e332e;
+        --text-l: #1e201d;
+        --text-d: #e8e6df;
+        --muted-l: #5c6059;
+        --muted-d: #9fa59b;
+        --cut-l: #a63429;
+        --cut-d: #e87a6f;
+        --cut-bg-l: #fdf0ee;
+        --cut-bg-d: #2f1c1a;
+        --auto-l: #8f4f0c;
+        --auto-d: #e5ad63;
+        --auto-bg-l: #fcf5e9;
+        --auto-bg-d: #2d2316;
+        --btn-l: #264f39;
+        --btn-d: #6fbf92;
+
+        --bg: var(--bg-l);
+        --card: var(--card-l);
+        --line: var(--line-l);
+        --text: var(--text-l);
+        --muted: var(--muted-l);
+        --cut: var(--cut-l);
+        --cut-bg: var(--cut-bg-l);
+        --auto: var(--auto-l);
+        --auto-bg: var(--auto-bg-l);
+        --btn: var(--btn-l);
+
+        accent-color: var(--cut);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: var(--bg-d);
+          --card: var(--card-d);
+          --line: var(--line-d);
+          --text: var(--text-d);
+          --muted: var(--muted-d);
+          --cut: var(--cut-d);
+          --cut-bg: var(--cut-bg-d);
+          --auto: var(--auto-d);
+          --auto-bg: var(--auto-bg-d);
+          --btn: var(--btn-d);
+        }
+      }
+
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --bg: light-dark(var(--bg-l), var(--bg-d));
+          --card: light-dark(var(--card-l), var(--card-d));
+          --line: light-dark(var(--line-l), var(--line-d));
+          --text: light-dark(var(--text-l), var(--text-d));
+          --muted: light-dark(var(--muted-l), var(--muted-d));
+          --cut: light-dark(var(--cut-l), var(--cut-d));
+          --cut-bg: light-dark(var(--cut-bg-l), var(--cut-bg-d));
+          --auto: light-dark(var(--auto-l), var(--auto-d));
+          --auto-bg: light-dark(var(--auto-bg-l), var(--auto-bg-d));
+          --btn: light-dark(var(--btn-l), var(--btn-d));
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 20px;
+      }
+
+      .bar {
+        max-width: 820px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 16px;
+      }
+
+      .title-area h1 {
+        margin: 0;
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: 21px;
+        font-weight: 600;
+      }
+
+      .count-line {
+        margin: 2px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .count-line strong {
+        color: var(--cut);
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      button {
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 500;
+        padding: 7px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      button:hover {
+        filter: brightness(0.96);
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--btn);
+        outline-offset: 2px;
+      }
+
+      button.primary {
+        background: var(--btn);
+        color: var(--bg);
+        border-color: var(--btn);
+        font-weight: 600;
+      }
+
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 20px 20px 80px;
+      }
+
+      .intro {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      search {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      search input {
+        flex: 1;
+        padding: 9px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .status-toast {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--btn);
+        min-height: 18px;
+        margin-bottom: 10px;
+      }
+
+      .warning-box {
+        background: var(--auto-bg);
+        border: 1px solid var(--auto);
+        color: var(--auto);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+
+      ul.checklist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      li.row {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 13px 16px;
+      }
+
+      li.row.is-checked {
+        background: var(--cut-bg);
+        border-color: var(--cut);
+      }
+
+      li.row.is-auto {
+        background: var(--auto-bg);
+        border-color: var(--auto);
+      }
+
+      li.row input[type="checkbox"] {
+        width: 19px;
+        height: 19px;
+        margin: 3px 0 0;
+        cursor: pointer;
+      }
+
+      .row-title {
+        display: block;
+        font-weight: 600;
+        font-size: 15.5px;
+        cursor: pointer;
+      }
+
+      li.row.is-checked .row-title,
+      li.row.is-auto .row-title {
+        text-decoration: line-through;
+      }
+
+      .row-what {
+        margin: 4px 0 0;
+        font-size: 14px;
+        color: var(--text);
+      }
+
+      .row-impact {
+        margin: 5px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .row-auto-note {
+        margin: 6px 0 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--auto);
+      }
+
+      dialog {
+        width: min(680px, calc(100vw - 32px));
+        max-height: calc(100vh - 48px);
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        color: var(--text);
+      }
+
+      dialog:modal {
+        overscroll-behavior: contain;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        overscroll-behavior: contain;
+      }
+      dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dlg-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .dlg-head h1 {
+        margin: 0;
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: 18px;
+      }
+
+      .dlg-body {
+        padding: 16px 18px;
+        overflow-y: auto;
+      }
+
+      .dlg-body textarea {
+        width: 100%;
+        min-height: 300px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .dlg-foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-top: 1px solid var(--line);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="title-area">
+          <h1>Understory — Feature Checklist</h1>
+          <p class="count-line" id="count-line" aria-live="polite">0 of 97 checked to remove</p>
+        </div>
+        <div class="controls">
+          <button type="button" id="btn-filter">Show checked only</button>
+          <button type="button" id="btn-clear">Clear all</button>
+          <button type="button" id="btn-export" class="primary">View &amp; Copy Plan</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <p class="intro">
+        Check any feature you do not need. The core app (chat, composer, sidebar, command palette,
+        local git, and saved history) always stays and is not on this list. When you are done, click
+        <strong>View &amp; Copy Plan</strong> and paste the list back into chat.
+      </p>
+
+      <search>
+        <input
+          type="search"
+          id="search-box"
+          placeholder="Filter by keyword…"
+          aria-label="Filter features"
+        />
+      </search>
+
+      <div id="global-warning" class="warning-box" hidden></div>
+      <ul class="checklist" id="checklist"></ul>
+    </main>
+
+    <dialog id="plan-dialog" closedby="any" aria-labelledby="dlg-title">
+      <div class="dlg-head">
+        <h1 id="dlg-title">Features Marked for Removal</h1>
+        <form method="dialog"><button type="submit" value="close">Close</button></form>
+      </div>
+      <div class="dlg-body">
+        <textarea id="plan-output" readonly aria-label="Features marked for removal"></textarea>
+      </div>
+      <div class="dlg-foot">
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+          <button type="button" id="btn-copy" class="primary" autofocus>Copy to Clipboard</button>
+          <button type="button" id="btn-download">Save as Text File</button>
+          <span class="status-toast" id="copy-status" aria-live="polite" style="margin: 0"></span>
+        </div>
+        <form method="dialog"><button type="submit" value="done">Done</button></form>
+      </div>
+    </dialog>
+
+    <script id="feature-data" type="application/json">
+      [
+        {
+          "n": 1,
+          "name": "Second experimental iPhone app (Nitro trial)",
+          "what": "A duplicate experimental iPhone app built alongside the main mobile app.",
+          "impact": "Removes the unfinished duplicate iPhone app. The main mobile app, desktop app, and web app are unaffected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 2,
+          "name": "Main mobile app (iPhone and Android)",
+          "what": "The phone and tablet app for checking in on and steering your coding agents remotely.",
+          "impact": "Removes the phone app and its App Store screenshot tool. If you also remove the experimental iPhone app, mobile widgets, mobile share sheet, and mobile voice input go away too. You can still open Understory in a phone browser.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 3,
+          "name": "Desktop app",
+          "what": "The native macOS, Windows, and Linux application window that bundles the local server.",
+          "impact": "You would open Understory in your regular web browser from the terminal instead. Also removes features that only work inside the desktop app: Windows WSL support, global screenshot capture, browser cookie import, and virtual passkeys.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 4,
+          "name": "Public marketing website",
+          "what": "The promotional website for the product.",
+          "impact": "No effect on using Understory at all.",
+          "requires": [5],
+          "requiresAllOf": []
+        },
+        {
+          "n": 5,
+          "name": "Public documentation website",
+          "what": "The public website wrapper for online documentation. Does not delete any local documentation files.",
+          "impact": "Also removes the public marketing website, which depends on it. No effect on using Understory.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 6,
+          "name": "Hosted web service mode",
+          "what": "Running Understory as a public multi-user website with online sign-up and remote onboarding pages.",
+          "impact": "Understory becomes a purely local or self-hosted app. You can still reach your own computer over your home network, Tailscale, or SSH.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 7,
+          "name": "Cloud relay server",
+          "what": "The cloud backend service that relays remote connections, accounts, and push notifications.",
+          "impact": "Only needed if you host your own cloud relay service. Does not affect local use, home network, Tailscale, or SSH.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 8,
+          "name": "Remote build cache service",
+          "what": "A cloud build cache used only by the original authors for their automated builds.",
+          "impact": "No effect on Understory or your local builds.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 9,
+          "name": "Claude Code agent",
+          "what": "Lets Understory run Anthropic's Claude Code as a coding agent.",
+          "impact": "You could no longer use Claude Code inside Understory, and automatic idle cleanup for Claude sessions goes away. Keep at least one coding agent.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 10,
+          "name": "OpenAI Codex agent",
+          "what": "Lets Understory run OpenAI's Codex as a coding agent.",
+          "impact": "You could no longer use Codex inside Understory. Keep at least one coding agent.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 11,
+          "name": "Antigravity agent",
+          "what": "Lets Understory run Antigravity as a coding agent.",
+          "impact": "You could no longer use Antigravity inside Understory. Keep at least one coding agent.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 12,
+          "name": "OpenCode agent",
+          "what": "Lets Understory run OpenCode as a coding agent.",
+          "impact": "You could no longer use OpenCode. Nothing else is affected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 13,
+          "name": "Cursor agent",
+          "what": "Lets Understory run Cursor's command-line agent.",
+          "impact": "You could no longer use Cursor inside Understory. Nothing else is affected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 14,
+          "name": "Pi agent",
+          "what": "Lets Understory run Pi as a coding agent.",
+          "impact": "You could no longer use Pi. Nothing else is affected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 15,
+          "name": "Muse Code agent",
+          "what": "Lets Understory run Muse Code as a coding agent.",
+          "impact": "You could no longer use Muse Code. Nothing else is affected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 16,
+          "name": "fx agent",
+          "what": "Lets Understory run fx as a coding agent. Connects through the generic agent protocol.",
+          "impact": "You could no longer use fx. Also removed automatically if you remove the generic agent protocol.",
+          "requires": [18],
+          "requiresAllOf": []
+        },
+        {
+          "n": 17,
+          "name": "AWS Kiro agent",
+          "what": "Lets Understory run AWS Kiro as a coding agent. Connects through the generic agent protocol.",
+          "impact": "You could no longer use Kiro. Also removed automatically if you remove the generic agent protocol.",
+          "requires": [18],
+          "requiresAllOf": []
+        },
+        {
+          "n": 18,
+          "name": "Generic agent protocol and agent registry",
+          "what": "A universal adapter that lets Understory discover and run third-party agents from an online registry.",
+          "impact": "Also removes the fx agent and AWS Kiro agent, which rely on this protocol. Your main built-in agents are unaffected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 19,
+          "name": "Fake replay agent for automated testing",
+          "what": "A developer-only agent that replays recorded conversations for free so automated tests can run without spending API credits.",
+          "impact": "Removing this breaks the automated real-app test suite. Best kept if you want automated tests to keep working.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 20,
+          "name": "GitHub integration",
+          "what": "Connects Understory to your GitHub account for pull requests, reviews, checks, and repository lookup.",
+          "impact": "Removes in-app GitHub pull requests and the GitHub star popup. Normal local git commands and GitHub's own command-line tool still work.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 21,
+          "name": "GitLab integration",
+          "what": "Connects Understory to GitLab for merge requests and reviews.",
+          "impact": "Removes in-app GitLab merge requests. Normal local git push and pull still work.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 22,
+          "name": "Azure DevOps integration",
+          "what": "Connects Understory to Microsoft Azure DevOps for pull requests.",
+          "impact": "Removes in-app Azure DevOps pull requests. Normal local git still works.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 23,
+          "name": "Forgejo and Gitea integration",
+          "what": "Connects Understory to self-hosted Forgejo or Gitea servers for pull requests.",
+          "impact": "Removes in-app Forgejo and Gitea pull requests. Normal local git still works.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 24,
+          "name": "TanStack Source integration",
+          "what": "Connects Understory to TanStack Source repositories.",
+          "impact": "Removes TanStack Source support. Nothing else is affected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 25,
+          "name": "Bitbucket integration",
+          "what": "Connects Understory to Atlassian Bitbucket for pull requests.",
+          "impact": "Removes in-app Bitbucket pull requests. Normal local git still works.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 26,
+          "name": "GitCafe integration",
+          "what": "Connects Understory to GitCafe repositories.",
+          "impact": "Removes GitCafe support. Nothing else is affected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 27,
+          "name": "Cursor Origin integration",
+          "what": "Connects Understory to Cursor Origin repositories.",
+          "impact": "Removes Cursor Origin support. Nothing else is affected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 28,
+          "name": "Issues tracker panel",
+          "what": "An in-app page and side panel for browsing, filtering, and linking issues from external trackers to your threads.",
+          "impact": "Also removes both Linear and Jira integrations. Nothing else is affected.",
+          "requires": [],
+          "requiresAllOf": [[29, 30]]
+        },
+        {
+          "n": 29,
+          "name": "Linear integration",
+          "what": "Syncs and links issues from Linear.",
+          "impact": "Jira still works if kept. If you remove both Linear and Jira, the entire Issues tracker panel has nothing left and is removed too.",
+          "requires": [28],
+          "requiresAllOf": []
+        },
+        {
+          "n": 30,
+          "name": "Jira integration",
+          "what": "Syncs and links issues from Atlassian Jira.",
+          "impact": "Linear still works if kept. If you remove both Linear and Jira, the entire Issues tracker panel has nothing left and is removed too.",
+          "requires": [28],
+          "requiresAllOf": []
+        },
+        {
+          "n": 31,
+          "name": "1Password vault integration",
+          "what": "Lets agents request secrets from your 1Password vaults with your approval.",
+          "impact": "Removes 1Password lookup and secret request cards. Does not affect Understory's own saved login credentials.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 32,
+          "name": "Cloud accounts and managed remote tunnels",
+          "what": "Online user accounts and managed cloud tunnels for reaching your home computer from anywhere on the internet.",
+          "impact": "Removes cloud login across all apps and makes hosted web mode and the cloud relay unnecessary. Local use, home network, Tailscale, and SSH still work.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 33,
+          "name": "Multi-computer linking, environments map, and thread handoff",
+          "what": "Links multiple computers running Understory, shows a visual map of them, and lets you move an active conversation from one machine to another.",
+          "impact": "Understory connects to one computer at a time, and remote linked threads in the side panel go away.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 34,
+          "name": "Public read-only share links",
+          "what": "Creates a private web link so someone else can read a snapshot of a conversation without logging in.",
+          "impact": "You can no longer generate read-only guest links. Normal use is unaffected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 35,
+          "name": "Automatic remote SSH server launcher",
+          "what": "Automatically starts and tunnels Understory on a remote server over SSH.",
+          "impact": "You can still connect over SSH manually yourself; only the automatic launcher is removed.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 36,
+          "name": "Tailscale auto-discovery",
+          "what": "Automatically finds and exposes your Understory server on a Tailscale network.",
+          "impact": "You can still type in a Tailscale address manually; only automatic discovery is removed.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 37,
+          "name": "Windows Subsystem for Linux support",
+          "what": "Lets the Windows desktop app run its server inside WSL.",
+          "impact": "Windows-only feature. Zero impact on macOS or Linux. Also removed automatically if you remove the desktop app.",
+          "requires": [3],
+          "requiresAllOf": []
+        },
+        {
+          "n": 38,
+          "name": "Shareable prompt links",
+          "what": "Lets you copy a special link that opens Understory with a pre-written prompt ready to send.",
+          "impact": "Removes the copy-link option and pre-filled link pages. Normal chatting is unaffected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 39,
+          "name": "Pull requests workbench",
+          "what": "A full pull-request manager inside Understory with PR lists, reviews, stacked PRs, AI-written review guides, viewed-file checkboxes, and automatic CI check watchers.",
+          "impact": "Large removal that simplifies the app heavily. Local code diff viewing still works, and agents can still manage pull requests from the command line. Also removed automatically if you cut all eight git hosting integrations.",
+          "requires": [],
+          "requiresAllOf": [[20, 21, 22, 23, 24, 25, 26, 27]]
+        },
+        {
+          "n": 40,
+          "name": "Built-in code diff and review panel",
+          "what": "A side panel showing file-by-file changes made during a session, with the ability to leave inline review comments.",
+          "impact": "You would review code changes in your editor or git tool instead. Turn rollback also loses its visual diff preview.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 41,
+          "name": "Built-in interactive terminal",
+          "what": "A full terminal drawer embedded right inside Understory.",
+          "impact": "You would use your regular terminal app instead. Agents can still run shell commands normally; this only removes the interactive terminal window for you.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 42,
+          "name": "Embedded web browser preview",
+          "what": "A live web browser built directly into Understory with element picking, drawing annotations, video recording, floating mini-player, and phone viewport sizing.",
+          "impact": "Also removes browser cookie import and virtual passkeys. You simply preview web apps in your normal browser instead.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 43,
+          "name": "Browser preview cookie and password import",
+          "what": "Copies your logged-in sessions from Chrome, Brave, or Arc into the built-in preview browser.",
+          "impact": "If you keep the built-in preview browser, you would just sign in manually inside it. Also removed automatically if you remove the desktop app or browser preview.",
+          "requires": [3, 42],
+          "requiresAllOf": []
+        },
+        {
+          "n": 44,
+          "name": "Browser preview virtual passkeys",
+          "what": "Lets you use Touch ID passkey logins inside the built-in preview browser.",
+          "impact": "Only affects passkey sign-in inside the embedded preview. Also removed automatically if you remove the desktop app or browser preview.",
+          "requires": [3, 42],
+          "requiresAllOf": []
+        },
+        {
+          "n": 45,
+          "name": "Phone simulator streaming and 3D phone frames",
+          "what": "Streams live iOS Simulators and Android Emulators inside Understory (locally or remotely) wrapped in 3D iPhone and iPad frames.",
+          "impact": "Removes a large chunk of code and 3D model files. You can still run Xcode Simulator or Android Emulator directly on your Mac.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 46,
+          "name": "Global screenshot capture tool (Snap-shot)",
+          "what": "A system-wide keyboard shortcut for capturing screen regions straight into the chat composer across macOS and Linux.",
+          "impact": "You can still use macOS built-in screenshots and paste them into chat. Also removed automatically if you remove the desktop app.",
+          "requires": [3],
+          "requiresAllOf": []
+        },
+        {
+          "n": 47,
+          "name": "Built-in file browser and code editor",
+          "what": "A side panel for browsing your project's folder tree, viewing files, and editing code directly inside Understory.",
+          "impact": "Also removes all nine specialized file viewers listed right below it. Agents can still read, search, and edit your project files normally.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 48,
+          "name": "Side-by-side second chat panel",
+          "what": "Lets you open a second conversation next to the current one in the right panel.",
+          "impact": "One conversation visible at a time.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 49,
+          "name": "Usage, token, and cost analytics dashboard",
+          "what": "Scans your sessions to show token counts, estimated spending charts, and subscription usage limits.",
+          "impact": "Removes the usage page and background usage scanning. Mobile usage widgets also lose their data if kept.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 50,
+          "name": "Automatic git worktrees and project setup scripts",
+          "what": "Gives each conversation its own separate git working folder and runs automatic setup scripts when creating one.",
+          "impact": "Deeply connected to how threads launch. If removed, all conversations work directly inside your main project folder instead of separate folders.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 51,
+          "name": "Server-rendered HTML cards for agents",
+          "what": "Uses a background headless browser to turn custom HTML from agents into visual cards in chat.",
+          "impact": "Normal formatted replies in chat are unaffected. Also removed automatically if you remove the built-in tool server.",
+          "requires": [63],
+          "requiresAllOf": []
+        },
+        {
+          "n": 52,
+          "name": "Word, Excel, and PowerPoint file viewer",
+          "what": "Previews Office and OpenDocument files, including password-protected ones, inside the file browser.",
+          "impact": "Office files simply open in your normal Mac apps instead. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 53,
+          "name": "E-book (EPUB) reader and audio narration",
+          "what": "Reads e-books with audio narration directly inside the file browser.",
+          "impact": "E-books open in your normal Mac apps instead. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 54,
+          "name": "Built-in PDF viewer",
+          "what": "Renders PDF documents inside the file browser.",
+          "impact": "PDF files open in Preview or your web browser instead. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 55,
+          "name": "Disk image and ISO file viewer",
+          "what": "Inspects disk image files inside the file browser.",
+          "impact": "Disk images open in macOS normally. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 56,
+          "name": "Hex editor and SQLite database viewer",
+          "what": "Inspects raw binary files and browses SQLite database tables inside the file browser.",
+          "impact": "Binary and database files show basic file info and a download option instead. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 57,
+          "name": "Jupyter Notebook viewer",
+          "what": "Renders data-science notebook cells and outputs inside the file browser.",
+          "impact": "Notebook files show as plain text instead. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 58,
+          "name": "Font file viewer",
+          "what": "Previews typeface files with sample text inside the file browser.",
+          "impact": "Font files open in Font Book instead. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 59,
+          "name": "In-panel audio player and Apple HEIC / TIFF photo decoder",
+          "what": "Plays audio files and decodes special camera formats inside the file browser.",
+          "impact": "Standard PNG, JPEG, and WebP images still preview normally. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 60,
+          "name": "Spreadsheet table viewer for CSV files and huge-file reader",
+          "what": "Displays comma-separated data in a scrollable table and loads multi-megabyte text files in chunks.",
+          "impact": "CSV files display as plain text and huge files open in your regular editor. Also removed automatically if you remove the file browser.",
+          "requires": [47],
+          "requiresAllOf": []
+        },
+        {
+          "n": 61,
+          "name": "Multi-step automated workflows",
+          "what": "An engine, inbox, and editor for running long multi-step automated agent pipelines.",
+          "impact": "Very clean removal. Normal interactive conversations are completely unaffected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 62,
+          "name": "Scheduled recurring tasks and webhooks",
+          "what": "Lets you schedule agents to run on a repeating timer or wake up from incoming web notifications.",
+          "impact": "Removes background timers and webhook endpoints. Interactive conversations are unaffected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 63,
+          "name": "Understory built-in tool server and MCP gateway",
+          "what": "Lets agents call Understory's own internal tools and routes third-party tool servers through a shared login proxy.",
+          "impact": "Also removes interactive tool micro-apps, server-rendered HTML cards, and the internal milestones feed. Agents still use their own normal tools and MCP setups directly.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 64,
+          "name": "Interactive tool micro-apps inside chat",
+          "what": "Displays mini interactive web pages returned by external tool servers right inside chat messages.",
+          "impact": "Normal text and data results from tools still work. Also removed automatically if you remove the built-in tool server.",
+          "requires": [63],
+          "requiresAllOf": []
+        },
+        {
+          "n": 65,
+          "name": "Built-in installer and updater for agent command-line tools",
+          "what": "Detects, installs, and updates your coding agent tools from inside Understory.",
+          "impact": "You simply install and update your coding agents yourself as usual.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 66,
+          "name": "Old terminal session importer",
+          "what": "Scans your computer for past command-line agent sessions and imports them into Understory.",
+          "impact": "You cannot import old command-line transcripts. Conversations already in Understory are untouched.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 67,
+          "name": "Voice dictation (speech to text)",
+          "what": "Lets you talk into your microphone to dictate prompts directly inside Understory.",
+          "impact": "Also removes the mobile voice transcription modules. Your Mac's built-in dictation still works in any text box.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 68,
+          "name": "Read replies aloud (text to speech)",
+          "what": "Reads agent responses out loud, including speaking math formulas.",
+          "impact": "Removes the read-aloud bar and spoken-math engine. Independent of voice dictation.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 69,
+          "name": "Mobile voice transcription add-ons",
+          "what": "Native phone modules for on-device speech recognition in the mobile apps.",
+          "impact": "Removed automatically if you remove voice dictation or both mobile apps.",
+          "requires": [67],
+          "requiresAllOf": [[1, 2]]
+        },
+        {
+          "n": 70,
+          "name": "Automatic turn checkpoints and one-click rewind",
+          "what": "Quietly saves a git snapshot after every agent reply so you can roll back file changes with one click.",
+          "impact": "Reduces background git work on every turn, but you undo unwanted edits using normal git commands instead.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 71,
+          "name": "Context handoff and automatic idle cleanup",
+          "what": "Hands a summary of a long thread to a fresh thread, and automatically compacts idle Claude sessions.",
+          "impact": "You start fresh threads or compact manually instead.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 72,
+          "name": "Conversation forking",
+          "what": "Splits an existing conversation in two so you can try an alternate direction from the middle.",
+          "impact": "Simplifies the thread menu slightly. Normal new threads are unaffected.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 73,
+          "name": "Send one prompt to multiple models at once",
+          "what": "Sends the same message simultaneously to two or more AI models to compare answers.",
+          "impact": "Each prompt goes to one selected model at a time.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 74,
+          "name": "Multiple stashed prompt drafts",
+          "what": "Lets you park several unfinished prompt drafts inside the same thread and switch between them.",
+          "impact": "Your current unsent message still saves automatically; only the extra multi-draft stash menu goes away.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 75,
+          "name": "Queued follow-up messages while an agent is busy",
+          "what": "Lets you type and line up follow-up messages while the agent is still working, and edit them before they send.",
+          "impact": "You wait for the agent to finish (or stop it) before sending your next message.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 76,
+          "name": "Inbox-zero settle and snooze",
+          "what": "Lets you mark threads as settled, snooze them until a later time, and browse an older-settled shelf.",
+          "impact": "Threads simply stay in a normal active and archived list.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 77,
+          "name": "Custom saved sidebar views",
+          "what": "Lets you save custom filtered views of your threads in the sidebar.",
+          "impact": "Your normal project and thread list stays untouched.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 78,
+          "name": "Conversation timeline minimap",
+          "what": "A small visual overview strip beside the scrollbar for jumping through long conversations.",
+          "impact": "Normal scrolling stays; removes extra scroll-tracking overhead.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 79,
+          "name": "Custom in-thread search bar",
+          "what": "A custom search bar inside each conversation that searches even off-screen scrolled-away messages.",
+          "impact": "Standard browser find only searches messages currently visible on screen.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 80,
+          "name": "Highlight-to-cite assistant replies",
+          "what": "Lets you highlight sentences in a reply to quote or attach comments straight into your next prompt.",
+          "impact": "Normal copy and paste still works as usual.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 81,
+          "name": "Diagrams and math equation rendering",
+          "what": "Draws Mermaid flowcharts and formatted mathematical equations inside chat replies.",
+          "impact": "Diagrams and equations display as plain text instead. Spoken math in read-aloud also loses math formatting if kept.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 82,
+          "name": "Image gallery lightbox",
+          "what": "A fullscreen carousel viewer for flipping through multiple images in a reply.",
+          "impact": "Images still show inline inside the conversation.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 83,
+          "name": "Sub-agent status bar and interactive plan approval cards",
+          "what": "A dedicated bar showing helper sub-agents at work and interactive approve-or-reject cards for proposed plans.",
+          "impact": "Sub-agent steps and plans still appear, just as ordinary work-log entries and text.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 84,
+          "name": "Upstream bug reporter",
+          "what": "A tool built for the original open-source project that clones their repository to file bug reports.",
+          "impact": "No use in your own fork. Completely safe to remove.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 85,
+          "name": "Upstream feedback uploader",
+          "what": "Packages diagnostic traces and user feedback to send back to the original project's maintainers.",
+          "impact": "No use in your own fork. Completely safe to remove.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 86,
+          "name": "GitHub star popup",
+          "what": "A nag dialog with celebratory confetti asking you to star the original project on GitHub.",
+          "impact": "No use in your own fork. Completely safe to remove.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 87,
+          "name": "App Store marketing screenshot mode",
+          "what": "A hidden harness inside the mobile app used to capture promotional App Store screenshots.",
+          "impact": "No use unless publishing marketing shots. Also removed automatically if you remove the main mobile app.",
+          "requires": [2],
+          "requiresAllOf": []
+        },
+        {
+          "n": 88,
+          "name": "Corporate IT admin policy lock",
+          "what": "Machine-wide enterprise rules that shut the server down if company IT policies cannot be enforced.",
+          "impact": "Only for corporate-managed computers. Completely safe to remove for personal use.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 89,
+          "name": "Analytics, performance tracing, and Rust CPU monitor",
+          "what": "Product analytics, OpenTelemetry tracing, live memory and CPU diagnostic charts, and a native Rust system monitor.",
+          "impact": "Removes the need to compile Rust code during setup and removes diagnostic charts. Basic error logs remain.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 90,
+          "name": "Eleven non-English interface translations",
+          "what": "Full translation catalogs for eleven languages across the web, desktop, and mobile apps.",
+          "impact": "Keeps Understory in English only, removes over fifteen megabytes of translation files, and speeds up editing interface text.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 91,
+          "name": "Custom theme editor and VS Code theme importer",
+          "what": "A visual custom color editor, online theme marketplace browser, and importer for VS Code themes.",
+          "impact": "Keeps Understory's built-in dark and light themes intact while dropping the custom theme studio and importer.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 92,
+          "name": "Automatic upstream updater and nightly channel",
+          "what": "Checks for and installs updates from the original project's release servers with a rollback launcher.",
+          "impact": "Recommended to remove if you build Understory locally so upstream updates never overwrite your own version.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 93,
+          "name": "Internal milestones event stream",
+          "what": "A background event feed used only when external tool servers poll Understory for milestones.",
+          "impact": "Removed automatically if you remove the built-in tool server.",
+          "requires": [63],
+          "requiresAllOf": []
+        },
+        {
+          "n": 94,
+          "name": "Phone home-screen widgets and Live Activities",
+          "what": "iPhone home-screen usage widgets and Dynamic Island live agent status.",
+          "impact": "Removed automatically if you remove both mobile apps. Removing alone simplifies iPhone app builds.",
+          "requires": [],
+          "requiresAllOf": [[1, 2]]
+        },
+        {
+          "n": 95,
+          "name": "Phone Share Sheet extension",
+          "what": "Lets you share links, text, or images from other iPhone or Android apps straight into Understory.",
+          "impact": "Removed automatically if you remove both mobile apps. Removing alone simplifies iPhone app builds.",
+          "requires": [],
+          "requiresAllOf": [[1, 2]]
+        },
+        {
+          "n": 96,
+          "name": "System notifications, dock badge, and background announcements",
+          "what": "Desktop and phone pop-up alerts, unread dock badge numbers, and spoken screen-reader updates when background work finishes.",
+          "impact": "You will not get system pop-ups or dock badges when an agent finishes in another tab.",
+          "requires": [],
+          "requiresAllOf": []
+        },
+        {
+          "n": 97,
+          "name": "Hold-to-quit confirmation and trackpad swipe history",
+          "what": "Requires holding Command-Q to quit and adds a two-finger trackpad back-and-forward gesture overlay.",
+          "impact": "Quitting happens immediately and trackpad swipe overlays are removed.",
+          "requires": [],
+          "requiresAllOf": []
+        }
+      ]
+    </script>
+    <script>
+      (() => {
+        const ITEMS = JSON.parse(document.getElementById("feature-data").textContent);
+        const BY_NUM = Object.fromEntries(ITEMS.map((item) => [item.n, item]));
+        const STORAGE_KEY = "understory-plain-checklist-v1";
+
+        const checked = new Set();
+        let onlyChecked = false;
+        let query = "";
+
+        try {
+          const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
+          if (Array.isArray(saved)) {
+            for (const n of saved) {
+              if (BY_NUM[n]) checked.add(n);
+            }
+          }
+        } catch (_) {}
+
+        function save() {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...checked]));
+          } catch (_) {}
+        }
+
+        function computeCascades() {
+          const removed = new Set(checked);
+          const autoReasons = new Map();
+
+          let changed = true;
+          while (changed) {
+            changed = false;
+            for (const item of ITEMS) {
+              if (removed.has(item.n)) continue;
+              const reasons = [];
+              for (const req of item.requires) {
+                if (removed.has(req)) {
+                  reasons.push(BY_NUM[req].name);
+                }
+              }
+              for (const group of item.requiresAllOf) {
+                if (group.every((req) => removed.has(req))) {
+                  reasons.push("all of: " + group.map((r) => BY_NUM[r].name).join(", "));
+                }
+              }
+              if (reasons.length > 0) {
+                removed.add(item.n);
+                autoReasons.set(item.n, reasons);
+                changed = true;
+              }
+            }
+          }
+          return { removed, autoReasons };
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        }
+
+        function render() {
+          const { removed, autoReasons } = computeCascades();
+
+          const countEl = document.getElementById("count-line");
+          const autoCount = autoReasons.size;
+          if (autoCount > 0) {
+            countEl.innerHTML = `<strong>${removed.size}</strong> of ${ITEMS.length} marked to remove (${checked.size} checked + ${autoCount} automatic)`;
+          } else {
+            countEl.innerHTML = `<strong>${removed.size}</strong> of ${ITEMS.length} marked to remove`;
+          }
+
+          // Check if every runnable AI agent (9..18) is marked for removal
+          const agents = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+          const warnBox = document.getElementById("global-warning");
+          if (agents.every((n) => removed.has(n))) {
+            warnBox.hidden = false;
+            warnBox.textContent =
+              "Heads up: every coding agent is currently marked for removal. Keep at least one agent (for example Claude Code, Codex, or Antigravity) so Understory can run tasks.";
+          } else {
+            warnBox.hidden = true;
+          }
+
+          const q = query.trim().toLowerCase();
+          const visible = ITEMS.filter((item) => {
+            if (onlyChecked && !removed.has(item.n)) return false;
+            if (q) {
+              const hay = `${item.n} ${item.name} ${item.what} ${item.impact}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+          const list = document.getElementById("checklist");
+          list.innerHTML = visible
+            .map((item) => {
+              const isDirect = checked.has(item.n);
+              const reasons = autoReasons.get(item.n);
+              const isAuto = !isDirect && Boolean(reasons);
+              const cls = isDirect ? "row is-checked" : isAuto ? "row is-auto" : "row";
+              return `
+            <li class="${cls}">
+              <input type="checkbox" id="item-${item.n}" data-n="${item.n}" ${isDirect ? "checked" : ""} aria-label="${item.n}. ${escapeHtml(item.name)}">
+              <div>
+                <label class="row-title" for="item-${item.n}">${item.n}. ${escapeHtml(item.name)}</label>
+                <p class="row-what">${escapeHtml(item.what)}</p>
+                <p class="row-impact"><strong>If removed:</strong> ${escapeHtml(item.impact)}</p>
+                ${isAuto ? `<p class="row-auto-note">Also removed automatically because you checked: ${escapeHtml(reasons.join("; "))}</p>` : ""}
+              </div>
+            </li>
+          `;
+            })
+            .join("");
+
+          for (const n of autoReasons.keys()) {
+            if (!checked.has(n)) {
+              const box = document.getElementById(`item-${n}`);
+              if (box) box.indeterminate = true;
+            }
+          }
+        }
+
+        function buildPlanText() {
+          const { removed, autoReasons } = computeCascades();
+          if (removed.size === 0) {
+            return "No features checked yet.";
+          }
+          const direct = [...checked].sort((a, b) => a - b);
+          const auto = [...autoReasons.keys()].sort((a, b) => a - b);
+
+          const lines = [];
+          lines.push(`Deprecation Plan (${removed.size} of ${ITEMS.length} features)`);
+          lines.push("");
+          lines.push("Checked for removal:");
+          for (const n of direct) {
+            lines.push(`- ${n}. ${BY_NUM[n].name}`);
+          }
+          if (auto.length > 0) {
+            lines.push("");
+            lines.push("Also removed automatically due to dependencies:");
+            for (const n of auto) {
+              lines.push(`- ${n}. ${BY_NUM[n].name} (depends on ${autoReasons.get(n).join("; ")})`);
+            }
+          }
+          return lines.join("\n");
+        }
+
+        const dlg = document.getElementById("plan-dialog");
+        if (!("closedBy" in HTMLDialogElement.prototype)) {
+          const outside = (e, d) => {
+            const r = d.getBoundingClientRect();
+            return (
+              e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+            );
+          };
+          let downOut = false;
+          dlg.addEventListener("pointerdown", (e) => {
+            downOut = outside(e, dlg);
+          });
+          dlg.addEventListener("pointerup", (e) => {
+            if (downOut && outside(e, dlg)) dlg.close();
+          });
+        }
+        dlg.addEventListener("close", () => {
+          dlg.returnValue = "";
+        });
+
+        document.getElementById("checklist").addEventListener("change", (e) => {
+          const box = e.target;
+          if (!box.matches('input[type="checkbox"][data-n]')) return;
+          const n = Number(box.dataset.n);
+          if (box.checked) checked.add(n);
+          else checked.delete(n);
+          save();
+          render();
+        });
+
+        document.getElementById("search-box").addEventListener("input", (e) => {
+          query = e.target.value;
+          render();
+        });
+
+        document.getElementById("btn-filter").addEventListener("click", (e) => {
+          onlyChecked = !onlyChecked;
+          e.currentTarget.textContent = onlyChecked ? "Show all 97" : "Show checked only";
+          render();
+        });
+
+        document.getElementById("btn-clear").addEventListener("click", () => {
+          checked.clear();
+          save();
+          render();
+        });
+
+        document.getElementById("btn-export").addEventListener("click", () => {
+          document.getElementById("plan-output").value = buildPlanText();
+          document.getElementById("copy-status").textContent = "";
+          dlg.showModal();
+        });
+
+        document.getElementById("btn-copy").addEventListener("click", async () => {
+          const ta = document.getElementById("plan-output");
+          const status = document.getElementById("copy-status");
+          try {
+            await navigator.clipboard.writeText(ta.value);
+            status.textContent = "Copied.";
+          } catch (_) {
+            ta.select();
+            document.execCommand("copy");
+            status.textContent = "Copied.";
+          }
+        });
+
+        document.getElementById("btn-download").addEventListener("click", () => {
+          const blob = new Blob([document.getElementById("plan-output").value], {
+            type: "text/plain;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "understory-deprecation-plan.txt";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
