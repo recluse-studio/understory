@@ -51,9 +51,7 @@ export function ProvidersScreen() {
 }
 
 function canManageProvider(provider: ServerProvider) {
-  return Boolean(
-    provider.setup?.canAuthenticate || (provider.driver === "acpRegistry" && provider.installed),
-  );
+  return Boolean(provider.setup?.canAuthenticate);
 }
 
 function EnvironmentProviders(props: {
@@ -137,17 +135,8 @@ function ProviderAccount(props: {
   const signedIn =
     provider.auth.status === "authenticated" ||
     (provider.auth.status === "unknown" && state?.phase === "succeeded");
-  const discovering =
-    provider.driver === "acpRegistry" &&
-    !active &&
-    !signedIn &&
-    authError === null &&
-    state?.methods === undefined;
-  const needsExternalSetup =
-    !active &&
-    !signedIn &&
-    (provider.setup?.canAuthenticate === false ||
-      (provider.driver === "acpRegistry" && state?.methods?.length === 0));
+  const discovering = false;
+  const needsExternalSetup = !active && !signedIn && provider.setup?.canAuthenticate === false;
   const canSignIn = !active && !needsExternalSetup && provider.enabled && provider.installed;
   const canSignOut =
     !active && signedIn && (provider.auth.canLogout ?? provider.setup?.canAuthenticate) === true;

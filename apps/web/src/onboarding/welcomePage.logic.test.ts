@@ -34,22 +34,20 @@ describe("groupWelcomeAgents", () => {
     const groups = groupWelcomeAgents(
       [
         provider("Zeta", { auth: { status: "unauthenticated" }, status: "error" }),
-        provider("Kiro"),
+        provider("OpenCode"),
         provider("Pi", { enabled: false, status: "disabled" }),
-        provider("Grok", { installed: false, status: "error", auth: { status: "unknown" } }),
+        provider("Muse", { installed: false, status: "error", auth: { status: "unknown" } }),
         provider("Claude"),
         provider("Cursor", { installed: false, status: "warning", auth: { status: "unknown" } }),
-        // Dev servers always have this one ready; it must not count as a set-up agent.
-        { ...provider("Replay"), instanceId: ProviderInstanceId.make("devReplay") },
       ],
       undefined,
       nameOf,
       allowAll,
     );
 
-    expect(names(groups.found)).toEqual(["Claude", "Kiro", "Zeta"]);
+    expect(names(groups.found)).toEqual(["Claude", "OpenCode", "Zeta"]);
     // Cursor is still being checked; it stays listed instead of disappearing.
-    expect(names(groups.available)).toEqual(["Cursor", "Grok", "Pi", "Replay"]);
+    expect(names(groups.available)).toEqual(["Cursor", "Muse", "Pi"]);
     expect(groups.checking).toBe(true);
     expect(groups.readyCount).toBe(2);
   });

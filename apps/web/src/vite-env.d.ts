@@ -1,6 +1,6 @@
 /// <reference types="vite-plus/client" />
 
-import type { DesktopBridge, ThreadId } from "@undrstrytools/contracts";
+import type { DesktopBridge } from "@undrstrytools/contracts";
 
 interface ImportMetaEnv {
   readonly VITE_HTTP_URL: string;
@@ -25,10 +25,5 @@ interface ImportMeta {
 declare global {
   interface Window {
     desktopBridge?: DesktopBridge;
-    /** Dev builds only, from DevReplayHost. Agents call these from the browser console. */
-    undrstrydev?: {
-      readonly replayScenarios: () => ReadonlyArray<string>;
-      readonly replay: (scenario?: string) => Promise<ThreadId>;
-    };
   }
 }

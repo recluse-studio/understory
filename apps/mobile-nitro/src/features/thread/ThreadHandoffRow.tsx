@@ -38,7 +38,6 @@ import { MACHINE_SYMBOLS } from "../settings/EnvironmentRows.tsx";
 
 type HandoffProvider = ServerProvider & {
   readonly driverKind: ServerProvider["driver"];
-  readonly acpRegistryAgentId: string | undefined;
 };
 
 function handoffEndpointsAtom(
@@ -210,20 +209,11 @@ export function ThreadHandoffDivider(props: {
   const theme = useTheme();
   const config = useAtomValue(serverEnvironment.configValueAtom(props.environmentId));
   const { endpoints } = props;
-  const providers: ReadonlyArray<HandoffProvider> = (config?.providers ?? []).map((provider) => {
-    const rawConfig = config?.settings.providerInstances[provider.instanceId]?.config;
-    const instanceConfig =
-      rawConfig !== null && typeof rawConfig === "object"
-        ? (rawConfig as Readonly<Record<string, unknown>>)
-        : null;
-    const agentId = instanceConfig?.source === "local" ? undefined : instanceConfig?.agentId;
-    return {
-      ...provider,
-      driverKind: provider.driver,
-      accentColor: normalizeProviderAccentColor(provider.accentColor),
-      acpRegistryAgentId: typeof agentId === "string" ? agentId.trim() || undefined : undefined,
-    };
-  });
+  const providers: ReadonlyArray<HandoffProvider> = (config?.providers ?? []).map((provider) => ({
+    ...provider,
+    driverKind: provider.driver,
+    accentColor: normalizeProviderAccentColor(provider.accentColor),
+  }));
   return (
     <ThreadContextDivider
       label={props.label}

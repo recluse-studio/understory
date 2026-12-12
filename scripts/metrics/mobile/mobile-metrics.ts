@@ -49,7 +49,7 @@ import {
   type SoakSample,
   type Step,
 } from "./report.ts";
-import { run } from "../../scenarios/shell.ts";
+import { run } from "../core/shell.ts";
 import { DIFF_FILES, pullRequestDetail, sourceFile } from "../core/fixture.ts";
 import { serveFakeGitHub, type FakeGitHub } from "../core/forge.ts";
 import { compareSeries, Floors, noiseOfSeries } from "../core/report.ts";

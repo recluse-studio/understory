@@ -334,14 +334,14 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         filePath: config.settingsPath,
         contents: `{ "responseStreamingMode": "paragraph" }`,
       });
-      const instanceId = ProviderInstanceId.make("acpRegistry_kilo");
+      const instanceId = ProviderInstanceId.make("antigravity_custom");
       yield* serverSettings.updateProviderInstance({
         operation: "upsert",
         instanceId,
         instance: {
-          driver: ProviderDriverKind.make("acpRegistry"),
-          displayName: "Kilo",
-          config: { agentId: "kilo", distribution: "auto" },
+          driver: ProviderDriverKind.make("antigravity"),
+          displayName: "Antigravity Custom",
+          config: {},
         },
       });
 
@@ -349,7 +349,10 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         yield* fs.readFileString(config.settingsPath),
       );
       assert.equal(afterProviderSave.responseStreamingMode, "paragraph");
-      assert.equal(afterProviderSave.providerInstances[instanceId]?.displayName, "Kilo");
+      assert.equal(
+        afterProviderSave.providerInstances[instanceId]?.displayName,
+        "Antigravity Custom",
+      );
     }).pipe(Effect.provide(layerServerSettings())),
   );
 

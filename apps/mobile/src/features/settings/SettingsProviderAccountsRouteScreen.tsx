@@ -127,9 +127,7 @@ function managedProviders(
 }
 
 function canManageProvider(provider: ServerProvider) {
-  return Boolean(
-    provider.setup?.canAuthenticate || (provider.driver === "acpRegistry" && provider.installed),
-  );
+  return Boolean(provider.setup?.canAuthenticate);
 }
 
 function ProviderAccount({
@@ -171,17 +169,8 @@ function ProviderAccount({
   const signedIn =
     provider.auth.status === "authenticated" ||
     (provider.auth.status === "unknown" && state?.phase === "succeeded");
-  const isDiscovering =
-    provider.driver === "acpRegistry" &&
-    !active &&
-    !signedIn &&
-    !auth.error &&
-    state?.methods === undefined;
-  const needsExternalSetup =
-    !active &&
-    !signedIn &&
-    (provider.setup?.canAuthenticate === false ||
-      (provider.driver === "acpRegistry" && state?.methods?.length === 0));
+  const isDiscovering = false;
+  const needsExternalSetup = !active && !signedIn && provider.setup?.canAuthenticate === false;
   const url =
     interaction?.type === "browser" || interaction?.type === "deviceCode"
       ? interaction.url

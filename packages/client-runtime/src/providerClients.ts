@@ -5,12 +5,9 @@ import {
   isProviderDriverKind,
   ProviderDriverKind,
 } from "@undrstrytools/contracts";
-import { acpRegistryClient } from "@undrstrytools/provider-acp-registry/client";
 import { makeProviderClientRegistry, type ProviderIcon } from "@undrstrytools/provider-core/client";
 import { modelShortName } from "@undrstrytools/provider-core/modelShortName";
 import { cursorClient } from "@undrstrytools/provider-cursor/client";
-import { fxClient } from "@undrstrytools/provider-fx/client";
-import { kiroClient } from "@undrstrytools/provider-kiro/client";
 import { museClient } from "@undrstrytools/provider-muse/client";
 import { openCodeClient } from "@undrstrytools/provider-opencode/client";
 import { piClient } from "@undrstrytools/provider-pi/client";
@@ -52,30 +49,24 @@ export const providerClients = makeProviderClientRegistry([
     driverKind: ProviderDriverKind.make("codex"),
     label: "Codex",
     modelFamilies: ["GPT-", "GPT "],
-    acpRegistryAgentIds: ["codex-acp"],
     settingsSchema: CodexSettings,
   },
   {
     driverKind: ProviderDriverKind.make("claudeAgent"),
     label: "Claude",
     modelFamilies: ["Claude "],
-    acpRegistryAgentIds: ["claude-acp"],
     settingsSchema: ClaudeSettings,
   },
   cursorClient,
-  fxClient,
   openCodeClient,
   {
     driverKind: ProviderDriverKind.make("antigravity"),
     label: "Antigravity",
     modelFamilies: ["Gemini "],
-    acpRegistryAgentIds: ["antigravity-acp"],
     settingsSchema: AntigravitySettings,
   },
-  kiroClient,
   museClient,
   piClient,
-  acpRegistryClient,
 ]);
 
 export function getProviderClient(driver: string | null | undefined) {

@@ -7,8 +7,8 @@ never into settings.json. You can also edit the environment's `<undrstry-home>/u
 (`~/.undrstry/userdata/settings.json` by default) yourself. Understory reads the file as soon as it's saved.
 Agent sessions get the change when they next start.
 
-**Found in your agents** in Settings → Tools lists the servers Claude, Codex, Grok Build, Kiro,
-Antigravity and fx load from their own config files on that environment. **Add** copies one
+**Found in your agents** in Settings → Tools lists the servers Claude, Codex, Grok Build, and
+Antigravity load from their own config files on that environment. **Add** copies one
 into Understory's list, so every agent gets it. `${NAME}` references come along; keys and other values
 written into the agent's config don't, so the form asks for them again. Understory never changes those
 files. A server that signs in with OAuth needs signing in again in Understory.
@@ -74,7 +74,7 @@ Set `"enabled": false` on a server to switch it off without removing it. The nam
 `undrstry-code-direct` are taken by Understory's own servers.
 
 These servers come on top of the ones each agent loads from its own config, which Understory never
-edits. Claude, Codex, Grok Build, OpenCode and the ACP agents (such as Kiro and Antigravity) get
+edits. Claude, Codex, Grok Build, OpenCode, and Antigravity get
 them. An ACP agent that doesn't support URL servers gets only the command ones, plus the servers
 Understory signed in to through the MCP gateway. OpenCode 1.x gets
 them only when Understory starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't

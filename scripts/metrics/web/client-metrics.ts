@@ -60,10 +60,23 @@ import {
   Trace,
   type CallSite,
 } from "./trace.ts";
-import { prepareHome, SCENARIO_MACHINE_ENV } from "../../scenarios/start-app.ts";
-import { run } from "../../scenarios/shell.ts";
+import { run } from "../core/shell.ts";
 import { DIFF_FILES, pullRequestDetail, sourceFile } from "../core/fixture.ts";
 import { serveFakeGitHub } from "../core/forge.ts";
+
+const METRICS_MACHINE_ENV = {
+  UNDRSTRYCODE_ENVIRONMENT_LABEL: "Metrics",
+  UNDRSTRYCODE_ENVIRONMENT_MACHINE_KIND: "laptop",
+};
+
+const prepareHome = Effect.fn("clientMetrics.prepareHome")(function* (home: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  yield* fs.remove(home, { recursive: true, force: true });
+  yield* fs.makeDirectory(path.join(home, "userdata"), { recursive: true });
+  yield* fs.makeDirectory(path.join(home, "bin"));
+  yield* fs.writeFileString(path.join(home, "userdata/settings.json"), "{}\n");
+});
 import { describeFailure, Floors, loadWarnings } from "../core/report.ts";
 import {
   descendantsOf,
@@ -254,7 +267,7 @@ const startSeededApp = Effect.fn("clientMetrics.startSeededApp")(function* (
     OTEL_SDK_DISABLED: "true",
     UNDRSTRYCODE_DEV_SEED: "0",
     UNDRSTRYCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
-    ...SCENARIO_MACHINE_ENV,
+    ...METRICS_MACHINE_ENV,
     ...forge.env,
     // The fake GitHub's proxy only tunnels its host; the Browser case's headless shell downloads direct.
     NO_PROXY: `${forge.env.NO_PROXY},storage.googleapis.com`,

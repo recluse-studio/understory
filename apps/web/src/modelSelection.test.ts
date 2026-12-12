@@ -134,7 +134,7 @@ describe("instance-scoped model selection", () => {
       missingModel: "anthropic/claude-sonnet-4",
     },
     {
-      driverName: "acpRegistry",
+      driverName: "antigravity",
       availableModel: "default",
       missingModel: "gateway/chosen-model",
     },

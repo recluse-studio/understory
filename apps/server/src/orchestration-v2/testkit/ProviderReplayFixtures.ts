@@ -30,12 +30,9 @@ import { materializeReplayTranscriptRuntimeInstructions } from "./ReplayRuntimeI
 // so a focused run loads one adapter. A fixture for a driver missing here would
 // silently never run, so loading this module fails instead.
 const DRIVERS_WITH_REPLAY_FIXTURE_FILES = new Set([
-  "acpRegistry",
   "claudeAgent",
   "codex",
   "cursor",
-  "fx",
-  "kiro",
   "muse",
   "opencode",
   "pi",

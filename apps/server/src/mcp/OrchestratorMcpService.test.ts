@@ -1730,11 +1730,6 @@ describe("OrchestratorMcpService provider resolution", () => {
             model: "pi-model",
           }),
           providerSnapshot({
-            instanceId: ProviderInstanceId.make("acpRegistry"),
-            driver: ProviderDriverKind.make("acpRegistry"),
-            model: "acp-model",
-          }),
-          providerSnapshot({
             instanceId: antigravityInstanceId,
             driver: ProviderDriverKind.make("antigravity"),
             model: "ant-model",
@@ -1770,10 +1765,6 @@ describe("OrchestratorMcpService provider resolution", () => {
                 driver: ProviderDriverKind.make("pi"),
                 enabled: true,
               },
-              [ProviderInstanceId.make("acpRegistry")]: {
-                driver: ProviderDriverKind.make("acpRegistry"),
-                enabled: true,
-              },
               [antigravityInstanceId]: {
                 driver: ProviderDriverKind.make("antigravity"),
                 enabled: true,
@@ -1794,7 +1785,6 @@ describe("OrchestratorMcpService provider resolution", () => {
             projectDisabledInstanceId,
             ProviderInstanceId.make("claudeAgent"),
             ProviderInstanceId.make("pi"),
-            ProviderInstanceId.make("acpRegistry"),
             antigravityInstanceId,
             disabledAntigravityInstanceId,
           ]),
@@ -1843,7 +1833,6 @@ describe("OrchestratorMcpService provider resolution", () => {
             codexInstanceId,
             ProviderInstanceId.make("claudeAgent"),
             ProviderInstanceId.make("pi"),
-            ProviderInstanceId.make("acpRegistry"),
             antigravityInstanceId,
           ]) {
             const entry = byId.get(instanceId);
@@ -3943,7 +3932,7 @@ describe("OrchestratorMcpService provider resolution", () => {
             {
               ...providerSnapshot({
                 instanceId: agentId,
-                driver: ProviderDriverKind.make("acpRegistry"),
+                driver: ProviderDriverKind.make("antigravity"),
                 model: "default",
               }),
               models: [

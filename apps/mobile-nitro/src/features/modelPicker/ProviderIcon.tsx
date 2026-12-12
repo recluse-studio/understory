@@ -3,12 +3,10 @@ import {
   providerAccentForegroundColor,
   providerInstanceInitials,
 } from "@undrstrytools/client-runtime/state/provider-instance-display";
-import { resolveOfficialAcpRegistryIconUrl } from "@undrstrytools/contracts";
 import { memo } from "react";
-import { Image, type ImageStyleProps, Text, View } from "nitro-ui-renderer";
+import { Image, Text, View } from "nitro-ui-renderer";
 
 import { Icon } from "../../ui/Icon.tsx";
-import { imageLoaderFor } from "../../ui/RemoteImage.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { providerIcons } from "./icons/index.ts";
 
@@ -40,22 +38,9 @@ const BADGE_PILL_LAYOUT = {
 };
 const OPACITY_STYLE_06 = { opacity: 0.6 } as const;
 const OPACITY_STYLE_03 = { opacity: 0.3 } as const;
-const acpStyleCache = new Map<string, ImageStyleProps>();
-
-function acpImageStyle(tintColor: string, opacity?: number): ImageStyleProps {
-  const key = opacity === undefined || opacity === 1 ? tintColor : `${tintColor}@${opacity}`;
-  let style = acpStyleCache.get(key);
-  if (style === undefined) {
-    if (acpStyleCache.size > 32) acpStyleCache.clear();
-    style = opacity === undefined || opacity === 1 ? { tintColor } : { tintColor, opacity };
-    acpStyleCache.set(key, style);
-  }
-  return style;
-}
 
 /**
- * The provider's mark from scripts/provider-icons.ts; drivers without one get a neutral glyph. An
- * ACP registry agent shows its official icon in the text color, as apps/mobile tints it.
+ * The provider's mark from scripts/provider-icons.ts; drivers without one get a neutral glyph.
  */
 export const ProviderIcon = memo(function ProviderIcon(props: {
   readonly driver: string;
@@ -73,18 +58,6 @@ export const ProviderIcon = memo(function ProviderIcon(props: {
         : props.opacity === 0.3
           ? OPACITY_STYLE_03
           : { opacity: props.opacity };
-  const acpIconUrl =
-    props.driver === "acpRegistry" ? resolveOfficialAcpRegistryIconUrl(props.iconUrl) : null;
-  if (acpIconUrl !== null) {
-    return (
-      <Image
-        image={imageLoaderFor(acpIconUrl)}
-        resizeMode="contain"
-        layout={sizeLayout}
-        style={acpImageStyle(theme.foreground, props.opacity)}
-      />
-    );
-  }
   const icon = providerIcons[props.driver];
   if (icon === undefined) {
     return <Icon name="cpu" size={props.size} color={theme.secondary} opacity={props.opacity} />;

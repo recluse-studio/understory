@@ -180,7 +180,7 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Removes ~60k+ lines across 5 packages and the Replay harness cleanly in one atomic cut while keeping all 7 chosen coding agents working.
   depends: [D04]
-  status: TODO
+  status: DONE (2026-12-11; retired provider-fx, provider-kiro, provider-acp-registry, DevReplayHost, dev-replay-agent, scripts/scenarios; kept provider-acp, effect-acp, AcpMcpStdioBridge, and acp-replay-agent.ts as internal runtime/test deps for Antigravity #11; d05 test + 57/57 check:changed test files + 47-package typecheck + lint/format/i18n/graphql/react-compiler pass)
 
 - id: D06
   title: Remove six non-GitHub git forges (keep GitHub and Cursor Origin)

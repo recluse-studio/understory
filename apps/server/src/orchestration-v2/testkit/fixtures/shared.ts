@@ -22,7 +22,6 @@ import {
 } from "@undrstrytools/contracts";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
-import * as Predicate from "effect/Predicate";
 
 import type {
   OrchestratorV2ScenarioResult,
@@ -102,8 +101,6 @@ export const OPENCODE2_COMMAND_PROMPT = "/hello WORLD";
 export const OPENCODE2_SKILL_PROMPT = "Use $greet to say hi in three words.";
 export const TURN_INTERRUPT_PROMPT =
   "Do not answer immediately. First run the local shell command `sleep 30`, then respond with exactly: interrupt fixture should not finish naturally.";
-export const FX_SUBAGENT_STOP_PROMPT =
-  "Use exactly one subagent to create a file named stopped.txt containing STOP. Do not create the file yourself. Wait for the subagent, then reply DONE.";
 export const TURN_INTERRUPT_MID_TOOL_PROMPT =
   "Run this exact local command: `node -e \"console.log('interrupt fixture tool started'); setTimeout(() => {}, 30000)\"`. Do not answer until it completes, then respond exactly: interrupt fixture should not finish naturally.";
 const COMMAND_OUTPUT_STREAMING_COMMAND =
@@ -346,18 +343,6 @@ export const GROK_MODEL_SELECTION = {
   model: "grok-build",
 } satisfies ModelSelection;
 
-/** fx fixtures run on fx's Default; the replay adapter has no probed model, so it writes none. */
-export const FX_MODEL_SELECTION = {
-  instanceId: ProviderInstanceId.make("fx"),
-  model: "default",
-} satisfies ModelSelection;
-
-/** Kiro's cheapest listed model, so recordings stay cheap and do not depend on "auto" routing. */
-export const KIRO_MODEL_SELECTION = {
-  instanceId: ProviderInstanceId.make("kiro"),
-  model: "claude-haiku-4.5",
-} satisfies ModelSelection;
-
 export const OPENCODE_MODEL_SELECTION = {
   instanceId: ProviderInstanceId.make("opencode"),
   model: "openai/gpt-5.4-mini",
@@ -373,11 +358,6 @@ export const OPENCODE2_MODEL_SELECTION = {
 export const PI_MODEL_SELECTION = {
   instanceId: ProviderInstanceId.make("pi"),
   model: "openrouter/deepseek/deepseek-v4-flash",
-} satisfies ModelSelection;
-
-export const ACP_REGISTRY_MODEL_SELECTION = {
-  instanceId: ProviderInstanceId.make("acpRegistry"),
-  model: "default",
 } satisfies ModelSelection;
 
 export const READ_ONLY_ON_REQUEST_POLICY = {
@@ -986,11 +966,6 @@ export function materializeFixtureInput(input: {
   });
 }
 
-/** Reads `key` from a recorded frame or payload of unknown shape. */
-export function field(value: unknown, key: string): unknown {
-  return Predicate.hasProperty(value, key) ? value[key] : undefined;
-}
-
 export function projectionFor(
   result: OrchestratorV2ScenarioResult,
   scenario: string,
@@ -1419,28 +1394,6 @@ export function assertConversationMessageRoles(
   assert.deepEqual(
     projection.messages.map((message) => message.role),
     expectedRoles,
-  );
-}
-
-export function assertNoAcpClientFileOrTerminalRequests(transcript: ProviderReplayTranscript) {
-  const frames = transcript.entries.flatMap((entry) =>
-    entry.type === "runtime_exit"
-      ? []
-      : [entry.frame as { method?: unknown; params?: { clientCapabilities?: unknown } }],
-  );
-  assert.deepInclude(
-    frames.find((frame) => frame.method === "initialize")?.params?.clientCapabilities ?? {},
-    { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-    "Undrstry must not advertise client fs or terminals",
-  );
-  assert.deepEqual(
-    frames.flatMap((frame) =>
-      typeof frame.method === "string" && /^(fs|terminal)\//u.test(frame.method)
-        ? [frame.method]
-        : [],
-    ),
-    [],
-    "the agent must not route file or terminal work through Undrstry",
   );
 }
 

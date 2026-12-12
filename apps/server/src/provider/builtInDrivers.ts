@@ -1,12 +1,7 @@
-import {
-  AcpRegistryDriver,
-  type AcpRegistryDriverEnv,
-} from "@undrstrytools/provider-acp-registry/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
 import { CursorDriver, type CursorDriverEnv } from "@undrstrytools/provider-cursor/server";
-import { FxDriver, type FxDriverEnv } from "@undrstrytools/provider-fx/server";
 import { OpenCodeDriver, type OpenCodeDriverEnv } from "@undrstrytools/provider-opencode/server";
 import { MuseDriver, type MuseDriverEnv } from "@undrstrytools/provider-muse/server";
 import { PiDriver, type PiDriverEnv } from "@undrstrytools/provider-pi/server";
@@ -14,16 +9,12 @@ import type {
   AnyProviderDriver,
   ProviderUsageReaderEnv,
 } from "@undrstrytools/provider-core/server/driver";
-import { KiroDriver, type KiroDriverEnv } from "@undrstrytools/provider-kiro/server";
 
 export type BuiltInDriversEnv =
-  | AcpRegistryDriverEnv
   | AntigravityDriverEnv
   | ClaudeDriverEnv
   | CodexDriverEnv
   | CursorDriverEnv
-  | FxDriverEnv
-  | KiroDriverEnv
   | OpenCodeDriverEnv
   | PiDriverEnv
   | MuseDriverEnv;
@@ -32,13 +23,10 @@ export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv
   CodexDriver,
   ClaudeDriver,
   CursorDriver,
-  FxDriver,
   OpenCodeDriver,
   AntigravityDriver,
-  KiroDriver,
   PiDriver,
   MuseDriver,
-  AcpRegistryDriver,
 ];
 
 export type BuiltInUsageReadersEnv =

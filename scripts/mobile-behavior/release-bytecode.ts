@@ -13,7 +13,7 @@ import * as HostProcess from "@undrstrytools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { run } from "../scenarios/shell.ts";
+import { run } from "../metrics/core/shell.ts";
 import { DeviceError } from "./device.ts";
 
 const BUNDLE_PATH =

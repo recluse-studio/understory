@@ -510,7 +510,7 @@ it.effect("only a full-access client may pick the agent's own mode at launch", (
           providers: [
             {
               instanceId: agent,
-              driver: ProviderDriverKind.make("acpRegistry"),
+              driver: ProviderDriverKind.make("antigravity"),
               enabled: true,
               installed: true,
               status: "ready",

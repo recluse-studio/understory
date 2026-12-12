@@ -16,9 +16,7 @@ import {
   secretSettingsFields,
 } from "@undrstrytools/contracts";
 import * as Predicate from "effect/Predicate";
-import { acpRegistryClient } from "@undrstrytools/provider-acp-registry/client";
 import { cursorClient } from "@undrstrytools/provider-cursor/client";
-import { kiroClient } from "@undrstrytools/provider-kiro/client";
 import { museClient } from "@undrstrytools/provider-muse/client";
 import { openCodeClient } from "@undrstrytools/provider-opencode/client";
 import { piClient } from "@undrstrytools/provider-pi/client";
@@ -35,7 +33,7 @@ const providerSecretFields = new Map([
   ["codex", secretSettingsFields(CodexSettings)],
   ["claudeAgent", secretSettingsFields(ClaudeSettings)],
   ["antigravity", secretSettingsFields(AntigravitySettings)],
-  ...[cursorClient, kiroClient, museClient, openCodeClient, piClient, acpRegistryClient].map(
+  ...[cursorClient, museClient, openCodeClient, piClient].map(
     (definition) =>
       [definition.driverKind, secretSettingsFields(definition.settingsSchema)] as const,
   ),
