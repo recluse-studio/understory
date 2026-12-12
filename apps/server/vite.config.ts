@@ -118,7 +118,10 @@ export default mergeConfig(
           ? ["src/binMain.ts"]
           : ["src/bin.ts", "src/claude-history-worker.ts"],
       outDir: packBootstrap ? "dist-exe" : packExecutable ? cliAssetDir : "dist",
-      sourcemap: !packExecutable,
+      sourcemap:
+        !packExecutable &&
+        (process.env.UNDRSTRYCODE_SERVER_SOURCEMAP === "1" ||
+          process.env.UNDRSTRYCODE_SERVER_SOURCEMAP === "true"),
       // V8 keeps every loaded module's source resident.
       minify: true,
       clean: true,

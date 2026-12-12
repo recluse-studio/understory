@@ -82,11 +82,11 @@ const bundledDev = bundledDevEnv === "1" || bundledDevEnv === "true";
 const rolldownWatchExclude = [/[\\/]node_modules[\\/]/];
 
 const buildSourcemap: boolean | "hidden" =
-  sourcemapEnv === "0" || sourcemapEnv === "false"
-    ? false
+  sourcemapEnv === "1" || sourcemapEnv === "true"
+    ? true
     : sourcemapEnv === "hidden"
       ? "hidden"
-      : true;
+      : false;
 
 const unitTestProject = {
   extends: true,
@@ -335,17 +335,15 @@ function dropUnreferencedAssetsPlugin(): Plugin {
   };
 }
 
-// @betteroffice/fonts-cjk lists each CJK face twice: whole (`<Face>.otf.zst`) and as progressive
-// slices (`<Face>/...`), 27 MB each. Our Office previews hand the engines whole faces through
-// `loadBundledFontBytes` and never a sliced provider, so only the whole files are ever fetched.
-const CJK_SLICE_ENTRY = /^[ \t]*"[^"\n/]+\/[^"\n]*": \(\) => new URL\([^\n]*\),?[ \t]*$/gm;
+// English-only build (D11): drop all ~27 MB of @betteroffice/fonts-cjk font assets so Vite does not emit them.
+const CJK_FONT_ENTRY = /^[ \t]*"[^"\n]+": \(\) => new URL\([^\n]*\),?[ \t]*$/gm;
 function wholeCjkFontsOnlyPlugin(): Plugin {
   return {
     name: "undrstrycode:whole-cjk-fonts-only",
     transform(code, id) {
       if (!/[/\\]@betteroffice[/\\]fonts-cjk[/\\]dist[/\\]index\.js$/.test(id)) return;
-      const stripped = code.replace(CJK_SLICE_ENTRY, "");
-      if (stripped === code) this.warn("found no CJK font slice entries to drop");
+      const stripped = code.replace(CJK_FONT_ENTRY, "");
+      if (stripped === code) this.warn("found no CJK font entries to drop");
       return { code: stripped, map: null };
     },
   };

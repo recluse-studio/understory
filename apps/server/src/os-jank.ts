@@ -95,7 +95,38 @@ function applyLoginShellEnvironment(
   }
 }
 
+const MINIMAL_POSIX_PATH_ENTRIES = new Set([
+  "/usr/bin",
+  "/bin",
+  "/usr/sbin",
+  "/sbin",
+  "/usr/local/sbin",
+]);
+
+function hasPopulatedPosixPath(pathValue: string | undefined): boolean {
+  if (!pathValue) return false;
+  for (const entry of pathValue.split(":")) {
+    const trimmed = entry.trim();
+    if (trimmed.length > 0 && !MINIMAL_POSIX_PATH_ENTRIES.has(trimmed)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function hydratePosixPath(env: NodeJS.ProcessEnv, platform: NodeJS.Platform): void {
+  // When launched from a shell that already populated user/tool PATH entries, avoid
+  // blocking cold-start for ~500-900ms spawning an interactive login shell.
+  if (hasPopulatedPosixPath(env.PATH)) {
+    const withCliDirs = mergePathEntries(
+      env.PATH,
+      listExistingPosixCliDirs(env, platform).join(":"),
+      platform,
+    );
+    if (withCliDirs) env.PATH = withCliDirs;
+    return;
+  }
+
   let shellEnvironment: Partial<Record<string, string>> = {};
   let waitedForSlowShell = false;
   for (const shell of listLoginShellCandidates(platform, env.SHELL)) {

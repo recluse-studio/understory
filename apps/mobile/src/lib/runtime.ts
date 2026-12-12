@@ -2,7 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as ManagedRuntime from "effect/ManagedRuntime";
 
-import * as ManagedRelay from "@undrstrytools/client-runtime/relay";
+import { ManagedRelay } from "@undrstrytools/client-runtime/relay";
 import { layerRemoteHttpClient } from "@undrstrytools/client-runtime/rpc";
 
 import * as Tracing from "../features/observability/tracing";

@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Socket from "effect/socket/Socket";
 
-import * as ManagedRelay from "@undrstrytools/client-runtime/relay";
+import { ManagedRelay } from "@undrstrytools/client-runtime/relay";
 import { layerRemoteHttpClient } from "@undrstrytools/client-runtime/rpc";
 import * as PrimaryEnvironmentHttpClient from "../environments/primary/httpClient";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
