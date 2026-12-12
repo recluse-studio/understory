@@ -56,7 +56,7 @@ import {
 } from "./terminalContext";
 import type { ReviewCommentContext } from "~/reviewCommentContext";
 import type { MessageResolver } from "~/i18n/messages";
-import { changeRequestTermKind } from "~/components/pullRequest/changeRequestTerm";
+import { changeRequestTermKind } from "~/components/forge/changeRequestTerm";
 
 const PREVIEW_LABEL_MAX_CHARS = 48;
 const RESPONSE_LABEL_MAX_CHARS = 64;

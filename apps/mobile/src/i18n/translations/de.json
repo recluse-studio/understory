@@ -34,23 +34,12 @@
   "0311ad49db915a1c": "Repositorys",
   "727ca118d2b4c130": "Projekt auswählen",
   "276c164b589875ce": "Umgebung",
-  "0b03bc2c5d351a8e": "Geänderte Dateien",
-  "a979130bd6707a45": ["Änderungen in #", ["number"]],
-  "6ed5a11175fd54c4": ["Station ", ["position"]],
-  "ebabfd5ade14ab44": "Review-Kommentar",
-  "befbccd4c77e201f": "Review abschicken",
-  "07a774f89818bc8f": "Kommentar hinzufügen",
-  "d7b483541f54da18": "Diskussion",
-  "133d7c7d7e275e56": "Titel bearbeiten",
-  "5409427d66947407": "Beschreibung bearbeiten",
-  "5c9d185d1bf7a872": "Kommentar bearbeiten",
-  "3bb1fedda0fd40c2": "Labels",
-  "6f697fefbc14c702": "Review anfordern",
   "e656320ba55dca04": "Terminal",
   "b180d33317e4f189": "Terminal-Ausgabe",
   "d406c2f949c04a70": "Review",
   "29cb117ca4c1aba0": "Browser",
   "c1eeb699016d4654": "Geräte",
+  "07a774f89818bc8f": "Kommentar hinzufügen",
   "e80ac53c256085a3": "Dateien",
   "034d9f50add4b39b": "Datei",
   "c4bad2a58ef44075": "Git",
@@ -68,11 +57,12 @@
   "84b2622c626d0b01": "Arbeit der Subagenten",
   "b66171431b1948db": "Threads anordnen",
   "39727ba5f67a4a40": ["Thread auf ", ["label"]],
+  "133d7c7d7e275e56": "Titel bearbeiten",
+  "5409427d66947407": "Beschreibung bearbeiten",
   "92e0c20d16914811": "Labels",
   "d37430d49c7b81e2": "Zugewiesene Personen",
   "2ed828f101ee52bf": "Nach Label filtern",
   "c73d016420bae71c": "Nach zugewiesener Person filtern",
-  "b7593803ebac3aeb": "Nach Autor filtern",
   "d203713c8ff65b1e": "PRs",
   "307416b42698c471": "Issues",
   "9549028c19657d3b": "Workflow",
@@ -594,6 +584,159 @@
     ]
   ],
   "1c4e9b198e796a3b": "Liste",
+  "a47b852425d1385a": "Gemergt",
+  "bcdbd67c1aa33eca": "Geschlossen",
+  "5fff69737b24d87d": "Entwurf",
+  "c25af012d8b60677": "Offen",
+  "bee4c82176df6abc": "Erfolgreich",
+  "8e44c311b0060c14": "Fehlgeschlagen",
+  "a59eafca0640e3af": "Aktion erforderlich",
+  "5dc6cba26d903a84": "Ausstehend",
+  "857c47ff2907fa7a": "Abgebrochen",
+  "b460412f890fb935": "Übersprungen",
+  "c07f8d5c177034ec": "Neutral",
+  "a1a649d4ccc2fbc1": [["passed"], " von ", ["total"]],
+  "97129fcb236b92c2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Check fehlgeschlagen"],
+        "other": [["count"], " Checks fehlgeschlagen"]
+      }
+    ]
+  ],
+  "574f50e3062ab501": "Checks erfordern Aufmerksamkeit",
+  "46c60b6d49263467": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " wartet auf Aktion"],
+        "other": [["count"], " warten auf Aktion"]
+      }
+    ]
+  ],
+  "e4069c27c3532b77": "Checks laufen",
+  "8802e6b9ae8df7b9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ausstehend"],
+        "other": [["count"], " ausstehend"]
+      }
+    ]
+  ],
+  "6ec90227c1607200": "Alle Checks bestanden",
+  "9ff8fea51677383d": "Checks abgeschlossen",
+  "2e27dde274c005b2": "Keine Checks gemeldet",
+  "b2278352631abb42": "Änderungen angefordert",
+  "473ee737e88958f1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Reviewer"],
+        "other": [["count"], " Reviewer"]
+      }
+    ]
+  ],
+  "592f0ea558125300": ["Genehmigt von ", ["login"]],
+  "218e27e503f25235": "Reviews genehmigt",
+  "02ecdb6724c5e839": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " genehmigt"],
+        "other": [["count"], " genehmigt"]
+      }
+    ]
+  ],
+  "ce1b5bbd4fb7b003": "Reviews",
+  "0def1e03352c60d3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " kommentiert"],
+        "other": [["count"], " kommentiert"]
+      }
+    ]
+  ],
+  "331f996f662b518c": "Wartet auf Review",
+  "012ee99f555bf037": "Review anfordern",
+  "f70dd18f2a580564": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " angefordert"],
+        "other": [["count"], " angefordert"]
+      }
+    ]
+  ],
+  "4bd5e84ea39b7c8b": "Niemand zugewiesen",
+  "d967b0104ee266d8": "Hat Konflikte",
+  "184c8e3ca6fa77ec": ["hinter ", ["branch"]],
+  "3e54b96ccd99a3d1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " hinter ", ["branch"]],
+        "other": [["count"], " hinter ", ["branch"]]
+      }
+    ]
+  ],
+  "da7dbb06eb0521bc": "Auf dem neuesten Stand",
+  "ee1bae693dd07db6": "Keine Konflikte",
+  "0c09a0edd1762e4d": "Nicht gemeldet",
+  "6cc017d9a8cb9ab3": "Squash und Merge",
+  "14a799ffe5d53894": "Merge-Commit erstellen",
+  "04d5b11def8ab0fe": "Rebase und Merge",
+  "861dd46ff249853c": "Fast-Forward-Merge",
+  "9437e95c405d5f5b": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Diese Änderungsanfrage wurde gemergt.",
+        "mr": "Dieser Merge Request wurde gemergt.",
+        "other": "Dieser Pull Request wurde gemergt."
+      }
+    ]
+  ],
+  "030538df41d600c2": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Öffne diese Änderungsanfrage vor dem Mergen wieder.",
+        "mr": "Öffne diesen Merge Request vor dem Mergen wieder.",
+        "other": "Öffne diesen Pull Request vor dem Mergen wieder."
+      }
+    ]
+  ],
+  "f2ee07b8f2afa61f": "Diese Umgebungsverbindung ist schreibgeschützt.",
+  "b96cead693434224": "Dieser Anbieter unterstützt das Mergen hier nicht.",
+  "1a8f0bc03dd8f2cc": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Dein Konto kann diese Änderungsanfrage nicht mergen.",
+        "mr": "Dein Konto kann diesen Merge Request nicht mergen.",
+        "other": "Dein Konto kann diesen Pull Request nicht mergen."
+      }
+    ]
+  ],
+  "7fc0162beda1b257": "Markiere diesen Entwurf vor dem Mergen als bereit für Review.",
+  "9d31e7cd446b847f": "Löse die Branch-Konflikte vor dem Mergen.",
+  "c89d8c9ab933775f": "Dieses Repository hat keine verfügbaren Merge-Methoden.",
+  "205d0815dc742152": "Dein Review angefordert",
+  "b2ba395d5f642f3f": "Review erforderlich",
   "ec7b0cdfbad3781b": "Letzte Suchanfragen",
   "864ca44018ff0359": "Suchverlauf löschen",
   "9b5fb6b0463a9e37": "Umgebung",
@@ -1127,890 +1270,10 @@
   ],
   "096cc0de15e75327": "Installieren",
   "314c0ce228e82d6e": "Klonziel",
-  "a0ad371da6de2f3a": "Agent",
-  "42b633fa314d2bfd": "Thread fortsetzen",
-  "5570b96b724cb342": "In einem Thread daran arbeiten",
-  "49e373cc96067a82": "Verknüpfte Threads werden geladen…",
-  "0c4dbea074aef39c": "Verknüpfter Thread",
-  "b3789d2ef0a9c86b": "Der Branch hat sich geändert",
-  "f4cb675704a7484e": "Lade die Änderungen neu, bevor du Zeilenkommentare hinzufügst.",
-  "f54278ce75bb9ab5": "Zu Datei springen",
   "0ad6e26fba455611": "Geänderte Dateien",
-  "61ae015856b50086": "Änderungen konnten nicht geladen werden",
-  "7bd4bc60d5154717": "Änderungen werden geladen",
-  "0a0fade1731c8f3d": "Keine Textänderungen",
-  "f72966d8126a0630": "Branch geändert · Zum Kommentieren neu laden",
-  "eefdd9873a20f627": "Tippe auf eine Zeile, um den Entwurf zu verschieben",
-  "97a2c67c2d848980": "Änderungen neu laden",
-  "f6cda4f7a8ff1ba6": "Testdateien ausblenden",
-  "ce4c1599719b5fd0": "Zeilenumbruch",
-  "e1587a62c8024948": "Ansehen",
-  "598116943e3fc97f": "Du kannst auf diese Diskussion nicht antworten.",
-  "7795769fe0c4eb88": "Antwort gepostet.",
-  "b8434f1fce7a0d70": "Als ungelöst markieren",
-  "5209de45d9f417c8": "Als gelöst markieren",
-  "ef0b41af90e8f868": "Diskussion wird geladen",
-  "1968340fef77df87": "Aufgelöst",
-  "cdc0f1dd80a50702": "Ungelöst",
-  "bf783191a452b78a": "Veraltet",
-  "207ff2f309b19aa8": "Datei-Diff anzeigen",
-  "fe32a4f151db99a4": "Diese Diskussion ist nicht mehr verfügbar.",
-  "0625920ba828a476": "Weitere Antworten laden",
-  "c40cfafd34538c75": "Antworten…",
-  "863a6af8f7742c8a": "Verbinde dich erneut, um Änderungen zu speichern.",
-  "50951bedd6826c3c": "Du kannst diesen Kommentar nicht bearbeiten.",
-  "80f92def206defa8": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Du kannst diese Änderungsanfrage nicht bearbeiten.",
-        "mr": "Du kannst diesen Merge Request nicht bearbeiten.",
-        "other": "Du kannst diesen Pull Request nicht bearbeiten."
-      }
-    ]
-  ],
-  "4858b862265a5ccc": "Titel",
-  "81613732d5f1ca7a": ["Umbenannt von ", ["path"]],
-  "83af7104b683b346": "Repository-Stammverzeichnis",
-  "376c1a919cb09310": "Weitere Dateien laden",
-  "49360e90b2c3fd8e": "Geänderte Dateien werden geladen",
-  "a23040dd4c83ab42": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " angesehen"],
-        "other": [["count"], " angesehen"]
-      }
-    ]
-  ],
-  "ba911d207550f59d": "Testdateien ausgeblendet",
-  "301b6a247f93d3b3": "Autoren durchsuchen",
-  "abfc2d0b78393de8": "Der Host konnte nicht durchsucht werden",
-  "11bcecdb3aa5806e": "Keine passenden Autoren",
-  "437648969f55db6f": "Der Host hat nicht geantwortet. Versuch es gleich noch einmal.",
-  "cc0cae803c3b94fd": "Durchsuche die Labels der Repositorys, die diese Liste abdeckt.",
-  "e318789916f3d4fc": "Suche Personen nach Name oder Handle auf den Hosts der Repositorys.",
-  "f0bfc2f4382b2a6c": "Diesen Entwurf löschen?",
-  "06e55e9e27679d55": "Deine anderen Review-Kommentare bleiben erhalten.",
-  "dda0b75fc5854fda": "Löschen",
-  "bac7725617e0f96f": "Review-Kommentar bearbeiten",
-  "b0c86e4e8675d6f6": "Schreib Feedback zu dieser Zeile…",
-  "04455cce34bd64d6": "Gespeicherte Kommentare sind privat, bis du dein Review absendest.",
-  "cd67e5a8864abc63": "Entwurf speichern",
-  "66673ba251a6b2e3": "Entwurf löschen",
-  "f47a9a3eee9807b5": "Der Branch hat sich geändert. Kehre zum aktuellen Diff zurück und wähle die Zeile erneut.",
-  "52e32ff8e57a6026": "Verbinde dich erneut, um Labels zu ändern.",
-  "4e71c7ebffc1a640": "Dieser Anbieter unterstützt das Ändern von Labels nicht.",
-  "d3ea21118ce2b4eb": "Zum Ändern von Labels ist Triage-Zugriff auf dieses Repository nötig.",
-  "8786836c2f461f77": [["labels"], " konnte nicht hinzugefügt werden"],
-  "6e92f493282cda43": [["labels"], " konnte nicht entfernt werden"],
-  "08908de40cc47c2d": "Labels werden geladen",
-  "ab5a84914ebe86c8": "Dieses Repository hat keine Labels",
-  "862d00ab76b04937": "Erstelle Labels beim Anbieter, um sie hier zu nutzen.",
-  "e5cf80b4fcaa9739": "Dieses Repository hat mehr Labels als hier aufgelistet. Wende die übrigen beim Anbieter an.",
-  "a9db3324e786f4a0": "Offen",
-  "bd8767b2d7624e12": "Geschlossen",
-  "a39354fa42762173": "Gemergt",
-  "7c1807136c3a6c13": "Alle PRs",
-  "b5f2037327e4dd8b": "Dein Review",
-  "715795882962d7ce": "Von dir",
-  "3492191c39f93e14": "Alle Entwürfe",
-  "497c9e51db9e4bce": "Nur Entwürfe",
-  "2d1a5f9429b12bf0": "Entwürfe ausblenden",
-  "0568df9cac2ba75c": "Alle Reviews",
-  "8a7a1bd1c71a8b0c": "Genehmigt",
-  "b2278352631abb42": "Änderungen angefordert",
-  "b2ba395d5f642f3f": "Review erforderlich",
-  "dc7b9a7105f8a050": "Keine Reviews",
-  "22e86c320ddd2541": "Alle Checks",
-  "d82c798dc86b7efd": "Erfolgreich",
-  "cc499174112e9433": "Fehlgeschlagen",
-  "17b859921fce5ab1": "Zuletzt erstellt",
-  "093d5b4900e8179d": "Am längsten nicht aktualisiert",
-  "a64c7bd52cb72534": "Entwürfe",
-  "b5d62a74089a2228": "Reviews",
-  "14a6a3829120a098": "Checks",
-  "5ca269bd41ae5dd4": "Projekt",
-  "34d3e322be10a349": "Filter zurücksetzen",
-  "e81ec06986c421be": "Labels suchen…",
-  "b6d5f10b268ac6b6": "Alle Labels",
-  "108fa6b54798773b": "Labels",
-  "3bd77b55e2b9019f": "Autoren suchen…",
-  "22476fd7e2407d46": "Autor",
-  "dac8cc2bfccf298c": "Alle Autoren",
-  "2f268cdafba84d0a": "Ich",
-  "5d330bbc9723eef1": "Umgebung",
-  "db75c621532c2eac": "Status",
-  "1a855e24dac40594": "Beteiligung",
-  "7bfe6d72241ff293": "Filter",
-  "94420f8b8513354b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Filter, ", ["count"], " aktiv"],
-        "other": ["Filter, ", ["count"], " aktiv"]
-      }
-    ]
-  ],
-  "dcd869ab1f995672": "Weitere Filter",
-  "dd4fa45481f39c2a": "Pull-Request-Umgebung wählen",
-  "851c8209ec0023a3": [
-    [
-      "term",
-      "select",
-      {
-        "cr": ["Status der Änderungsanfrage, ", ["status"]],
-        "mr": ["Status des Merge Requests, ", ["status"]],
-        "other": ["Status des Pull Requests, ", ["status"]]
-      }
-    ]
-  ],
-  "2ae162803828606a": "Status",
-  "3fe3ed10f2e15d49": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Eine neue Änderungsanfrage öffnen, die diese Änderungen rückgängig macht?",
-        "mr": "Einen neuen Merge Request öffnen, der diese Änderungen rückgängig macht?",
-        "other": "Einen neuen Pull Request öffnen, der diese Änderungen rückgängig macht?"
-      }
-    ]
-  ],
-  "f1a92226021b1db2": "Privat",
-  "635cf59a04929016": ["Vor ", ["time"], " aktualisiert"],
-  "d87f14c8d9a1e099": "Übersicht",
-  "1fbb9b3b758e0d32": "Leitfaden",
-  "abe99a26b344810d": "Workflows genehmigen",
-  "b0476c8482e006fa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " wartet auf Genehmigung"],
-        "other": [["count"], " warten auf Genehmigung"]
-      }
-    ]
-  ],
-  "8b0e2886155800bd": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Workflows dieser Änderungsanfrage ausführen lassen? Prüfe zuerst die Workflow-Änderungen.",
-        "mr": "Workflows dieses Merge Requests ausführen lassen? Prüfe zuerst die Workflow-Änderungen.",
-        "other": "Workflows dieses Pull Requests ausführen lassen? Prüfe zuerst die Workflow-Änderungen."
-      }
-    ]
-  ],
-  "1cd4c16e8e43c2d2": "Keine Checks gemeldet.",
-  "45694dc925ebd69f": "Checks beim Anbieter öffnen",
-  "1181fa7e29e65192": "Unbekannter Reviewer",
-  "ab976ceff43cea22": "Veraltet",
-  "387cb3e45d5d8a0c": "Reviewer beim Anbieter ansehen",
-  "c0c720add533e30c": "Wird aktualisiert…",
-  "39e15c4269cce207": ["Konflikte mit ", ["branch"]],
-  "d8e3daf46a53bee5": ["Keine Konflikte mit ", ["branch"]],
-  "7e836a88206ce352": "Branch",
-  "d1bc613329880d96": ["Branch, ", ["summary"]],
-  "1b609c308e4c1f1d": [
-    "Per ",
-    [
-      "method",
-      "select",
-      {
-        "merge": "Merge",
-        "other": [["method"]],
-        "rebase": "Rebase"
-      }
-    ],
-    " aktualisieren"
-  ],
-  "6121a350c9f27859": "Verbinde dich erneut, um zu mergen.",
-  "07f72dac46253206": "Diese Umgebung kann Stacks anzeigen, aber nicht mergen.",
-  "4933250bfa58a326": "Aktualisiere den Stack vor dem Mergen.",
-  "39a66c878b4e7a04": "Stack-Zugehörigkeit konnte nicht geprüft werden. Aktualisiere vor dem Mergen.",
-  "6b9d2b7e175ebfa0": "Zugehörigkeit zum Stack wird geprüft…",
-  "91c217e0593dcac6": [
-    [
-      "kind",
-      "select",
-      {
-        "merge": ["Stack mit Merge-Commit mergen (", ["count"], ")"],
-        "other": ["Stack per Fast-Forward mergen (", ["count"], ")"],
-        "rebase": ["Stack rebasen und mergen (", ["count"], ")"],
-        "squash": ["Stack squashen und mergen (", ["count"], ")"]
-      }
-    ]
-  ],
-  "41d68be383b90306": "Mergen nicht verfügbar",
-  "a47b852425d1385a": "Gemergt",
-  "bcdbd67c1aa33eca": "Geschlossen",
-  "5fff69737b24d87d": "Entwurf",
-  "bcd1d2e96d012db8": "Löse Konflikte, um zu mergen",
-  "3a7df0ca9bdb9d71": [
-    "Auto-Merge ausstehend (",
-    [
-      "kind",
-      "select",
-      {
-        "fastForward": "Fast-Forward",
-        "merge": "Merge",
-        "other": [["method"]],
-        "rebase": "Rebase",
-        "squash": "Squash"
-      }
-    ],
-    ")"
-  ],
-  "4ab721c333742f36": "Auto-Merge ausstehend",
-  "67fec35412208cff": "Stack wird geprüft…",
-  "1979bbf40d54e473": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Die Änderungsanfrage hat sich geändert. Aktualisiere vor dem Mergen.",
-        "mr": "Der Merge Request hat sich geändert. Aktualisiere vor dem Mergen.",
-        "other": "Der Pull Request hat sich geändert. Aktualisiere vor dem Mergen."
-      }
-    ]
-  ],
-  "ae986f9761174092": "Die Merge-Aktion konnte nicht abgeschlossen werden",
-  "7ee6245234479da9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Stack-Ebene mergen?"],
-        "other": [["count"], " Stack-Ebenen mergen?"]
-      }
-    ]
-  ],
-  "4d9d14fdf6313400": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Änderungsanfrage mergen?",
-        "mr": "Merge Request mergen?",
-        "other": "Pull Request mergen?"
-      }
-    ]
-  ],
-  "bea462493b01cdc4": "Auto-Merge aktivieren?",
-  "9fa1f2b28f48c18f": "Auto-Merge deaktivieren?",
-  "1f0bc13704e0a537": [
-    ["layers"],
-    " per ",
-    [
-      "kind",
-      "select",
-      {
-        "fastForward": "Fast-Forward",
-        "merge": "Merge",
-        "other": [["method"]],
-        "rebase": "Rebase",
-        "squash": "Squash"
-      }
-    ],
-    " in ",
-    ["base"],
-    " mergen. Ebenen über #",
-    ["number"],
-    " bleiben offen."
-  ],
-  "d24097eb8bc4fdcd": [
-    ["layers"],
-    " per ",
-    [
-      "kind",
-      "select",
-      {
-        "fastForward": "Fast-Forward",
-        "merge": "Merge",
-        "other": [["method"]],
-        "rebase": "Rebase",
-        "squash": "Squash"
-      }
-    ],
-    " in ",
-    ["base"],
-    " mergen, sobald die Anforderungen erfüllt sind. Das kann sofort passieren."
-  ],
-  "b1b8ae88be7ecccd": [
-    "#",
-    ["number"],
-    " per ",
-    [
-      "kind",
-      "select",
-      {
-        "fastForward": "Fast-Forward",
-        "merge": "Merge",
-        "other": [["method"]],
-        "rebase": "Rebase",
-        "squash": "Squash"
-      }
-    ],
-    " mergen, sobald die Anforderungen erfüllt sind. Das kann sofort passieren."
-  ],
-  "b351998a51606c47": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Verhindern, dass der Anbieter diese Änderungsanfrage automatisch mergt.",
-        "mr": "Verhindern, dass der Anbieter diesen Merge Request automatisch mergt.",
-        "other": "Verhindern, dass der Anbieter diesen Pull Request automatisch mergt."
-      }
-    ]
-  ],
-  "7737084b366844d3": [
-    "#",
-    ["number"],
-    " per ",
-    [
-      "kind",
-      "select",
-      {
-        "fastForward": "Fast-Forward",
-        "merge": "Merge",
-        "other": [["method"]],
-        "rebase": "Rebase",
-        "squash": "Squash"
-      }
-    ],
-    " in ",
-    ["branch"],
-    " mergen."
-  ],
-  "407cf5c07f44ac11": "Auto-Merge aktivieren",
-  "817b8840be530998": "Auto-Merge deaktivieren",
-  "1dd41005f49e42f4": "Erneut verbinden zum Mergen",
-  "1aa5cbd1d8ce8285": "Merge-Optionen",
-  "17f5121169a348db": "Stack-Abfrage wiederholen",
-  "33bc2aeaf6694cf8": "Stack",
-  "2d73953823ca7484": [["position"], " von ", ["total"]],
-  "aef142f9fb3c59c7": [["position"], " von ", ["total"], " · gespeichert"],
-  "2966a0d97a92dcbe": "Aktuell",
-  "0c3d9c3a59106e4d": [
-    "Basis: ",
-    ["base"],
-    ". Öffne eine Ebene, um sie zu reviewen oder den Stack über diese Ebene zu mergen."
-  ],
-  "aab252b6f21fd9e3": "Bearbeiten",
-  "c269e209043238c5": "Mehr anzeigen",
-  "9ff8fea51677383d": "Checks abgeschlossen",
-  "157fff4c984665e4": "Checks fehlgeschlagen",
-  "e4069c27c3532b77": "Checks laufen",
-  "27e71ebb36b13ff4": "Checks",
-  "ce1b5bbd4fb7b003": "Reviews",
-  "0bfeccb3889fefd7": "Kommentieren",
-  "1549a5d96bbb3b25": "Genehmigen",
-  "0521b5748d7f17ca": "Änderungen anfordern",
-  "21bb835e9417726d": "Füge dein Feedback hinzu und prüfe deine Berechtigungen vor dem Absenden.",
-  "1b88033bee5a9d4e": "Wird abgesendet…",
-  "eecfd4350888a86f": "Kommentar posten",
-  "b18de8ccd6aeb49f": ["prüft ", ["sha"]],
-  "138b1600461284c3": "Zusammenfassung",
-  "4b2a03ff6edb3323": "Kommentar",
-  "8a8c007a40e085a1": "Zum Anfordern von Änderungen ist eine Zusammenfassung nötig…",
-  "06c06a503c83530f": "Fasse dein Review zusammen…",
-  "527e1f51d9197bb0": "Schreib einen Kommentar…",
-  "58531a05c2977b9e": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ausstehender Zeilenkommentar"],
-        "other": [["count"], " ausstehende Zeilenkommentare"]
-      }
-    ]
-  ],
-  "ec7c2ee84df7b03b": "Branch geändert · Tippe, um eine neue Zeile zu wählen",
-  "80859620effebb80": "Zum Bearbeiten tippen",
-  "f1106c0ee1ca54b6": "Der Branch hat sich geändert, seit du einen Kommentar geschrieben hast. Wähle vor dem Absenden die aktuelle Zeile.",
-  "8548f1e331cf7d33": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Du kannst für diese Änderungsanfrage keine Zeilenkommentare mehr abgeben. Deine Entwürfe bleiben hier erhalten.",
-        "mr": "Du kannst für diesen Merge Request keine Zeilenkommentare mehr abgeben. Deine Entwürfe bleiben hier erhalten.",
-        "other": "Du kannst für diesen Pull Request keine Zeilenkommentare mehr abgeben. Deine Entwürfe bleiben hier erhalten."
-      }
-    ]
-  ],
-  "bc7359ebbe28ba03": "Der Anbieter hat mehr Reviewer, als er zurückgegeben hat. Weitere Reviewer findest du beim Anbieter.",
-  "e1ef3b488504ac6e": "Der Anbieter hat mehr Reviewer, als hier aufgelistet sind. Suche, um sie zu finden.",
-  "5be1a199595a0f5f": [
-    "Nur aufgelistete Reviewer werden abgeglichen: Die Suche beim Anbieter ist fehlgeschlagen. ",
-    ["error"]
-  ],
-  "8a23ffa6c47b6760": "Mehr Reviewer passen, als der Anbieter zurückgegeben hat. Tippe weiter, um einzugrenzen.",
-  "d07aa654ac2eba29": ["Review von ", ["logins"], " konnte nicht angefordert werden"],
-  "98ced62dbdb883bc": ["Review-Anfrage an ", ["logins"], " konnte nicht entfernt werden"],
-  "b5bb030441c94d6d": "Reviewer suchen",
-  "63a0b11525d6e945": "Tippe auf eine Person, um ein Review anzufordern. Tippe auf einen angefragten Reviewer, um die Anfrage zu entfernen. Änderungen werden gesendet, wenn du diesen Bildschirm schließt.",
-  "6a3d338a50a81918": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Reviews anzufordern erfordert Schreibzugriff und eine offene Änderungsanfrage.",
-        "mr": "Reviews anzufordern erfordert Schreibzugriff und einen offenen Merge Request.",
-        "other": "Reviews anzufordern erfordert Schreibzugriff und einen offenen Pull Request."
-      }
-    ]
-  ],
-  "7c26f2228aa29862": "Team",
-  "31a3f2ccea99683f": "Angefragt",
-  "0e7fe1e4a54ed827": "Reviewer werden geladen",
-  "d91ce3b8d6b04ec8": "Reviewer konnten nicht geladen werden",
-  "327e948a1d2432a7": "Keine passenden Reviewer",
-  "71df4cafb61178c6": "Keine Reviewer verfügbar",
-  "b21176a27c782f61": "Suche Personen und Teams mit Zugriff auf dieses Repository.",
-  "d5861e2af2c86209": "Dieser Anbieter akzeptiert eine Reviewer-ID, kann aber keine Kandidaten auflisten.",
-  "78debc9b193a2bc2": "Reviewer-Login oder ID",
-  "6c18d86c876365ec": "Review-Anfrage entfernen",
-  "0c29d9cc83d6b7a4": "Maintainer-Zugriff konnte nicht gespeichert werden",
-  "537d193b2147db20": "Maintainer können auf diesen Branch pushen. Wenn dein Fork Workflows hat, kann das auch Zugriff auf seine Geheimnisse geben.",
-  "9e04b82c3fc2dbe5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " geänderte Datei"],
-        "other": [["count"], " geänderte Dateien"]
-      }
-    ]
-  ],
-  "47acf44f8ce2e014": "Keine Textänderungen verfügbar.",
-  "be656bbfc4ac900d": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Diese Änderungsanfrage konnte nicht geladen werden",
-        "mr": "Dieser Merge Request konnte nicht geladen werden",
-        "other": "Dieser Pull Request konnte nicht geladen werden"
-      }
-    ]
-  ],
-  "1ce483a90af73eba": "Aktivität wird geladen…",
-  "d7035804eab40896": "Keine Aktivität entspricht diesen Filtern.",
-  "cbe632ee7db74b5b": "Weitere Aktivität ist beim Anbieter verfügbar.",
-  "9cafaac53d033b63": "Änderungen durch Maintainer erlauben",
-  "30eb15110eddb5cc": ["Auf ", ["provider"], " öffnen"],
-  "78b926809086135f": "Wird gelöscht…",
-  "7d0b5223ec4c79e0": "Verbinde dich erneut, um diesen Branch zu löschen.",
-  "6c9068d271f17f91": [
-    ["branch"],
-    " aus ",
-    ["repository"],
-    " löschen? Lokale Branches und Worktrees bleiben unverändert."
-  ],
-  "81e88eb7eb09297d": [["repository"], " · Offline"],
-  "5cd79b8d0ea64179": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Aktionen für Änderungsanfrage",
-        "mr": "Aktionen für Merge Request",
-        "other": "Aktionen für Pull Request"
-      }
-    ]
-  ],
-  "f5241e2cbb0a4c18": "Bearbeiten",
-  "6e3e39ec5d8319cb": "hat genehmigt",
-  "19457e00ddb1a4bb": "hat Änderungen angefordert",
-  "c6ddd60e25c3224f": "hat kommentiert",
-  "4d4125862abfa642": "hat eine Diskussion gestartet",
-  "0d98ad687ea383e8": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Kommentar"],
-        "other": [["count"], " Kommentare"]
-      }
-    ]
-  ],
-  "fa4ade06b40257a4": "Alle Aktivitäten",
-  "3411f7cf694a00c3": "Kommentare",
-  "28ebfbaba918eec2": "Commits",
-  "578bf9fb4097e99a": ["Aktivitätstyp, ", ["kind"]],
-  "3ce1cc488235b668": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ausgeblendet"],
-        "other": [["count"], " ausgeblendet"]
-      }
-    ]
-  ],
-  "eb481dd84d147c71": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Aktivität filtern, ", ["count"], " ausgeblendet"],
-        "other": ["Aktivität filtern, ", ["count"], " ausgeblendet"]
-      }
-    ]
-  ],
-  "8156695ea17955e1": "Bot-Kommentare",
-  "99cbd8bf436ad5dd": "In Aktivität anzeigen",
-  "11cbde252e47d425": "Gelöst oder verworfen",
-  "b8a8a3eef202d4c7": "Älteste",
-  "536afa69113b3cdc": "PRs mit Review-Anfrage an mich",
-  "263bd7018f7790f3": "Füge in den Einstellungen eine Umgebung hinzu, um ihre Pull Requests zu durchsuchen.",
-  "d289eb0bd431a35a": "Verbinde dich erneut, um Pull Requests zu laden, die nicht auf diesem Gerät gespeichert sind.",
-  "cbfec98cfb7088bb": "Pull Requests konnten nicht geladen werden",
-  "76f19bbff9d34c06": "Keine passenden Pull Requests",
-  "d8d33036a2394ac1": "Pull Requests aus den Projekten der ausgewählten Umgebungen erscheinen hier.",
-  "41cad1acff9b5f6e": ["Suchen oder ", ["example"]],
-  "9819662b315e6504": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Änderungsanfrage mergen",
-        "mr": "Merge Request mergen",
-        "other": "Pull Request mergen"
-      }
-    ]
-  ],
-  "46662d828180d1bc": "Als bereit für Review markieren",
-  "5a5b5cef22274c05": "In Entwurf umwandeln",
-  "1b4dcafee2f07c18": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Änderungsanfrage schließen",
-        "mr": "Merge Request schließen",
-        "other": "Pull Request schließen"
-      }
-    ]
-  ],
-  "36077fe718aa5cf5": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Änderungsanfrage wieder öffnen",
-        "mr": "Merge Request wieder öffnen",
-        "other": "Pull Request wieder öffnen"
-      }
-    ]
-  ],
-  "1e849a5eb5bbdb8f": "Branch aktualisieren",
-  "b2e735d5d514823d": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Revert-Änderungsanfrage erstellen",
-        "mr": "Revert-Merge-Request erstellen",
-        "other": "Revert-Pull-Request erstellen"
-      }
-    ]
-  ],
-  "24894c6827082fb9": "Branch löschen",
-  "06c05507ccb611cb": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Diese Änderungsanfrage konnte nicht aktualisiert werden",
-        "mr": "Dieser Merge Request konnte nicht aktualisiert werden",
-        "other": "Dieser Pull Request konnte nicht aktualisiert werden"
-      }
-    ]
-  ],
-  "4d6357db248a5f94": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Diese Änderungsanfrage schließen, ohne die Änderungen zu mergen?",
-        "mr": "Diesen Merge Request schließen, ohne die Änderungen zu mergen?",
-        "other": "Diesen Pull Request schließen, ohne die Änderungen zu mergen?"
-      }
-    ]
-  ],
-  "353cf4b9aaab5043": "Eine Frage stellen",
-  "fff08167428f5fd4": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Diese Änderungsanfrage erklären",
-        "mr": "Diesen MR erklären",
-        "other": "Diesen PR erklären"
-      }
-    ]
-  ],
-  "5bf0e73a149fca8c": "Feedback umsetzen",
-  "ea920c951eb5d3d8": "Konflikte auflösen",
-  "219dc1b1762b8f07": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Änderungsanfrage beobachten",
-        "mr": "MR beobachten",
-        "other": "PR beobachten"
-      }
-    ]
-  ],
-  "dfc9f338565bb61e": "Thread konnte nicht geöffnet werden",
-  "fe6ad98320d4b7bf": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Um von dieser Änderungsanfrage aus zu arbeiten, ist Schreibzugriff auf die Versionskontrolle erforderlich.",
-        "mr": "Um von diesem MR aus zu arbeiten, ist Schreibzugriff auf die Versionskontrolle erforderlich.",
-        "other": "Um von diesem PR aus zu arbeiten, ist Schreibzugriff auf die Versionskontrolle erforderlich."
-      }
-    ]
-  ],
-  "479890264f91101c": "Entferne einen Teil des Kontexts aus dem Entwurf dieses Threads und versuch es dann erneut.",
-  "f2eb3f208fea4be1": "Neuen Thread starten",
-  "52ac6b901825e792": [["title"], " · Archiviert"],
-  "bf71c45f4bc0373f": [["title"], " · Erledigt"],
-  "c14ef1651db95d7f": "Thread öffnen",
-  "a79c4de5be78c27b": ["Alte Zeile ", ["line"]],
-  "85f11a02707e14fa": ["Zeile ", ["line"]],
-  "ba8ee110f0416097": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Kommentar · Zum Öffnen tippen"],
-        "other": [["count"], " Kommentare · Zum Öffnen tippen"]
-      }
-    ]
-  ],
-  "293787b26fcef422": "Ausstehendes Review · Zum Bearbeiten tippen",
-  "98addeb0484faed6": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Änderungsanfrage öffnen",
-        "mr": "Merge Request öffnen",
-        "other": "Pull Request öffnen"
-      }
-    ]
-  ],
-  "8e1b052f6dc6a560": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Review-Anfragen sind für diese Änderungsanfrage nicht verfügbar.",
-        "mr": "Review-Anfragen sind für diesen Merge Request nicht verfügbar.",
-        "other": "Review-Anfragen sind für diesen Pull Request nicht verfügbar."
-      }
-    ]
-  ],
-  "98141544df8970b5": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Diese Aktion ist für diese Änderungsanfrage nicht verfügbar.",
-        "mr": "Diese Aktion ist für diesen Merge Request nicht verfügbar.",
-        "other": "Diese Aktion ist für diesen Pull Request nicht verfügbar."
-      }
-    ]
-  ],
-  "7e01c6d3a2e1ad75": [["action"], "?"],
-  "c25af012d8b60677": "Offen",
-  "bee4c82176df6abc": "Erfolgreich",
-  "8e44c311b0060c14": "Fehlgeschlagen",
-  "a59eafca0640e3af": "Aktion erforderlich",
-  "5dc6cba26d903a84": "Ausstehend",
-  "857c47ff2907fa7a": "Abgebrochen",
-  "b460412f890fb935": "Übersprungen",
-  "c07f8d5c177034ec": "Neutral",
-  "a1a649d4ccc2fbc1": [["passed"], " von ", ["total"]],
-  "97129fcb236b92c2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Check fehlgeschlagen"],
-        "other": [["count"], " Checks fehlgeschlagen"]
-      }
-    ]
-  ],
-  "574f50e3062ab501": "Checks erfordern Aufmerksamkeit",
-  "46c60b6d49263467": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " wartet auf Aktion"],
-        "other": [["count"], " warten auf Aktion"]
-      }
-    ]
-  ],
-  "8802e6b9ae8df7b9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ausstehend"],
-        "other": [["count"], " ausstehend"]
-      }
-    ]
-  ],
-  "6ec90227c1607200": "Alle Checks bestanden",
-  "2e27dde274c005b2": "Keine Checks gemeldet",
-  "473ee737e88958f1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Reviewer"],
-        "other": [["count"], " Reviewer"]
-      }
-    ]
-  ],
-  "592f0ea558125300": ["Genehmigt von ", ["login"]],
-  "218e27e503f25235": "Reviews genehmigt",
-  "02ecdb6724c5e839": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " genehmigt"],
-        "other": [["count"], " genehmigt"]
-      }
-    ]
-  ],
-  "0def1e03352c60d3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " kommentiert"],
-        "other": [["count"], " kommentiert"]
-      }
-    ]
-  ],
-  "331f996f662b518c": "Wartet auf Review",
-  "012ee99f555bf037": "Review anfordern",
-  "f70dd18f2a580564": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " angefordert"],
-        "other": [["count"], " angefordert"]
-      }
-    ]
-  ],
-  "4bd5e84ea39b7c8b": "Niemand zugewiesen",
-  "d967b0104ee266d8": "Hat Konflikte",
-  "184c8e3ca6fa77ec": ["hinter ", ["branch"]],
-  "3e54b96ccd99a3d1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " hinter ", ["branch"]],
-        "other": [["count"], " hinter ", ["branch"]]
-      }
-    ]
-  ],
-  "da7dbb06eb0521bc": "Auf dem neuesten Stand",
-  "ee1bae693dd07db6": "Keine Konflikte",
-  "0c09a0edd1762e4d": "Nicht gemeldet",
-  "6cc017d9a8cb9ab3": "Squash und Merge",
-  "14a799ffe5d53894": "Merge-Commit erstellen",
-  "04d5b11def8ab0fe": "Rebase und Merge",
-  "861dd46ff249853c": "Fast-Forward-Merge",
-  "9437e95c405d5f5b": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Diese Änderungsanfrage wurde gemergt.",
-        "mr": "Dieser Merge Request wurde gemergt.",
-        "other": "Dieser Pull Request wurde gemergt."
-      }
-    ]
-  ],
-  "030538df41d600c2": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Öffne diese Änderungsanfrage vor dem Mergen wieder.",
-        "mr": "Öffne diesen Merge Request vor dem Mergen wieder.",
-        "other": "Öffne diesen Pull Request vor dem Mergen wieder."
-      }
-    ]
-  ],
-  "f2ee07b8f2afa61f": "Diese Umgebungsverbindung ist schreibgeschützt.",
-  "b96cead693434224": "Dieser Anbieter unterstützt das Mergen hier nicht.",
-  "1a8f0bc03dd8f2cc": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Dein Konto kann diese Änderungsanfrage nicht mergen.",
-        "mr": "Dein Konto kann diesen Merge Request nicht mergen.",
-        "other": "Dein Konto kann diesen Pull Request nicht mergen."
-      }
-    ]
-  ],
-  "7fc0162beda1b257": "Markiere diesen Entwurf vor dem Mergen als bereit für Review.",
-  "9d31e7cd446b847f": "Löse die Branch-Konflikte vor dem Mergen.",
-  "c89d8c9ab933775f": "Dieses Repository hat keine verfügbaren Merge-Methoden.",
-  "205d0815dc742152": "Dein Review angefordert",
-  "5b773c314d28d6ea": "Der Stack konnte nicht geladen werden.",
-  "936d9a0e60f04dcf": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Diese Änderungsanfrage ist nicht mehr im Stack. Aktualisiere sie.",
-        "mr": "Dieser Merge Request ist nicht mehr im Stack. Aktualisiere ihn.",
-        "other": "Dieser Pull Request ist nicht mehr im Stack. Aktualisiere ihn."
-      }
-    ]
-  ],
-  "83152226298ed84d": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Es gibt keine offenen Ebenen, die bis zu dieser Änderungsanfrage gemergt werden können.",
-        "mr": "Es gibt keine offenen Ebenen, die bis zu diesem Merge Request gemergt werden können.",
-        "other": "Es gibt keine offenen Ebenen, die bis zu diesem Pull Request gemergt werden können."
-      }
-    ]
-  ],
-  "e6c2068dcc559b96": "Öffne die geschlossenen Ebenen wieder, bevor du diesen Stack mergst.",
-  "a73f75d3b7d5a956": "Markiere jede zu mergende Ebene als bereit für Review.",
-  "ac3738ed4aa2003c": "Aktualisiere den Stack, um vor dem Mergen seine neuesten Revisionen zu laden.",
-  "181a346ebbedf4a6": "Die Liste konnte nicht weitergeschaltet werden. Versuch es erneut.",
-  "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
-  "6c1c9d5885e3d6a0": "Pull Requests konnten nicht geladen werden.",
   "f8be452f9c548a18": "Keine Auswahl",
   "542ece2a99201145": "Wähle zuerst eine Diff-Zeile oder einen Bereich.",
+  "85f11a02707e14fa": ["Zeile ", ["line"]],
   "a1578428b5f6df44": "Dateikommentar",
   "63db6c03731f2fdf": ["Zeilen ", ["first"], "-", ["last"]],
   "ec5cd28c3ec0c4fa": [
@@ -2035,16 +1298,32 @@
       }
     ]
   ],
+  "4b2a03ff6edb3323": "Kommentar",
   "ccf0fba658268586": "Hinterlasse einen Kommentar...",
   "e0148ba13fb4142d": "Kommentieren",
   "dc729a93802e996c": "Diese Verbindung kann keine lokalen Diffs lesen.",
+  "61ae015856b50086": "Änderungen konnten nicht geladen werden",
   "7a7ce201c35ad042": "Ordner des Threads wird geladen",
+  "7bd4bc60d5154717": "Änderungen werden geladen",
   "5e23ec9df03ed48a": "Keine Änderungen",
   "43acfa8e58d393a5": "Keine nicht committeten Änderungen",
+  "f54278ce75bb9ab5": "Zu Datei springen",
+  "0d98ad687ea383e8": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Kommentar"],
+        "other": [["count"], " Kommentare"]
+      }
+    ]
+  ],
   "4638e55382990dda": ["Kommentar zu ", ["range"]],
   "1a81ba3d88b688b6": "Ende des Bereichs auswählen",
   "73e8b461a9d43596": "Erweitern",
   "59d42c3ba8e138fb": "Diff",
+  "ce4c1599719b5fd0": "Zeilenumbruch",
+  "e1587a62c8024948": "Ansehen",
   "eaddaf7b04ab7acf": "Dieser Diff ist zu groß, um ihn vollständig anzuzeigen.",
   "1adacc19d5be9bbf": "Nicht unterstütztes Format. Diff-Inhalte sind nicht verfügbar.",
   "e2962d5b4c2f4d5d": "Diese Datei wurde ohne Änderungen umbenannt.",
@@ -2596,6 +1875,7 @@
   "8e922e5211799412": ["Aktionen für ", ["title"]],
   "201d23b39a70d0df": "Fortsetzen",
   "ee3624f690dee81b": "Jetzt ausführen",
+  "dda0b75fc5854fda": "Löschen",
   "fd18f42dccbb6610": "Aufgabe löschen?",
   "323911d52a848a99": "Neue geplante Aufgabe",
   "151c342d587d346a": "Diese Aufgabe existiert nicht mehr.",
@@ -3586,6 +2866,7 @@
   "c7e754bdace59255": ["Er wurde vielleicht gelöscht oder ist nicht auf ", ["environment"], "."],
   "9950fe1527269349": "Umgebung nicht hinzugefügt",
   "1ff116090cdf42cb": "Füge sie hinzu, um diesen Thread zu öffnen.",
+  "c14ef1651db95d7f": "Thread öffnen",
   "3751256d2cd6d469": "Vollständigen Pfad kopieren",
   "a8d56811af708de0": "Relativen Pfad kopieren",
   "dc739255cb39d311": "Im Dateibetrachter öffnen",
@@ -4143,64 +3424,6 @@
   "ae256243ff39801c": "Ein Workflow verbindet Agenten, Code, Zeitpläne und Fragen an dich zu einer Ausführung, die Neustarts übersteht. Schreib einen auf deinem Computer, unter Workflows, dann Definitionen.",
   "4a5656545d7afcc7": "Alle Arten",
   "4ac409f8bf70ce6e": "Sonstige",
-  "3abbdc3094b1008f": "Review-Leitfaden",
-  "05b8028688fb47d5": "Verbinde dich erneut oder bitte jemanden mit Schreibzugriff, es erneut zu versuchen.",
-  "3fecff5649026a6e": "Zum Schreiben eines Leitfadens sind eine Verbindung und Schreibzugriff nötig.",
-  "11fa54fea9d81885": ["Gestartet ", ["time"]],
-  "842ced6f4ffb6e4f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Stopp"],
-        "other": [["count"], " Stopps"]
-      }
-    ]
-  ],
-  "f75fe39cf2fda5b5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["durch ", ["count"], " Datei"],
-        "other": ["durch ", ["count"], " Dateien"]
-      }
-    ]
-  ],
-  "555e3c912448961b": "Kontext",
-  "809ad4bcb44ffae0": "Leitfaden neu schreiben",
-  "adcd37a924a1963c": "Tour starten",
-  "b4c1ea2f33787ddd": "Ein Zielkonflikt zum Abwägen",
-  "77e43456845c79a6": "Ein Vertrag zum Prüfen",
-  "3e2bfa1bf4ad5551": "Eine Produktentscheidung",
-  "639eca5ec1a73f26": "Ein Risiko zum Einschätzen",
-  "391039d1a7a1a337": "Eine Barrierefreiheitsentscheidung",
-  "ecdbc68ab1aca281": "Review-Leitfäden sind für diesen Server deaktiviert.",
-  "77bfb17e3c5d60b2": "Dieser Leitfaden wurde neu geschrieben. Geh zurück, um die neue Tour zu starten.",
-  "8870c2696ee9ae3a": "Halt wird geladen…",
-  "87ccd096596c6b9f": "Auszüge sind ausgeblendet, bis der Leitfaden für den aktuellen Head neu geschrieben ist.",
-  "b99559550c8df6e7": [["path"], " wird geladen…"],
-  "d64bcf904bf52374": [["location"], " ist nicht im geladenen Diff."],
-  "a8d5b7e60b3d2e75": "Notizen zu diesem Halt",
-  "241b98c26ee091c8": "Fragen zum Nachdenken",
-  "bc17c6e4a11ac701": ["Weiter · ", ["position"], " von ", ["total"]],
-  "f2d47666d7c3b582": "Ende des Leitfadens",
-  "8f7ea3c09713225a": "Review abschließen",
-  "a64550cfbf5c5eb2": "Tour beenden",
-  "df24e9b98e68ec95": ["Halt ", ["position"], " von ", ["total"]],
-  "49bca132e5515463": "Leitfaden wird neu geschrieben",
-  "8b1e1682be6a0734": "Du kannst diesen Leitfaden weiterlesen, während der Agent die Aktualisierung schreibt.",
-  "fd6bb66debd917e2": "Ein Agent liest die Änderung und schreibt die Tour. Du kannst weggehen und zurückkommen, wenn sie fertig ist.",
-  "21f72fce9572fbf5": "Wird neu geschrieben…",
-  "990c7ea1bba8f8d5": "Leitfaden wird geschrieben…",
-  "31bc3fb433fde533": "Leitfaden konnte nicht geschrieben werden",
-  "34dbc7dcdafb5bb4": "Leitfaden konnte nicht aktualisiert werden",
-  "f1abd049f8980f68": "Suche nach einem gespeicherten Leitfaden…",
-  "e53054b98f9108bc": "Leitfaden wird geladen…",
-  "45b5af3a3b1f25a6": "Neue Änderungen seit diesem Leitfaden",
-  "2038a9d827f53f5e": "Du kannst den vorherigen Leitfaden lesen oder ihn für die neuesten Änderungen neu schreiben.",
-  "ebb735b9586017cf": "Erhalte eine Tour durch die Änderung, mit Code-Auszügen und Hinweisen, was genauer angesehen werden sollte.",
-  "c91c01fe3601b4bb": "Leitfaden schreiben",
   "bd6c96d9e7947515": "Neuer Branch",
   "b78bd271936438f2": "Erstellen & auschecken",
   "fda9516fa4e612a9": "Worktree erstellen",
@@ -4474,6 +3697,7 @@
     ]
   ],
   "aafff7419638bdb2": "Du",
+  "a0ad371da6de2f3a": "Agent",
   "0138afc38349e6f1": ["Runde ", ["turn"], " · ", ["what"]],
   "002e57c78faf6dad": [
     "Übersicht über ",
@@ -7740,9 +6964,6 @@
   "35dbd4fa0d95b57e": "Andere Einträge in diesem gruppierten Projekt sind nicht betroffen.",
   "0e54bead1984a4c7": "Diese Aktion kann nicht rückgängig gemacht werden.",
   "2aa4d65e517a89f9": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Understory und öffne es erneut.",
-  "f35ed412353e4761": "Die Umgebung hat nicht auf die PR-Anfrage geantwortet.",
-  "fbd8f6c6e68baa18": "Die Umgebung wurde entfernt.",
-  "d08ccb18ce9f350f": "Die HTTP-Verbindung der Umgebung ist nicht bereit.",
   "bc5b3e98befaf0e5": ["Umgebung ", ["environmentId"], " ist offline."],
   "a73d2c3ed489108b": ["Umgebung ", ["environmentId"], " ist blockiert."],
   "c1600e511e771dce": ["Umgebung ", ["environmentId"], " ist nicht verbunden."],
@@ -8127,6 +7348,7 @@
   "991b6ef93df44316": "Sitzungsverlauf",
   "ffe2543835965fb9": [["provider"], " wird aktualisiert…"],
   "5bf4e4a7d3901fc7": [["count"], " Anbieter werden aktualisiert…"],
+  "c0c720add533e30c": "Wird aktualisiert…",
   "8f1d27e2eb919df2": [["environment"], " wird aktualisiert…"],
   "08450a53b35a1bec": [["count"], " Umgebungen werden aktualisiert…"],
   "e47bff1f4fec4e62": ["Der Versionskontrollvorgang „", ["operation"], "“ ist nicht verfügbar."],
@@ -8335,6 +7557,16 @@
   "91fd96002f12aebc": "Plan aktualisiert",
   "dcd6d2153897f9d9": "Benutzernachricht",
   "f43267cdde770d6a": "Assistentennachricht",
+  "9e04b82c3fc2dbe5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " geänderte Datei"],
+        "other": [["count"], " geänderte Dateien"]
+      }
+    ]
+  ],
   "1b8bff3c6b607a41": [["completed"], "/", ["total"], " abgeschlossen"],
   "765df8cc0e8f9ddd": "Dateiänderung",
   "91c3bfc16eff1f65": "Dateisuche",
@@ -10319,6 +9551,17 @@
     ]
   ],
   "c9a2870e17c42878": "Versuch es erneut, wenn eine Verbindung besteht.",
+  "98addeb0484faed6": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Änderungsanfrage öffnen",
+        "mr": "Merge Request öffnen",
+        "other": "Pull Request öffnen"
+      }
+    ]
+  ],
   "a6376c1c3cd384eb": "Anhang öffnen",
   "0cd0953bc96d96f1": [
     "Zeilen ",
@@ -11230,271 +10473,65 @@
       ]
     }
   ],
-  "da26d922c7e1895b": ["Stopp für ", ["name"], " erzwingen"],
-  "c4664e872a13bbbb": "Threads nach Umgebung filtern",
-  "52df2c66071357de": "Threads nach Projekt filtern",
-  "e0b74d6b4e32d3af": "Thread-Filter zurücksetzen",
-  "f046283284b14165": "Öffnet die Umgebungseinstellungen",
-  "c690eb4cecfe1ee0": "Threads aus allen Umgebungen anzeigen",
-  "95777969dc4e701b": "Threads aus allen Projekten anzeigen",
-  "c9490daa2b447b64": "Entwurf verwerfen?",
-  "002002033d8524aa": ["„", ["title"], "“ wird entfernt."],
-  "1abf6226cbbaa6cb": "Verwerfen",
-  "12a912f709be37d3": "Die ausstehende Aufgabe konnte nicht entfernt werden.",
-  "6a66deb361123960": "Kommentar wird gepostet",
-  "75a44bdd14d5f8f2": "Kommentieren",
-  "77a81425efc4d055": "Sichtbarkeit des Kommentars",
-  "39e1686dc3a77742": "Interne Notiz",
-  "bd9638c8c6126488": "Dem Kunden antworten",
-  "3ae8121f7b01bef0": "Issue-Titel",
-  "5339ba60011cc1f8": "Issue-Beschreibung",
-  "96206d46c7293cb4": ["Issue ", ["key"]],
-  "1f98096d0fadb260": ["von ", ["author"]],
-  "fcaa80e9ecc2d988": "unbekannter Autor",
-  "911cf331aff7a987": "Labels bearbeiten",
-  "39fa04dde0548693": "Zugewiesene Personen bearbeiten",
-  "c8d9ad531533cb32": [["status"], " Pull Request ", ["number"], ", ", ["title"]],
-  "ef739f0494c3851b": ["Thread ", ["title"], " öffnen"],
-  "ccb1bd8c7385aa66": "Issue wird geladen",
-  "dd9fcfe87ea82d44": [
-    "Vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "geschlossen"
-  ],
-  "a2660cb34c30e67d": [
-    "Vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "eröffnet"
-  ],
-  "115e0df4e8da2704": "Zugewiesene Personen",
-  "7dd58ad67a6de5ba": "niemand",
-  "325276a3fe4e9d12": "Verknüpfte Pull Requests",
-  "f7068768fdf3e96b": "Verknüpfte Threads",
-  "0cfebee8b40cdf6e": "Archivierter Thread",
-  "ab8222ce9132da09": "Beschreibung",
-  "051acc34eaf9d1df": "Aktivität",
-  "a315f1af55e1949b": "Kommentare konnten nicht geladen werden.",
-  "9d82ebf35bfb4043": "Hier ist noch nichts passiert.",
-  "352b007b8041ec80": "Labels…",
-  "57d8ca854c22553f": ["Labels (", ["count"], ")…"],
-  "94cfaf9b5d917194": "Zugewiesene Person…",
-  "17aa68259c0c3649": ["Zugewiesen: ", ["name"], "…"],
-  "6fe4f3dc8564a2e4": "Weitere Issues werden geladen",
-  "916ef61df1b2381a": "Laden weiterer Issues wiederholen",
-  "ceb3277ddbff1866": "Weitere Issues laden",
-  "c0a2d58ea50122a3": "Der Tracker hat es abgelehnt.",
-  "f101ed3586e8039c": "Befehlspalette schließen",
-  "fc080539514cc277": "Befehle, Projekte und Threads durchsuchen",
-  "dbc0288da29ce1d4": "Nachrichten werden durchsucht…",
-  "7b073faf6d51f8a6": "In Nachrichten",
-  "cf0225a9a4404255": "Die Seitenleiste konnte nicht angezeigt werden",
-  "861840a810a02123": "Seitenleiste ausblenden",
-  "53c4c5ac161a2ca9": "Wähle einen Thread aus der Seitenleiste oder starte eine neue Aufgabe.",
-  "276b8f37e4b18bd0": "Inspektor skalieren",
-  "94aec532dda0da44": "Der Inspektor konnte nicht angezeigt werden",
-  "37f93cf8a394f529": "Suchen",
-  "c2d5baa7f1db1236": "Inhalt maximieren",
-  "01b207e2441ffb52": "Seitenleiste anzeigen",
-  "12019a2608ba018f": "Detailbereich skalieren",
-  "94085cbbb38a0351": "Bereich verbreitern",
-  "d80ba0b64baf79e6": "Bereich verschmälern",
-  "8451b629b604f32b": [["width"], " Punkte breit"],
-  "f5e7433b460e2114": "Projekt nicht hinzugefügt",
-  "3b89afbe41e33667": "Ordnerpfad",
-  "3446540566683f55": "Eine Person erwähnen",
-  "1e69f6a7c7aabdb9": "Personen werden gesucht...",
-  "ed3ad83cd5f9a146": "Personen konnten auf dem Host nicht gesucht werden",
-  "9840fb83cc4b557e": "Keine passenden Personen",
-  "e75032bff0f9f3e0": "Auf ein Issue oder eine Änderungsanfrage verweisen",
-  "2533fb04e87ded96": "Wird gesucht...",
-  "c697fb7652f28276": "Keine passenden Issues oder Änderungsanfragen",
-  "b89246c3b78c7d6e": "Offen",
-  "ba7bbbdfc8f0f5ed": "Geschlossen",
-  "73a35da5294f54d2": "Gemergt",
-  "26ba7633b90e5509": [["token"], " einfügen"],
-  "d475e4e108c9d838": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "An dieser Änderungsanfrage arbeiten",
-        "mr": "An diesem MR arbeiten",
-        "other": "An diesem PR arbeiten"
-      }
-    ]
-  ],
-  "3b536c36933ef841": ["Review absenden · ", ["count"]],
-  "846ad05aa40f57bc": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Agentenaktionen für Änderungsanfrage",
-        "mr": "Agentenaktionen für MR",
-        "other": "Agentenaktionen für PR"
-      }
-    ]
-  ],
-  "d771ac9f7be68c82": "KI-Helfer",
   "ad03131bb7d27eb4": "Beschreibung einklappen",
   "da1a1a1b707bd671": "Beschreibung ausklappen",
+  "c269e209043238c5": "Mehr anzeigen",
+  "ab8222ce9132da09": "Beschreibung",
   "85308c9317c0d751": "Keine Beschreibung angegeben.",
   "bf66f2a6e7907771": "Anhänge",
-  "691d159de2a9d31e": "Der Anbieter konnte diese Aktion nicht abschließen.",
-  "568d74daad15fc42": "Antwort in der Diskussion",
-  "32b9a8aee18479fd": "Wird gepostet…",
-  "b27e46db0aa49b8b": "Antworten",
-  "116f7f1241573507": "Diese Diskussion ist nicht mehr verfügbar.",
-  "c77dcd5536c20ccc": "Der Anbieter hat die Änderung abgelehnt.",
-  "65532f45ab2a7a6f": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Titel der Änderungsanfrage",
-        "mr": "Titel des Merge Requests",
-        "other": "Titel des Pull Requests"
-      }
-    ]
-  ],
-  "cc01216ec16e1229": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Beschreibung der Änderungsanfrage",
-        "mr": "Beschreibung des Merge Requests",
-        "other": "Beschreibung des Pull Requests"
-      }
-    ]
-  ],
-  "a5f8407d3022c4c2": "Code",
-  "25aabb11cf5057a7": "Tests",
-  "5adf6b20efd9050f": "Mocks",
-  "a797a614624e676b": "Generiert",
-  "287c3a4af473530e": "Doku",
-  "9813ea2974604fdf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " sichtbare Datei"],
-        "other": [["count"], " sichtbare Dateien"]
-      }
-    ]
-  ],
-  "1fa5848811dcc79d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " angesehene Datei ausgeblendet"],
-        "other": [["count"], " angesehene Dateien ausgeblendet"]
-      }
-    ]
-  ],
-  "3305c46717f8dac4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Testdatei ausgeblendet"],
-        "other": [["count"], " Testdateien ausgeblendet"]
-      }
-    ]
-  ],
-  "31de93afb846448c": "Testdateien eingeschlossen",
-  "f7847c0b477ec483": [
-    "Diff für ",
-    ["path"],
-    " anzeigen, ",
-    [
-      "additions",
-      "plural",
-      {
-        "one": [["additions"], " Hinzufügung"],
-        "other": [["additions"], " Hinzufügungen"]
-      }
-    ],
-    ", ",
-    [
-      "deletions",
-      "plural",
-      {
-        "one": [["deletions"], " Löschung"],
-        "other": [["deletions"], " Löschungen"]
-      }
-    ],
-    ", angesehen"
-  ],
-  "1e4d27a0e233f62a": [
-    "Diff für ",
-    ["path"],
-    " anzeigen, ",
-    [
-      "additions",
-      "plural",
-      {
-        "one": [["additions"], " Hinzufügung"],
-        "other": [["additions"], " Hinzufügungen"]
-      }
-    ],
-    ", ",
-    [
-      "deletions",
-      "plural",
-      {
-        "one": [["deletions"], " Löschung"],
-        "other": [["deletions"], " Löschungen"]
-      }
-    ]
-  ],
-  "c06689520944338f": "Dateien prüfen",
-  "c4e6610982dd7794": "Angesehene Dateien ausblenden",
-  "58e23a6b8c7566f8": "Review-Dateien filtern",
-  "ede7243a4d410419": "Noch keine nicht angesehenen Dateien geladen",
-  "6aa91844c16ae98a": "Alle Dateien sind ausgeblendet",
-  "6f0b0faf488b3b8f": "Angesehene Dateien sind in diesem Review ausgeblendet.",
-  "a66e08aae1c0df14": "Angesehene Dateien anzeigen",
-  "e2806f0e024165ee": "Noch keine Nicht-Testdateien geladen",
-  "3c85d83c78b8d9d5": "Nur Testdateien geändert",
-  "f23504b38c62f3f3": "Testdateien sind in diesem Review ausgeblendet.",
-  "311f529785cd0043": "Testdateien anzeigen",
-  "f2e86edcf3904f34": "Laden der Dateien wiederholen",
-  "00326f5c7cd888bf": [
-    "Umbenannt von ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "bfa2f673593efc5c": "Keine Textänderungen verfügbar.",
-  "e2fb20ffcf133b45": "Geänderte Dateien",
-  "91d9b01ea9009bb3": "Label-Filter schließen",
-  "23f502eecfad76da": "Autor-Filter schließen",
-  "ce89e5688d38d96b": "Label-Suche leeren",
-  "9717a51a17fd5411": "Autor-Suche leeren",
-  "1fc9cb5575a6829b": "Inline-Review-Kommentar",
-  "f286c9e7cc8566bc": "Gespeicherte Kommentare sind privat, bis du dein Review absendest.",
-  "6abedddab8d0c2ae": "Der Branch hat sich geändert. Kehre zum aktuellen Diff zurück und wähle die Zeile erneut.",
-  "7766a956419c9155": "Labels schließen",
-  "4c2d1fc98c26cca8": "Dieses Repository hat mehr Labels als hier aufgelistet. Wende die übrigen beim Anbieter an.",
+  "a9db3324e786f4a0": "Offen",
+  "bd8767b2d7624e12": "Geschlossen",
+  "a39354fa42762173": "Gemergt",
+  "7c1807136c3a6c13": "Alle PRs",
+  "b5f2037327e4dd8b": "Dein Review",
+  "715795882962d7ce": "Von dir",
+  "3492191c39f93e14": "Alle Entwürfe",
+  "497c9e51db9e4bce": "Nur Entwürfe",
+  "2d1a5f9429b12bf0": "Entwürfe ausblenden",
+  "0568df9cac2ba75c": "Alle Reviews",
+  "8a7a1bd1c71a8b0c": "Genehmigt",
+  "dc7b9a7105f8a050": "Keine Reviews",
+  "22e86c320ddd2541": "Alle Checks",
+  "d82c798dc86b7efd": "Erfolgreich",
+  "cc499174112e9433": "Fehlgeschlagen",
   "966ec889649149e8": "Erfolgreiche Checks",
   "00fc5b2c45e1e66c": "Fehlgeschlagene Checks",
+  "17b859921fce5ab1": "Zuletzt erstellt",
+  "093d5b4900e8179d": "Am längsten nicht aktualisiert",
+  "a64c7bd52cb72534": "Entwürfe",
+  "b5d62a74089a2228": "Reviews",
+  "14a6a3829120a098": "Checks",
+  "5ca269bd41ae5dd4": "Projekt",
+  "34d3e322be10a349": "Filter zurücksetzen",
+  "e81ec06986c421be": "Labels suchen…",
+  "b6d5f10b268ac6b6": "Alle Labels",
+  "3bd77b55e2b9019f": "Autoren suchen…",
+  "dac8cc2bfccf298c": "Alle Autoren",
+  "2f268cdafba84d0a": "Ich",
+  "5d330bbc9723eef1": "Umgebung",
+  "db75c621532c2eac": "Status",
+  "1a855e24dac40594": "Beteiligung",
+  "108fa6b54798773b": "Labels",
+  "22476fd7e2407d46": "Autor",
+  "7bfe6d72241ff293": "Filter",
+  "94420f8b8513354b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Filter, ", ["count"], " aktiv"],
+        "other": ["Filter, ", ["count"], " aktiv"]
+      }
+    ]
+  ],
+  "dcd869ab1f995672": "Weitere Filter",
+  "dd4fa45481f39c2a": "Pull-Request-Umgebung wählen",
+  "b7593803ebac3aeb": "Nach Autor filtern",
   "02a2c1ebc7233b0e": "Checks erfolgreich",
   "4456903b0fe7a3e5": "Checks fehlgeschlagen",
   "1ccdf4fc5e883bf8": "Checks ausstehend",
   "5c1d2b6a4c2adc66": "Checks erfolgreich",
+  "157fff4c984665e4": "Checks fehlgeschlagen",
   "0ebc3a7fd7185e43": "Checks ausstehend",
   "26323b7aa6213dd0": [
     [
@@ -11507,217 +10544,23 @@
       }
     ]
   ],
+  "f1a92226021b1db2": "Privat",
+  "1f98096d0fadb260": ["von ", ["author"]],
+  "fcaa80e9ecc2d988": "unbekannter Autor",
   "fd57edb494033050": ["Stack ", ["position"], " von ", ["size"]],
   "786ba7fdc0d8c3cb": "Doppeltippen zum Öffnen. Gedrückt halten für Schnellaktionen.",
   "66f3d1a4e9616bf6": ["Anhang ansehen: ", ["caption"]],
-  "9d1499418219e1eb": "Pull-Request-Details werden geladen",
-  "ad14937d0c6903d6": "Bearbeiten",
-  "67be8dbe33272c02": "Der Anbieter konnte diese Aktion nicht abschließen. Versuch es erneut.",
-  "fa14a558fc13996b": "Review-Zusammenfassung",
-  "ea4c5dfc0f3a3e2a": "Der Branch hat sich geändert, seit du einen Kommentar geschrieben hast. Wähle vor dem Absenden die aktuelle Zeile.",
-  "697f0f771b311982": "Diese Review-Anfrage konnte nicht aktualisiert werden. Versuch es erneut.",
-  "05753ca3b1acbbab": "Review-Anfrage schließen",
-  "c9fe2820f84e609f": ["Review-Anfrage an Team ", ["login"], " entfernen"],
-  "a7a9ea62d26dafec": ["Review von Team ", ["login"], " anfordern"],
-  "1bad334541b79533": ["Review-Anfrage an ", ["login"], " entfernen"],
-  "8605ab45c828a00b": ["Review von ", ["login"], " anfordern"],
-  "8dd3f8630dfd203c": [
+  "be656bbfc4ac900d": [
     [
       "term",
       "select",
       {
-        "cr": "Diese Änderungsanfrage konnte nicht geladen werden.",
-        "mr": "Dieser Merge Request konnte nicht geladen werden.",
-        "other": "Dieser Pull Request konnte nicht geladen werden."
+        "cr": "Diese Änderungsanfrage konnte nicht geladen werden",
+        "mr": "Dieser Merge Request konnte nicht geladen werden",
+        "other": "Dieser Pull Request konnte nicht geladen werden"
       }
     ]
   ],
-  "918b4496d1ae7122": "Reviewer-ID",
-  "f9d3c8aa453829ce": "Tippe auf eine Person, um ein Review anzufordern. Tippe auf einen angefragten Reviewer, um die Anfrage zu entfernen. Änderungen werden beim Schließen dieses Fensters gesendet.",
-  "8d3770f150f0bcb4": "Angefragt",
-  "fff1c3d17603f394": "Dieser Anbieter akzeptiert eine Reviewer-ID, kann aber keine Kandidaten auflisten.",
-  "bfafbe8a8ebfd36d": ["Basis-Branch ", ["branch"], " kopieren"],
-  "740484ce384a4e99": ["Head-Branch ", ["branch"], " kopieren"],
-  "bdad1a43dd00bd8f": "Änderungen",
-  "e92e5e418cebaf3e": "Diff-Optionen",
-  "b3ba5706e76376b1": "Entwurf in diese Zeile verschieben",
-  "eebba08e4433c901": "Review-Kommentar hinzufügen",
-  "b64f938e8214f6f9": "Zeile kopieren",
-  "8fa4930dcd63cbe2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Test ausgeblendet"],
-        "other": [["count"], " Tests ausgeblendet"]
-      }
-    ]
-  ],
-  "8b2ce8900d073683": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " angesehene ausgeblendet"],
-        "other": [["count"], " angesehene ausgeblendet"]
-      }
-    ]
-  ],
-  "d880dd7789e809a9": "Diff nicht verfügbar",
-  "011c9d839deef1b2": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Öffne diese Änderungsanfrage beim Anbieter, um die Änderungen zu sehen.",
-        "mr": "Öffne diesen Merge Request beim Anbieter, um die Änderungen zu sehen.",
-        "other": "Öffne diesen Pull Request beim Anbieter, um die Änderungen zu sehen."
-      }
-    ]
-  ],
-  "14ef7f4326f2df8f": "Laden der übrigen Dateien wiederholen",
-  "129a5cce3c991555": "Keine Aktivität entspricht diesen Filtern.",
-  "eee7d2e73ea2c1eb": [
-    "Aktualisiert vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "624da266e73f125b": "Wähle eine aktuelle Zeile und dann „Entwurf in diese Zeile verschieben“ in ihrem Menü.",
-  "8731a3896978fa9f": "Der Branch hat sich geändert. Lade neu, bevor du Zeilenkommentare hinzufügst.",
-  "099f09dc56979b98": "Weitere Dateien werden geladen…",
-  "b53051b56dba06cd": ["Stack, ", ["position"], " von ", ["total"]],
-  "c8ada5773ef2b87e": [
-    "Stack, ",
-    ["position"],
-    " von ",
-    ["total"],
-    ", gespeicherter Stack wird angezeigt"
-  ],
-  "10dd46df0a211c98": [
-    "Basis: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Öffne eine Ebene, um sie zu prüfen oder den Stack bis zu dieser Ebene zu mergen."
-  ],
-  "c1cd09e3403de64f": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Status der Änderungsanfrage",
-        "mr": "Status des Merge Requests",
-        "other": "Status des Pull Requests"
-      }
-    ]
-  ],
-  "e6b6d7c2d3ae4edf": ["Checks, ", ["summary"]],
-  "c61f219027f06384": "Fehlgeschlagene Checks beheben",
-  "935cb589bd5676b6": "Vor dem letzten Commit genehmigt",
-  "8b02c56cb2c0466e": "Genehmigt",
-  "5a1271fb492ed596": "Kommentiert",
-  "6646c4deecd326f1": [["login"], ", Review angefordert"],
-  "406bfbc6b51dda02": "Keine Checks gemeldet.",
-  "aae32516bbde10a3": "Gelöste Diskussion in der Übersicht öffnen",
-  "27322e827210ee7b": "Ungelöste Diskussion in der Übersicht öffnen",
-  "9a6397f82ad26163": ["Gelöste Diskussion in ", ["path"], " öffnen"],
-  "2ea75752b27ee653": ["Ungelöste Diskussion in ", ["path"], " öffnen"],
-  "61f42539358d6835": ["Commit ", ["sha"], " ansehen, ", ["headline"]],
-  "928d3424675dfce4": [
-    {
-      "t": "Text",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    {
-      "t": "Text",
-      "i": 3,
-      "c": " hat genehmigt"
-    }
-  ],
-  "e22ef57cbb035e7f": [
-    {
-      "t": "Text",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    {
-      "t": "Text",
-      "i": 3,
-      "c": " hat Änderungen angefordert"
-    }
-  ],
-  "d8c589a7b99420a2": [
-    {
-      "t": "Text",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    {
-      "t": "Text",
-      "i": 3,
-      "c": " hat kommentiert"
-    }
-  ],
-  "e8209ed8444d2a47": [
-    {
-      "t": "Text",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    {
-      "t": "Text",
-      "i": 3,
-      "c": " hat eine Diskussion gestartet"
-    }
-  ],
-  "29f0824614831f53": "Übersicht",
-  "62c3b9089374dccf": "Weitere Aktivität ist beim Anbieter verfügbar.",
-  "627487be0e11d5fd": "Umgebung",
-  "a33449919483e344": "Weitere Pull Requests werden geladen",
-  "a589406d363b1dd7": "Laden weiterer Pull Requests wiederholen",
-  "a4eda188f4f06e36": "Weitere Pull Requests laden",
-  "247651a96f65337f": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ist auf ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " nicht installiert, daher verwenden Anfragen hier deine eigene GitHub-Anmeldung und deren niedrigeres Ratenlimit."
-  ],
-  "09ac9dd6becaf880": [
-    "Auf ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " installieren"
-  ],
-  "3ba820de360e0089": "Die Commits zu einem Commit zusammenfassen.",
-  "6412eceb5b20f04d": "Die Commits behalten und einen Merge-Commit hinzufügen.",
-  "150f968e128f81fd": "Die Commits ohne Merge-Commit hinzufügen.",
-  "f540512317e4ec1a": "Die Commits unverändert hinzufügen. Der Branch muss die Basis enthalten.",
-  "96e36e0333af5535": "Erledigte Threads",
   "d640091c26cf252c": "Video",
   "89225c450ff7f5a6": [
     [
@@ -11752,6 +10595,7 @@
       }
     ]
   ],
+  "39e15c4269cce207": ["Konflikte mit ", ["branch"]],
   "653692a820450798": [["passed"], " von ", ["total"], " erfolgreich"],
   "31d72dc8c4834ab1": [
     [
@@ -11763,11 +10607,85 @@
       }
     ]
   ],
-  "f3174755b76d201b": ["Erledigt: ", ["title"]],
-  "bffbde386696893e": "Die Beschreibung konnte nicht gespeichert werden",
-  "f8b4193df470d2e8": "Angesehene Dateien konnten nicht aktualisiert werden.",
-  "67f3bf55b1e3c2b9": "Review-Entwürfe konnten nicht wiederhergestellt werden. Öffne diese Ansicht erneut, um es noch einmal zu versuchen.",
-  "c0b63ef11f7acaf9": ["Zu #", ["number"], " fragen"],
+  "da26d922c7e1895b": ["Stopp für ", ["name"], " erzwingen"],
+  "c4664e872a13bbbb": "Threads nach Umgebung filtern",
+  "52df2c66071357de": "Threads nach Projekt filtern",
+  "e0b74d6b4e32d3af": "Thread-Filter zurücksetzen",
+  "f046283284b14165": "Öffnet die Umgebungseinstellungen",
+  "c690eb4cecfe1ee0": "Threads aus allen Umgebungen anzeigen",
+  "95777969dc4e701b": "Threads aus allen Projekten anzeigen",
+  "c9490daa2b447b64": "Entwurf verwerfen?",
+  "002002033d8524aa": ["„", ["title"], "“ wird entfernt."],
+  "1abf6226cbbaa6cb": "Verwerfen",
+  "12a912f709be37d3": "Die ausstehende Aufgabe konnte nicht entfernt werden.",
+  "6a66deb361123960": "Kommentar wird gepostet",
+  "eecfd4350888a86f": "Kommentar posten",
+  "75a44bdd14d5f8f2": "Kommentieren",
+  "77a81425efc4d055": "Sichtbarkeit des Kommentars",
+  "39e1686dc3a77742": "Interne Notiz",
+  "bd9638c8c6126488": "Dem Kunden antworten",
+  "3ae8121f7b01bef0": "Issue-Titel",
+  "5339ba60011cc1f8": "Issue-Beschreibung",
+  "96206d46c7293cb4": ["Issue ", ["key"]],
+  "911cf331aff7a987": "Labels bearbeiten",
+  "39fa04dde0548693": "Zugewiesene Personen bearbeiten",
+  "c8d9ad531533cb32": [["status"], " Pull Request ", ["number"], ", ", ["title"]],
+  "ef739f0494c3851b": ["Thread ", ["title"], " öffnen"],
+  "ccb1bd8c7385aa66": "Issue wird geladen",
+  "dd9fcfe87ea82d44": [
+    "Vor",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "geschlossen"
+  ],
+  "a2660cb34c30e67d": [
+    "Vor",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "eröffnet"
+  ],
+  "115e0df4e8da2704": "Zugewiesene Personen",
+  "7dd58ad67a6de5ba": "niemand",
+  "325276a3fe4e9d12": "Verknüpfte Pull Requests",
+  "f7068768fdf3e96b": "Verknüpfte Threads",
+  "0cfebee8b40cdf6e": "Archivierter Thread",
+  "051acc34eaf9d1df": "Aktivität",
+  "a315f1af55e1949b": "Kommentare konnten nicht geladen werden.",
+  "9d82ebf35bfb4043": "Hier ist noch nichts passiert.",
+  "352b007b8041ec80": "Labels…",
+  "57d8ca854c22553f": ["Labels (", ["count"], ")…"],
+  "94cfaf9b5d917194": "Zugewiesene Person…",
+  "17aa68259c0c3649": ["Zugewiesen: ", ["name"], "…"],
+  "6fe4f3dc8564a2e4": "Weitere Issues werden geladen",
+  "916ef61df1b2381a": "Laden weiterer Issues wiederholen",
+  "ceb3277ddbff1866": "Weitere Issues laden",
+  "c0a2d58ea50122a3": "Der Tracker hat es abgelehnt.",
+  "f101ed3586e8039c": "Befehlspalette schließen",
+  "fc080539514cc277": "Befehle, Projekte und Threads durchsuchen",
+  "dbc0288da29ce1d4": "Nachrichten werden durchsucht…",
+  "7b073faf6d51f8a6": "In Nachrichten",
+  "cf0225a9a4404255": "Die Seitenleiste konnte nicht angezeigt werden",
+  "861840a810a02123": "Seitenleiste ausblenden",
+  "53c4c5ac161a2ca9": "Wähle einen Thread aus der Seitenleiste oder starte eine neue Aufgabe.",
+  "276b8f37e4b18bd0": "Inspektor skalieren",
+  "94aec532dda0da44": "Der Inspektor konnte nicht angezeigt werden",
+  "37f93cf8a394f529": "Suchen",
+  "c2d5baa7f1db1236": "Inhalt maximieren",
+  "01b207e2441ffb52": "Seitenleiste anzeigen",
+  "12019a2608ba018f": "Detailbereich skalieren",
+  "94085cbbb38a0351": "Bereich verbreitern",
+  "d80ba0b64baf79e6": "Bereich verschmälern",
+  "8451b629b604f32b": [["width"], " Punkte breit"],
+  "f5e7433b460e2114": "Projekt nicht hinzugefügt",
+  "3b89afbe41e33667": "Ordnerpfad",
   "96596a9c1cf43dcc": "Vorlesen fehlgeschlagen",
   "728880184d08afe6": [["speed"], "×"],
   "e8390228d598643b": "Vorlesen",
@@ -11793,8 +10711,13 @@
   "e8ca66826fa1869f": "Geänderte Dateien anzeigen",
   "2801b4df3a4d8ab8": "Diff auswählen",
   "7a5d1c9379d91c1d": "Letzte Runde",
+  "f6cda4f7a8ff1ba6": "Testdateien ausblenden",
   "7e1351b99dc87a64": "Runde",
   "5278f972c1aa05e9": "Repository",
+  "3c85d83c78b8d9d5": "Nur Testdateien geändert",
+  "f23504b38c62f3f3": "Testdateien sind in diesem Review ausgeblendet.",
+  "311f529785cd0043": "Testdateien anzeigen",
+  "627487be0e11d5fd": "Umgebung",
   "2d6b4e67d9dec4b0": "Keine Review-Diffs",
   "7d35634b7d263808": "Dieser Thread hat keine fertigen Diffs der Runden und der Worktree-Diff ist leer.",
   "3431477a42a1792e": "Dieser Diff ist leer.",
@@ -12244,6 +11167,7 @@
   "b97458947ebf9019": "in host-ordner klonen",
   "a9030c9eba6d00fd": "rechner verknüpfen",
   "1760c55a7a195c2c": "klon-cache",
+  "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
   "e35396ecf826c594": "Geteilte Inhalte konnten nicht importiert werden",
   "e081de9587c0d7b0": "Die geteilten Inhalte konnten nicht gespeichert werden.",
   "d7bbfa130e6339e5": "Import abbrechen",
@@ -13410,24 +12334,6 @@
   "a7d580b66c9dff55": [["product"], ", ", ["title"]],
   "d818bb7d6e141dec": "Threads",
   "266afba0a5935799": "Pulls",
-  "d25bb6870d32fe56": [
-    "Gestartet",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "4c968027a95196eb": "Leitfaden-Optionen",
-  "cfe4a7be59986805": ["Halt ", ["position"], ": ", ["title"]],
-  "8c1c30d4693ca746": "Nächster Halt",
-  "0bd195c272af522b": "Review-Leitfäden sind für diesen Server deaktiviert.",
-  "8752362ce9807391": "Dieser Leitfaden wurde neu geschrieben. Geh zurück, um die neue Tour zu starten.",
-  "895ce63c150664bc": "Auszüge sind ausgeblendet, bis der Leitfaden für den aktuellen Head neu geschrieben ist.",
-  "00e01016036ec853": "Notizen zu diesem Halt",
-  "8a79c29136eccfc5": "Fragen zum Nachdenken",
-  "b626be04f15c5cbd": [["path"], " in Zeile ", ["line"], " im vollständigen Diff öffnen"],
-  "a28a72ca7a62c2a7": "Der Review-Leitfaden konnte nicht gestartet werden.",
   "74676ac4a7cd9524": "Branch-Präfix",
   "ea59a37d51ad7dd7": "Anweisungen zur Branch-Benennung",
   "2bc57a197d6e6d26": "Anweisungen an den Prompt für die Namensgebung anhängen.",
@@ -13468,6 +12374,7 @@
   "7842a9e016fbdf50": "Du bist auf dem Standard-Branch. Du kannst beim Committen einen neuen Branch erstellen.",
   "2e463c1f880b8d56": "Commit-Nachricht",
   "9370fdce25dca815": "Leer lassen, um automatisch eine Nachricht zu generieren.",
+  "e2fb20ffcf133b45": "Geänderte Dateien",
   "1effc18e30eeb787": [
     {
       "i": 1,

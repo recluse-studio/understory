@@ -3339,9 +3339,6 @@
   "35dbd4fa0d95b57e": "As outras entradas deste projeto agrupado não são afetadas.",
   "0e54bead1984a4c7": "Esta ação não pode ser desfeita.",
   "2aa4d65e517a89f9": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o Understory.",
-  "f35ed412353e4761": "O ambiente não respondeu à solicitação do PR.",
-  "fbd8f6c6e68baa18": "O ambiente foi removido.",
-  "d08ccb18ce9f350f": "A conexão HTTP do ambiente não está pronta.",
   "bc5b3e98befaf0e5": ["O ambiente ", ["environmentId"], " está offline."],
   "a73d2c3ed489108b": ["O ambiente ", ["environmentId"], " está bloqueado."],
   "c1600e511e771dce": ["O ambiente ", ["environmentId"], " não está conectado."],
@@ -6588,7 +6585,6 @@
   "0a11016604287688": "Localizar na página do navegador",
   "39314babd17a059d": "Copiar link do PR",
   "646a8bc95b317f8c": "Copiar thread",
-  "a9d175e987c826db": "Vincular pull request à thread",
   "521642b9445bb6f1": "Mostrar itens vinculados",
   "2d3d7b18b952105e": "Reiniciar a sessão do agente",
   "9f8126ae246984b2": "A sessão do agente será reiniciada",
@@ -7429,145 +7425,6 @@
   "7785c646ab28ec28": "Não foi possível verificar atualizações dos provedores",
   "764dfb165791b02e": "Atualizando…",
   "d3ce1a00115898a6": "Atualizar tudo",
-  "097873d204a07603": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"]
-  ],
-  "57615e0335936983": [
-    "Falha ao preparar a thread ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    "."
-  ],
-  "744327da29fbdb44": [
-    "Cole a URL ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "de uma solicitação de alteração",
-        "mr": "de um merge request",
-        "other": "de um pull request"
-      }
-    ],
-    ", um comando de checkout ou digite 123 / #123."
-  ],
-  "372fde79e43bc745": [
-    "Use a URL ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "de uma solicitação de alteração",
-        "mr": "de um merge request",
-        "other": "de um pull request"
-      }
-    ],
-    ", um comando de checkout, 123 ou #123."
-  ],
-  "22ab13452c9af08b": [
-    "Resolva ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "uma solicitação de alteração",
-        "mr": "um merge request",
-        "other": "um pull request"
-      }
-    ],
-    " do ",
-    ["provider"],
-    " e crie a thread de rascunho no repositório principal ou em um worktree dedicado."
-  ],
-  "ecbacbb523d589e4": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "solicitação de alteração",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "287e7058664a2a5b": [
-    "URL ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do MR",
-        "other": "do PR"
-      }
-    ],
-    ", comando de checkout ou #42"
-  ],
-  "67bc582c6ade2a55": [
-    [
-      "state",
-      "select",
-      {
-        "closed": "fechado",
-        "merged": "mesclado",
-        "open": "aberto",
-        "other": [["state"]]
-      }
-    ]
-  ],
-  "bc305367f8565619": [
-    "Resolvendo ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "solicitação de alteração",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    "..."
-  ],
-  "599453e38fabc528": "Preparando local...",
-  "409d4e3b30b7277b": "Local",
-  "114edde9e2c5b90c": "Preparando o worktree...",
-  "c9f1f42e42062d68": "Worktree",
-  "342fce3f0f370020": [
-    "#",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ·",
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " para",
-    " ",
-    {
-      "i": 3,
-      "v": "v"
-    }
-  ],
   "cdf3e0b86fa4f6c9": ["Mantenha ", ["shortcut"], " pressionado ou pressione duas vezes para sair"],
   "d71dae2d1974f886": ["Pressione ", ["shortcut"], " de novo para sair"],
   "95edd468c7119d8f": "Não foi possível reabrir a visualização",
@@ -10213,6 +10070,7 @@
   "912fdb97fe4427d7": "Cancelar geração de voz",
   "6f0e108a57a89d78": "Pull requests indisponíveis",
   "08a10a8a5791cffb": "Atualize o servidor do Understory deste ambiente para navegar pelos pull requests.",
+  "7e5c7aa3a073cc1b": "Pull request workbench has been removed.",
   "9d4dd7d1d3c2c1bf": "Issues indisponíveis",
   "d9b4adf5161ced19": "Atualize o servidor do Understory deste ambiente para navegar pelas issues.",
   "d11234c744676a1e": ["Mostrar ", ["label"]],
@@ -10411,155 +10269,6 @@
   "b4d3e3d43fd03323": "Disco",
   "41301931ddd142c7": [["used"], " de ", ["total"], " usados, ", ["free"], " livres"],
   "8ab1235557b08956": "Escolha o que mostrar",
-  "f3e7ef7251a8e6f4": "Adicionado ao editor de mensagens",
-  "14f9582ca9470f21": "A tarefa está no editor de mensagens. Revise e envie.",
-  "3ea879ebf405b05e": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    ", ",
-    ["state"],
-    ": ",
-    ["title"]
-  ],
-  "4bb41c5c2ba63eee": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    ", ",
-    ["state"]
-  ],
-  "4c56b047f954c5f4": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    ": ",
-    ["title"]
-  ],
-  "b1c1e3e9d293a9fe": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " arquivo"],
-        "other": [["formatted"], " arquivos"]
-      }
-    ]
-  ],
-  "6bc1bca9197838d8": "Resolver",
-  "16aa88bba52da633": "Preparando...",
-  "95332e81b0734496": "Fazer checkout do branch e resolver os conflitos em uma nova thread",
-  "00ead26b6ddcf38c": "Resolver os conflitos nesta thread",
-  "f4837d40caf91ef1": "Marcar como pronto",
-  "588527e04795422a": "Marcando...",
-  "1d8bf22baeef57f4": [
-    "Marcar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este merge request",
-        "other": "este pull request"
-      }
-    ],
-    " como pronto para revisão"
-  ],
-  "d493b42285367fe2": "Corrigir",
-  "d3f2f3307e6c9af6": "Preparando a correção",
-  "451565a3fbe62ebe": "Corrigir as verificações com falha em uma nova thread",
-  "6f744f67d3675b25": "Corrigir as verificações com falha nesta thread",
-  "bb74439dfc2567b5": "Mesclar",
-  "234204b40d0639b7": "Mesclando...",
-  "ca9c72bbeb3220e5": [
-    "Mesclar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este merge request",
-        "other": "este pull request"
-      }
-    ],
-    " (",
-    [
-      "method",
-      "select",
-      {
-        "fastForward": "fast-forward",
-        "merge": "merge",
-        "other": "merge",
-        "rebase": "rebase",
-        "squash": "squash"
-      }
-    ],
-    ")"
-  ],
-  "29271645ae45d161": ["Parar de acompanhar #", ["number"]],
-  "4d9d14fdf6313400": [
-    "Mesclar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ],
-    "?"
-  ],
-  "2dd3fb51c232f8b1": [
-    "Isso mescla o #",
-    ["number"],
-    " usando ",
-    [
-      "method",
-      "select",
-      {
-        "fastForward": "fast-forward",
-        "merge": "merge",
-        "other": "merge",
-        "rebase": "rebase",
-        "squash": "squash"
-      }
-    ],
-    "."
-  ],
-  "a6ec8d86cc659ddc": [
-    "Conflitos de merge com ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "159ddd0d146a0f22": "Acompanhando: o agente é ativado quando as verificações terminam, alguém comenta ou o branch entra em conflito. Clique para parar.",
-  "1cbc8b5db51b4c77": "Mesclar",
   "9f6da3c4955bdd3a": "Não iniciada",
   "8e87a705b94895b2": "Em andamento",
   "923f23c203c37117": "Tarefas",
@@ -12541,6 +12250,381 @@
   "ba30c99f384b47e2": ["'", ["path"], "' não existe."],
   "889dc706634b035f": "Não foi possível carregar a pasta.",
   "5b1c5de444b1e917": "Não foi possível baixar o arquivo",
+  "4f6e53e33e923a3f": "Mostrar comentário completo",
+  "48338ee42b00c5bc": "recebe alterações de",
+  "552cd1d8b82c5688": "Abas do pull request",
+  "3cd3193f5c545013": "Resumo",
+  "74e3163daa24f352": "Linha do tempo",
+  "260d3f90ee2189e8": "Código",
+  "3ae42022232d13ad": [
+    "A API da área de transferência não está disponível ao copiar o comando de checkout ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "da solicitação de alteração",
+        "mr": "do merge request",
+        "other": "do pull request"
+      }
+    ],
+    "."
+  ],
+  "ba39a0152a285150": [
+    "Falha ao copiar o comando de checkout ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "da solicitação de alteração",
+        "mr": "do merge request",
+        "other": "do pull request"
+      }
+    ],
+    " para a área de transferência."
+  ],
+  "9e3dc1ceb802ad3d": "Carregando os pull requests",
+  "48cc5f346d634d9b": [
+    "Carregando ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "a solicitação de alteração",
+        "mr": "o merge request",
+        "other": "o pull request"
+      }
+    ]
+  ],
+  "cfed8e1691896c65": "Voltar aos pull requests desta thread",
+  "a1eaadb274d99e6f": [
+    "Abrir ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "a solicitação de alteração",
+        "mr": "o merge request",
+        "other": "o pull request"
+      }
+    ],
+    " #",
+    ["number"],
+    " no host"
+  ],
+  "b8d9c5212b4e3869": [
+    "Carregando as ações ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "da solicitação de alteração",
+        "mr": "do merge request",
+        "other": "do pull request"
+      }
+    ]
+  ],
+  "d37a348d26551bcc": [
+    "Recolher o painel ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "da solicitação de alteração",
+        "mr": "do merge request",
+        "other": "do pull request"
+      }
+    ]
+  ],
+  "b480c8093f9b7b71": "Copiar comando de checkout",
+  "3acbd8f94b6b0560": "Comando de checkout copiado",
+  "3f045546196dfa10": [
+    "Copiar o branch ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "da solicitação de alteração",
+        "mr": "do merge request",
+        "other": "do pull request"
+      }
+    ]
+  ],
+  "f02a7d2cb457ef60": "Nome do branch copiado",
+  "b1c1e3e9d293a9fe": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["formatted"], " arquivo"],
+        "other": [["formatted"], " arquivos"]
+      }
+    ]
+  ],
+  "c4974782e5c2b1d0": "Carregando os revisores",
+  "34ea35ca806412e8": "Carregando os rótulos",
+  "f812675493d85e09": "Carregando as pessoas",
+  "98f7a2942157b827": "Carregando a linha do tempo",
+  "e1798c659ab01581": [
+    "Carregando a conversa ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "da solicitação de alteração",
+        "mr": "do merge request",
+        "other": "do pull request"
+      }
+    ]
+  ],
+  "9c81bb6cea0a08fa": [
+    "atualizado",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "17d60a07476eb42f": "Revisores",
+  "166e4903e8ae7b37": "Rótulos",
+  "fd93f4720ff70aaf": "Nenhuma",
+  "ab8222ce9132da09": "Descrição",
+  "904ba7dd648e09c0": "Todos",
+  "497c9e51db9e4bce": "Só rascunhos",
+  "2d1a5f9429b12bf0": "Ocultar rascunhos",
+  "76182af1ca82e194": "Aprovado",
+  "b2278352631abb42": "Alterações solicitadas",
+  "b2ba395d5f642f3f": "Revisão necessária",
+  "dc7b9a7105f8a050": "Sem revisões",
+  "7b3f43b0c3409434": "Passando",
+  "b2343e2cb2022cae": "Falhando",
+  "6160bfe9a5c803d3": "Indisponível",
+  "301b6a247f93d3b3": "Pesquisar autores",
+  "1361771d4805f012": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " merge carregado"],
+        "other": [["count"], " merges carregados"]
+      }
+    ]
+  ],
+  "f9d5107e259fc26a": "Nenhum autor encontrado",
+  "20e82b9d9020aa30": "Não foi possível pesquisar autores no host",
+  "3979310f441ddd5c": "Qualquer pessoa",
+  "dd633616606eb095": "Pesquisar rótulos",
+  "d14bfd1e3c33026c": "Nenhum rótulo encontrado",
+  "5570e40493f0df67": "Não foi possível pesquisar rótulos no host",
+  "e339f34bb2e4ad66": "Qualquer",
+  "8738fbeb3a1cf5db": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " selecionado"],
+        "other": [["count"], " selecionados"]
+      }
+    ]
+  ],
+  "fe4d961437e66da1": "Estado",
+  "b41dac24853bef0c": "Envolvimento",
+  "336454176dc64618": "Rascunho",
+  "724d858915fac684": "Revisão",
+  "0437621fc311ddec": "Verificações",
+  "7ae07df831e1bf38": "Host",
+  "600af0916cb5b73a": "Servidor",
+  "3f3beaaa9958fb00": "Projeto",
+  "be82c3e203203181": "Qualquer pessoa",
+  "fcc675dbe55a5611": "Autor",
+  "af7eb4f9c7f0f575": "Filtros",
+  "a11d1a8b55c4f3d4": "Vídeo do pull request",
+  "308e55392bd026ba": [
+    "Abrir o anexo no",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "878157f103d02582": "Modo do editor Markdown",
+  "52c1065afd9755da": "Escrever",
+  "40c823d072934fae": "Pré-visualizar",
+  "af62cbfbc072050b": "Nada para pré-visualizar.",
+  "981bf38a0194ba8d": "Issue aberta",
+  "59a8c815c74a55ca": "Issue fechada",
+  "3446540566683f55": "Mencionar um usuário",
+  "1e69f6a7c7aabdb9": "Pesquisando usuários...",
+  "ed3ad83cd5f9a146": "Não foi possível pesquisar usuários no host",
+  "9840fb83cc4b557e": "Nenhum usuário correspondente",
+  "e75032bff0f9f3e0": "Referenciar uma issue ou solicitação de alteração",
+  "2533fb04e87ded96": "Pesquisando...",
+  "abfc2d0b78393de8": "Não foi possível pesquisar no host",
+  "c697fb7652f28276": "Nenhuma issue ou solicitação de alteração correspondente",
+  "b6ab66822bbf16ae": "Não foi possível salvar a reação",
+  "5bbcf39f010d35cd": [["reaction"], ", ", ["count"]],
+  "4a0fe16bbac8d9cf": "Adicionar uma reação",
+  "8101d1c902969bf7": "Não foi possível carregar os pull requests",
+  "c16daa997ef15f38": "Merge",
+  "6cc017d9a8cb9ab3": "Squash e merge",
+  "04d5b11def8ab0fe": "Rebase e merge",
+  "861dd46ff249853c": "Merge fast-forward",
+  "801cd3f59a6edbbd": "Corrigir",
+  "cbc1fa5aa9c79e1a": "Corrigir nesta thread",
+  "89db2c7440f09a28": "Corrigir os apontamentos nesta thread",
+  "3f3738530c034958": "Corrigir em uma thread",
+  "de362c885cc0eb94": "Corrigir os apontamentos em uma thread",
+  "2e27dde274c005b2": "Nenhuma verificação informada",
+  "1e4cf3ff5b623253": [["pending"], " de ", ["total"], " em execução"],
+  "d9d94f6262580527": [["actionRequired"], " de ", ["total"], " aguardando ação"],
+  "e9b143ff56fcc911": [["failed"], " com falha"],
+  "65188586054eb059": [["failed"], " de ", ["total"], " falhando"],
+  "6ec90227c1607200": "Todas as verificações passaram",
+  "60da053abc3c4c8d": [["passed"], " de ", ["total"], " passando"],
+  "e8e00a75a64613fd": [
+    "abriu ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "esta solicitação de alteração",
+        "mr": "este merge request",
+        "other": "este pull request"
+      }
+    ]
+  ],
+  "d58665902099b8e3": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Solicitação de alteração mesclada",
+        "mr": "Merge request mesclado",
+        "other": "Pull request mesclado"
+      }
+    ]
+  ],
+  "753a8edf1dfd394e": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Solicitação de alteração fechada",
+        "mr": "Merge request fechado",
+        "other": "Pull request fechado"
+      }
+    ]
+  ],
+  "3979ff2f2d666a00": "Verifique se o branch ainda existe e não está em checkout em outro lugar e tente novamente.",
+  "c25af012d8b60677": "Aberto",
+  "5fff69737b24d87d": "Rascunho",
+  "bcdbd67c1aa33eca": "Fechado",
+  "a47b852425d1385a": "Mesclado",
+  "aa33f1bf18961089": "Revisão solicitada",
+  "01ae2533bad86ff9": "De sua autoria",
+  "37305383d6d62f7a": "Outros",
+  "7b11edc242a29002": "Revisando",
+  "5fdab46eb9ca236f": "De sua autoria",
+  "bfe64d19a9ab2aa8": "Pronto para merge",
+  "b6edb2d330721604": "Aguardando você",
+  "29d8b88c443dab1f": "Atualizados recentemente",
+  "331f9006b4859f9c": "Mais recentes",
+  "982b7558f3bba684": "Mais antigos",
+  "570cc7f3230efa0a": "Maiores",
+  "6e494a3d9c29d14a": "Menores",
+  "331f996f662b518c": "Aguardando revisão",
+  "4fc09b0b8e318d50": ["Conflita com ", ["baseBranch"]],
+  "d967b0104ee266d8": "Tem conflitos",
+  "00fa39796ba143d1": "Em execução",
+  "9ebfbb25fac124f7": "Aguardando ação",
+  "15a10219aff982fb": "Passou",
+  "3453c4f772b5e8e7": "Falhou",
+  "3c49349959e8c1d3": "Cancelada",
+  "2f58184a4d874f06": "Pulada",
+  "5bce0f9d1eb41c39": "Neutra",
+  "0b232608131cc08f": "Aguardando aprovação",
+  "573791b020560b33": "Todas as verificações passaram",
+  "0e5132973ebc16b0": "Algumas verificações não tiveram sucesso",
+  "9aac6b5a4c32e535": "Algumas verificações ainda não terminaram",
+  "444097f14feb63c5": "Aprovado",
+  "1c995f89461b6918": "Aprovou alterações anteriores",
+  "359dba03e38fe003": "Solicitou mudanças em alterações anteriores",
+  "b834492b2dc4da77": "Revisão dispensada",
+  "bc9204b56ac17f2f": "Revisão de alterações anteriores descartada",
+  "b7699bf8ae4569c3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " com falha"],
+        "other": [["count"], " com falha"]
+      }
+    ]
+  ],
+  "46c60b6d49263467": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aguardando ação"],
+        "other": [["count"], " aguardando ação"]
+      }
+    ]
+  ],
+  "7a101aceb8045610": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " em execução"],
+        "other": [["count"], " em execução"]
+      }
+    ]
+  ],
+  "343cc712edff0d9a": [
+    [
+      "workflows",
+      "plural",
+      {
+        "one": [["workflows"], " workflow"],
+        "other": [["workflows"], " workflows"]
+      }
+    ],
+    " e ",
+    [
+      "checks",
+      "plural",
+      {
+        "one": [["checks"], " verificação"],
+        "other": [["checks"], " verificações"]
+      }
+    ],
+    " aguardando ação"
+  ],
+  "59e81cf2daf56171": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " workflow aguardando aprovação"],
+        "other": [["count"], " workflows aguardando aprovação"]
+      }
+    ]
+  ],
+  "14ea8ab4aea36766": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " verificação aguardando ação"],
+        "other": [["count"], " verificações aguardando ação"]
+      }
+    ]
+  ],
+  "3067f0998a85baff": ["Abrir o perfil de ", ["login"]],
+  "e8f34134e0717d84": "Abrir perfil",
+  "536afa69113b3cdc": "PRs que pedem minha revisão",
+  "3c0e3770fb13d6a9": "Os dados da pilha podem estar desatualizados. Não foi possível atualizá-los.",
+  "3b020e1cfbe7b7de": "Atualizando a pilha… Mostrando os dados salvos.",
   "bbb158c9f8808458": "Não foi possível publicar o comentário",
   "c0a2d58ea50122a3": "O rastreador recusou.",
   "687d9e0b04e5d23e": "Adicionar um comentário",
@@ -12565,7 +12649,6 @@
       "v": "v"
     }
   ],
-  "166e4903e8ae7b37": "Rótulos",
   "cdac45c7efe1cfcc": "nenhum",
   "115e0df4e8da2704": "Responsáveis",
   "7dd58ad67a6de5ba": "ninguém",
@@ -12575,7 +12658,6 @@
   "f0f60d747f7bcd07": "Não foi possível atualizar a issue",
   "2e281fa90f45f417": "Não foi possível alterar o estado",
   "62f63229f663a83d": "Alterar rótulos",
-  "dd633616606eb095": "Pesquisar rótulos",
   "ae9c59703747ef5b": "Este rastreador não tem rótulos.",
   "dc0bf5383edd3960": "Nenhum rótulo corresponde.",
   "e772edf928e3cf7f": "Não foi possível ler os rótulos.",
@@ -12605,15 +12687,12 @@
   "7a35b2050efbd057": ["Atividade (", ["count"], ")"],
   "7bab2b82defa0500": "Você não pode comentar aqui.",
   "516def6f5a881e00": "Fecha esta issue",
-  "fd93f4720ff70aaf": "Nenhuma",
   "b6a29fff7c7c0808": "Ninguém",
   "54420465784bb1bd": "Carregar comentários mais antigos",
   "a315f1af55e1949b": "Não foi possível carregar os comentários.",
   "9d82ebf35bfb4043": "Nada aconteceu aqui ainda.",
   "72676bb6ee0259c2": "Estado",
-  "b41dac24853bef0c": "Envolvimento",
   "5bcb1854d06fdb27": [["hidden"], " ocultos"],
-  "e339f34bb2e4ad66": "Qualquer",
   "2b234896c0ffea22": [
     [
       "count",
@@ -12627,7 +12706,6 @@
   "c6cd4fa0f73cfbee": "Qualquer pessoa",
   "74f2a3cac928b01b": "Mostrar tudo",
   "012b7628608bc604": "Nenhum projeto correspondente.",
-  "af7eb4f9c7f0f575": "Filtros",
   "08247dd39b0c85ff": "Responsável",
   "5cad5a7879c8d38c": "Nenhum rótulo encontrado",
   "74452d03a978e159": "Não foi possível ler os rótulos",
@@ -12660,7 +12738,6 @@
   "f73cafb0c66c7b0e": "Atribuídas a mim",
   "ad695bcabf50c396": "Abertas por mim",
   "8da8a448c6efc2b2": "Que me mencionam",
-  "29d8b88c443dab1f": "Atualizados recentemente",
   "b09ad1ea73a1d76c": "Mais recentes",
   "ee07a37a7d4fa36f": "Falha ao carregar a próxima página.",
   "2efc3a752cd1f1d3": [
@@ -13315,1978 +13392,6 @@
   "02256f26e92f2669": "O nome do host não corresponde ao certificado",
   "2e5bc6ed57b6d15a": "O certificado expirou ou ainda não é válido",
   "b876ee71d05a685c": "Redirecionamentos demais",
-  "a5f8407d3022c4c2": "Código",
-  "25aabb11cf5057a7": "Testes",
-  "5adf6b20efd9050f": "Mocks",
-  "a797a614624e676b": "Gerados",
-  "287c3a4af473530e": "Docs",
-  "9ede48a932e48a47": "Total",
-  "a4c17fd463f82866": "Não foi possível vincular o pull request.",
-  "074b2e6983bd5858": "Cole a URL de um pull request ou digite 123 / #123.",
-  "acd795adf745f820": "Use a URL de um pull request, 123 ou #123.",
-  "f0e72f780902f355": "URL do pull request ou #42",
-  "ec4bf0bce12d6b9c": "Vinculando...",
-  "3e42814d5a07cf27": "Vincular",
-  "2fa87a620c5db1e0": "Vincular pull request",
-  "49c4ec00e1d9271b": "Anexe um pull request a esta thread pela URL ou pelo número, no repositório desta thread.",
-  "0c29d9cc83d6b7a4": "Não foi possível salvar o acesso dos mantenedores",
-  "0132728080519974": [
-    "Falha ao copiar o link ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do MR",
-        "other": "do PR"
-      }
-    ]
-  ],
-  "df7748381aa2e73b": [
-    "Falha ao copiar o número ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do MR",
-        "other": "do PR"
-      }
-    ]
-  ],
-  "0999a23aa5a1ee97": [
-    "Atualizando ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ]
-  ],
-  "a94b0ca26f435c08": [
-    "Mais ações ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "435d00256ca16f9e": "Abrindo...",
-  "353cf4b9aaab5043": "Fazer uma pergunta",
-  "84deec4023218146": [
-    "Adiciona ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ],
-    " ao editor de mensagens desta thread."
-  ],
-  "a08197c08bd1a19a": [
-    "Abre uma thread que sabe de qual ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "solicitação de alteração",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " você está falando."
-  ],
-  "fff08167428f5fd4": [
-    "Explicar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este MR",
-        "other": "este PR"
-      }
-    ]
-  ],
-  "af9995aeed81e353": "Escrevendo o guia...",
-  "c91c01fe3601b4bb": "Escrever guia",
-  "809ad4bcb44ffae0": "Reescrever guia",
-  "9cafaac53d033b63": "Permitir edições dos mantenedores",
-  "d1def024f139f121": "Pronto para revisão",
-  "5a5b5cef22274c05": "Converter em rascunho",
-  "591d0c71e4717e80": "Confirmar o merge?",
-  "4da923a8a4e1a3ee": "Mesclar agora",
-  "d795226536612d09": "Confirmar o merge automático?",
-  "407cf5c07f44ac11": "Ativar merge automático",
-  "b820d1850204d197": "Confirmar o fechamento?",
-  "1b4dcafee2f07c18": [
-    "Fechar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ]
-  ],
-  "4c5b653603802ee9": "Confirmar a reversão?",
-  "d284c59c31acbf22": "Reverter alterações",
-  "2e499c9f5bdb7959": "Excluindo o branch...",
-  "24894c6827082fb9": "Excluir branch",
-  "7cbc47dbf1db8280": "Reconecte para excluir este branch",
-  "1a573846e5637317": "Atualizar",
-  "15eb78d09462585e": "Um passeio pelo diff e pelo que ler com atenção.",
-  "8b4eec0d51aba17c": "Permitir edições dos mantenedores",
-  "536e6b51857fe979": "Os mantenedores podem fazer push neste branch. Se o seu fork tiver workflows, isso também pode dar acesso aos segredos dele.",
-  "23ffc2d4097c7026": "Desativar merge automático",
-  "2d5b2e803ad5f7d5": [
-    "Copiar o número",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "do MR",
-          "cr": "da solicitação de alteração",
-          "other": "do PR"
-        },
-        "t": "s"
-      }
-    }
-  ],
-  "b744895a9c0266ae": [
-    "Reabrir",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "o merge request",
-          "cr": "a solicitação de alteração",
-          "other": "o pull request"
-        },
-        "t": "s"
-      }
-    }
-  ],
-  "6d68e5b480f74ad2": [
-    "Não foi possível carregar a atividade",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "do merge request",
-          "cr": "da solicitação de alteração",
-          "other": "do pull request"
-        },
-        "t": "s"
-      }
-    }
-  ],
-  "92bb23bf0e906311": ["Este branch está desatualizado em relação a ", ["baseBranch"], "."],
-  "03183bdbc98d63e5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Este branch está ", ["formatted"], " commit atrás de ", ["baseBranch"], "."],
-        "other": ["Este branch está ", ["formatted"], " commits atrás de ", ["baseBranch"], "."]
-      }
-    ]
-  ],
-  "8052c2981bcf08c8": "Atualizar com rebase",
-  "1e849a5eb5bbdb8f": "Atualizar branch",
-  "6b608cfb8e3d6161": "Pull request empilhado",
-  "c0e81fa527a62d47": ["Empilhado sobre ", ["baseBranch"]],
-  "8af62738f800a882": "As alterações podem ser mescladas sem conflitos.",
-  "ef8d60e92c2f08a2": "Carregando o detalhamento",
-  "8e9aeee24d96f240": "Não foi possível abrir os detalhes da verificação",
-  "0b74a6dd72e244e7": "Carregando as verificações…",
-  "2e27dde274c005b2": "Nenhuma verificação informada",
-  "3f0916d8b927f5ff": ["Abrir verificações: ", ["summary"]],
-  "fa82bf44ddb6ac2b": ["Verificações: ", ["summary"]],
-  "cb116c139cdace98": "Nenhuma verificação informada",
-  "60b56e201607c7ec": "Os detalhes das verificações estão desatualizados. Atualize o pull request para atualizá-los.",
-  "bdcf2d9ad92a7764": "As linhas não alteradas não estão disponíveis em um arquivo com linhas cortadas.",
-  "9d7869aadd7bd073": "Não foi possível carregar mais comentários",
-  "1ddeb314d934b01f": "Não foi possível publicar a resposta",
-  "19c3c08757f09562": "Não foi possível salvar o comentário",
-  "c2debe4f557551bb": "Não foi possível atualizar a discussão",
-  "641d6a11f72881e1": "Alterado",
-  "95bf8e3208cb4785": "Visto",
-  "3f3738530c034958": "Corrigir em uma thread",
-  "8f15be5e1d187898": "Carregando mais arquivos...",
-  "7629a52e715e3b44": "Adicionar à revisão",
-  "fd84d6dcf86af841": "Adicionar ao agente",
-  "408c4ecef68c639d": "Todos os commits",
-  "4adc3cf341942f27": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Mostrar mais (", ["count"], " restante)"],
-        "other": ["Mostrar mais (", ["count"], " restantes)"]
-      }
-    ]
-  ],
-  "f192df1431dc553d": ["vistos no ", ["app"]],
-  "b220feac2662ad6e": "vistos",
-  "5ed25b84783d8069": "Estas marcações ficam aqui, não no host",
-  "ca67d4891e3a5259": "Não foi possível ler suas marcações",
-  "0e7b7ed3ae845fce": "Esta contagem cobre só parte da alteração",
-  "c9ad21889a59a7f5": "Parte deste diff não foi mostrada",
-  "8a52f98a7c002b34": "Os comentários de linha são escritos a partir da alteração inteira",
-  "e92e5e418cebaf3e": "Opções do diff",
-  "e6aa7d6cb8c10fb1": [
-    "Carregando o diff ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    "..."
-  ],
-  "7c7b5c33688f7dbc": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Esta solicitação de alteração",
-        "mr": "Este merge request",
-        "other": "Este pull request"
-      }
-    ],
-    " não tem alterações em arquivos."
-  ],
-  "3d254f51c3c13c52": "Este commit não tem alterações de arquivos.",
-  "dfe5565a158d0542": "Discussões fora do diff atual",
-  "4133604b272aa20f": "Discussões fora do diff carregado até agora",
-  "bd862e2901e43c32": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " discussão"],
-        "other": [["count"], " discussões"]
-      }
-    ]
-  ],
-  "050b22cc7940fd2c": "Redimensionar arquivos de Código do PR",
-  "c55f7505a683844c": [
-    "Arquivos ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    " #",
-    ["number"]
-  ],
-  "376c1a919cb09310": "Carregar mais arquivos",
-  "f028016069ad2196": "Não foi possível carregar este diff.",
-  "f989a9f66f567019": "Sem diff de texto para este arquivo.",
-  "74edce5ae54a0c49": "O diff é grande demais para exibir.",
-  "ba3461d203c55cc3": "Carregando...",
-  "eeae993d86e0ba3b": "Carregar diff",
-  "c12888742e7bd0ce": "Houve push neste arquivo desde que você o marcou como visto.",
-  "d4ccbc96f4d05950": "Alterado",
-  "6594b013f63d2a3a": "Visto",
-  "687f81dd084a5ab0": "Não foi possível carregar o restante deste diff.",
-  "cf44cf4e3479ea7a": "Todos os commits",
-  "d27b1db7f856ec3a": "Este host não mantém um registro compartilhado de quais arquivos você leu, então estas marcações são mantidas por este ambiente. Elas acompanham você entre os apps conectados a ele, mas a interface web do próprio host não as mostra.",
-  "25d20be14de81560": [
-    "As caixas abaixo refletem a última leitura e ficam vazias se nada foi lido ainda. ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "1c70364624c9ff9d": "Esta alteração tem mais arquivos do que o host informa marcações em uma leitura, então a contagem fica abaixo e algumas caixas abaixo começam vazias.",
-  "d01be46a5dda7091": "O host omitiu parte deste diff: um arquivo binário ou uma alteração grande demais para exibir no texto.",
-  "0af8911d9ea884e3": "Um comentário fica ancorado na alteração inteira, então mude para Todos os commits para escrever um.",
-  "41997756eb5309f0": "Opções do diff",
-  "d9bb5198dee0cfb9": "Ocultar alterações de espaço em branco",
-  "c6f9bb1c747cc0f0": "Quebrar linhas",
-  "cc988b75573bfe24": "Empilhado",
-  "1ca9279177fc7377": "Lado a lado",
-  "17767b6a57f72117": [
-    "Linha ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "4f6e53e33e923a3f": "Mostrar comentário completo",
-  "909ecbe2bc11a886": "Não foi possível publicar o comentário",
-  "236c1bc899ab6267": [
-    "Comentar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "nesta solicitação de alteração",
-        "mr": "neste merge request",
-        "other": "neste pull request"
-      }
-    ]
-  ],
-  "99a4e269ab300c6e": "Fechando...",
-  "2fe52a7e71cfd348": "Fechar com comentário",
-  "0757781b553d5bb3": "Reabrindo...",
-  "6d4506b6f3c8fade": "Reabrir com comentário",
-  "aaa212f81aa6483f": "Publicando...",
-  "c79b18d50cc65904": "Fechar com comentário",
-  "446f0c6ecafe2aef": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Revisar ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "a solicitação de alteração",
-              "mr": "o merge request",
-              "other": "o pull request"
-            }
-          ],
-          ", ",
-          ["count"],
-          " comentário pendente"
-        ],
-        "other": [
-          "Revisar ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "a solicitação de alteração",
-              "mr": "o merge request",
-              "other": "o pull request"
-            }
-          ],
-          ", ",
-          ["count"],
-          " comentários pendentes"
-        ]
-      }
-    ]
-  ],
-  "293f5b8cb9b64943": [
-    "Revisar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ]
-  ],
-  "4a572ab5c4fd3b68": [
-    "Comentar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "na solicitação de alteração",
-        "mr": "no merge request",
-        "other": "no pull request"
-      }
-    ]
-  ],
-  "af431acfc9a22dfc": [
-    "Editor de mensagens ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "6c2d0fc2a693a5d9": "Modo do editor",
-  "628f5a2b4d213790": ["Revisão (", ["count"], ")"],
-  "d5028d0a82898ae7": "Revisão",
-  "23185f14edb9c8ae": "Descartar comentários de linha pendentes",
-  "9864e63ca4ff358a": "Fechar o editor",
-  "29fb3b6df867952f": "Comentário",
-  "80f4072d6a200117": "Fazendo checkout...",
-  "6d3317b4cf8f0db7": "Fazer checkout",
-  "ea920c951eb5d3d8": "Resolver conflitos",
-  "d5c847f276c0b2f0": [
-    ["label"],
-    ": o host vai mesclar isto sozinho quando os requisitos forem atendidos"
-  ],
-  "4e4c2216dece760d": "Ativando...",
-  "5bfd2fec5d870931": "Aprovando...",
-  "b581e95321046024": "Confirmar a aprovação?",
-  "4126e9ffcc03ecca": "Aprovar a execução dos workflows",
-  "249c643b02ef3ea5": [
-    "Fazer checkout",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "deste merge request",
-          "cr": "desta solicitação de alteração",
-          "other": "deste pull request"
-        },
-        "t": "s"
-      }
-    }
-  ],
-  "443742ebc45e90e4": "Em um worktree separado",
-  "6035b70e92f126e3": "Pasta e thread próprias. Nada do que você tem aberto muda de lugar.",
-  "0611af5c77d01f62": "Neste repositório",
-  "aae4e44328ff5289": "Troca o branch em que você está trabalhando.",
-  "9118979e7d982335": "Pronto para revisão",
-  "68be0490e24fc785": "Aprovar a execução dos workflows",
-  "981704551d2ae102": "Confirmar a aprovação?",
-  "cfed8e1691896c65": "Voltar aos pull requests desta thread",
-  "a1eaadb274d99e6f": [
-    "Abrir ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    " no host"
-  ],
-  "02f1d50d9fd962cd": ["Abrir o repositório ", ["repository"]],
-  "2b55951478b71805": "Voltar aos pull requests",
-  "48338ee42b00c5bc": "recebe alterações de",
-  "552cd1d8b82c5688": "Abas do pull request",
-  "0b8c80d71e19239f": [
-    "Não foi possível mesclar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este merge request",
-        "other": "este pull request"
-      }
-    ]
-  ],
-  "05035d87854acd71": "Não foi possível marcar como pronto para revisão",
-  "2fd347b1a1b8416b": "Não foi possível converter em rascunho",
-  "6ed41d97f2d789a6": [
-    "Não foi possível fechar ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este merge request",
-        "other": "este pull request"
-      }
-    ]
-  ],
-  "366c0b46119d1430": [
-    "Não foi possível reabrir ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este merge request",
-        "other": "este pull request"
-      }
-    ]
-  ],
-  "9df82bb0a795d054": "Não foi possível atualizar este branch",
-  "0a2a434b57753764": "Não foi possível ativar o merge automático",
-  "296b1f443c82bfd8": "Não foi possível desativar o merge automático",
-  "988eb7d202bbf049": [
-    "Não foi possível abrir ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "uma solicitação de alteração",
-        "mr": "um merge request",
-        "other": "um pull request"
-      }
-    ],
-    " de reversão"
-  ],
-  "178a00c897fe2d25": "Não foi possível excluir este branch",
-  "06aefab4ead61303": "Não foi possível aprovar os workflows",
-  "2b820a4804d61410": "O host recusou o merge. Verifique se você tem acesso de gravação, se as verificações exigidas passaram e se o branch não está em conflito.",
-  "e2f91d4dfb703df5": "O host recusou. Verifique se você tem acesso de gravação a este repositório.",
-  "774af37e90d640ec": "O host recusou. Verifique se você tem acesso de gravação ou se foi você quem o abriu.",
-  "471da38f91b98ad2": "O host recusou. Verifique se você tem acesso de gravação e se o branch ainda existe.",
-  "753b27041607ce97": "O host recusou. Verifique se você tem acesso de gravação ao branch (um branch de fork também precisa que o autor permita edições dos mantenedores) e se ele não conflita com a base.",
-  "f6e7848ced0295d9": "O host recusou. Verifique se este repositório permite merge automático, se você tem acesso de gravação e se ainda há algo pelo que aguardar.",
-  "6c5c588a808764c5": "O host recusou. Verifique se você tem acesso de gravação e se o merge ainda não aconteceu.",
-  "465761584f84a934": [
-    "O host recusou. Verifique se você tem acesso de gravação e se ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração foi mesclada",
-        "mr": "este merge request foi mesclado",
-        "other": "este pull request foi mesclado"
-      }
-    ],
-    " no host."
-  ],
-  "2dc7537ebf8980d5": "O host recusou. Verifique se você tem acesso de gravação ao repositório de origem e se o branch não mudou desde que esta página carregou.",
-  "5562b950268e9d66": "O host recusou. Verifique se você tem acesso de gravação ao Actions e se estas execuções de workflow ainda aguardam aprovação.",
-  "372cde75448ab688": "Merge automático (merge)",
-  "9e62c26a8d0c4593": "Merge automático (squash e merge)",
-  "7b189b6efd157f6b": "Merge automático (rebase e merge)",
-  "24ea0f1c7bd46287": "Merge automático (merge fast-forward)",
-  "741d4bddef45ab29": "O host recusou. Um rebase para no primeiro commit que não se aplica sem conflitos; atualizar com um commit de merge ainda pode funcionar.",
-  "3cd3193f5c545013": "Resumo",
-  "024ec064a9f0b185": "Guia",
-  "74e3163daa24f352": "Linha do tempo",
-  "260d3f90ee2189e8": "Código",
-  "2b93a48530141456": "Não foi possível copiar o comando de checkout",
-  "3024842038c65a19": [
-    "A API da área de transferência não está disponível ao copiar a referência ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    "."
-  ],
-  "2e386a3de7267908": [
-    "Falha ao copiar a referência ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    " para a área de transferência."
-  ],
-  "ebb9b13f13e8ace6": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração de reversão aberta",
-        "mr": "Merge request de reversão aberto",
-        "other": "Pull request de reversão aberto"
-      }
-    ]
-  ],
-  "4eb7f15cce666cb4": "Branch excluído",
-  "54d4caf4c95350ce": "A pergunta está no editor de mensagens. Revise e envie.",
-  "2de95dc15df69b31": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "A solicitação de alteração está",
-        "mr": "O merge request está",
-        "other": "O pull request está"
-      }
-    ],
-    " no editor de mensagens. Digite sua pergunta e envie."
-  ],
-  "c0ddf3d7c5c08ac1": "Não foi possível abrir uma thread",
-  "6c94b1dc306cf78f": "Tente novamente a partir do projeto ou abra uma thread primeiro.",
-  "a95055a8bc99c595": "Perguntado em uma thread",
-  "7730aee3dee27102": [
-    "Preparando o checkout ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    "..."
-  ],
-  "8087afe43059f793": "Não foi possível abrir uma thread para o checkout",
-  "d6d84e82fcee7616": [
-    "Não foi possível preparar o checkout ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "22c11a0a71dcce05": "Checkout feito aqui",
-  "08fe3f80641d31db": "Checkout feito",
-  "24d1d792809b5562": [
-    "Este repositório está no branch ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    ", com uma thread aberta nele."
-  ],
-  "1692f005d2a22fd0": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "A solicitação de alteração está",
-        "mr": "O merge request está",
-        "other": "O pull request está"
-      }
-    ],
-    " em um worktree próprio, com uma thread aberta nele."
-  ],
-  "8c5f332ff347a550": "Checkout pronto",
-  "34bb5bc6948a02bf": [
-    "Não foi possível carregar a atividade ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "1517e82329a0bdd1": ["Excluir o branch ", ["branch"], "?"],
-  "c4d6af780a065085": [
-    "Isso exclui ",
-    ["branch"],
-    " de ",
-    ["repository"],
-    ". Branches locais e worktrees não mudam."
-  ],
-  "3ae42022232d13ad": [
-    "A API da área de transferência não está disponível ao copiar o comando de checkout ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    "."
-  ],
-  "ba39a0152a285150": [
-    "Falha ao copiar o comando de checkout ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    " para a área de transferência."
-  ],
-  "becf3e34a74397c7": "Não foi possível verificar a participação na pilha",
-  "6b9d2b7e175ebfa0": "Verificando a participação na pilha…",
-  "d3e7281c3d7f33f1": "Merge automático",
-  "d37a348d26551bcc": [
-    "Recolher o painel ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "659c9447469750cf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " arquivo alterado"],
-        "other": [["formatted"], " arquivos alterados"]
-      }
-    ]
-  ],
-  "b480c8093f9b7b71": "Copiar comando de checkout",
-  "3acbd8f94b6b0560": "Comando de checkout copiado",
-  "3f045546196dfa10": [
-    "Copiar o branch ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "f02a7d2cb457ef60": "Nome do branch copiado",
-  "a6881a37378baf12": [
-    "Novos commits foram enviados. Um merge ou uma revisão ainda se aplica a ",
-    ["sha"],
-    "."
-  ],
-  "1643933e3ad3ea2c": "Carregar novos commits",
-  "c4fbcbd61e1e6c38": "Verificações",
-  "667f273235506833": "Comentários indisponíveis",
-  "3300abccca3cab30": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " comentário"],
-        "other": [["formatted"], " comentários"]
-      }
-    ]
-  ],
-  "6b51a7f49ba4aec0": "Commits indisponíveis",
-  "c5a7e552ba583177": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " commit"],
-        "other": [["formatted"], " commits"]
-      }
-    ]
-  ],
-  "a8d94a4c87b65d96": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " aprovação"],
-        "other": [["formatted"], " aprovações"]
-      }
-    ]
-  ],
-  "832f247e367dae53": "Mostrar a atividade mais antiga primeiro",
-  "97c62fbe95afd1cf": "Mostrar a atividade mais recente primeiro",
-  "d17f0d32825215a6": "Mais recentes primeiro",
-  "fec209115d4b4c5c": "Mais antigos primeiro",
-  "23858658171de9af": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    " não ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "encontrada",
-        "mr": "encontrado",
-        "other": "encontrado"
-      }
-    ]
-  ],
-  "5f9284ed52ff7256": [
-    "Pode ser uma issue em vez de ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "uma solicitação de alteração",
-        "mr": "um merge request",
-        "other": "um pull request"
-      }
-    ],
-    ", ou esta conta não tem acesso a ela."
-  ],
-  "6d2ebc126fb570a9": "Tentar consultar a pilha novamente",
-  "9c81bb6cea0a08fa": [
-    "atualizado",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "ed94b223bff0eb75": "Detalhes técnicos",
-  "9e3dc1ceb802ad3d": "Carregando os pull requests",
-  "48cc5f346d634d9b": [
-    "Carregando ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ]
-  ],
-  "b8d9c5212b4e3869": [
-    "Carregando as ações ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "c4974782e5c2b1d0": "Carregando os revisores",
-  "34ea35ca806412e8": "Carregando os rótulos",
-  "f812675493d85e09": "Carregando as pessoas",
-  "98f7a2942157b827": "Carregando a linha do tempo",
-  "e1798c659ab01581": [
-    "Carregando a conversa ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "17d60a07476eb42f": "Revisores",
-  "ab8222ce9132da09": "Descrição",
-  "6c14b6f2efbf820c": "Verifique o modelo do guia de revisão em Configurações → Controle de versão e issues.",
-  "0ca61af04ea4ec60": "Lendo a alteração...",
-  "8ef41b4800721c82": "Escrevendo um guia de revisão",
-  "0c73e4c861a65a24": "Nenhum guia de revisão ainda",
-  "da5fce0e699f036b": "Não foi possível escrever um guia de revisão",
-  "62130ebf52fc7259": "Um agente está lendo a alteração. Uma grande leva alguns minutos. Você pode sair; você será avisado quando estiver pronto.",
-  "d2b16acc2521e9f2": "Um guia é um passeio pela alteração: paradas pelo código na ordem de leitura, com as decisões que só um mantenedor pode tomar.",
-  "67a00ee3872d64a9": "Reescrevendo este guia. Você será avisado quando o novo estiver pronto.",
-  "2039a182936c952f": "Escrito antes do push mais recente.",
-  "89fe22755a8eca0f": "Não foi possível reescrever este guia. Verifique o modelo do guia de revisão em Configurações → Controle de versão.",
-  "d951ede18d88ab8c": "Reescrever",
-  "7adad5c4beaec7e8": ["Não foi possível aplicar ", ["names"]],
-  "105c3b2b04dec440": ["Não foi possível remover ", ["names"]],
-  "afc6809ede6abcbb": "O host recusou. Verifique se você tem acesso de triagem neste repositório.",
-  "a8e2fb1d8b82f103": "Alterar rótulos exige acesso de triagem neste repositório",
-  "4ffd62e969e2e7f8": "Este repositório não tem rótulos.",
-  "3c355b596708d642": "Este repositório tem mais rótulos do que os listados aqui. Aplique os demais no host.",
-  "943e62f113ba6444": "Aplicada",
-  "67a25c6e94bff34b": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "t": "span",
-      "i": 2,
-      "c": "comentou"
-    }
-  ],
-  "40aef797726fc7a7": ["Pesquisando “", ["query"], "” em todos os hosts"],
-  "0cded91bcc813e54": "Verificando...",
-  "90d5841d810ade3e": "Nada com estes filtros",
-  "9c5012ffad51f359": "Nenhum pull request",
-  "60cc693d94033735": "Amplie o filtro de estado, envolvimento ou projeto para ver mais.",
-  "03b0426dac770d80": "Os pull requests de todos os projetos deste workspace aparecem aqui.",
-  "a4eda188f4f06e36": "Carregar mais pull requests",
-  "45084f66eb18094b": "Nenhum projeto neste workspace",
-  "12caa5f714eef2d1": "Adicione um projeto e os pull requests do repositório dele aparecem aqui.",
-  "f93c662f9f98d7b3": [
-    "Nada corresponde a “",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”"
-  ],
-  "335f16c766b675f9": "Os hosts foram pesquisados. Tente menos palavras ou pesquise por número, autor ou branch.",
-  "3e2e4940c7332c07": "Limpar pesquisa",
-  "904ba7dd648e09c0": "Todos",
-  "497c9e51db9e4bce": "Só rascunhos",
-  "2d1a5f9429b12bf0": "Ocultar rascunhos",
-  "76182af1ca82e194": "Aprovado",
-  "b2278352631abb42": "Alterações solicitadas",
-  "b2ba395d5f642f3f": "Revisão necessária",
-  "dc7b9a7105f8a050": "Sem revisões",
-  "7b3f43b0c3409434": "Passando",
-  "b2343e2cb2022cae": "Falhando",
-  "6160bfe9a5c803d3": "Indisponível",
-  "301b6a247f93d3b3": "Pesquisar autores",
-  "1361771d4805f012": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " merge carregado"],
-        "other": [["count"], " merges carregados"]
-      }
-    ]
-  ],
-  "f9d5107e259fc26a": "Nenhum autor encontrado",
-  "20e82b9d9020aa30": "Não foi possível pesquisar autores no host",
-  "3979310f441ddd5c": "Qualquer pessoa",
-  "d14bfd1e3c33026c": "Nenhum rótulo encontrado",
-  "5570e40493f0df67": "Não foi possível pesquisar rótulos no host",
-  "8738fbeb3a1cf5db": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " selecionado"],
-        "other": [["count"], " selecionados"]
-      }
-    ]
-  ],
-  "fe4d961437e66da1": "Estado",
-  "336454176dc64618": "Rascunho",
-  "724d858915fac684": "Revisão",
-  "0437621fc311ddec": "Verificações",
-  "7ae07df831e1bf38": "Host",
-  "600af0916cb5b73a": "Servidor",
-  "3f3beaaa9958fb00": "Projeto",
-  "be82c3e203203181": "Qualquer pessoa",
-  "fcc675dbe55a5611": "Autor",
-  "a11d1a8b55c4f3d4": "Vídeo do pull request",
-  "308e55392bd026ba": [
-    "Abrir o anexo no",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "878157f103d02582": "Modo do editor Markdown",
-  "52c1065afd9755da": "Escrever",
-  "40c823d072934fae": "Pré-visualizar",
-  "af62cbfbc072050b": "Nada para pré-visualizar.",
-  "981bf38a0194ba8d": "Issue aberta",
-  "59a8c815c74a55ca": "Issue fechada",
-  "3446540566683f55": "Mencionar um usuário",
-  "1e69f6a7c7aabdb9": "Pesquisando usuários...",
-  "ed3ad83cd5f9a146": "Não foi possível pesquisar usuários no host",
-  "9840fb83cc4b557e": "Nenhum usuário correspondente",
-  "e75032bff0f9f3e0": "Referenciar uma issue ou solicitação de alteração",
-  "2533fb04e87ded96": "Pesquisando...",
-  "abfc2d0b78393de8": "Não foi possível pesquisar no host",
-  "c697fb7652f28276": "Nenhuma issue ou solicitação de alteração correspondente",
-  "0637345f4c31d918": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Mais ", ["formatted"], " resposta"],
-        "other": ["Mais ", ["formatted"], " respostas"]
-      }
-    ]
-  ],
-  "1d152e8d87ec59ff": "Mais respostas",
-  "8ad6e11f6c70f005": "Ver no host",
-  "b6ab66822bbf16ae": "Não foi possível salvar a reação",
-  "5bbcf39f010d35cd": [["reaction"], ", ", ["count"]],
-  "4a0fe16bbac8d9cf": "Adicionar uma reação",
-  "0a1e46afca4b6be6": "Marcar como não resolvida",
-  "fa70d2a49fb3a393": "Resolver",
-  "704006c1c712ddb9": "Descartar este comentário",
-  "7df673527a70fc21": [
-    [
-      "count",
-      "plural",
-      {
-        "=1": "Discussão resolvida",
-        "other": [["count"], " discussões resolvidas"]
-      }
-    ]
-  ],
-  "1968340fef77df87": "Resolvida",
-  "4100e38c3ee5783a": "Aberta",
-  "5c9d185d1bf7a872": "Editar comentário",
-  "a56008a20d8b5b26": "Carregar mais comentários",
-  "6437de1d2ec3e1ec": "Resposta",
-  "e5cfa2ed817ba430": "Responder a esta discussão",
-  "8fa405d27bb3180a": "Pendente. Enviado quando você enviar a revisão",
-  "2bc15e77eb0c700f": "Desatualizada",
-  "9dde74668b73ad29": "Responder",
-  "0bfeccb3889fefd7": "Comentar",
-  "c92c71007261fb79": "Revisão enviada",
-  "1549a5d96bbb3b25": "Aprovar",
-  "30f9faf608c0b074": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração aprovada",
-        "mr": "Merge request aprovado",
-        "other": "Pull request aprovado"
-      }
-    ]
-  ],
-  "0521b5748d7f17ca": "Solicitar alterações",
-  "3b15f9504d621ef8": "Não foi possível enviar a revisão",
-  "796008d45d7ae861": "O host recusou a revisão. Seu rascunho continua aqui para tentar novamente.",
-  "58b486c702e22919": "Resuma sua revisão (opcional)",
-  "6cbed79da5c82edb": "Resuma sua revisão (obrigatório para solicitar alterações)",
-  "177da5784383d339": "Resuma sua revisão ou adicione comentários de linha",
-  "fa14a558fc13996b": "Resumo da revisão",
-  "f0ca7f4a753eb8c2": "Veredito da revisão",
-  "befbccd4c77e201f": "Enviar revisão",
-  "520831ba9e62761f": "Este repositório tem mais pessoas com acesso do que as listadas aqui. Solicite às demais no host.",
-  "49c58ff64bf64d07": "Este repositório tem mais pessoas com acesso do que as listadas aqui. Pesquise para encontrá-las.",
-  "15273266fbadf6cb": [
-    "Só as pessoas já listadas são consideradas: a pesquisa no host falhou. ",
-    ["error"]
-  ],
-  "79a016978deafdfc": "Há mais pessoas correspondentes do que o host retornou. Continue digitando para filtrar.",
-  "44b65fb5f641b6fd": ["Não foi possível pedir revisão a ", ["logins"]],
-  "c81c997e722aef52": ["Não foi possível retirar o pedido de revisão a ", ["logins"]],
-  "52cc62b0f93983f8": "O host recusou. Verifique se você tem acesso de gravação neste repositório e se essas pessoas ainda têm acesso a ele.",
-  "012ee99f555bf037": "Solicitar uma revisão",
-  "eeb5b2248e1ba3db": "Pedir revisão a alguém exige acesso de gravação neste repositório",
-  "da4bc0f2539f6270": "Pesquisar pessoas com acesso",
-  "baef74dfde58150f": "Ninguém mais tem acesso a este repositório.",
-  "4b06ecc433d44388": "Ninguém com acesso corresponde.",
-  "5b111d965d62ac52": "Não foi possível ler as pessoas com acesso.",
-  "6f3a7b3922cc79e5": "Já solicitado",
-  "3625557b4fc8ba68": "Encontrado na descrição",
-  "ad822604a0059e71": "encontrado na descrição",
-  "e11c623ba869d152": "Nenhum método de merge disponível para este repositório.",
-  "4a136718f03dfa56": "Fechar",
-  "38164fb184cc3c21": ["Fechar #", ["number"]],
-  "63b6d31612729cbf": "Fechar imediatamente",
-  "e0fed7acaa0b6589": "Mesclar",
-  "8d8ea0e6429a03f8": ["Mesclar #", ["number"]],
-  "83676e3ac809d081": "Mesclar imediatamente",
-  "ee3a20f49c8b9af2": ["Pronto para revisão #", ["number"]],
-  "e5fcab747adf049d": "Pronto para revisão imediatamente",
-  "9f25feb90583ab95": "Reabrir",
-  "257dd12afa7a13d4": ["Reabrir #", ["number"]],
-  "9cf3a541a162820a": "Reabrir imediatamente",
-  "69f7891b457c0e93": [
-    "Ações rápidas ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    " #",
-    ["number"]
-  ],
-  "e3ba98d77eb53659": [
-    "Abra ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este merge request",
-        "other": "este pull request"
-      }
-    ],
-    " para mesclar a pilha"
-  ],
-  "4d5082ed0b0d6cfc": "Feche imediatamente ou arraste pelas linhas para fechar vários",
-  "82c10a877d1455e8": "Pode estar desatualizado",
-  "5ce2bc280d4ade08": [
-    "Pilha #",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "4c4f2c77259ba591": "Mesclando a pilha...",
-  "ec57a04292f780c5": "Ativando o merge automático da pilha...",
-  "ed96875ff06f129b": "Fazendo rebase da pilha...",
-  "76dc133052545af2": "Não foi possível mesclar a pilha",
-  "ada1e0284f14e997": "Não foi possível ativar o merge automático da pilha",
-  "09ffb557af18f3b8": "Não foi possível fazer rebase da pilha",
-  "e912f0e5c452958a": "O host recusou o rebase. Um rebase para no primeiro commit que não se aplica sem conflitos.",
-  "56e440e355fc998b": "Pedido de merge da pilha concluído",
-  "1a3f40c2574ecb68": "Merge automático da pilha ativado",
-  "028adc9cc35bdcf4": "Rebase da pilha feito",
-  "85e6bebce921bac6": [["host"], " mesclou a pilha ou a adicionou à fila de merge."],
-  "48c646af7f5e8712": [
-    ["host"],
-    " vai mesclar a pilha até o #",
-    ["number"],
-    " quando os requisitos forem atendidos."
-  ],
-  "253b49d79f6c9a18": "Não foi possível cancelar o merge automático da pilha",
-  "61b6cb85c6bb0640": "O host recusou o cancelamento do merge automático. Atualize e tente novamente.",
-  "b32d509ef232874a": "Verificando a pilha com o host…",
-  "dbf46b8a81df4b2e": ["Pilha ", ["number"], ", camada ", ["position"], " de ", ["size"]],
-  "b1fce9712969aab1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Mesclar a pilha até o #",
-          ["number"],
-          " em ",
-          ["base"],
-          " (",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "solicitação de alteração",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          ")"
-        ],
-        "other": [
-          "Mesclar a pilha até o #",
-          ["number"],
-          " em ",
-          ["base"],
-          " (",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "solicitações de alteração",
-              "mr": "merge requests",
-              "other": "pull requests"
-            }
-          ],
-          ")"
-        ]
-      }
-    ]
-  ],
-  "63c23bb70c23edaa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Mesclar ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "solicitação de alteração",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          "?"
-        ],
-        "other": [
-          "Mesclar ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "solicitações de alteração",
-              "mr": "merge requests",
-              "other": "pull requests"
-            }
-          ],
-          "?"
-        ]
-      }
-    ]
-  ],
-  "6e566bf0514b5210": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Mesclar automaticamente ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "solicitação de alteração",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          "?"
-        ],
-        "other": [
-          "Mesclar automaticamente ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "solicitações de alteração",
-              "mr": "merge requests",
-              "other": "pull requests"
-            }
-          ],
-          "?"
-        ]
-      }
-    ]
-  ],
-  "cf7a548595267ea0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Fazer rebase de ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "solicitação de alteração",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          "?"
-        ],
-        "other": [
-          "Fazer rebase de ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "solicitações de alteração",
-              "mr": "merge requests",
-              "other": "pull requests"
-            }
-          ],
-          "?"
-        ]
-      }
-    ]
-  ],
-  "5227373022ff608b": [
-    "Mescla o #",
-    ["number"],
-    " e as camadas não mescladas abaixo dele em ",
-    ["base"],
-    " usando ",
-    ["method"],
-    ". ",
-    ["host"],
-    " verifica as regras antes de mesclá-las ou enfileirá-las e faz rebase do restante da pilha depois do merge."
-  ],
-  "e90a57c544e3bf6d": [
-    "Mescla o #",
-    ["number"],
-    " e as camadas não mescladas abaixo dele em ",
-    ["base"],
-    " usando ",
-    ["method"],
-    " quando todas atenderem aos requisitos de ",
-    ["host"],
-    ". Isso pode acontecer imediatamente."
-  ],
-  "3d1fbdefaca61bc6": [
-    "Faz rebase dos branches remotos, de baixo para cima, sobre ",
-    ["base"],
-    ". Isso reescreve o histórico dos branches e pode reiniciar as verificações. Se uma camada falhar, as atualizações anteriores permanecem."
-  ],
-  "c8b252c8b044533a": "Mesclar pilha",
-  "fcb59aa57586e96b": "Fazer rebase da pilha",
-  "ea95b748abde863c": [
-    "Ver pilha #",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ", camada ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " de",
-    " ",
-    {
-      "i": 3,
-      "v": "v"
-    }
-  ],
-  "bed78531c2555646": "Tentar atualizar a pilha novamente",
-  "00b7a02b9d565b82": [
-    "Mesclar pilha (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "6d17c9d09a90fab6": [
-    "Merge automático da pilha (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "33d18dda74f6d7b3": "Cancelar merge automático da pilha",
-  "30440f98e929440a": "Fazer rebase da pilha",
-  "13718a03e3144142": "Todas as camadas a mesclar precisam estar abertas e prontas para revisão.",
-  "012c67c7f1a99e33": "Merge automático da pilha",
-  "4aafe1baf113088a": "Mesclar pilha",
-  "8fbfc09ab7f1109c": "Carregando a pilha…",
-  "eced1f84abab0149": "Este pull request não está mais em uma pilha.",
-  "5a1271fb492ed596": "Comentou",
-  "d68811ce81b1937b": "Pendente",
-  "bffbde386696893e": "Não foi possível salvar a descrição",
-  "0ef3723cf80d8aa9": "Não foi possível salvar o comentário",
-  "ee7d53813ea9aa39": "Abrir o comentário no host",
-  "bc8ccbc339c3b31e": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " resposta"],
-        "other": [["count"], " respostas"]
-      }
-    ]
-  ],
-  "801cd3f59a6edbbd": "Corrigir",
-  "0887eae742bd79c9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Mostrar ", ["shown"], " discussão mais antiga (", ["count"], " oculta)"],
-        "other": ["Mostrar ", ["shown"], " discussões mais antigas (", ["count"], " ocultas)"]
-      }
-    ]
-  ],
-  "b834492b2dc4da77": "Revisão dispensada",
-  "71bd2e95345758b0": "Revisores",
-  "cc01216ec16e1229": [
-    "Descrição ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "546a437368d4f6d3": [
-    "Descreva ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este merge request",
-        "other": "este pull request"
-      }
-    ]
-  ],
-  "f7551c16659295e4": ["Comentários (", ["count"], ")"],
-  "d2c79b84220983ed": "Filtrar comentários",
-  "3ce1cc488235b668": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " oculto"],
-        "other": [["count"], " ocultos"]
-      }
-    ]
-  ],
-  "9ba436dab2b1d109": "Filtro",
-  "2807ec63d88fcb0e": "Mostrar os comentários mais antigos primeiro",
-  "1d1fb81999dc9b6b": "Mostrar os comentários mais recentes primeiro",
-  "7f15a7f06acb9bb7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Esta discussão foi carregada só em parte. ",
-          ["count"],
-          " comentário foi carregado; abra-a no host para ler o restante."
-        ],
-        "other": [
-          "Esta discussão foi carregada só em parte. ",
-          ["count"],
-          " comentários foram carregados; abra-a no host para ler o restante."
-        ]
-      }
-    ]
-  ],
-  "89b08e6096e07603": "O único comentário está oculto pelo filtro.",
-  "84ce901adefa398d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": "O comentário está oculto pelo filtro.",
-        "other": ["Todos os ", ["count"], " comentários estão ocultos pelo filtro."]
-      }
-    ]
-  ],
-  "eba79691ca074ef8": "Nenhum",
-  "774b2047d6fe4a53": "Os detalhes das verificações estão desatualizados.",
-  "fa7305d81d40046f": "Atualizar",
-  "406bfbc6b51dda02": "Nenhuma verificação informada.",
-  "f939b7f9017d62b6": "Mostrar",
-  "2e3383ea80b314bd": "Comentários de bots",
-  "5d74e0f8203d214e": "Resolvidos ou dispensados",
-  "98707f319f98bb28": "Nenhum comentário ainda.",
-  "3c9a17a702c9f5e4": [
-    "Mostrar só ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " discussões recentes"
-  ],
-  "3a3df3695edb8fe1": [
-    "Não foi possível desvincular ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ]
-  ],
-  "af56b60c48c69b3a": [
-    "Não foi possível vincular ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "a solicitação de alteração",
-        "mr": "o merge request",
-        "other": "o pull request"
-      }
-    ]
-  ],
-  "5a33c5e987d76f57": "Desvincular desta thread",
-  "571dc3b42c0c2dfc": "Vincular a esta thread",
-  "50dad6540af5b344": [
-    "Vincular",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "o merge request",
-          "cr": "a solicitação de alteração",
-          "other": "o pull request"
-        },
-        "t": "s"
-      }
-    },
-    " ",
-    "a uma thread"
-  ],
-  "7b3d7ebcc289c3e4": "Abrir a atividade no host",
-  "14ed940d36adb12d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " autor"],
-        "other": [["formatted"], " autores"]
-      }
-    ]
-  ],
-  "b2e5cee0a962b3a5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " resposta"],
-        "other": [["formatted"], " respostas"]
-      }
-    ]
-  ],
-  "0458289e876625d8": ["Ver commit ", ["sha"]],
-  "7c6198fdd5ff505a": "Commit sem título",
-  "2f2a5fc737681b69": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração aberta",
-        "mr": "Merge request aberto",
-        "other": "Pull request aberto"
-      }
-    ]
-  ],
-  "d58665902099b8e3": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração mesclada",
-        "mr": "Merge request mesclado",
-        "other": "Pull request mesclado"
-      }
-    ]
-  ],
-  "753a8edf1dfd394e": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração fechada",
-        "mr": "Merge request fechado",
-        "other": "Pull request fechado"
-      }
-    ]
-  ],
-  "706cecbec562025a": "Aprovado, antes dos commits mais recentes",
-  "1878ef25fdc8e3b5": "Alterações solicitadas, antes dos commits mais recentes",
-  "ed3e5bfacce01990": "Revisão descartada, antes dos commits mais recentes",
-  "388ce7b075512914": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "t": "span",
-      "i": 2,
-      "c": "revisou"
-    }
-  ],
-  "04ea50285b00dcdd": "Visão geral",
-  "37819cf9b549b56b": "Resolvida",
-  "068936885f990c0e": "Revisão dispensada",
-  "dc828161fb5bae3d": "Nenhuma atividade ainda.",
-  "1b6b154e03250c1c": "O item vinculado não está na atividade carregada.",
-  "af31ac2ec89b2b15": "Não foi possível salvar o título",
-  "c91dc386a8716928": "O host recusou o novo título.",
-  "65532f45ab2a7a6f": [
-    "Título ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ]
-  ],
-  "ccf87bd521a6262a": "Escopo dos pull requests",
-  "4414a8cc89aee2a4": "Filtrar por estado",
-  "f2fd6e03515d9abc": "Filtrar por envolvimento",
-  "e6ba20b59a594ac7": "Filtrar por host",
-  "47d7e9df6c3317f4": "Trilha dos pull requests",
-  "d30468c73618914d": "Filtrar por provedor",
-  "ab01f9bb26df7457": "Todos",
-  "b665a3402d3b6132": "Atualizar pull requests",
-  "3e68dc9ebf575f54": "Pull requests",
-  "0105dde41a49394c": [
-    "A API da área de transferência não está disponível ao copiar o link ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    "."
-  ],
-  "107f6f2346d8a602": [
-    "Falha ao copiar o link ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    " para a área de transferência."
-  ],
-  "a29603c0eaad2794": "Pesquise pull requests ou label:bug",
-  "15ee8bc75c1646fe": "Selecione um pull request primeiro",
-  "73b5306b70c02abc": "Carregando os pull requests…",
-  "e440328581720467": "Atualize seus servidores do Understory para navegar pelos pull requests.",
-  "afacf4f25b6a2a2a": [["error"], " Mostrando os últimos pull requests carregados."],
-  "0dbb6316a2cd3f42": "Atualizando os pull requests",
-  "46980a32845968e2": "Carregando mais",
-  "657a770e2786ada1": "Todos",
-  "3dc32bdc83646cfd": "Não foi possível ler este host.",
-  "fa32ec58bd3d6125": "Todos os servidores",
-  "adb95d3bb4905033": "Ordenar pull requests",
-  "096c369a6b22480b": "Ordenar",
-  "78ed532fd774df56": "Carregar mais pull requests",
-  "406cdde8249ecb16": "Refine sua pesquisa para encontrar mais pull requests.",
-  "8101d1c902969bf7": "Não foi possível carregar os pull requests",
-  "90084d8fffa782d8": "Vinculado por você",
-  "d7ed527e069220cf": "Criado a partir desta thread",
-  "8f6d43742110dd63": "Vinculado pelo agente",
-  "3b86a20ad2f01d95": "Encontrado na pilha",
-  "edd5611a96a67013": "Dispensado",
-  "3d6039f3e56f6448": "Aguardando o estado do host",
-  "e1a0ce2e00552177": "Acompanhando",
-  "ec8cd2e1f02440f1": [
-    "Pilha de ",
-    ["size"],
-    " no ",
-    ["host"],
-    ": mesclar uma camada também integra as que estão abaixo dela."
-  ],
-  "82f90776dbf36695": [
-    ["size"],
-    " ",
-    [
-      "terms",
-      "select",
-      {
-        "cr": "solicitações de alteração encadeadas",
-        "mr": "merge requests encadeados",
-        "other": "pull requests encadeados"
-      }
-    ],
-    " pelo branch base."
-  ],
-  "3050b8972fc460c8": ["Ações do #", ["number"]],
-  "37cf0f199f9afac1": "Parar de acompanhar",
-  "7d81dfc4935197f7": "Acompanhar alterações",
-  "4b45e056cfaefaf6": "Dispensar da thread",
-  "5f029a6440de2840": "Itens vinculados indisponíveis",
-  "f4c3f09d10b451b3": "O ambiente da thread não está disponível.",
-  "7079fde621bea037": [
-    [
-      "openCount",
-      "plural",
-      {
-        "one": [["openCount"], " aberto"],
-        "other": [["openCount"], " abertos"]
-      }
-    ],
-    " · ",
-    [
-      "linkCount",
-      "plural",
-      {
-        "one": [["linkCount"], " vinculado"],
-        "other": [["linkCount"], " vinculados"]
-      }
-    ]
-  ],
-  "106c1bf3308a8c33": "Acompanhando: o agente é ativado quando as verificações terminam, alguém comenta ou o branch entra em conflito",
-  "15a560968264b0ed": "Abrir",
-  "a4e0e1e0bad3dcd8": "Nenhum pull request vinculado",
-  "973b668999e33451": "Os pull requests que o agente abrir a partir desta thread aparecem aqui. Vincule um você mesmo por URL ou número.",
-  "24303a7d08e18647": "Issues",
-  "c90f05b0ffda7189": [
-    "sincronizado",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "7d160729d1afcd58": "Vincular pull request",
-  "55faeb9d7bd3c7ba": "Não foi possível atualizar os arquivos vistos",
-  "9c7f39f0755f6d53": "Checkout feito, mas não confirmado no commit mais recente",
-  "1a4a339d41cca074": [
-    "Não foi possível confirmar este checkout no commit mais recente ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "da solicitação de alteração",
-        "mr": "do merge request",
-        "other": "do pull request"
-      }
-    ],
-    ", então o código pode ser diferente. Commits locais ou trabalho sem commit mantêm um checkout onde ele está."
-  ],
-  "c16daa997ef15f38": "Merge",
-  "6cc017d9a8cb9ab3": "Squash e merge",
-  "04d5b11def8ab0fe": "Rebase e merge",
-  "861dd46ff249853c": "Merge fast-forward",
-  "cbc1fa5aa9c79e1a": "Corrigir nesta thread",
-  "89db2c7440f09a28": "Corrigir os apontamentos nesta thread",
-  "de362c885cc0eb94": "Corrigir os apontamentos em uma thread",
-  "1e4cf3ff5b623253": [["pending"], " de ", ["total"], " em execução"],
-  "d9d94f6262580527": [["actionRequired"], " de ", ["total"], " aguardando ação"],
-  "e9b143ff56fcc911": [["failed"], " com falha"],
-  "65188586054eb059": [["failed"], " de ", ["total"], " falhando"],
-  "6ec90227c1607200": "Todas as verificações passaram",
-  "60da053abc3c4c8d": [["passed"], " de ", ["total"], " passando"],
-  "e8e00a75a64613fd": [
-    "abriu ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "esta solicitação de alteração",
-        "mr": "este merge request",
-        "other": "este pull request"
-      }
-    ]
-  ],
-  "3979ff2f2d666a00": "Verifique se o branch ainda existe e não está em checkout em outro lugar e tente novamente.",
-  "458fa3d4db5c5285": ["Limite de taxa do ", ["providerName"], " atingido"],
-  "be50a89e36ec3759": [
-    "O ",
-    ["providerName"],
-    " está limitando as solicitações temporariamente, então este diff não pôde ser carregado. Tente novamente quando o limite renovar ou veja as alterações no ",
-    ["providerName"],
-    "."
-  ],
-  "faf080a8519b6232": "Não foi possível carregar as alterações",
-  "e239fae7987bf83d": [
-    "O ambiente não conseguiu carregar o diff ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "desta solicitação de alteração",
-        "mr": "deste merge request",
-        "other": "deste pull request"
-      }
-    ],
-    ". Tente novamente ou veja as alterações no ",
-    ["providerName"],
-    "."
-  ],
-  "c25af012d8b60677": "Aberto",
-  "5fff69737b24d87d": "Rascunho",
-  "bcdbd67c1aa33eca": "Fechado",
-  "a47b852425d1385a": "Mesclado",
-  "1b604ba15b1939c0": "Abrir no host",
-  "90affb45e8855742": ["Abrir no ", ["host"]],
-  "3e8600bbd366d3b6": "Copiar link",
-  "6a3ad942ccef649c": "Não foi possível copiar o link",
-  "aa33f1bf18961089": "Revisão solicitada",
-  "01ae2533bad86ff9": "De sua autoria",
-  "37305383d6d62f7a": "Outros",
-  "7b11edc242a29002": "Revisando",
-  "5fdab46eb9ca236f": "De sua autoria",
-  "bfe64d19a9ab2aa8": "Pronto para merge",
-  "b6edb2d330721604": "Aguardando você",
-  "331f9006b4859f9c": "Mais recentes",
-  "982b7558f3bba684": "Mais antigos",
-  "570cc7f3230efa0a": "Maiores",
-  "6e494a3d9c29d14a": "Menores",
-  "331f996f662b518c": "Aguardando revisão",
-  "4fc09b0b8e318d50": ["Conflita com ", ["baseBranch"]],
-  "d967b0104ee266d8": "Tem conflitos",
-  "00fa39796ba143d1": "Em execução",
-  "9ebfbb25fac124f7": "Aguardando ação",
-  "15a10219aff982fb": "Passou",
-  "3453c4f772b5e8e7": "Falhou",
-  "3c49349959e8c1d3": "Cancelada",
-  "2f58184a4d874f06": "Pulada",
-  "5bce0f9d1eb41c39": "Neutra",
-  "0b232608131cc08f": "Aguardando aprovação",
-  "573791b020560b33": "Todas as verificações passaram",
-  "0e5132973ebc16b0": "Algumas verificações não tiveram sucesso",
-  "9aac6b5a4c32e535": "Algumas verificações ainda não terminaram",
-  "444097f14feb63c5": "Aprovado",
-  "1c995f89461b6918": "Aprovou alterações anteriores",
-  "359dba03e38fe003": "Solicitou mudanças em alterações anteriores",
-  "bc9204b56ac17f2f": "Revisão de alterações anteriores descartada",
-  "b7699bf8ae4569c3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " com falha"],
-        "other": [["count"], " com falha"]
-      }
-    ]
-  ],
-  "46c60b6d49263467": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " aguardando ação"],
-        "other": [["count"], " aguardando ação"]
-      }
-    ]
-  ],
-  "7a101aceb8045610": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " em execução"],
-        "other": [["count"], " em execução"]
-      }
-    ]
-  ],
-  "343cc712edff0d9a": [
-    [
-      "workflows",
-      "plural",
-      {
-        "one": [["workflows"], " workflow"],
-        "other": [["workflows"], " workflows"]
-      }
-    ],
-    " e ",
-    [
-      "checks",
-      "plural",
-      {
-        "one": [["checks"], " verificação"],
-        "other": [["checks"], " verificações"]
-      }
-    ],
-    " aguardando ação"
-  ],
-  "59e81cf2daf56171": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " workflow aguardando aprovação"],
-        "other": [["count"], " workflows aguardando aprovação"]
-      }
-    ]
-  ],
-  "14ea8ab4aea36766": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " verificação aguardando ação"],
-        "other": [["count"], " verificações aguardando ação"]
-      }
-    ]
-  ],
-  "3067f0998a85baff": ["Abrir o perfil de ", ["login"]],
-  "e8f34134e0717d84": "Abrir perfil",
-  "536afa69113b3cdc": "PRs que pedem minha revisão",
-  "3c0e3770fb13d6a9": "Os dados da pilha podem estar desatualizados. Não foi possível atualizá-los.",
-  "3b020e1cfbe7b7de": "Atualizando a pilha… Mostrando os dados salvos.",
-  "708c65c108a697e9": "Merge solicitado",
-  "f41625bd9dbab266": "Marcado como pronto para revisão",
-  "86f4e5be2bc437db": "Convertido em rascunho",
-  "a65b3d08581f3b91": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Solicitação de alteração reaberta",
-        "mr": "Merge request reaberto",
-        "other": "Pull request reaberto"
-      }
-    ]
-  ],
-  "19f2cd6eba241fe0": "Branch atualizado com o branch base",
-  "b700ff2af8ed3e44": "Merge automático ativado",
-  "b92f8d767141ea49": "Merge automático desativado",
-  "93259773fdc92700": "Workflows aprovados",
-  "2d388b5fe6a02fcc": "Não foi possível ativar o merge automático",
-  "739c6af9b23c2762": "Não foi possível desativar o merge automático",
-  "4567f447ab644255": "O host recusou. Verifique se você tem acesso de gravação e se o branch base não divergiu de um jeito que o host não consegue mesclar.",
-  "5aeab156de5a401f": "O host recusou. Verifique se o merge automático está ativado neste repositório e se você tem acesso de gravação.",
-  "7d63b633f9abbc41": [
-    [
-      "total",
-      "plural",
-      {
-        "one": [["closed"], " de ", ["total"], " pull request fechado"],
-        "other": [["closed"], " de ", ["total"], " pull requests fechados"]
-      }
-    ]
-  ],
-  "57ea90f3b2eb4784": [
-    [
-      "closed",
-      "plural",
-      {
-        "one": [["closed"], " pull request fechado"],
-        "other": [["closed"], " pull requests fechados"]
-      }
-    ]
-  ],
-  "095a31bac63ac346": "Não foi possível atualizar o pull request da thread",
   "8ea93270a64cab1d": "Pesquisar no conteúdo do projeto…",
   "3a69e037cacc240b": ["Pesquisar no conteúdo dos arquivos de ", ["project"]],
   "add8167a1410648f": "Diferenciar maiúsculas e minúsculas",
@@ -22023,6 +20128,8 @@
   "1678039af0cea7ea": "Tipo de pergunta",
   "543a3951db444a35": "Todos os tipos",
   "a38e1ea592180dcf": "Ordem",
+  "fec209115d4b4c5c": "Mais antigos primeiro",
+  "d17f0d32825215a6": "Mais recentes primeiro",
   "ac0aa5d12ede894b": "Carregando execuções de workflow",
   "cbffef669b8d6c8f": "Ainda não foi executado.",
   "3c5913885f50099a": "Nenhuma execução corresponde ao filtro.",
@@ -22451,130 +20558,5 @@
   "ba2789c7eafe61e9": "Não foi possível copiar as células selecionadas.",
   "8a87fc86137536a5": "Planilhas",
   "397d7cee615a9376": [["count"], "+ páginas"],
-  "36e79f10e316305e": "Pré-visualização limitada a 1.000 páginas.",
-  "54be3592ceac7c09": [
-    [
-      "total",
-      "plural",
-      {
-        "one": ["código removido, mostrando ", ["shown"], " de ", ["total"], " linha do diff"],
-        "other": ["código removido, mostrando ", ["shown"], " de ", ["total"], " linhas do diff"]
-      }
-    ]
-  ],
-  "e76447cde59a33dc": [
-    [
-      "total",
-      "plural",
-      {
-        "one": ["mostrando ", ["shown"], " de ", ["total"], " linha do diff"],
-        "other": ["mostrando ", ["shown"], " de ", ["total"], " linhas do diff"]
-      }
-    ]
-  ],
-  "096b3d102dab8453": ["Abrir ", ["path"], " em Código"],
-  "c6f1cf8fa65bd731": "Pergunte ao agente sobre estas linhas…",
-  "b49050ab2461b353": "Perguntar ao agente",
-  "8808ccb28390d7b6": [
-    "Carregando ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "..."
-  ],
-  "c975133c24d68bb3": [
-    "As linhas ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "-",
-    {
-      "i": 4,
-      "v": "v"
-    },
-    " de",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " não estão no diff carregado."
-  ],
-  "400e883fd0e1a9b6": "Abrir em Código",
-  "67d8d81163c601bc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " nota"],
-        "other": [["count"], " notas"]
-      }
-    ]
-  ],
-  "00e01016036ec853": "Notas desta parada",
-  "21f01eabc7b5096e": "Tour de revisão",
-  "16d94435a8c5fa70": [
-    [
-      "total",
-      "plural",
-      {
-        "one": [["reviewed"], " de ", ["total"], " lido"],
-        "other": [["reviewed"], " de ", ["total"], " lidos"]
-      }
-    ]
-  ],
-  "a4d53f024fc1fa78": ["Parada ", ["number"], ", lida"],
-  "3c1b7cb5b0ae0669": "Olhe com atenção",
-  "b4c1ea2f33787ddd": "Um tradeoff a ponderar",
-  "77e43456845c79a6": "Um contrato a verificar",
-  "3e2bfa1bf4ad5551": "Uma decisão de produto",
-  "639eca5ec1a73f26": "Um risco a avaliar",
-  "391039d1a7a1a337": "Uma decisão de acessibilidade",
-  "4b13408f82da728d": "Parada anterior",
-  "8c1c30d4693ca746": "Próxima parada",
-  "e939b82d11ab1f54": "Também nesta parada",
-  "9dcb18a39ba4ef62": "Arquivos nesta parada",
-  "82e38af285845cd4": "Carregando o diff...",
-  "834913554fc51dd1": "Este arquivo não está no diff carregado.",
-  "272aeef8deaa6a25": "Pergunte a um agente: ",
-  "d288c7daac339ced": [
-    "Parada ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " de ",
-    {
-      "i": 2,
-      "v": "v"
-    }
-  ],
-  "8a79c29136eccfc5": "Perguntas a considerar",
-  "ece7c08d198323df": "Perguntar sobre esta parada",
-  "ebca1b949acd0b6f": [
-    "Próxima: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "dc51df37e4ab575c": "Concluir revisão",
-  "ecf7a70f99c95a3a": [
-    "Não foi possível carregar o diff, então faltam trechos: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b30e4bab74bac872": "Esta alteração não tem arquivos para o tour.",
-  "8a7fde7c3ead39fc": "Guia de revisão pronto",
-  "6d7f7e9d1c304fbf": "O guia de revisão falhou",
-  "3c0251c48f1b09b1": "Abrir guia",
-  "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão"
+  "36e79f10e316305e": "Pré-visualização limitada a 1.000 páginas."
 }

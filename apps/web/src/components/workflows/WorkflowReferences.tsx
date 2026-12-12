@@ -18,8 +18,7 @@ import { cn } from "../../lib/utils";
 import { ISSUES_PANEL_REF, useRightPanelStore } from "../../rightPanelStore";
 import { IssueDetailPanel } from "../issue/IssueDetailPanel";
 import { readIssueListPreferences } from "../issue/issueListPreferences";
-import { PullRequestDetailPanel } from "../pullRequest/PullRequestDetailPanel";
-import { PULL_REQUEST_STATE_PRESENTATION } from "../pullRequest/pullRequestIcons";
+import { PULL_REQUEST_STATE_PRESENTATION } from "../forge/pullRequestIcons";
 import { Button } from "../ui/button";
 
 /** A reference, or a run's subject, which says nothing of where it stands. */
@@ -92,7 +91,7 @@ export function WorkflowReferenceChip({
   );
 }
 
-const shortcutContext = () => ({
+const _shortcutContext = () => ({
   terminalFocus: isTerminalFocused(),
   terminalOpen: false,
   previewFocus: false,
@@ -136,19 +135,7 @@ export function useOpenReferencePage(
     }
     const pullRequest = workflowReferencePullRequest(reference);
     if (pullRequest !== null) {
-      return () =>
-        void navigate({
-          to: "/pull-requests",
-          search: {
-            involvement: "all",
-            state: "all",
-            repository: pullRequest.repository,
-            number: pullRequest.number,
-            ...(pullRequest.host === undefined ? {} : { selectedHost: pullRequest.host }),
-            selectedProjectId: pullRequest.projectId,
-            selectedEnvironmentId: environmentId,
-          },
-        });
+      return null;
     }
     return null;
   };
@@ -165,17 +152,6 @@ export function WorkflowReferencePanel({
   const issue = workflowReferenceIssue(reference);
   if (issue !== null) {
     return <IssueDetailPanel environmentId={environmentId} reference={issue} />;
-  }
-  const pullRequest = workflowReferencePullRequest(reference);
-  if (pullRequest !== null) {
-    return (
-      <PullRequestDetailPanel
-        environmentId={environmentId}
-        reference={pullRequest}
-        shortcutsEnabled={false}
-        getShortcutContext={shortcutContext}
-      />
-    );
   }
   // A kind this client does not know yet: what the run knows of it, and where it lives.
   return (

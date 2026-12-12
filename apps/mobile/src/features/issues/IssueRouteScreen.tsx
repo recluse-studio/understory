@@ -51,16 +51,13 @@ import { usePullToRefresh } from "../../state/use-pull-to-refresh";
 import { useAdaptiveWorkspaceLayout } from "../layout/AdaptiveWorkspaceLayout";
 import { WorkflowRunsAbout } from "../workflows/WorkflowRunsAbout";
 import { useAndroidWorkspaceBack } from "../layout/workspace/useAndroidWorkspaceNavigation";
-import { PullRequestDescription } from "../pull-requests/PullRequestDescription";
-import {
-  PullRequestMarkdown,
-  PullRequestMarkdownRepository,
-} from "../pull-requests/PullRequestMarkdown";
-import { PullRequestAvatar } from "../pull-requests/PullRequestPresentation";
-import { ReactionPills } from "../pull-requests/PullRequestReactions";
-import { PullRequestSectionHeading } from "../pull-requests/PullRequestSectionHeading";
-import { pullRequestStatus } from "../pull-requests/pullRequestStatus";
-import { usePullRequestConnected } from "../pull-requests/usePullRequestConnected";
+import { PullRequestDescription } from "../forge/PullRequestDescription";
+import { PullRequestMarkdown, PullRequestMarkdownRepository } from "../forge/PullRequestMarkdown";
+import { PullRequestAvatar } from "../forge/PullRequestPresentation";
+import { ReactionPills } from "../forge/PullRequestReactions";
+import { PullRequestSectionHeading } from "../forge/PullRequestSectionHeading";
+import { pullRequestStatus } from "../forge/pullRequestStatus";
+import { usePullRequestConnected } from "../forge/usePullRequestConnected";
 import { IssueCommentComposer } from "./IssueCommentComposer";
 import { issueIdentity, issueParamsKey, issueTarget, type IssueParams } from "./issueParams";
 import {

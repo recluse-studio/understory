@@ -119,7 +119,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useAssetUrl } from "../../state/assets";
-import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
+import { PullRequestGlyph } from "../forge/pullRequestGlyphs";
 import { useOpenLinkedThread, useOpenLinkedThreadRead } from "./useOpenLinkedThread";
 import { useThreadShell } from "../../state/entities";
 import { environmentPresentations } from "../../state/presentation";

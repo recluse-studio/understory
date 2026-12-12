@@ -241,7 +241,7 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Removes ~61.5k lines and 18 MCP tools while preserving local diffs, local git, and GitHub repo auth/lookup.
   depends: [D06]
-  status: TODO
+  status: DONE (2026-12-12; retired server pullRequest/, PR sync/watch reactors, ThreadPullRequestService, pullRequests MCP toolkit, all 35 pullRequests.* + 3 git PR RPCs, and PR workbench views across web, mobile, and mobile-nitro while preserving shared forge UI for Issues, local Diff & Code Review, and GitHub repo auth/lookup; 29-package typecheck + d07-pull-requests.test.ts pass)
 
 - id: D08
   title: Remove custom theme editor and VS Code / OpenVSX theme importer (keep Understory dark & light)

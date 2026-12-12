@@ -2,7 +2,7 @@ import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { sourceControlInstallHintText } from "@undrstrytools/client-runtime/contract-labels";
 import { msg, T, useGT, useMessages, Var, select } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
-import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
+import { changeRequestTermKind } from "./forge/changeRequestTerm";
 import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import {
@@ -89,7 +89,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "~/components/ui/popover";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { Textarea } from "~/components/ui/textarea";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
+import { Tooltip, TooltipTrigger } from "~/components/ui/tooltip";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { useOpenInPreferredEditor } from "~/editorPreferences";
 import {
@@ -138,7 +138,6 @@ import {
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import { scopeProjectRef } from "@undrstrytools/client-runtime/environment";
 import { formatDiffCount } from "@undrstrytools/client-runtime/diff-count";
-import { ChangeBreakdownGrid } from "./pullRequest/ChangeBreakdownGrid";
 import { useOpenLink } from "~/browser/useOpenLink";
 
 /** The folder a Git actions control acts on: a thread's own folder or a tracked repository. */
@@ -1100,7 +1099,7 @@ function CheckoutGitActionsControl({
     changesPreview.data?.sources.find((source) => source.kind === "branch-range"),
   );
   const changesTotals = resolvedChangesTotals ?? { insertions: 0, deletions: 0 };
-  const changesBreakdown = resolvedChangesTotals?.breakdown ?? null;
+  const _changesBreakdown = resolvedChangesTotals?.breakdown ?? null;
   const changesBaseLabel = resolvedChangesTotals
     ? resolvedChangesTotals.baseRef === null
       ? gt`Uncommitted`
@@ -1814,15 +1813,6 @@ function CheckoutGitActionsControl({
               </span>
             </span>
           </TooltipTrigger>
-          {changesBreakdown && (changesTotals.insertions > 0 || changesTotals.deletions > 0) ? (
-            // Base UI fixes the popup width on open; remeasure when the breakdown changes.
-            <TooltipPopup key={JSON.stringify(changesBreakdown)} side="bottom">
-              <ChangeBreakdownGrid
-                breakdown={changesBreakdown}
-                total={{ additions: changesTotals.insertions, deletions: changesTotals.deletions }}
-              />
-            </TooltipPopup>
-          ) : null}
         </Tooltip>
       ) : null}
 

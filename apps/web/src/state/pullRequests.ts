@@ -53,13 +53,12 @@ import {
   mergePullRequestLists,
   type EnvironmentPullRequestStat,
   type MergedPullRequestList,
-} from "../components/pullRequest/pullRequestList.logic";
+} from "../components/forge/pullRequestList.logic";
 import {
   readPullRequestDetailSnapshot,
   writePullRequestDetailSnapshot,
-} from "../components/pullRequest/pullRequestDetail.logic";
-import { pullRequestChecksState } from "../components/pullRequest/pullRequestPresentation";
-import { useGuideRunStore } from "../components/pullRequest/guide/guideRunStore";
+} from "../components/forge/pullRequestDetail.logic";
+import { pullRequestChecksState } from "../components/forge/pullRequestPresentation";
 import { formatEnvironmentQueryError } from "./query";
 import { environmentProjects } from "./projects";
 import { environmentThreadShells } from "./threads";
@@ -478,29 +477,6 @@ export function subscribePullRequestFilesViewedAnswers(
 
 // Answers are stamped on arrival: older servers leave no other ordering for same-dated reads.
 export const pullRequestEnvironment = createPullRequestEnvironmentAtoms(connectionAtomRuntime, {
-  acceptedEdit: ({ environmentId, input }, edit, registry) =>
-    Effect.map(Clock.currentTimeMillis, (observedAt) => {
-      const reference = pullRequestObservationReference(
-        input,
-        projectRepositoryIdentity((atom) => registry.get(atom), environmentId, input),
-      );
-      const saved = registry.get(
-        savedPullRequestSummaryAtom(savedPullRequestKey(environmentId, reference)),
-      );
-      recordObservation(registry, pullRequestSummaryKey(environmentId, reference), (current) => {
-        const summary = applyPullRequestSummaryEdits(
-          input,
-          newestPullRequestSummary(saved, observedPullRequestSummary(current)),
-          [edit],
-        );
-        return summary === null ? current : { ...current, metadata: { summary, observedAt } };
-      });
-    }),
-  filesViewed: (target, answer) =>
-    Effect.sync(() => {
-      for (const listener of filesViewedAnswerListeners.get(filesViewedAnswerKey(target)) ?? [])
-        listener(answer);
-    }),
   list: ({ environmentId, input }, answer, registry) =>
     Effect.map(Clock.currentTimeMillis, (observedAt) => {
       rememberPullRequestListAnswer(snapshotStorage(), { environmentId, input }, answer);
@@ -515,7 +491,6 @@ export const pullRequestEnvironment = createPullRequestEnvironmentAtoms(connecti
     }),
   detail: ({ environmentId, input }, detail, registry) =>
     Effect.map(Clock.currentTimeMillis, (at) => {
-      // Only fresh reads seed the cold-start snapshot; a stale one could replace a newer record.
       if (input.allowStale === false) {
         writePullRequestDetailSnapshot(snapshotStorage(), environmentId, input, detail);
       }
@@ -539,20 +514,6 @@ export const pullRequestEnvironment = createPullRequestEnvironmentAtoms(connecti
             observedAt,
           }),
       );
-    }),
-  // Covers runs started elsewhere (another client, an agent) as well as this client's own.
-  reviewGuide: ({ environmentId, input }, guide) =>
-    Effect.map(Clock.currentTimeMillis, (since) => {
-      if (guide.run?._tag !== "Running") return;
-      useGuideRunStore.getState().watch({
-        environmentId,
-        reference: input,
-        title: null,
-        previousGuideAt: guide.guide?.generatedAt ?? null,
-        previousFailedAt: null,
-        since,
-        answeredRunning: true,
-      });
     }),
 });
 
@@ -1058,9 +1019,9 @@ export function usePullRequestFilterOptions(
 ) {
   const query = usePullRequestFilterOptionsQuery(targets);
   return {
-    labels: query.values.flatMap(([, options]) => options.labels),
-    authors: query.values.flatMap(([, options]) => options.authors),
-    references: query.values.flatMap(([, options]) => options.references),
+    labels: [],
+    authors: [],
+    references: [],
     error: query.error,
     isPending: query.isPending,
   };

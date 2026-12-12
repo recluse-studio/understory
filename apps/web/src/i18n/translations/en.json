@@ -3268,9 +3268,6 @@
   "35dbd4fa0d95b57e": "Other entries in this grouped project are unaffected.",
   "0e54bead1984a4c7": "This action cannot be undone.",
   "2aa4d65e517a89f9": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Understory.",
-  "f35ed412353e4761": "The environment did not respond to the PR request.",
-  "fbd8f6c6e68baa18": "The environment was removed.",
-  "d08ccb18ce9f350f": "The environment HTTP connection is not ready.",
   "bc5b3e98befaf0e5": ["Environment ", ["environmentId"], " is offline."],
   "a73d2c3ed489108b": ["Environment ", ["environmentId"], " is blocked."],
   "c1600e511e771dce": ["Environment ", ["environmentId"], " is not connected."],
@@ -6468,7 +6465,6 @@
   "0a11016604287688": "Find on page in browser",
   "39314babd17a059d": "Copy PR link",
   "646a8bc95b317f8c": "Copy thread",
-  "a9d175e987c826db": "Link pull request to thread",
   "521642b9445bb6f1": "Show linked items",
   "2d3d7b18b952105e": "Restart agent session",
   "9f8126ae246984b2": "Agent session will restart",
@@ -7307,144 +7303,6 @@
   "7785c646ab28ec28": "Could not check provider updates",
   "764dfb165791b02e": "Updating…",
   "d3ce1a00115898a6": "Update all",
-  "097873d204a07603": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"]
-  ],
-  "57615e0335936983": [
-    "Failed to prepare ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " thread."
-  ],
-  "744327da29fbdb44": [
-    "Paste a ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " URL, checkout command, or enter 123 / #123."
-  ],
-  "372fde79e43bc745": [
-    "Use a ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " URL, checkout command, 123, or #123."
-  ],
-  "22ab13452c9af08b": [
-    "Resolve a ",
-    ["provider"],
-    " ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    ", then create the draft thread in the main repo or in a dedicated worktree."
-  ],
-  "ecbacbb523d589e4": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "287e7058664a2a5b": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "MR",
-        "other": "PR"
-      }
-    ],
-    " URL, checkout command, or #42"
-  ],
-  "67bc582c6ade2a55": [
-    [
-      "state",
-      "select",
-      {
-        "closed": "closed",
-        "merged": "merged",
-        "open": "open",
-        "other": [["state"]]
-      }
-    ]
-  ],
-  "bc305367f8565619": [
-    "Resolving ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    "..."
-  ],
-  "599453e38fabc528": "Preparing local...",
-  "409d4e3b30b7277b": "Local",
-  "114edde9e2c5b90c": "Preparing worktree...",
-  "c9f1f42e42062d68": "Worktree",
-  "342fce3f0f370020": [
-    "#",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ·",
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " to",
-    " ",
-    {
-      "i": 3,
-      "v": "v"
-    }
-  ],
   "cdf3e0b86fa4f6c9": ["Hold ", ["shortcut"], " or press twice to quit"],
   "d71dae2d1974f886": ["Press ", ["shortcut"], " again to quit"],
   "95edd468c7119d8f": "Could not reopen view",
@@ -10031,6 +9889,7 @@
   "912fdb97fe4427d7": "Cancel speech generation",
   "6f0e108a57a89d78": "Pull requests unavailable",
   "08a10a8a5791cffb": "Update this environment's Understory server to browse pull requests.",
+  "7e5c7aa3a073cc1b": "Pull request workbench has been removed.",
   "9d4dd7d1d3c2c1bf": "Issues unavailable",
   "d9b4adf5161ced19": "Update this environment's Understory server to browse issues.",
   "d11234c744676a1e": ["Show ", ["label"]],
@@ -10230,155 +10089,6 @@
   "b4d3e3d43fd03323": "Disk",
   "41301931ddd142c7": [["used"], " of ", ["total"], " used, ", ["free"], " free"],
   "8ab1235557b08956": "Choose what to show",
-  "f3e7ef7251a8e6f4": "Added to the composer",
-  "14f9582ca9470f21": "The task is in the composer. Read it over, then send.",
-  "3ea879ebf405b05e": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    ", ",
-    ["state"],
-    ": ",
-    ["title"]
-  ],
-  "4bb41c5c2ba63eee": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    ", ",
-    ["state"]
-  ],
-  "4c56b047f954c5f4": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    ": ",
-    ["title"]
-  ],
-  "b1c1e3e9d293a9fe": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " file"],
-        "other": [["formatted"], " files"]
-      }
-    ]
-  ],
-  "6bc1bca9197838d8": "Resolve",
-  "16aa88bba52da633": "Preparing...",
-  "95332e81b0734496": "Check the branch out and resolve the conflicts in a new thread",
-  "00ead26b6ddcf38c": "Resolve the conflicts in this thread",
-  "f4837d40caf91ef1": "Ready",
-  "588527e04795422a": "Marking...",
-  "1d8bf22baeef57f4": [
-    "Mark this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " as ready for review"
-  ],
-  "d493b42285367fe2": "Fix",
-  "d3f2f3307e6c9af6": "Preparing fix",
-  "451565a3fbe62ebe": "Fix the failing checks in a new thread",
-  "6f744f67d3675b25": "Fix the failing checks in this thread",
-  "bb74439dfc2567b5": "Merge",
-  "234204b40d0639b7": "Merging...",
-  "ca9c72bbeb3220e5": [
-    "Merge this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " (",
-    [
-      "method",
-      "select",
-      {
-        "fastForward": "fast-forward",
-        "merge": "merge",
-        "other": "merge",
-        "rebase": "rebase",
-        "squash": "squash"
-      }
-    ],
-    ")"
-  ],
-  "29271645ae45d161": ["Stop watching #", ["number"]],
-  "4d9d14fdf6313400": [
-    "Merge ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    "?"
-  ],
-  "2dd3fb51c232f8b1": [
-    "This merges #",
-    ["number"],
-    " using ",
-    [
-      "method",
-      "select",
-      {
-        "fastForward": "fast-forward",
-        "merge": "merge",
-        "other": "merge",
-        "rebase": "rebase",
-        "squash": "squash"
-      }
-    ],
-    "."
-  ],
-  "a6ec8d86cc659ddc": [
-    "Merge conflicts with ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "159ddd0d146a0f22": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts. Click to stop.",
-  "1cbc8b5db51b4c77": "Merge",
   "9f6da3c4955bdd3a": "Pending",
   "8e87a705b94895b2": "Running",
   "923f23c203c37117": "Tasks",
@@ -12323,6 +12033,386 @@
   "ba30c99f384b47e2": ["'", ["path"], "' does not exist."],
   "889dc706634b035f": "Unable to load folder.",
   "5b1c5de444b1e917": "Could not download file",
+  "4f6e53e33e923a3f": "Show full comment",
+  "48338ee42b00c5bc": "receives changes from",
+  "552cd1d8b82c5688": "Pull request tabs",
+  "3cd3193f5c545013": "Summary",
+  "74e3163daa24f352": "Timeline",
+  "260d3f90ee2189e8": "Code",
+  "3ae42022232d13ad": [
+    "Clipboard API is unavailable while copying ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " checkout command."
+  ],
+  "ba39a0152a285150": [
+    "Failed to copy ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " checkout command to the clipboard."
+  ],
+  "9e3dc1ceb802ad3d": "Loading pull requests",
+  "48cc5f346d634d9b": [
+    "Loading ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ]
+  ],
+  "cfed8e1691896c65": "Back to this thread's pull requests",
+  "a1eaadb274d99e6f": [
+    "Open ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " #",
+    ["number"],
+    " on host"
+  ],
+  "b8d9c5212b4e3869": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Change request",
+        "mr": "Merge request",
+        "other": "Pull request"
+      }
+    ],
+    " actions loading"
+  ],
+  "d37a348d26551bcc": [
+    "Collapse ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " panel"
+  ],
+  "b480c8093f9b7b71": "Copy checkout command",
+  "3acbd8f94b6b0560": "Checkout command copied",
+  "3f045546196dfa10": [
+    "Copy ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " branch"
+  ],
+  "f02a7d2cb457ef60": "Branch name copied",
+  "b1c1e3e9d293a9fe": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["formatted"], " file"],
+        "other": [["formatted"], " files"]
+      }
+    ]
+  ],
+  "c4974782e5c2b1d0": "Reviewers loading",
+  "34ea35ca806412e8": "Labels loading",
+  "f812675493d85e09": "Loading people",
+  "98f7a2942157b827": "Loading timeline",
+  "e1798c659ab01581": [
+    "Loading ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ],
+    " conversation"
+  ],
+  "9c81bb6cea0a08fa": [
+    "updated",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "17d60a07476eb42f": "Reviewers",
+  "166e4903e8ae7b37": "Labels",
+  "fd93f4720ff70aaf": "None",
+  "ab8222ce9132da09": "Description",
+  "904ba7dd648e09c0": "All",
+  "497c9e51db9e4bce": "Drafts only",
+  "2d1a5f9429b12bf0": "Hide drafts",
+  "76182af1ca82e194": "Approved",
+  "b2278352631abb42": "Changes requested",
+  "b2ba395d5f642f3f": "Review required",
+  "dc7b9a7105f8a050": "No reviews",
+  "7b3f43b0c3409434": "Passing",
+  "b2343e2cb2022cae": "Failing",
+  "6160bfe9a5c803d3": "Unavailable",
+  "301b6a247f93d3b3": "Search authors",
+  "1361771d4805f012": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " merge loaded"],
+        "other": [["count"], " merges loaded"]
+      }
+    ]
+  ],
+  "f9d5107e259fc26a": "No authors found",
+  "20e82b9d9020aa30": "Couldn't search authors on the host",
+  "3979310f441ddd5c": "Anyone",
+  "dd633616606eb095": "Search labels",
+  "d14bfd1e3c33026c": "No labels found",
+  "5570e40493f0df67": "Couldn't search labels on the host",
+  "e339f34bb2e4ad66": "Any",
+  "8738fbeb3a1cf5db": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " selected"],
+        "other": [["count"], " selected"]
+      }
+    ]
+  ],
+  "fe4d961437e66da1": "State",
+  "b41dac24853bef0c": "Involvement",
+  "336454176dc64618": "Draft",
+  "724d858915fac684": "Review",
+  "0437621fc311ddec": "Checks",
+  "7ae07df831e1bf38": "Host",
+  "600af0916cb5b73a": "Server",
+  "3f3beaaa9958fb00": "Project",
+  "be82c3e203203181": "Anyone",
+  "fcc675dbe55a5611": "Author",
+  "af7eb4f9c7f0f575": "Filters",
+  "a11d1a8b55c4f3d4": "Pull request video",
+  "308e55392bd026ba": [
+    "Open attachment on",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "878157f103d02582": "Markdown editor mode",
+  "52c1065afd9755da": "Write",
+  "40c823d072934fae": "Preview",
+  "af62cbfbc072050b": "Nothing to preview.",
+  "981bf38a0194ba8d": "Open issue",
+  "59a8c815c74a55ca": "Closed issue",
+  "3446540566683f55": "Mention a user",
+  "1e69f6a7c7aabdb9": "Searching users...",
+  "ed3ad83cd5f9a146": "Couldn't search users on the host",
+  "9840fb83cc4b557e": "No matching users",
+  "e75032bff0f9f3e0": "Reference an issue or change request",
+  "2533fb04e87ded96": "Searching...",
+  "abfc2d0b78393de8": "Couldn't search the host",
+  "c697fb7652f28276": "No matching issues or change requests",
+  "b6ab66822bbf16ae": "The reaction could not be saved",
+  "5bbcf39f010d35cd": [["reaction"], ", ", ["count"]],
+  "4a0fe16bbac8d9cf": "Add a reaction",
+  "8101d1c902969bf7": "Could not load pull requests",
+  "c16daa997ef15f38": "Merge",
+  "6cc017d9a8cb9ab3": "Squash and merge",
+  "04d5b11def8ab0fe": "Rebase and merge",
+  "861dd46ff249853c": "Fast-forward merge",
+  "801cd3f59a6edbbd": "Fix",
+  "cbc1fa5aa9c79e1a": "Fix in this thread",
+  "89db2c7440f09a28": "Fix findings in this thread",
+  "3f3738530c034958": "Fix in a thread",
+  "de362c885cc0eb94": "Fix findings in a thread",
+  "2e27dde274c005b2": "No checks reported",
+  "1e4cf3ff5b623253": [["pending"], " of ", ["total"], " running"],
+  "d9d94f6262580527": [["actionRequired"], " of ", ["total"], " awaiting action"],
+  "e9b143ff56fcc911": [["failed"], " failed"],
+  "65188586054eb059": [["failed"], " of ", ["total"], " failing"],
+  "6ec90227c1607200": "All checks passed",
+  "60da053abc3c4c8d": [["passed"], " of ", ["total"], " passing"],
+  "e8e00a75a64613fd": [
+    "opened this ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "pull request"
+      }
+    ]
+  ],
+  "d58665902099b8e3": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Change request",
+        "mr": "Merge request",
+        "other": "Pull request"
+      }
+    ],
+    " merged"
+  ],
+  "753a8edf1dfd394e": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Change request",
+        "mr": "Merge request",
+        "other": "Pull request"
+      }
+    ],
+    " closed"
+  ],
+  "3979ff2f2d666a00": "Check that the branch still exists and is not checked out elsewhere, then try again.",
+  "c25af012d8b60677": "Open",
+  "5fff69737b24d87d": "Draft",
+  "bcdbd67c1aa33eca": "Closed",
+  "a47b852425d1385a": "Merged",
+  "aa33f1bf18961089": "Review requested",
+  "01ae2533bad86ff9": "Authored",
+  "37305383d6d62f7a": "Others",
+  "7b11edc242a29002": "Reviewing",
+  "5fdab46eb9ca236f": "Authored",
+  "bfe64d19a9ab2aa8": "Merge readiness",
+  "b6edb2d330721604": "Blocked on me",
+  "29d8b88c443dab1f": "Recently updated",
+  "331f9006b4859f9c": "Newest shown",
+  "982b7558f3bba684": "Oldest shown",
+  "570cc7f3230efa0a": "Largest shown",
+  "6e494a3d9c29d14a": "Smallest shown",
+  "331f996f662b518c": "Awaiting review",
+  "4fc09b0b8e318d50": ["Conflicts with ", ["baseBranch"]],
+  "d967b0104ee266d8": "Has conflicts",
+  "00fa39796ba143d1": "Running",
+  "9ebfbb25fac124f7": "Awaiting action",
+  "15a10219aff982fb": "Passed",
+  "3453c4f772b5e8e7": "Failed",
+  "3c49349959e8c1d3": "Cancelled",
+  "2f58184a4d874f06": "Skipped",
+  "5bce0f9d1eb41c39": "Neutral",
+  "0b232608131cc08f": "Awaiting approval",
+  "573791b020560b33": "All checks have passed",
+  "0e5132973ebc16b0": "Some checks were not successful",
+  "9aac6b5a4c32e535": "Some checks haven't completed yet",
+  "444097f14feb63c5": "Approved",
+  "1c995f89461b6918": "Approved earlier changes",
+  "359dba03e38fe003": "Changes requested earlier changes",
+  "b834492b2dc4da77": "Review dismissed",
+  "bc9204b56ac17f2f": "Review dismissed earlier changes",
+  "b7699bf8ae4569c3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " failed"],
+        "other": [["count"], " failed"]
+      }
+    ]
+  ],
+  "46c60b6d49263467": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " awaiting action"],
+        "other": [["count"], " awaiting action"]
+      }
+    ]
+  ],
+  "7a101aceb8045610": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " running"],
+        "other": [["count"], " running"]
+      }
+    ]
+  ],
+  "343cc712edff0d9a": [
+    [
+      "workflows",
+      "plural",
+      {
+        "one": [["workflows"], " workflow"],
+        "other": [["workflows"], " workflows"]
+      }
+    ],
+    " and ",
+    [
+      "checks",
+      "plural",
+      {
+        "one": [["checks"], " check"],
+        "other": [["checks"], " checks"]
+      }
+    ],
+    " awaiting action"
+  ],
+  "59e81cf2daf56171": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " workflow awaiting approval"],
+        "other": [["count"], " workflows awaiting approval"]
+      }
+    ]
+  ],
+  "14ea8ab4aea36766": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " check awaiting action"],
+        "other": [["count"], " checks awaiting action"]
+      }
+    ]
+  ],
+  "3067f0998a85baff": ["Open ", ["login"], "'s profile"],
+  "e8f34134e0717d84": "Open profile",
+  "536afa69113b3cdc": "PRs Requesting My Review",
+  "3c0e3770fb13d6a9": "Stack data may be stale. We couldn’t refresh it.",
+  "3b020e1cfbe7b7de": "Refreshing stack… Showing saved data.",
   "bbb158c9f8808458": "The comment could not be posted",
   "c0a2d58ea50122a3": "The tracker refused it.",
   "687d9e0b04e5d23e": "Add a comment",
@@ -12347,7 +12437,6 @@
       "v": "v"
     }
   ],
-  "166e4903e8ae7b37": "Labels",
   "cdac45c7efe1cfcc": "none",
   "115e0df4e8da2704": "Assignees",
   "7dd58ad67a6de5ba": "none",
@@ -12357,7 +12446,6 @@
   "f0f60d747f7bcd07": "The issue could not be updated",
   "2e281fa90f45f417": "The state could not be changed",
   "62f63229f663a83d": "Change labels",
-  "dd633616606eb095": "Search labels",
   "ae9c59703747ef5b": "This tracker has no labels.",
   "dc0bf5383edd3960": "No label matches that.",
   "e772edf928e3cf7f": "The labels could not be read.",
@@ -12387,15 +12475,12 @@
   "7a35b2050efbd057": ["Activity (", ["count"], ")"],
   "7bab2b82defa0500": "You cannot comment here.",
   "516def6f5a881e00": "Closes this issue",
-  "fd93f4720ff70aaf": "None",
   "b6a29fff7c7c0808": "None",
   "54420465784bb1bd": "Load older comments",
   "a315f1af55e1949b": "Comments could not be loaded.",
   "9d82ebf35bfb4043": "Nothing has happened here yet.",
   "72676bb6ee0259c2": "State",
-  "b41dac24853bef0c": "Involvement",
   "5bcb1854d06fdb27": [["hidden"], " hidden"],
-  "e339f34bb2e4ad66": "Any",
   "2b234896c0ffea22": [
     [
       "count",
@@ -12409,7 +12494,6 @@
   "c6cd4fa0f73cfbee": "Anyone",
   "74f2a3cac928b01b": "Show all",
   "012b7628608bc604": "No matching projects.",
-  "af7eb4f9c7f0f575": "Filters",
   "08247dd39b0c85ff": "Assignee",
   "5cad5a7879c8d38c": "No labels found",
   "74452d03a978e159": "The labels could not be read",
@@ -12442,7 +12526,6 @@
   "f73cafb0c66c7b0e": "Assigned to me",
   "ad695bcabf50c396": "Opened by me",
   "8da8a448c6efc2b2": "Mentioning me",
-  "29d8b88c443dab1f": "Recently updated",
   "b09ad1ea73a1d76c": "Newest",
   "ee07a37a7d4fa36f": "The next page failed.",
   "2efc3a752cd1f1d3": [
@@ -13083,2000 +13166,6 @@
   "02256f26e92f2669": "Certificate hostname mismatch",
   "2e5bc6ed57b6d15a": "Certificate is expired or not yet valid",
   "b876ee71d05a685c": "Too many redirects",
-  "a5f8407d3022c4c2": "Code",
-  "25aabb11cf5057a7": "Tests",
-  "5adf6b20efd9050f": "Mocks",
-  "a797a614624e676b": "Generated",
-  "287c3a4af473530e": "Docs",
-  "9ede48a932e48a47": "Total",
-  "a4c17fd463f82866": "Could not link the pull request.",
-  "074b2e6983bd5858": "Paste a pull request URL or enter 123 / #123.",
-  "acd795adf745f820": "Use a pull request URL, 123, or #123.",
-  "f0e72f780902f355": "Pull request URL or #42",
-  "ec4bf0bce12d6b9c": "Linking...",
-  "3e42814d5a07cf27": "Link",
-  "2fa87a620c5db1e0": "Link pull request",
-  "49c4ec00e1d9271b": "Attach a pull request to this thread by its URL, or by its number for this thread's repository.",
-  "0c29d9cc83d6b7a4": "Could not save maintainer access",
-  "0132728080519974": [
-    "Failed to copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "MR",
-        "other": "PR"
-      }
-    ],
-    " link"
-  ],
-  "df7748381aa2e73b": [
-    "Failed to copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "MR",
-        "other": "PR"
-      }
-    ],
-    " number"
-  ],
-  "0999a23aa5a1ee97": [
-    "Refreshing ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "a94b0ca26f435c08": [
-    "More ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " actions"
-  ],
-  "435d00256ca16f9e": "Opening...",
-  "353cf4b9aaab5043": "Ask a question",
-  "84deec4023218146": [
-    "Adds the ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " to this thread's composer."
-  ],
-  "a08197c08bd1a19a": [
-    "Opens a thread that knows which ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " you mean."
-  ],
-  "fff08167428f5fd4": [
-    "Explain this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "MR",
-        "other": "PR"
-      }
-    ]
-  ],
-  "af9995aeed81e353": "Writing guide...",
-  "c91c01fe3601b4bb": "Write guide",
-  "809ad4bcb44ffae0": "Rewrite guide",
-  "9cafaac53d033b63": "Allow edits from maintainers",
-  "d1def024f139f121": "Ready for review",
-  "5a5b5cef22274c05": "Convert to draft",
-  "591d0c71e4717e80": "Confirm merge?",
-  "4da923a8a4e1a3ee": "Merge now",
-  "d795226536612d09": "Confirm auto-merge?",
-  "407cf5c07f44ac11": "Enable auto-merge",
-  "b820d1850204d197": "Confirm close?",
-  "1b4dcafee2f07c18": [
-    "Close ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "4c5b653603802ee9": "Confirm revert?",
-  "d284c59c31acbf22": "Revert changes",
-  "2e499c9f5bdb7959": "Deleting branch...",
-  "24894c6827082fb9": "Delete branch",
-  "7cbc47dbf1db8280": "Reconnect to delete this branch",
-  "1a573846e5637317": "Refresh",
-  "15eb78d09462585e": "A walk through the diff and what to read closely.",
-  "8b4eec0d51aba17c": "Allow edits from maintainers",
-  "536e6b51857fe979": "Maintainers can push to this branch. If your fork has workflows, this can also give access to its secrets.",
-  "23ffc2d4097c7026": "Disable auto-merge",
-  "2d5b2e803ad5f7d5": [
-    "Copy",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "MR",
-          "cr": "change request",
-          "other": "PR"
-        },
-        "t": "s"
-      }
-    },
-    " ",
-    "number"
-  ],
-  "b744895a9c0266ae": [
-    "Reopen",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "merge request",
-          "cr": "change request",
-          "other": "pull request"
-        },
-        "t": "s"
-      }
-    }
-  ],
-  "6d68e5b480f74ad2": [
-    "Could not load",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "merge request",
-          "cr": "change request",
-          "other": "pull request"
-        },
-        "t": "s"
-      }
-    },
-    " ",
-    "activity"
-  ],
-  "92bb23bf0e906311": ["This branch is out-of-date with ", ["baseBranch"], "."],
-  "03183bdbc98d63e5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "This branch is out-of-date with ",
-          ["baseBranch"],
-          " by ",
-          ["formatted"],
-          " commit."
-        ],
-        "other": [
-          "This branch is out-of-date with ",
-          ["baseBranch"],
-          " by ",
-          ["formatted"],
-          " commits."
-        ]
-      }
-    ]
-  ],
-  "8052c2981bcf08c8": "Update with rebase",
-  "1e849a5eb5bbdb8f": "Update branch",
-  "6b608cfb8e3d6161": "Stacked pull request",
-  "c0e81fa527a62d47": ["Stacked on ", ["baseBranch"]],
-  "8af62738f800a882": "Changes can be cleanly merged.",
-  "ef8d60e92c2f08a2": "Loading breakdown",
-  "8e9aeee24d96f240": "Unable to open check details",
-  "0b74a6dd72e244e7": "Loading checks…",
-  "2e27dde274c005b2": "No checks reported",
-  "3f0916d8b927f5ff": ["Open checks: ", ["summary"]],
-  "fa82bf44ddb6ac2b": ["Checks: ", ["summary"]],
-  "cb116c139cdace98": "No checks reported",
-  "60b56e201607c7ec": "Check details are out of date. Refresh the pull request to update them.",
-  "bdcf2d9ad92a7764": "Unchanged lines are unavailable in a file with cut lines.",
-  "9d7869aadd7bd073": "More comments could not be loaded",
-  "1ddeb314d934b01f": "Reply could not be posted",
-  "19c3c08757f09562": "The comment could not be saved",
-  "c2debe4f557551bb": "The conversation could not be updated",
-  "641d6a11f72881e1": "Changed",
-  "95bf8e3208cb4785": "Viewed",
-  "3f3738530c034958": "Fix in a thread",
-  "8f15be5e1d187898": "Loading more files...",
-  "7629a52e715e3b44": "Add to review",
-  "fd84d6dcf86af841": "Add to agent",
-  "408c4ecef68c639d": "All commits",
-  "4adc3cf341942f27": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Show more (", ["count"], " left)"],
-        "other": ["Show more (", ["count"], " left)"]
-      }
-    ]
-  ],
-  "f192df1431dc553d": ["viewed in ", ["app"]],
-  "b220feac2662ad6e": "viewed",
-  "5ed25b84783d8069": "These ticks are kept here, not on the host",
-  "ca67d4891e3a5259": "Your ticks could not be read",
-  "0e7b7ed3ae845fce": "This count covers only part of the change",
-  "c9ad21889a59a7f5": "Some of this diff was not shown",
-  "8a52f98a7c002b34": "Line comments are written from the whole change",
-  "e92e5e418cebaf3e": "Diff options",
-  "e6aa7d6cb8c10fb1": [
-    "Loading ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " diff..."
-  ],
-  "7c7b5c33688f7dbc": [
-    "This ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " has no file changes."
-  ],
-  "3d254f51c3c13c52": "This commit has no file changes.",
-  "dfe5565a158d0542": "Conversations not on the current diff",
-  "4133604b272aa20f": "Conversations not on the diff loaded so far",
-  "bd862e2901e43c32": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " conversation"],
-        "other": [["count"], " conversations"]
-      }
-    ]
-  ],
-  "050b22cc7940fd2c": "Resize PR Code files",
-  "c55f7505a683844c": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    " files"
-  ],
-  "376c1a919cb09310": "Load more files",
-  "f028016069ad2196": "Couldn't load this diff.",
-  "f989a9f66f567019": "No text diff for this file.",
-  "74edce5ae54a0c49": "Diff too large to display.",
-  "ba3461d203c55cc3": "Loading...",
-  "eeae993d86e0ba3b": "Load diff",
-  "c12888742e7bd0ce": "This file has been pushed to since you marked it viewed.",
-  "d4ccbc96f4d05950": "Changed",
-  "6594b013f63d2a3a": "Viewed",
-  "687f81dd084a5ab0": "The rest of this diff could not be loaded.",
-  "cf44cf4e3479ea7a": "All commits",
-  "d27b1db7f856ec3a": "This host keeps no shared record of which files you have read, so these ticks are kept by this environment. They follow you between the apps connected to it, but the host's own web UI will not show them.",
-  "25d20be14de81560": [
-    "The boxes below are whatever was last read, and empty if nothing has been read yet. ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "1c70364624c9ff9d": "This change has more files than the host will report ticks for in one read, so the count is short and some boxes below start empty.",
-  "d01be46a5dda7091": "The host withheld part of this diff: a binary file, or a change too large to inline.",
-  "0af8911d9ea884e3": "A comment is anchored to the whole change, so switch to All commits to write one.",
-  "41997756eb5309f0": "Diff options",
-  "d9bb5198dee0cfb9": "Hide whitespace changes",
-  "c6f9bb1c747cc0f0": "Wrap lines",
-  "cc988b75573bfe24": "Stacked",
-  "1ca9279177fc7377": "Split",
-  "17767b6a57f72117": [
-    "Line ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "4f6e53e33e923a3f": "Show full comment",
-  "909ecbe2bc11a886": "Could not post the comment",
-  "236c1bc899ab6267": [
-    "Comment on this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "99a4e269ab300c6e": "Closing...",
-  "2fe52a7e71cfd348": "Close with comment",
-  "0757781b553d5bb3": "Reopening...",
-  "6d4506b6f3c8fade": "Reopen with comment",
-  "aaa212f81aa6483f": "Posting...",
-  "c79b18d50cc65904": "Close with comment",
-  "446f0c6ecafe2aef": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Review ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change request",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          ", ",
-          ["count"],
-          " comment pending"
-        ],
-        "other": [
-          "Review ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change request",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          ", ",
-          ["count"],
-          " comments pending"
-        ]
-      }
-    ]
-  ],
-  "293f5b8cb9b64943": [
-    "Review ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "4a572ab5c4fd3b68": [
-    "Comment on ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "af431acfc9a22dfc": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " composer"
-  ],
-  "6c2d0fc2a693a5d9": "Composer mode",
-  "628f5a2b4d213790": ["Review (", ["count"], ")"],
-  "d5028d0a82898ae7": "Review",
-  "23185f14edb9c8ae": "Discard pending line comments",
-  "9864e63ca4ff358a": "Close composer",
-  "29fb3b6df867952f": "Comment",
-  "80f4072d6a200117": "Checking out...",
-  "6d3317b4cf8f0db7": "Check out",
-  "ea920c951eb5d3d8": "Resolve conflicts",
-  "d5c847f276c0b2f0": [
-    ["label"],
-    ": the host will merge this on its own once its requirements are met"
-  ],
-  "4e4c2216dece760d": "Enabling...",
-  "5bfd2fec5d870931": "Approving...",
-  "b581e95321046024": "Confirm approve?",
-  "4126e9ffcc03ecca": "Approve workflows to run",
-  "249c643b02ef3ea5": [
-    "Check out this",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "merge request",
-          "cr": "change request",
-          "other": "pull request"
-        },
-        "t": "s"
-      }
-    }
-  ],
-  "443742ebc45e90e4": "In a separate worktree",
-  "6035b70e92f126e3": "Its own folder and thread. Nothing you have open moves.",
-  "0611af5c77d01f62": "In this repository",
-  "aae4e44328ff5289": "Switches the branch you are working in.",
-  "9118979e7d982335": "Ready for review",
-  "68be0490e24fc785": "Approve workflows to run",
-  "981704551d2ae102": "Confirm approve?",
-  "cfed8e1691896c65": "Back to this thread's pull requests",
-  "a1eaadb274d99e6f": [
-    "Open ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    " on host"
-  ],
-  "02f1d50d9fd962cd": ["Open ", ["repository"], " repository"],
-  "2b55951478b71805": "Back to pull requests",
-  "48338ee42b00c5bc": "receives changes from",
-  "552cd1d8b82c5688": "Pull request tabs",
-  "0b8c80d71e19239f": [
-    "Could not merge this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "05035d87854acd71": "Could not mark this ready for review",
-  "2fd347b1a1b8416b": "Could not convert this to a draft",
-  "6ed41d97f2d789a6": [
-    "Could not close this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "366c0b46119d1430": [
-    "Could not reopen this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "9df82bb0a795d054": "Could not update this branch",
-  "0a2a434b57753764": "Could not turn on auto-merge",
-  "296b1f443c82bfd8": "Could not turn off auto-merge",
-  "988eb7d202bbf049": [
-    "Could not open a revert ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "178a00c897fe2d25": "Could not delete this branch",
-  "06aefab4ead61303": "Could not approve workflows",
-  "2b820a4804d61410": "The host refused the merge. Check that you have write access, that the checks it requires have passed, and that the branch is not conflicting.",
-  "e2f91d4dfb703df5": "The host refused it. Check that you have write access to this repository.",
-  "774af37e90d640ec": "The host refused it. Check that you have write access, or that you opened it.",
-  "471da38f91b98ad2": "The host refused it. Check that you have write access, and that the branch still exists.",
-  "753b27041607ce97": "The host refused it. Check that you have write access to the branch (a fork branch also needs its author to allow edits from maintainers), and that it does not conflict with the base.",
-  "f6e7848ced0295d9": "The host refused it. Check that this repository allows auto-merge, that you have write access, and that there is something left for it to wait on.",
-  "6c5c588a808764c5": "The host refused it. Check that you have write access, and that the merge has not already happened.",
-  "465761584f84a934": [
-    "The host refused it. Check that you have write access and that this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " was merged on the host."
-  ],
-  "2dc7537ebf8980d5": "The host refused it. Check that you have write access to the source repository and that the branch has not moved since this page loaded.",
-  "5562b950268e9d66": "The host refused it. Check that you have Actions write access and that these workflow runs are still awaiting approval.",
-  "372cde75448ab688": "Auto-merge (merge)",
-  "9e62c26a8d0c4593": "Auto-merge (squash and merge)",
-  "7b189b6efd157f6b": "Auto-merge (rebase and merge)",
-  "24ea0f1c7bd46287": "Auto-merge (fast-forward merge)",
-  "741d4bddef45ab29": "The host refused it. A rebase stops at the first commit that does not apply cleanly; updating with a merge commit may still work.",
-  "3cd3193f5c545013": "Summary",
-  "024ec064a9f0b185": "Guide",
-  "74e3163daa24f352": "Timeline",
-  "260d3f90ee2189e8": "Code",
-  "2b93a48530141456": "Could not copy checkout command",
-  "3024842038c65a19": [
-    "Clipboard API is unavailable while copying ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " reference."
-  ],
-  "2e386a3de7267908": [
-    "Failed to copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " reference to the clipboard."
-  ],
-  "ebb9b13f13e8ace6": [
-    "Revert ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " opened"
-  ],
-  "4eb7f15cce666cb4": "Branch deleted",
-  "54d4caf4c95350ce": "The question is in the composer. Read it over, then send.",
-  "2de95dc15df69b31": [
-    "The ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " is in the composer. Type your question, then send."
-  ],
-  "c0ddf3d7c5c08ac1": "Could not open a thread",
-  "6c94b1dc306cf78f": "Try again from the project, or open a thread first.",
-  "a95055a8bc99c595": "Asked in a thread",
-  "7730aee3dee27102": [
-    "Preparing the ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " checkout..."
-  ],
-  "8087afe43059f793": "Could not open a thread for the checkout",
-  "d6d84e82fcee7616": [
-    "Could not prepare the ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " checkout"
-  ],
-  "22c11a0a71dcce05": "Checked out here",
-  "08fe3f80641d31db": "Checked out",
-  "24d1d792809b5562": [
-    "This repository is on the ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    "'s branch, with a thread open on it."
-  ],
-  "1692f005d2a22fd0": [
-    "The ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " is in its own worktree, with a thread open on it."
-  ],
-  "8c5f332ff347a550": "Checkout ready",
-  "34bb5bc6948a02bf": [
-    "Could not load ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " activity"
-  ],
-  "1517e82329a0bdd1": ["Delete branch ", ["branch"], "?"],
-  "c4d6af780a065085": [
-    "This deletes ",
-    ["branch"],
-    " from ",
-    ["repository"],
-    ". Local branches and worktrees are not changed."
-  ],
-  "3ae42022232d13ad": [
-    "Clipboard API is unavailable while copying ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " checkout command."
-  ],
-  "ba39a0152a285150": [
-    "Failed to copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " checkout command to the clipboard."
-  ],
-  "becf3e34a74397c7": "Couldn't check stack membership",
-  "6b9d2b7e175ebfa0": "Checking stack membership…",
-  "d3e7281c3d7f33f1": "Auto-merge",
-  "d37a348d26551bcc": [
-    "Collapse ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " panel"
-  ],
-  "659c9447469750cf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " changed file"],
-        "other": [["formatted"], " changed files"]
-      }
-    ]
-  ],
-  "b480c8093f9b7b71": "Copy checkout command",
-  "3acbd8f94b6b0560": "Checkout command copied",
-  "3f045546196dfa10": [
-    "Copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " branch"
-  ],
-  "f02a7d2cb457ef60": "Branch name copied",
-  "a6881a37378baf12": [
-    "New commits were pushed. A merge or review still applies to ",
-    ["sha"],
-    "."
-  ],
-  "1643933e3ad3ea2c": "Load new commits",
-  "c4fbcbd61e1e6c38": "Checks",
-  "667f273235506833": "Comments unavailable",
-  "3300abccca3cab30": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " comment"],
-        "other": [["formatted"], " comments"]
-      }
-    ]
-  ],
-  "6b51a7f49ba4aec0": "Commits unavailable",
-  "c5a7e552ba583177": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " commit"],
-        "other": [["formatted"], " commits"]
-      }
-    ]
-  ],
-  "a8d94a4c87b65d96": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " approval"],
-        "other": [["formatted"], " approvals"]
-      }
-    ]
-  ],
-  "832f247e367dae53": "Show oldest activity first",
-  "97c62fbe95afd1cf": "Show newest activity first",
-  "d17f0d32825215a6": "Newest first",
-  "fec209115d4b4c5c": "Oldest first",
-  "23858658171de9af": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " #",
-    ["number"],
-    " not found"
-  ],
-  "5f9284ed52ff7256": [
-    "It may be an issue rather than a ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    ", or this account can't see it."
-  ],
-  "6d2ebc126fb570a9": "Retry stack lookup",
-  "9c81bb6cea0a08fa": [
-    "updated",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "ed94b223bff0eb75": "Technical details",
-  "9e3dc1ceb802ad3d": "Loading pull requests",
-  "48cc5f346d634d9b": [
-    "Loading ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "b8d9c5212b4e3869": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " actions loading"
-  ],
-  "c4974782e5c2b1d0": "Reviewers loading",
-  "34ea35ca806412e8": "Labels loading",
-  "f812675493d85e09": "Loading people",
-  "98f7a2942157b827": "Loading timeline",
-  "e1798c659ab01581": [
-    "Loading ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " conversation"
-  ],
-  "17d60a07476eb42f": "Reviewers",
-  "ab8222ce9132da09": "Description",
-  "6c14b6f2efbf820c": "Check the review guide model in Settings → Source control & issues.",
-  "0ca61af04ea4ec60": "Reading the change...",
-  "8ef41b4800721c82": "Writing a review guide",
-  "0c73e4c861a65a24": "No review guide yet",
-  "da5fce0e699f036b": "Could not write a review guide",
-  "62130ebf52fc7259": "An agent is reading the change. A large one takes a few minutes. You can leave; you will be told when it is ready.",
-  "d2b16acc2521e9f2": "A guide is a tour of the change: stops through the code in reading order, with the calls only a maintainer can make.",
-  "67a00ee3872d64a9": "Rewriting this guide. You will be told when the new one is ready.",
-  "2039a182936c952f": "Written before the latest push.",
-  "89fe22755a8eca0f": "Could not rewrite this guide. Check the review guide model in Settings → Source control.",
-  "d951ede18d88ab8c": "Rewrite",
-  "7adad5c4beaec7e8": ["Could not put ", ["names"], " on"],
-  "105c3b2b04dec440": ["Could not take ", ["names"], " off"],
-  "afc6809ede6abcbb": "The host refused it. Check that you have triage access on this repository.",
-  "a8e2fb1d8b82f103": "Changing labels needs triage access on this repository",
-  "4ffd62e969e2e7f8": "This repository has no labels.",
-  "3c355b596708d642": "This repository has more labels than are listed here. Apply the rest on the host.",
-  "943e62f113ba6444": "Applied",
-  "67a25c6e94bff34b": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "t": "span",
-      "i": 2,
-      "c": "commented"
-    }
-  ],
-  "40aef797726fc7a7": ["Searching every host for “", ["query"], "”"],
-  "0cded91bcc813e54": "Checking...",
-  "90d5841d810ade3e": "Nothing under these filters",
-  "9c5012ffad51f359": "No pull requests",
-  "60cc693d94033735": "Widen the state, involvement or project filter to see more.",
-  "03b0426dac770d80": "Pull requests from every project in this workspace appear here.",
-  "a4eda188f4f06e36": "Load more pull requests",
-  "45084f66eb18094b": "No projects in this workspace",
-  "12caa5f714eef2d1": "Add a project, and the pull requests from its repository appear here.",
-  "f93c662f9f98d7b3": [
-    "Nothing matches “",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”"
-  ],
-  "335f16c766b675f9": "The hosts were searched for it. Try fewer words, or search by number, author or branch.",
-  "3e2e4940c7332c07": "Clear search",
-  "904ba7dd648e09c0": "All",
-  "497c9e51db9e4bce": "Drafts only",
-  "2d1a5f9429b12bf0": "Hide drafts",
-  "76182af1ca82e194": "Approved",
-  "b2278352631abb42": "Changes requested",
-  "b2ba395d5f642f3f": "Review required",
-  "dc7b9a7105f8a050": "No reviews",
-  "7b3f43b0c3409434": "Passing",
-  "b2343e2cb2022cae": "Failing",
-  "6160bfe9a5c803d3": "Unavailable",
-  "301b6a247f93d3b3": "Search authors",
-  "1361771d4805f012": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " merge loaded"],
-        "other": [["count"], " merges loaded"]
-      }
-    ]
-  ],
-  "f9d5107e259fc26a": "No authors found",
-  "20e82b9d9020aa30": "Couldn't search authors on the host",
-  "3979310f441ddd5c": "Anyone",
-  "d14bfd1e3c33026c": "No labels found",
-  "5570e40493f0df67": "Couldn't search labels on the host",
-  "8738fbeb3a1cf5db": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " selected"],
-        "other": [["count"], " selected"]
-      }
-    ]
-  ],
-  "fe4d961437e66da1": "State",
-  "336454176dc64618": "Draft",
-  "724d858915fac684": "Review",
-  "0437621fc311ddec": "Checks",
-  "7ae07df831e1bf38": "Host",
-  "600af0916cb5b73a": "Server",
-  "3f3beaaa9958fb00": "Project",
-  "be82c3e203203181": "Anyone",
-  "fcc675dbe55a5611": "Author",
-  "a11d1a8b55c4f3d4": "Pull request video",
-  "308e55392bd026ba": [
-    "Open attachment on",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "878157f103d02582": "Markdown editor mode",
-  "52c1065afd9755da": "Write",
-  "40c823d072934fae": "Preview",
-  "af62cbfbc072050b": "Nothing to preview.",
-  "981bf38a0194ba8d": "Open issue",
-  "59a8c815c74a55ca": "Closed issue",
-  "3446540566683f55": "Mention a user",
-  "1e69f6a7c7aabdb9": "Searching users...",
-  "ed3ad83cd5f9a146": "Couldn't search users on the host",
-  "9840fb83cc4b557e": "No matching users",
-  "e75032bff0f9f3e0": "Reference an issue or change request",
-  "2533fb04e87ded96": "Searching...",
-  "abfc2d0b78393de8": "Couldn't search the host",
-  "c697fb7652f28276": "No matching issues or change requests",
-  "0637345f4c31d918": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " more reply"],
-        "other": [["formatted"], " more replies"]
-      }
-    ]
-  ],
-  "1d152e8d87ec59ff": "More replies",
-  "8ad6e11f6c70f005": "View on host",
-  "b6ab66822bbf16ae": "The reaction could not be saved",
-  "5bbcf39f010d35cd": [["reaction"], ", ", ["count"]],
-  "4a0fe16bbac8d9cf": "Add a reaction",
-  "0a1e46afca4b6be6": "Unresolve",
-  "fa70d2a49fb3a393": "Resolve",
-  "704006c1c712ddb9": "Discard this comment",
-  "7df673527a70fc21": [
-    [
-      "count",
-      "plural",
-      {
-        "=1": "Resolved conversation",
-        "other": [["count"], " resolved conversations"]
-      }
-    ]
-  ],
-  "1968340fef77df87": "Resolved",
-  "4100e38c3ee5783a": "Open",
-  "5c9d185d1bf7a872": "Edit comment",
-  "a56008a20d8b5b26": "Load more comments",
-  "6437de1d2ec3e1ec": "Reply",
-  "e5cfa2ed817ba430": "Reply to this conversation",
-  "8fa405d27bb3180a": "Pending. Sent when you submit the review",
-  "2bc15e77eb0c700f": "Outdated",
-  "9dde74668b73ad29": "Reply",
-  "0bfeccb3889fefd7": "Comment",
-  "c92c71007261fb79": "Review submitted",
-  "1549a5d96bbb3b25": "Approve",
-  "30f9faf608c0b074": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " approved"
-  ],
-  "0521b5748d7f17ca": "Request changes",
-  "3b15f9504d621ef8": "The review could not be submitted",
-  "796008d45d7ae861": "The host refused the review. Your draft is still here to try again.",
-  "58b486c702e22919": "Summarize your review (optional)",
-  "6cbed79da5c82edb": "Summarize your review (required to request changes)",
-  "177da5784383d339": "Summarize your review or add line comments",
-  "fa14a558fc13996b": "Review summary",
-  "f0ca7f4a753eb8c2": "Review verdict",
-  "befbccd4c77e201f": "Submit review",
-  "520831ba9e62761f": "This repository has more people with access than are listed here. Ask for the rest on the host.",
-  "49c58ff64bf64d07": "This repository has more people with access than are listed here. Search to find them.",
-  "15273266fbadf6cb": [
-    "Only the people already listed are matched: the host search failed. ",
-    ["error"]
-  ],
-  "79a016978deafdfc": "More people match than the host returned. Keep typing to narrow it down.",
-  "44b65fb5f641b6fd": ["Could not ask ", ["logins"], " for a review"],
-  "c81c997e722aef52": ["Could not take back the review request to ", ["logins"]],
-  "52cc62b0f93983f8": "The host refused it. Check that you have write access on this repository, and that they still have access to it.",
-  "012ee99f555bf037": "Request a review",
-  "eeb5b2248e1ba3db": "Asking someone to review needs write access on this repository",
-  "da4bc0f2539f6270": "Search people with access",
-  "baef74dfde58150f": "Nobody else has access to this repository.",
-  "4b06ecc433d44388": "Nobody with access matches that.",
-  "5b111d965d62ac52": "The people with access could not be read.",
-  "6f3a7b3922cc79e5": "Already asked",
-  "3625557b4fc8ba68": "Matched in the description",
-  "ad822604a0059e71": "matched in the description",
-  "e11c623ba869d152": "No merge method is available for this repository.",
-  "4a136718f03dfa56": "Close",
-  "38164fb184cc3c21": ["Close #", ["number"]],
-  "63b6d31612729cbf": "Close immediately",
-  "e0fed7acaa0b6589": "Merge",
-  "8d8ea0e6429a03f8": ["Merge #", ["number"]],
-  "83676e3ac809d081": "Merge immediately",
-  "ee3a20f49c8b9af2": ["Ready for review #", ["number"]],
-  "e5fcab747adf049d": "Ready for review immediately",
-  "9f25feb90583ab95": "Reopen",
-  "257dd12afa7a13d4": ["Reopen #", ["number"]],
-  "9cf3a541a162820a": "Reopen immediately",
-  "69f7891b457c0e93": [
-    "Quick actions for ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " #",
-    ["number"]
-  ],
-  "e3ba98d77eb53659": [
-    "Open this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " to merge its stack"
-  ],
-  "4d5082ed0b0d6cfc": "Close immediately, or drag across rows to close several",
-  "82c10a877d1455e8": "May be stale",
-  "5ce2bc280d4ade08": [
-    "Stack #",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "4c4f2c77259ba591": "Merging stack...",
-  "ec57a04292f780c5": "Enabling stack auto-merge...",
-  "ed96875ff06f129b": "Rebasing stack...",
-  "76dc133052545af2": "Could not merge the stack",
-  "ada1e0284f14e997": "Could not enable stack auto-merge",
-  "09ffb557af18f3b8": "Could not rebase the stack",
-  "e912f0e5c452958a": "The host refused the rebase. A rebase stops at the first commit that does not apply cleanly.",
-  "56e440e355fc998b": "Stack merge request completed",
-  "1a3f40c2574ecb68": "Stack auto-merge enabled",
-  "028adc9cc35bdcf4": "Stack rebased",
-  "85e6bebce921bac6": [["host"], " merged the stack or added it to its merge queue."],
-  "48c646af7f5e8712": [
-    ["host"],
-    " merges the stack through #",
-    ["number"],
-    " once its requirements are met."
-  ],
-  "253b49d79f6c9a18": "Could not cancel stack auto-merge",
-  "61b6cb85c6bb0640": "The host refused to cancel auto-merge. Refresh and try again.",
-  "b32d509ef232874a": "Checking the stack with the host…",
-  "dbf46b8a81df4b2e": ["Stack ", ["number"], ", layer ", ["position"], " of ", ["size"]],
-  "b1fce9712969aab1": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Merge stack through #",
-          ["number"],
-          " into ",
-          ["base"],
-          " (",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change request",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          ")"
-        ],
-        "other": [
-          "Merge stack through #",
-          ["number"],
-          " into ",
-          ["base"],
-          " (",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change requests",
-              "mr": "merge requests",
-              "other": "pull requests"
-            }
-          ],
-          ")"
-        ]
-      }
-    ]
-  ],
-  "63c23bb70c23edaa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Merge ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change request",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          "?"
-        ],
-        "other": [
-          "Merge ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change requests",
-              "mr": "merge requests",
-              "other": "pull requests"
-            }
-          ],
-          "?"
-        ]
-      }
-    ]
-  ],
-  "6e566bf0514b5210": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Auto-merge ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change request",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          "?"
-        ],
-        "other": [
-          "Auto-merge ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change requests",
-              "mr": "merge requests",
-              "other": "pull requests"
-            }
-          ],
-          "?"
-        ]
-      }
-    ]
-  ],
-  "cf7a548595267ea0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Rebase ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change request",
-              "mr": "merge request",
-              "other": "pull request"
-            }
-          ],
-          "?"
-        ],
-        "other": [
-          "Rebase ",
-          ["count"],
-          " ",
-          [
-            "term",
-            "select",
-            {
-              "cr": "change requests",
-              "mr": "merge requests",
-              "other": "pull requests"
-            }
-          ],
-          "?"
-        ]
-      }
-    ]
-  ],
-  "5227373022ff608b": [
-    "Merge #",
-    ["number"],
-    " and its unmerged layers below into ",
-    ["base"],
-    " using ",
-    ["method"],
-    ". ",
-    ["host"],
-    " checks their rules before merging or queueing them and rebases the remaining stack after merging."
-  ],
-  "e90a57c544e3bf6d": [
-    "Merge #",
-    ["number"],
-    " and its unmerged layers below into ",
-    ["base"],
-    " using ",
-    ["method"],
-    " once every one of them meets the requirements on ",
-    ["host"],
-    ". This may happen immediately."
-  ],
-  "3d1fbdefaca61bc6": [
-    "Rebase the remote branches from bottom to top onto ",
-    ["base"],
-    ". This rewrites branch history and may restart checks. If a layer fails, earlier updates remain."
-  ],
-  "c8b252c8b044533a": "Merge stack",
-  "fcb59aa57586e96b": "Rebase stack",
-  "ea95b748abde863c": [
-    "View stack #",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ", layer ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " of",
-    " ",
-    {
-      "i": 3,
-      "v": "v"
-    }
-  ],
-  "bed78531c2555646": "Retry stack refresh",
-  "00b7a02b9d565b82": [
-    "Merge stack (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "6d17c9d09a90fab6": [
-    "Auto-merge stack (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "33d18dda74f6d7b3": "Cancel stack auto-merge",
-  "30440f98e929440a": "Rebase stack",
-  "13718a03e3144142": "Every layer being merged must be open and ready for review.",
-  "012c67c7f1a99e33": "Auto-merge stack",
-  "4aafe1baf113088a": "Merge stack",
-  "8fbfc09ab7f1109c": "Loading stack…",
-  "eced1f84abab0149": "This pull request is no longer in a stack.",
-  "5a1271fb492ed596": "Commented",
-  "d68811ce81b1937b": "Pending",
-  "bffbde386696893e": "Could not save the description",
-  "0ef3723cf80d8aa9": "Could not save the comment",
-  "ee7d53813ea9aa39": "Open comment on host",
-  "bc8ccbc339c3b31e": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " reply"],
-        "other": [["count"], " replies"]
-      }
-    ]
-  ],
-  "801cd3f59a6edbbd": "Fix",
-  "0887eae742bd79c9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Show ", ["shown"], " older conversation (", ["count"], " hidden)"],
-        "other": ["Show ", ["shown"], " older conversations (", ["count"], " hidden)"]
-      }
-    ]
-  ],
-  "b834492b2dc4da77": "Review dismissed",
-  "71bd2e95345758b0": "Reviewers",
-  "cc01216ec16e1229": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " description"
-  ],
-  "546a437368d4f6d3": [
-    "Describe this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "f7551c16659295e4": ["Comments (", ["count"], ")"],
-  "d2c79b84220983ed": "Filter comments",
-  "3ce1cc488235b668": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " hidden"],
-        "other": [["count"], " hidden"]
-      }
-    ]
-  ],
-  "9ba436dab2b1d109": "Filter",
-  "2807ec63d88fcb0e": "Show oldest comments first",
-  "1d1fb81999dc9b6b": "Show newest comments first",
-  "7f15a7f06acb9bb7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "This conversation is only partially loaded. ",
-          ["count"],
-          " comment is loaded; open it on the host to read the rest."
-        ],
-        "other": [
-          "This conversation is only partially loaded. ",
-          ["count"],
-          " comments are loaded; open it on the host to read the rest."
-        ]
-      }
-    ]
-  ],
-  "89b08e6096e07603": "The only comment is hidden by the filter.",
-  "84ce901adefa398d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["All ", ["count"], " comments are hidden by the filter."],
-        "other": ["All ", ["count"], " comments are hidden by the filter."]
-      }
-    ]
-  ],
-  "eba79691ca074ef8": "None",
-  "774b2047d6fe4a53": "Check details are out of date.",
-  "fa7305d81d40046f": "Refresh",
-  "406bfbc6b51dda02": "No checks reported.",
-  "f939b7f9017d62b6": "Show",
-  "2e3383ea80b314bd": "Bot comments",
-  "5d74e0f8203d214e": "Resolved or dismissed",
-  "98707f319f98bb28": "No comments yet.",
-  "3c9a17a702c9f5e4": [
-    "Show only ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " recent conversations"
-  ],
-  "3a3df3695edb8fe1": [
-    "Could not unlink the ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "af56b60c48c69b3a": [
-    "Could not link the ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "5a33c5e987d76f57": "Unlink from this thread",
-  "571dc3b42c0c2dfc": "Link to this thread",
-  "50dad6540af5b344": [
-    "Link",
-    " ",
-    {
-      "t": "Select",
-      "i": 1,
-      "d": {
-        "b": {
-          "mr": "merge request",
-          "cr": "change request",
-          "other": "pull request"
-        },
-        "t": "s"
-      }
-    },
-    " ",
-    "to a thread"
-  ],
-  "7b3d7ebcc289c3e4": "Open activity on host",
-  "14ed940d36adb12d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " author"],
-        "other": [["formatted"], " authors"]
-      }
-    ]
-  ],
-  "b2e5cee0a962b3a5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " reply"],
-        "other": [["formatted"], " replies"]
-      }
-    ]
-  ],
-  "0458289e876625d8": ["View commit ", ["sha"]],
-  "7c6198fdd5ff505a": "Untitled commit",
-  "2f2a5fc737681b69": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " opened"
-  ],
-  "d58665902099b8e3": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " merged"
-  ],
-  "753a8edf1dfd394e": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " closed"
-  ],
-  "706cecbec562025a": "Approved, before the latest commits",
-  "1878ef25fdc8e3b5": "Changes requested, before the latest commits",
-  "ed3e5bfacce01990": "Review dismissed, before the latest commits",
-  "388ce7b075512914": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "t": "span",
-      "i": 2,
-      "c": "reviewed"
-    }
-  ],
-  "04ea50285b00dcdd": "Overview",
-  "37819cf9b549b56b": "Resolved",
-  "068936885f990c0e": "Review dismissed",
-  "dc828161fb5bae3d": "No activity yet.",
-  "1b6b154e03250c1c": "The linked item is not in the loaded activity.",
-  "af31ac2ec89b2b15": "The title could not be saved",
-  "c91dc386a8716928": "The host refused the new title.",
-  "65532f45ab2a7a6f": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " title"
-  ],
-  "ccf87bd521a6262a": "Pull request scope",
-  "4414a8cc89aee2a4": "Filter by state",
-  "f2fd6e03515d9abc": "Filter by involvement",
-  "e6ba20b59a594ac7": "Filter by host",
-  "47d7e9df6c3317f4": "Pull requests breadcrumb",
-  "d30468c73618914d": "Filter by provider",
-  "ab01f9bb26df7457": "All",
-  "b665a3402d3b6132": "Refresh pull requests",
-  "3e68dc9ebf575f54": "Pull requests",
-  "0105dde41a49394c": [
-    "Clipboard API is unavailable while copying ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " link."
-  ],
-  "107f6f2346d8a602": [
-    "Failed to copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    " link to the clipboard."
-  ],
-  "a29603c0eaad2794": "Search pull requests, or label:bug",
-  "15ee8bc75c1646fe": "Select a pull request first",
-  "73b5306b70c02abc": "Loading pull requests…",
-  "e440328581720467": "Update your Understory servers to browse pull requests.",
-  "afacf4f25b6a2a2a": [["error"], " Showing the last pull requests loaded."],
-  "0dbb6316a2cd3f42": "Updating pull requests",
-  "46980a32845968e2": "Loading more",
-  "657a770e2786ada1": "All",
-  "3dc32bdc83646cfd": "This host could not be read.",
-  "fa32ec58bd3d6125": "All servers",
-  "adb95d3bb4905033": "Sort pull requests",
-  "096c369a6b22480b": "Sort",
-  "78ed532fd774df56": "Load more pull requests",
-  "406cdde8249ecb16": "Narrow your search to find more pull requests.",
-  "8101d1c902969bf7": "Could not load pull requests",
-  "90084d8fffa782d8": "Linked by you",
-  "d7ed527e069220cf": "Created from this thread",
-  "8f6d43742110dd63": "Linked by the agent",
-  "3b86a20ad2f01d95": "Found in the stack",
-  "edd5611a96a67013": "Dismissed",
-  "3d6039f3e56f6448": "Waiting for host state",
-  "e1a0ce2e00552177": "Watching",
-  "ec8cd2e1f02440f1": [
-    ["host"],
-    " stack of ",
-    ["size"],
-    ": merging a layer lands the ones below it."
-  ],
-  "82f90776dbf36695": [
-    ["size"],
-    " ",
-    [
-      "terms",
-      "select",
-      {
-        "cr": "change requests",
-        "mr": "merge requests",
-        "other": "pull requests"
-      }
-    ],
-    " chained by base branch."
-  ],
-  "3050b8972fc460c8": ["Actions for #", ["number"]],
-  "37cf0f199f9afac1": "Stop watching",
-  "7d81dfc4935197f7": "Watch for changes",
-  "4b45e056cfaefaf6": "Dismiss from thread",
-  "5f029a6440de2840": "Linked items unavailable",
-  "f4c3f09d10b451b3": "The thread's environment is not available.",
-  "7079fde621bea037": [
-    [
-      "openCount",
-      "plural",
-      {
-        "one": [["openCount"], " open"],
-        "other": [["openCount"], " open"]
-      }
-    ],
-    " · ",
-    [
-      "linkCount",
-      "plural",
-      {
-        "one": [["linkCount"], " linked"],
-        "other": [["linkCount"], " linked"]
-      }
-    ]
-  ],
-  "106c1bf3308a8c33": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
-  "15a560968264b0ed": "Open",
-  "a4e0e1e0bad3dcd8": "No linked pull requests",
-  "973b668999e33451": "Pull requests the agent opens from this thread land here. Link one yourself from a URL or a number.",
-  "24303a7d08e18647": "Issues",
-  "c90f05b0ffda7189": [
-    "synced",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "7d160729d1afcd58": "Link pull request",
-  "55faeb9d7bd3c7ba": "Could not update viewed files",
-  "9c7f39f0755f6d53": "Checked out, but not confirmed on the latest commit",
-  "1a4a339d41cca074": [
-    "This checkout could not be confirmed at the ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    "'s latest commit, so its code may differ. Local commits or uncommitted work keep a checkout where it is."
-  ],
-  "c16daa997ef15f38": "Merge",
-  "6cc017d9a8cb9ab3": "Squash and merge",
-  "04d5b11def8ab0fe": "Rebase and merge",
-  "861dd46ff249853c": "Fast-forward merge",
-  "cbc1fa5aa9c79e1a": "Fix in this thread",
-  "89db2c7440f09a28": "Fix findings in this thread",
-  "de362c885cc0eb94": "Fix findings in a thread",
-  "1e4cf3ff5b623253": [["pending"], " of ", ["total"], " running"],
-  "d9d94f6262580527": [["actionRequired"], " of ", ["total"], " awaiting action"],
-  "e9b143ff56fcc911": [["failed"], " failed"],
-  "65188586054eb059": [["failed"], " of ", ["total"], " failing"],
-  "6ec90227c1607200": "All checks passed",
-  "60da053abc3c4c8d": [["passed"], " of ", ["total"], " passing"],
-  "e8e00a75a64613fd": [
-    "opened this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ]
-  ],
-  "3979ff2f2d666a00": "Check that the branch still exists and is not checked out elsewhere, then try again.",
-  "458fa3d4db5c5285": [["providerName"], " rate limit reached"],
-  "be50a89e36ec3759": [
-    ["providerName"],
-    " is temporarily limiting requests, so this diff couldn't be loaded. Try again after the limit resets, or view the changes on ",
-    ["providerName"],
-    "."
-  ],
-  "faf080a8519b6232": "Couldn't load the changes",
-  "e239fae7987bf83d": [
-    "The environment couldn't load this ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "pull request"
-      }
-    ],
-    "'s diff. Try again, or view the changes on ",
-    ["providerName"],
-    "."
-  ],
-  "c25af012d8b60677": "Open",
-  "5fff69737b24d87d": "Draft",
-  "bcdbd67c1aa33eca": "Closed",
-  "a47b852425d1385a": "Merged",
-  "1b604ba15b1939c0": "Open on host",
-  "90affb45e8855742": ["Open on ", ["host"]],
-  "3e8600bbd366d3b6": "Copy link",
-  "6a3ad942ccef649c": "Could not copy the link",
-  "aa33f1bf18961089": "Review requested",
-  "01ae2533bad86ff9": "Authored",
-  "37305383d6d62f7a": "Others",
-  "7b11edc242a29002": "Reviewing",
-  "5fdab46eb9ca236f": "Authored",
-  "bfe64d19a9ab2aa8": "Merge readiness",
-  "b6edb2d330721604": "Blocked on me",
-  "331f9006b4859f9c": "Newest shown",
-  "982b7558f3bba684": "Oldest shown",
-  "570cc7f3230efa0a": "Largest shown",
-  "6e494a3d9c29d14a": "Smallest shown",
-  "331f996f662b518c": "Awaiting review",
-  "4fc09b0b8e318d50": ["Conflicts with ", ["baseBranch"]],
-  "d967b0104ee266d8": "Has conflicts",
-  "00fa39796ba143d1": "Running",
-  "9ebfbb25fac124f7": "Awaiting action",
-  "15a10219aff982fb": "Passed",
-  "3453c4f772b5e8e7": "Failed",
-  "3c49349959e8c1d3": "Cancelled",
-  "2f58184a4d874f06": "Skipped",
-  "5bce0f9d1eb41c39": "Neutral",
-  "0b232608131cc08f": "Awaiting approval",
-  "573791b020560b33": "All checks have passed",
-  "0e5132973ebc16b0": "Some checks were not successful",
-  "9aac6b5a4c32e535": "Some checks haven't completed yet",
-  "444097f14feb63c5": "Approved",
-  "1c995f89461b6918": "Approved earlier changes",
-  "359dba03e38fe003": "Changes requested earlier changes",
-  "bc9204b56ac17f2f": "Review dismissed earlier changes",
-  "b7699bf8ae4569c3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " failed"],
-        "other": [["count"], " failed"]
-      }
-    ]
-  ],
-  "46c60b6d49263467": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " awaiting action"],
-        "other": [["count"], " awaiting action"]
-      }
-    ]
-  ],
-  "7a101aceb8045610": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " running"],
-        "other": [["count"], " running"]
-      }
-    ]
-  ],
-  "343cc712edff0d9a": [
-    [
-      "workflows",
-      "plural",
-      {
-        "one": [["workflows"], " workflow"],
-        "other": [["workflows"], " workflows"]
-      }
-    ],
-    " and ",
-    [
-      "checks",
-      "plural",
-      {
-        "one": [["checks"], " check"],
-        "other": [["checks"], " checks"]
-      }
-    ],
-    " awaiting action"
-  ],
-  "59e81cf2daf56171": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " workflow awaiting approval"],
-        "other": [["count"], " workflows awaiting approval"]
-      }
-    ]
-  ],
-  "14ea8ab4aea36766": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " check awaiting action"],
-        "other": [["count"], " checks awaiting action"]
-      }
-    ]
-  ],
-  "3067f0998a85baff": ["Open ", ["login"], "'s profile"],
-  "e8f34134e0717d84": "Open profile",
-  "536afa69113b3cdc": "PRs Requesting My Review",
-  "3c0e3770fb13d6a9": "Stack data may be stale. We couldn’t refresh it.",
-  "3b020e1cfbe7b7de": "Refreshing stack… Showing saved data.",
-  "708c65c108a697e9": "Merge requested",
-  "f41625bd9dbab266": "Marked ready for review",
-  "86f4e5be2bc437db": "Converted to draft",
-  "a65b3d08581f3b91": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "Pull request"
-      }
-    ],
-    " reopened"
-  ],
-  "19f2cd6eba241fe0": "Branch updated with the base branch",
-  "b700ff2af8ed3e44": "Auto-merge enabled",
-  "b92f8d767141ea49": "Auto-merge disabled",
-  "93259773fdc92700": "Workflows approved",
-  "2d388b5fe6a02fcc": "Could not enable auto-merge",
-  "739c6af9b23c2762": "Could not disable auto-merge",
-  "4567f447ab644255": "The host refused it. Check that you have write access, and that the base branch has not diverged in a way the host cannot merge.",
-  "5aeab156de5a401f": "The host refused it. Check that auto-merge is enabled for this repository and that you have write access.",
-  "7d63b633f9abbc41": [
-    [
-      "total",
-      "plural",
-      {
-        "one": ["Closed ", ["closed"], " of ", ["total"], " pull request"],
-        "other": ["Closed ", ["closed"], " of ", ["total"], " pull requests"]
-      }
-    ]
-  ],
-  "57ea90f3b2eb4784": [
-    [
-      "closed",
-      "plural",
-      {
-        "one": ["Closed ", ["closed"], " pull request"],
-        "other": ["Closed ", ["closed"], " pull requests"]
-      }
-    ]
-  ],
-  "095a31bac63ac346": "Unable to update the thread pull request",
   "8ea93270a64cab1d": "Search project contents…",
   "3a69e037cacc240b": ["Search file contents in ", ["project"]],
   "add8167a1410648f": "Match case",
@@ -21744,6 +19833,8 @@
   "1678039af0cea7ea": "Kind of question",
   "543a3951db444a35": "All kinds",
   "a38e1ea592180dcf": "Order",
+  "fec209115d4b4c5c": "Oldest first",
+  "d17f0d32825215a6": "Newest first",
   "ac0aa5d12ede894b": "Loading workflow runs",
   "cbffef669b8d6c8f": "Has not run yet.",
   "3c5913885f50099a": "No run matches the filter.",
@@ -22166,129 +20257,5 @@
   "ba2789c7eafe61e9": "The selected cells could not be copied.",
   "8a87fc86137536a5": "Sheets",
   "397d7cee615a9376": [["count"], "+ pages"],
-  "36e79f10e316305e": "Preview limited to 1,000 pages.",
-  "54be3592ceac7c09": [
-    [
-      "total",
-      "plural",
-      {
-        "one": ["removed code, showing ", ["shown"], " of ", ["total"], " diff line"],
-        "other": ["removed code, showing ", ["shown"], " of ", ["total"], " diff lines"]
-      }
-    ]
-  ],
-  "e76447cde59a33dc": [
-    [
-      "total",
-      "plural",
-      {
-        "one": ["showing ", ["shown"], " of ", ["total"], " diff line"],
-        "other": ["showing ", ["shown"], " of ", ["total"], " diff lines"]
-      }
-    ]
-  ],
-  "096b3d102dab8453": ["Open ", ["path"], " in Code"],
-  "c6f1cf8fa65bd731": "Ask the agent about these lines…",
-  "b49050ab2461b353": "Ask agent",
-  "8808ccb28390d7b6": [
-    "Loading ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "..."
-  ],
-  "c975133c24d68bb3": [
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " ",
-    "lines ",
-    {
-      "i": 3,
-      "v": "v"
-    },
-    "-",
-    {
-      "i": 4,
-      "v": "v"
-    },
-    " are not in the loaded diff."
-  ],
-  "400e883fd0e1a9b6": "Open in Code",
-  "67d8d81163c601bc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " note"],
-        "other": [["count"], " notes"]
-      }
-    ]
-  ],
-  "00e01016036ec853": "Notes on this stop",
-  "21f01eabc7b5096e": "Review tour",
-  "16d94435a8c5fa70": [
-    [
-      "total",
-      "plural",
-      {
-        "one": [["reviewed"], " of ", ["total"], " read"],
-        "other": [["reviewed"], " of ", ["total"], " read"]
-      }
-    ]
-  ],
-  "a4d53f024fc1fa78": ["Stop ", ["number"], ", read"],
-  "3c1b7cb5b0ae0669": "Look closely",
-  "b4c1ea2f33787ddd": "A tradeoff to weigh",
-  "77e43456845c79a6": "A contract to check",
-  "3e2bfa1bf4ad5551": "A product call",
-  "639eca5ec1a73f26": "A risk to judge",
-  "391039d1a7a1a337": "An accessibility call",
-  "4b13408f82da728d": "Previous stop",
-  "8c1c30d4693ca746": "Next stop",
-  "e939b82d11ab1f54": "Also in this stop",
-  "9dcb18a39ba4ef62": "Files in this stop",
-  "82e38af285845cd4": "Loading the diff...",
-  "834913554fc51dd1": "This file is not in the loaded diff.",
-  "272aeef8deaa6a25": "Ask an agent: ",
-  "d288c7daac339ced": [
-    "Stop ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " of ",
-    {
-      "i": 2,
-      "v": "v"
-    }
-  ],
-  "8a79c29136eccfc5": "Questions to consider",
-  "ece7c08d198323df": "Ask about this stop",
-  "ebca1b949acd0b6f": [
-    "Next: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "dc51df37e4ab575c": "Finish review",
-  "ecf7a70f99c95a3a": [
-    "The diff could not be loaded, so excerpts are missing: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b30e4bab74bac872": "This change has no files to tour.",
-  "8a7fde7c3ead39fc": "Review guide ready",
-  "6d7f7e9d1c304fbf": "Review guide failed",
-  "3c0251c48f1b09b1": "Open guide",
-  "f105ebba00bd4f07": "Could not start a review guide"
+  "36e79f10e316305e": "Preview limited to 1,000 pages."
 }

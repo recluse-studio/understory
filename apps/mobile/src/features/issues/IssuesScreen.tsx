@@ -54,7 +54,7 @@ import {
 } from "../layout/workspace/WorkspaceTabsContext";
 import { isSelectedIssueRow, issueParamsKey } from "./issueParams";
 import { IssueListRow } from "./IssueListRow";
-import type { PullRequestFilterMenu } from "../pull-requests/PullRequestListFilters";
+import type { PullRequestFilterMenu } from "../forge/PullRequestListFilters";
 import { issueListFiltersAtom, issueSearchQuery } from "./issueListFilters";
 import { issueViewMatches } from "./issueSavedViews";
 import { SavedViewsMenu } from "../layout/workspace/SavedViewsMenu";

@@ -13,13 +13,11 @@ type RootParams = ReactNavigation.RootParamList;
 /** A page the workspace's detail column shows on its own: what a list row selects. */
 export type WorkspaceDetail =
   | { readonly name: "Thread"; readonly params: RootParams["Thread"] }
-  | { readonly name: "PullRequest"; readonly params: RootParams["PullRequest"] }
   | { readonly name: "Issue"; readonly params: RootParams["Issue"] };
 
-/** Android opens the reviewers sheet over the pull request in the same step. */
 export type WorkspaceDetailSheet = {
-  readonly name: "PullRequestReviewers";
-  readonly params: RootParams["PullRequestReviewers"];
+  readonly name: "Thread";
+  readonly params: RootParams["Thread"];
 };
 
 const SELECT_WORKSPACE_DETAIL = "SELECT_WORKSPACE_DETAIL";
@@ -42,7 +40,6 @@ export function selectWorkspaceDetail(
 
 const IDENTITY = {
   Thread: ["environmentId", "threadId"],
-  PullRequest: ["environmentId", "projectId", "repository", "number", "host"],
   Issue: ["environmentId", "projectId", "tracker", "host", "scope", "issueKey"],
 } as const;
 

@@ -63,32 +63,29 @@ import { Input } from "../ui/input";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { cn } from "~/lib/utils";
 import { LRUCache } from "~/lib/lruCache";
-import { PullRequestMetaRow, PullRequestSection } from "../pullRequest/PullRequestSummaryTab";
-import { holdScrollTop } from "../pullRequest/holdLinkedNodeInView";
+import { PullRequestMetaRow, PullRequestSection } from "../forge/PullRequestSummarySection";
+import { holdScrollTop } from "../forge/holdLinkedNodeInView";
 import { toastManager } from "../ui/toast";
-import { PullRequestCandidatePicker } from "../pullRequest/PullRequestCandidatePicker";
-import { PullRequestCommentBody } from "../pullRequest/PullRequestCommentBody";
-import { PullRequestDetailTitleRow } from "../pullRequest/PullRequestDetailLayout";
-import { PullRequestEditButton } from "../pullRequest/PullRequestEditButton";
-import {
-  PullRequestMarkdown,
-  PullRequestMarkdownPanelContext,
-} from "../pullRequest/PullRequestMarkdown";
-import { PullRequestMarkdownEditor } from "../pullRequest/PullRequestMarkdownEditor";
-import { readableFailure } from "../pullRequest/pullRequestDetail.logic";
-import { pullRequestLabelColor } from "../pullRequest/pullRequestList.logic";
+import { PullRequestCandidatePicker } from "../forge/PullRequestCandidatePicker";
+import { PullRequestCommentBody } from "../forge/PullRequestCommentBody";
+import { PullRequestDetailTitleRow } from "../forge/PullRequestDetailLayout";
+import { PullRequestEditButton } from "../forge/PullRequestEditButton";
+import { PullRequestMarkdown, PullRequestMarkdownPanelContext } from "../forge/PullRequestMarkdown";
+import { PullRequestMarkdownEditor } from "../forge/PullRequestMarkdownEditor";
+import { readableFailure } from "../forge/pullRequestDetail.logic";
+import { pullRequestLabelColor } from "../forge/pullRequestList.logic";
 import {
   PullRequestActorLabel,
   PullRequestLabelChip,
   PullRequestMetaLine,
   PullRequestStateGlyph,
-} from "../pullRequest/pullRequestPresentation";
+} from "../forge/pullRequestPresentation";
 import { IssueCommentComposer } from "./IssueCommentComposer";
 import { IssueDetailGhost } from "./IssueDetailGhost";
 import { IssueThreadLinks } from "./IssueThreadLinks";
 import { WorkflowRunsAbout } from "../workflows/WorkflowRunsAbout";
-import { ReactionBar } from "../pullRequest/PullRequestReactions";
-import { PullRequestsUnavailableState } from "../pullRequest/PullRequestsUnavailableState";
+import { ReactionBar } from "../forge/PullRequestReactions";
+import { PullRequestsUnavailableState } from "../forge/PullRequestsUnavailableState";
 import { issueTrackerPresentation, issueStatePresentation } from "./issuePresentation";
 
 function IssueReactionBar({

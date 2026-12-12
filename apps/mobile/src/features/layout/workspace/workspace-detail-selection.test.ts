@@ -26,8 +26,7 @@ const options = {
     "Home",
     "Thread",
     "ThreadFiles",
-    "PullRequest",
-    "PullRequestReviewers",
+    "Issue",
     "Settings",
     "SettingsAppearance",
     "GitOverview",
@@ -40,9 +39,9 @@ type RouterAction = Parameters<typeof base.getStateForAction>[1];
 
 const threadA = { name: "Thread", params: { environmentId: "env", threadId: "a" } } as const;
 const threadB = { name: "Thread", params: { environmentId: "env", threadId: "b" } } as const;
-const pullRequest = {
-  name: "PullRequest",
-  params: { environmentId: "env", projectId: "p", repository: "o/r", number: 1, host: "h" },
+const issue = {
+  name: "Issue",
+  params: { environmentId: "env", projectId: "p", tracker: "github", scope: "o/r", issueKey: "1" },
 } as const;
 
 function apply(state: State, action: Parameters<typeof base.getStateForAction>[1]) {
@@ -91,32 +90,27 @@ describe("selectWorkspaceDetail", () => {
 
   it("replaces another tab's page and Settings with the selection", () => {
     const settings = push(push(select(home(), threadA), "Settings"), "SettingsAppearance");
-    const selected = select(settings, pullRequest);
-    expect(page(selected)).toEqual({ names: ["Home", "PullRequest"], index: 1 });
+    const selected = select(settings, issue);
+    expect(page(selected)).toEqual({ names: ["Home", "Issue"], index: 1 });
     expect(selected.routes[0]?.key).toBe(settings.routes[0]?.key);
   });
 
   it("puts Home under a cold-linked page and a sheet over the selection", () => {
-    const cold = apply(home(), { type: "RESET", payload: { index: 0, routes: [pullRequest] } });
-    const selected = select(cold, pullRequest, {
-      name: "PullRequestReviewers",
-      params: pullRequest.params,
-    });
+    const cold = apply(home(), { type: "RESET", payload: { index: 0, routes: [issue] } });
+    const selected = select(cold, issue, threadB);
     expect(page(selected)).toEqual({
-      names: ["Home", "PullRequest", "PullRequestReviewers"],
+      names: ["Home", "Issue", "Thread"],
       index: 2,
     });
   });
 });
 
 describe("workspaceDetailLinkAction", () => {
-  it("selects a linked thread or pull request, and leaves other links alone", () => {
+  it("selects a linked thread or issue, and leaves other links alone", () => {
     expect(workspaceDetailLinkAction({ routes: [{ name: "Home" }, threadA] })).toEqual(
       selectWorkspaceDetail(threadA),
     );
-    expect(workspaceDetailLinkAction({ routes: [pullRequest] })).toEqual(
-      selectWorkspaceDetail(pullRequest),
-    );
+    expect(workspaceDetailLinkAction({ routes: [issue] })).toEqual(selectWorkspaceDetail(issue));
     expect(
       workspaceDetailLinkAction({
         routes: [{ name: "Home" }, { name: "Settings" }, { name: "SettingsAppearance" }],

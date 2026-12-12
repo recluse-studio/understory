@@ -50,12 +50,12 @@ import { Pressable } from "../../ui/Pressable.tsx";
 import { ScrollPage } from "../../ui/ScrollPage.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { copyText, prompt, showAlert } from "../../ui/uikit.ts";
-import { PullRequestAvatar } from "../pull-requests/PullRequestListRow.tsx";
+import { PullRequestAvatar } from "../forge/PullRequestListRow.tsx";
 import {
   changeRequestTermKind,
   pullRequestStatus,
   toneColor,
-} from "../pull-requests/pullRequestPresentation.ts";
+} from "../forge/pullRequestPresentation.ts";
 
 const isOpenLink = (link: ThreadPullRequestLink) =>
   link.snapshot === null || link.snapshot.state === "open";

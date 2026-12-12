@@ -10,7 +10,7 @@ import {
 } from "./navigation-tab-order";
 import type { AppSymbolName } from "../../../components/ui/AppSymbol";
 import { mobilePreferencesAtom } from "../../../state/preferences";
-import { PullRequestGlyph } from "../../pull-requests/pullRequestGlyphs";
+import { PullRequestGlyph } from "../../forge/pullRequestGlyphs";
 import { useWorkspaceTabsSelector } from "./WorkspaceTabsContext";
 import { resolveWorkspaceTabOrder } from "./workspace-tabs-state";
 

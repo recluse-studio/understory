@@ -13,14 +13,12 @@ import { useAssetUrlState } from "~/assets/assetUrls";
 import { localFileUrl } from "~/components/files/archiveImageUrl";
 import { documentChipKindForFileName } from "~/pierre-icons";
 
-import { PULL_REQUEST_STATE_PRESENTATION } from "~/components/pullRequest/pullRequestIcons";
+import { PULL_REQUEST_STATE_PRESENTATION } from "~/components/forge/pullRequestIcons";
 import type { PullRequestContextDisplayState } from "~/lib/composerContextRecords";
 import { PierreEntryIcon } from "./chat/PierreEntryIcon";
 import { middleTruncateAttachmentName } from "./composerInlineChip";
-import { PullRequestContextDetails } from "./PullRequestContextDetails";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "./ContextChip";
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "./ui/popover";
-import { PullRequestLinkPreview } from "./pullRequest/PullRequestLinkPreview";
 import { usePullRequestPreviewTarget } from "~/lib/openPullRequestLink";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
@@ -105,7 +103,7 @@ export function PullRequestChip(props: {
   onOpen: (event: MouseEvent<HTMLElement>, url: string) => void;
 }) {
   const gt = useGT();
-  const previewTarget = usePullRequestPreviewTarget(props.environmentId, props.metadata.url);
+  const _previewTarget = usePullRequestPreviewTarget(props.environmentId, props.metadata.url);
   const displayState =
     props.metadata.state === "open" && props.metadata.isDraft ? "draft" : props.metadata.state;
   const StateIcon = PULL_REQUEST_STATE_PRESENTATION[displayState].Icon;
@@ -122,27 +120,7 @@ export function PullRequestChip(props: {
       <ContextChipLabel>{props.label}</ContextChipLabel>
     </ContextChip>
   );
-  if (previewTarget !== null) {
-    return (
-      <PullRequestLinkPreview
-        link={button}
-        originalUrl={props.metadata.url}
-        target={previewTarget}
-        confirmBeforeOpen={false}
-        fallback={<PullRequestContextDetails metadata={props.metadata} />}
-      />
-    );
-  }
-  return (
-    <SharedTooltipTrigger
-      render={button}
-      label={
-        <>
-          <PullRequestContextDetails metadata={props.metadata} />
-        </>
-      }
-    />
-  );
+  return button;
 }
 
 export function ImageChipButton({

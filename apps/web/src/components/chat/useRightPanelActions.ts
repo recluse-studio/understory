@@ -43,7 +43,7 @@ import {
   panelSurfaceMiniPlayerSource,
 } from "../preview/agentOpenedPreviews";
 import { getClientSettings } from "../../hooks/useSettings";
-import type { threadPullRequestPanelTarget } from "../pullRequest/pullRequestDetail.logic";
+import type { threadPullRequestPanelTarget } from "../forge/pullRequestDetail.logic";
 import { readLoadedDeviceState } from "../../state/device";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { openDeviceSetupDialog } from "./ChatOverlayHosts";

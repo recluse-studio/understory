@@ -27,12 +27,7 @@ import { onNavigationBlocked } from "../lib/navigationBlockers";
 import { isPreviewFocused } from "../lib/previewFocus";
 import { isTerminalFocused } from "../lib/terminalFocus";
 import { isModelPickerOpen } from "../modelPickerVisibility";
-import {
-  planNextReopen,
-  issuesSearchForRestore,
-  pullRequestsSearchForRestore,
-  reopenClosedView,
-} from "../reopenClosedView";
+import { planNextReopen, issuesSearchForRestore, reopenClosedView } from "../reopenClosedView";
 import {
   ISSUES_PANEL_REF,
   PULL_REQUESTS_PANEL_REF,
@@ -58,7 +53,6 @@ import {
 } from "../threadRoutes";
 import { toastManager } from "./ui/toast";
 import { readIssueListPreferences } from "./issue/issueListPreferences";
-import { readPullRequestListPreferences } from "./pullRequest/pullRequestListPreferences";
 import { readWorkflowEnvironmentIds } from "./workflows/useWorkflowEnvironmentIds";
 
 declare module "@tanstack/react-router" {
@@ -285,20 +279,17 @@ export function ReopenClosedViewShortcut() {
         to: "/workflows",
         search: { env: workflowRun.environmentId, run: workflowRun.runId },
       });
-    } else if (globalPullRequests || globalIssues) {
+    } else if (globalIssues) {
       const selected = selectSelectedRightPanelSurface(
         useRightPanelStore.getState().byThreadKey,
         ref,
       );
-      destination = globalPullRequests
-        ? linkOptions({
-            to: "/pull-requests",
-            search: pullRequestsSearchForRestore(readPullRequestListPreferences(), selected),
-          })
-        : linkOptions({
-            to: "/issues",
-            search: issuesSearchForRestore(readIssueListPreferences(), selected),
-          });
+      destination = linkOptions({
+        to: "/issues",
+        search: issuesSearchForRestore(readIssueListPreferences(), selected),
+      });
+    } else if (globalPullRequests) {
+      return;
     } else {
       const draftId = thread === null ? drafts.getDraftIdByRef(ref) : null;
       destination =

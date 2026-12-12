@@ -37,17 +37,6 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   // Listing models spends the stored API key, so only those who can choose a model may.
   [WS_METHODS.serverListTextGeneratorModels]: AuthSettingsWriteScope,
   [WS_METHODS.serverRefreshProviders]: AuthOrchestrationReadScope,
-  [WS_METHODS.pullRequestsRunAction]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsUpdate]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsComment]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsUpdateComment]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsSubmitReview]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsReplyToThread]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsSetThreadResolution]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsSetReaction]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsSetFilesViewed]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsRequestReviewers]: AuthSourceControlWriteScope,
-  [WS_METHODS.pullRequestsSetLabels]: AuthSourceControlWriteScope,
   [WS_METHODS.issuesCreate]: AuthSourceControlWriteScope,
   [WS_METHODS.issuesComment]: AuthSourceControlWriteScope,
   [WS_METHODS.issuesUpdate]: AuthSourceControlWriteScope,
@@ -56,8 +45,6 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   // A tracker credential and a project's binding are settings, saved under the same grant.
   [WS_METHODS.issueTrackersConnect]: AuthSettingsWriteScope,
   [WS_METHODS.issueTrackersBindProject]: AuthSettingsWriteScope,
-  // Writing a guide runs a model on this environment's providers, which reading one does not.
-  [WS_METHODS.pullRequestsGenerateReviewGuide]: AuthOrchestrationOperateScope,
   [WS_METHODS.projectsCreateFromThread]: AuthOrchestrationOperateScope,
   [WS_METHODS.threadsMoveWorkspace]: AuthOrchestrationOperateScope,
   [WS_METHODS.sourceControlCloneRepository]: AuthSourceControlWriteScope,

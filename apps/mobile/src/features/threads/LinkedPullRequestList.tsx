@@ -21,19 +21,19 @@ import { RelativeTime } from "../../components/RelativeTime";
 import type { EnvironmentRuntimeState } from "../../state/remote-runtime-types";
 import { useReconciledThreadPullRequests } from "../../state/pull-request-observations";
 import { useScaledTextRole } from "../settings/appearance/useScaledTextRole";
-import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
+import { PullRequestGlyph } from "../forge/pullRequestGlyphs";
 import type { LinkedPullRequestActions } from "./useLinkedPullRequestActions";
-import { pullRequestListReviewStatus } from "../pull-requests/pullRequestList";
+import { pullRequestListReviewStatus } from "../forge/pullRequestList";
 import {
   PullRequestAvatar,
   PullRequestConflictBadge,
   PullRequestDiffStats,
-} from "../pull-requests/PullRequestPresentation";
+} from "../forge/PullRequestPresentation";
 import {
   pullRequestChecksStatus,
   pullRequestConflict,
   pullRequestStatus,
-} from "../pull-requests/pullRequestStatus";
+} from "../forge/pullRequestStatus";
 
 const NO_LINKS: ReadonlyArray<ThreadPullRequestLink> = [];
 

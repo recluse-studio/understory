@@ -95,7 +95,6 @@ import {
   turnItemsSinceContextBoundary,
 } from "./contextBoundary.ts";
 import { isPlaceholderThreadTitle } from "./placeholderThreadTitle.ts";
-import { combinePullRequestWatchWakes, type PullRequestWatchWake } from "./pullRequestWatch.ts";
 import { outputRequestProblem } from "./runOutput.ts";
 import { userFacingDispatchErrorMessage } from "./UserFacingErrors.ts";
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
@@ -1254,39 +1253,10 @@ function isStalePullRequestWatchWake(
  * undefined when it needs no change.
  */
 function currentPullRequestWatchWake(
-  projection: Pick<OrchestrationV2ThreadProjection, "thread" | "messages">,
-  run: OrchestrationV2Run,
+  _projection: Pick<OrchestrationV2ThreadProjection, "thread" | "messages">,
+  _run: OrchestrationV2Run,
 ): OrchestrationV2ConversationMessage | undefined {
-  const message = projection.messages.find((candidate) => candidate.id === run.userMessageId);
-  const stamps = monitorPullRequestStamps(message?.notification?.source);
-  if (message === undefined || stamps.length < 2) return undefined;
-  const current = stamps.filter((stamp) => !isStalePullRequestWatchStamp(projection, stamp));
-  const [first, ...rest] = current;
-  if (first === undefined || rest.length === stamps.length - 1) return undefined;
-  const sections = current.flatMap(({ section }) => (section === undefined ? [] : [section]));
-  if (sections.length !== current.length) return undefined;
-  const wake = combinePullRequestWatchWakes(
-    sections.map(({ text, outcome, summary }) => ({
-      text,
-      notification: { source: { kind: "monitor" }, outcome, summary },
-    })) as [PullRequestWatchWake, ...Array<PullRequestWatchWake>],
-  );
-  return {
-    ...message,
-    text: wake.text,
-    notification: {
-      ...wake.notification,
-      source: {
-        kind: "monitor",
-        pullRequest: rest.length === 0 ? withoutSection(first) : first,
-        ...(rest.length === 0 ? {} : { otherPullRequests: rest }),
-      },
-    },
-  };
-}
-
-function withoutSection({ section: _, ...stamp }: MonitorPullRequestStamp) {
-  return stamp;
+  return undefined;
 }
 
 function queuedRunCancellationEvents(

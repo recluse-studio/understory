@@ -47,7 +47,7 @@ import { ForgeMarkdown } from "../forge/ForgeMarkdown.tsx";
 import { CommentComposer, LabelPills, ListMessage, TextButton } from "../forge/ForgeUI.tsx";
 import { ReactionPills } from "../forge/ReactionPills.tsx";
 import { relativeTime } from "../home/threadRowStatus.ts";
-import { pullRequestStatus, toneColor } from "../pull-requests/pullRequestPresentation.ts";
+import { pullRequestStatus, toneColor } from "../forge/pullRequestPresentation.ts";
 import {
   type IssueParams,
   issueIdentity,

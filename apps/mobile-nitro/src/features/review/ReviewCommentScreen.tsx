@@ -17,7 +17,7 @@ import { ScrollPage } from "../../ui/ScrollPage.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { alert, dismissKeyboard } from "../../ui/uikit.ts";
 import { ListMessage } from "../forge/ForgeUI.tsx";
-import { PrimaryButton } from "../pull-requests/PullRequestUI.tsx";
+import { PrimaryButton } from "../forge/PullRequestUI.tsx";
 import { createNativeReviewDiffTheme } from "./nativeReviewDiffAdapter.ts";
 import {
   EMPTY_REVIEW_COMMENT_SELECTION,

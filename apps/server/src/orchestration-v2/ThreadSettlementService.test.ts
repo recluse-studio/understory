@@ -44,7 +44,6 @@ import * as GitManager from "../git/GitManager.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
-import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import * as ServerActivation from "../serverActivation.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
@@ -469,7 +468,10 @@ interface HarnessOptions {
   readonly snapshot: SettlementSnapshot;
   readonly settings?: ContractServerSettings;
   readonly branchPullRequest?: GitManager.GitManager["Service"]["branchPullRequest"];
-  readonly pullRequestSummary?: PullRequestService.PullRequestService["Service"]["summary"];
+  readonly pullRequestSummary?: (
+    input: { readonly projectId: ProjectId; readonly repository: string; readonly number: number },
+    options?: { readonly recoverTransientFailure?: boolean; readonly bypassCache?: boolean },
+  ) => Effect.Effect<PullRequestSummary, unknown>;
   readonly resolveRepositoryIdentity?: RepositoryIdentityResolver.RepositoryIdentityResolver["Service"]["resolve"];
   readonly existingWorktreePaths?: ReadonlyArray<string>;
   readonly unreadablePaths?: ReadonlyArray<string>;
@@ -493,7 +495,12 @@ const makeHarness = Effect.fn("makeThreadSettlementHarness")(function* (options:
   const settings = yield* Ref.make(options.settings ?? DEFAULT_SERVER_SETTINGS);
   const settingsReadCount = yield* Ref.make(0);
   const settingsChanges = yield* PubSub.unbounded<ContractServerSettings>();
-  const mergedPullRequests = yield* PubSub.unbounded<PullRequestService.PullRequestMergeEvent>();
+  const mergedPullRequests = yield* PubSub.unbounded<{
+    readonly projectId: ProjectId;
+    readonly repository: string;
+    readonly number: number;
+    readonly mergedAt: string;
+  }>();
   const pullRequestRefreshes = yield* PubSub.unbounded<number>();
   const commands = yield* Ref.make<ReadonlyArray<AutoSettleCommand>>([]);
   const branchCalls = yield* Ref.make<
@@ -529,26 +536,6 @@ const makeHarness = Effect.fn("makeThreadSettlementHarness")(function* (options:
     Ref.update(branchCalls, (calls) => [...calls, input]).pipe(
       Effect.andThen(options.branchPullRequest?.(input, lookupOptions) ?? Effect.succeed(null)),
     );
-  const pullRequestSummary: PullRequestService.PullRequestService["Service"]["summary"] = (
-    input,
-    readOptions,
-  ) =>
-    Effect.gen(function* () {
-      yield* Ref.update(summaryCalls, (calls) => [...calls, input]);
-      yield* Ref.update(summaryRecovery, (values) => [
-        ...values,
-        readOptions?.recoverTransientFailure,
-      ]);
-      return yield* (
-        options.pullRequestSummary?.(input, readOptions) ??
-        Effect.succeed(
-          makePullRequestSummary({
-            ...input,
-            state: "open",
-          }),
-        )
-      );
-    });
 
   const dispatch: Orchestrator.OrchestratorV2Shape["dispatch"] = (command) => {
     if (command.type !== "thread.auto-settle") {
@@ -643,13 +630,6 @@ const makeHarness = Effect.fn("makeThreadSettlementHarness")(function* (options:
     Layer.mock(GitManager.GitManager)({
       branchPullRequest,
       invalidateStatus: (cwd) => Ref.update(invalidatedCwds, (cwds) => [...cwds, cwd]),
-    }),
-    Layer.mock(PullRequestService.PullRequestService)({
-      summary: pullRequestSummary,
-      subscribeMerges: PubSub.subscribe(mergedPullRequests).pipe(
-        Effect.map((subscription) => Stream.fromSubscription(subscription)),
-      ),
-      subscribeRefreshes: Stream.fromPubSub(pullRequestRefreshes),
     }),
     Layer.mock(RepositoryIdentityResolver.RepositoryIdentityResolver)({
       resolve: options.resolveRepositoryIdentity ?? (() => Effect.succeed(null)),

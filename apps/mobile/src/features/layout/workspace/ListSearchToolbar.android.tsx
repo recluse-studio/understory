@@ -9,7 +9,7 @@ import { WorkspaceConnectionTitle } from "../../home/WorkspaceConnectionTitle";
 import type { SharedSlotTab } from "./navigation-tab-order";
 import { SharedSlotTitle } from "./SharedSlotTitle";
 import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "./WorkspaceTabsContext";
-import type { PullRequestFilterMenu } from "../../pull-requests/PullRequestListFilters";
+import type { PullRequestFilterMenu } from "../../forge/PullRequestListFilters";
 import { openSettings } from "../../settings/settings-navigation";
 
 /** Pull request and issue search share the thread list's Android header. */

@@ -10,7 +10,7 @@ import {
   formatDiffExcerpt,
 } from "@undrstrytools/shared/diffExcerpt";
 
-import { isLineInFileDiff } from "./components/pullRequest/pullRequestDiff.logic";
+import { isLineInFileDiff } from "./components/forge/pullRequestDiff.logic";
 
 const ReviewCommentSelectionSchema = Schema.Struct({
   start: Schema.Number,

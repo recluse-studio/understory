@@ -4,8 +4,8 @@ import { AsyncResult } from "effect/reactivity";
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import { EnvironmentId, ProjectId, type PullRequestDiffResult } from "@undrstrytools/contracts";
 
-import { combinePullRequestDiffPages } from "../pull-requests/pullRequestDiffPages";
-import { createPullRequestDiffHighlightFiles } from "../pull-requests/pullRequestDiffHighlightFiles";
+import { combinePullRequestDiffPages } from "../forge/pullRequestDiffPages";
+import { createPullRequestDiffHighlightFiles } from "../forge/pullRequestDiffHighlightFiles";
 import {
   buildNativeReviewDiffData,
   getCachedNativeReviewDiffData,

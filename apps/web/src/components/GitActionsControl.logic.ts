@@ -9,7 +9,7 @@ import { summarizeChangedFiles } from "@undrstrytools/shared/changedFileKind";
 import { isTemporaryWorktreeBranch } from "@undrstrytools/shared/git";
 import { msg, select } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
-import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
+import { changeRequestTermKind } from "./forge/changeRequestTerm";
 import type { ChangeRequestTerminology } from "@undrstrytools/client-runtime/source-control-clients";
 import {
   changeRequestTerminologyFor,

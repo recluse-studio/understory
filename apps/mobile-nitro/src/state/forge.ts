@@ -7,9 +7,6 @@ import {
 import {
   createPullRequestEnvironmentAtoms,
   createPullRequestStackAtomFamily,
-  editHeldPullRequestListEntries,
-  patchPullRequestListEntries,
-  pullRequestPendingEditsAtom,
 } from "@undrstrytools/client-runtime/state/pull-requests";
 import {
   type AtomCommandResult,
@@ -40,7 +37,7 @@ import {
   readPullRequestStat,
   withAnsweredPullRequestStats,
   withListedPullRequests,
-} from "../features/pull-requests/pullRequestList.ts";
+} from "../features/forge/pullRequestList.ts";
 import { type MessageResolver, m as mNow } from "../i18n/messages.ts";
 import { environmentPresentations, environmentShell } from "./environments.ts";
 import { observePullRequestSummary } from "./pullRequestObservations.ts";
@@ -72,43 +69,6 @@ export const pullRequestListStatsFamily = Atom.family((_environmentId: string) =
 
 /** Pull request reads and commands, wired to keep list pages, stats, and viewed-files synced. */
 export const pullRequests = createPullRequestEnvironmentAtoms(connectionAtomRuntime, {
-  actionReply: (target, reply, registry) =>
-    Effect.sync(() => {
-      for (const atom of registry.getNodes().keys()) {
-        const listing =
-          typeof atom === "string" ? undefined : pullRequestListPagesTargets.get(atom);
-        if (listing === undefined || listing[0] !== target.environmentId) continue;
-        registry.update(atom as Atom.Writable<PullRequestListPages | null>, (pages) => {
-          if (pages === null) return pages;
-          const entries = patchPullRequestListEntries(
-            listing[1],
-            pages.entries,
-            target.input,
-            reply,
-            registry.get(pullRequestPendingEditsAtom(target.environmentId)),
-          );
-          return entries === "refresh" || entries === pages.entries ? pages : { ...pages, entries };
-        });
-      }
-    }),
-  acceptedEdit: (target, edit, registry) =>
-    Effect.sync(() => {
-      for (const atom of registry.getNodes().keys()) {
-        const listing =
-          typeof atom === "string" ? undefined : pullRequestListPagesTargets.get(atom);
-        if (listing === undefined || listing[0] !== target.environmentId) continue;
-        registry.update(atom as Atom.Writable<PullRequestListPages | null>, (pages) => {
-          if (pages === null) return pages;
-          const entries = editHeldPullRequestListEntries(
-            listing[1],
-            pages.entries,
-            () => [edit],
-            registry.get(pullRequestPendingEditsAtom(target.environmentId)),
-          );
-          return entries === pages.entries ? pages : { ...pages, entries };
-        });
-      }
-    }),
   detail: (target, value, registry) =>
     Effect.sync(() => {
       observePullRequestSummary(registry, target.environmentId, value);

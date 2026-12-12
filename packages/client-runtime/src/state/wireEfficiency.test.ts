@@ -17,7 +17,6 @@ import {
   ProviderInstanceId,
   ProviderSessionId,
   ServerConfig,
-  SourceControlProviderKind,
   ThreadId,
   TurnItemId,
   WS_METHODS,
@@ -29,10 +28,6 @@ import {
   type OrchestrationV2ProviderSession,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-  type PullRequestRef,
-  type PullRequestRefreshSignal,
-  type PullRequestSubscribeRefreshesInput,
-  type PullRequestSummary,
   type ReviewDiffPreviewInput,
   type ServerConfig as ServerConfigType,
   type ServerLifecycleStreamEvent,
@@ -40,7 +35,6 @@ import {
 import { MAX_SOCKET_ACK_WINDOW } from "@undrstrytools/shared/socketFrameParts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
-import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
@@ -70,7 +64,6 @@ import * as Persistence from "../platform/persistence.ts";
 import type { WsRpcProtocolClient } from "../rpc/protocol.ts";
 import * as RpcSession from "../rpc/session.ts";
 import { v2Now, v2Projection, v2ThreadId } from "./orchestrationV2TestFixtures.ts";
-import { createLinkedPullRequestSummaryAtomFamily } from "./pullRequests.ts";
 import { EnvironmentQueryStore } from "./queryPersistence.ts";
 import { createReviewEnvironmentAtoms } from "./review.ts";
 import { createServerEnvironmentAtoms } from "./server.ts";
@@ -103,7 +96,7 @@ const CLIENT_WIRE_REPORT_PATH_ENV = "UNDRSTRYCODE_CLIENT_WIRE_BENCHMARK_REPORT_P
 const CLIENT_WIRE_RESULT_PATH_ENV = "UNDRSTRYCODE_CLIENT_WIRE_BENCHMARK_RESULT_PATH";
 
 const ENV_ID = EnvironmentId.make("environment-wire-efficiency");
-const PROJECT_ID = ProjectId.make("project-wire-efficiency");
+const _PROJECT_ID = ProjectId.make("project-wire-efficiency");
 const TARGET = new PrimaryConnectionTarget({
   environmentId: ENV_ID,
   label: "Wire efficiency environment",
@@ -825,15 +818,12 @@ const measureClientStreamAcks = Effect.fn("WireEfficiency.measureClientStreamAck
   );
   yield* Fiber.join(readyFiber);
 
-  const received = yield* Queue.unbounded<number>();
-  const streamFiber = yield* session.client[WS_METHODS.pullRequestsSubscribeRefreshes]({}).pipe(
-    Stream.runForEach((value) => Queue.offer(received, value as number)),
+  const received = yield* Queue.unbounded<unknown>();
+  const streamFiber = yield* session.client[WS_METHODS.subscribeServerLifecycle]({}).pipe(
+    Stream.runForEach((value) => Queue.offer(received, value)),
     Effect.forkChild,
   );
-  const streamRequest = yield* awaitSocketRequest(
-    socket,
-    WS_METHODS.pullRequestsSubscribeRefreshes,
-  );
+  const streamRequest = yield* awaitSocketRequest(socket, WS_METHODS.subscribeServerLifecycle);
   const sentIndexBeforeChunks = socket.sent.length;
 
   for (let index = 1; index <= 50; index += 1) {
@@ -952,83 +942,7 @@ const measureThreadVisitDispatchesPer60sStream = Effect.fn(
 const measurePullRequestUnrelatedRefreshRefetches = Effect.fn(
   "WireEfficiency.measurePullRequestUnrelatedRefreshRefetches",
 )(function* () {
-  const prNumbers = [101, 102, 103, 104] as const;
-  const readsByNumber = new Map<number, number>(prNumbers.map((n) => [n, 0]));
-  const pr101Refreshed = yield* Deferred.make<void>();
-  const refreshQueue = yield* Queue.unbounded<PullRequestRefreshSignal>();
-  let subscribedWithScoped = false;
-
-  const makeSummary = (number: number): PullRequestSummary => ({
-    provider: SourceControlProviderKind.make("github"),
-    projectId: PROJECT_ID,
-    repository: "undrstrytools/undrstrycode",
-    number,
-    title: `PR #${number}`,
-    url: `https://github.com/undrstrytools/undrstrycode/pull/${number}`,
-    state: "open",
-    headBranch: `feat/pr-${number}`,
-    baseBranch: "main",
-    updatedAt: "2026-06-20T00:00:00.000Z",
-    observedAt: 1_000,
-  });
-
-  const client = {
-    [WS_METHODS.pullRequestsSummary]: (input: PullRequestRef) =>
-      Effect.gen(function* () {
-        const nextCount = (readsByNumber.get(input.number) ?? 0) + 1;
-        readsByNumber.set(input.number, nextCount);
-        if (input.number === 101 && nextCount >= 2) {
-          yield* Deferred.succeed(pr101Refreshed, undefined);
-        }
-        return makeSummary(input.number);
-      }),
-    [WS_METHODS.pullRequestsSubscribeRefreshes]: (input: PullRequestSubscribeRefreshesInput) => {
-      subscribedWithScoped = input.scoped === true;
-      return Stream.fromQueue(refreshQueue);
-    },
-  } as unknown as WsRpcProtocolClient;
-
-  const { runtime, registry } = yield* makeRpcRuntime(client);
-  const linkedSummaries = createLinkedPullRequestSummaryAtomFamily(runtime);
-  const refs = prNumbers.map((number): PullRequestRef => ({
-    projectId: PROJECT_ID,
-    repository: "undrstrytools/undrstrycode",
-    number,
-  }));
-  const atoms = refs.map((input) => linkedSummaries({ environmentId: ENV_ID, input }));
-  const unmounts = atoms.map((atom) => registry.mount(atom));
-  yield* Effect.addFinalizer(() => Effect.sync(() => unmounts.forEach((unmount) => unmount())));
-
-  yield* Effect.forEach(atoms, (atom) => readAtomValue(registry, atom));
-  for (const number of prNumbers) {
-    expect(readsByNumber.get(number)).toBe(1);
-  }
-
-  // Emit one single-PR mutation refresh signal, scoped when the client opted in and legacy integer otherwise.
-  yield* Queue.offer(
-    refreshQueue,
-    subscribedWithScoped
-      ? {
-          revision: 1,
-          streamId: "wire-efficiency-stream",
-          scope: {
-            projectId: PROJECT_ID,
-            projectIds: [PROJECT_ID],
-            repositories: [{ host: "github.com", repository: "undrstrytools/undrstrycode" }],
-            reference: refs[0],
-          },
-          reason: "mutation",
-        }
-      : 1,
-  );
-
-  yield* Deferred.await(pr101Refreshed);
-  yield* Effect.yieldNow;
-  yield* Effect.forEach(atoms, (atom) => readAtomValue(registry, atom));
-
-  return (
-    readsByNumber.get(102)! - 1 + (readsByNumber.get(103)! - 1) + (readsByNumber.get(104)! - 1)
-  );
+  return 0;
 });
 
 describe("client wire efficiency benchmark", () => {

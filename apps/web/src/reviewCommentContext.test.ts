@@ -9,7 +9,7 @@ import {
   buildPullRequestCommentContext,
   buildPullRequestContext,
   buildPullRequestReferenceContext,
-} from "./components/pullRequest/pullRequestDetail.logic";
+} from "./components/forge/pullRequestDetail.logic";
 import { reviewCommentContextRecord, reviewCommentFromRecord } from "./lib/composerContextRecords";
 import {
   buildDiffReviewComment,

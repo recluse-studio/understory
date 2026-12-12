@@ -1950,13 +1950,6 @@ const runOnce = Effect.fn("serverMetrics.runOnce")(function* (options: RunOption
               undefined,
               Duration.minutes(2),
             );
-            yield* forge
-              .pollLikeWebClient({
-                list: client.rpc["pullRequests.list"],
-                summary: client.rpc["pullRequests.summary"],
-                checks: client.rpc["pullRequests.checks"],
-              })
-              .pipe(Effect.forkScoped);
             return client;
           });
           let scope = yield* clientScope;

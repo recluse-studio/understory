@@ -25,7 +25,7 @@ import { ProviderIcon } from "../../components/ProviderIcon";
 import type { MessageResolver } from "../../i18n/messages";
 import { cn } from "../../lib/cn";
 import type { ModelOption } from "../../lib/modelOptions";
-import { pullRequestStatus } from "../pull-requests/pullRequestStatus";
+import { pullRequestStatus } from "../forge/pullRequestStatus";
 export type ComposerCommandItem =
   | {
       readonly id: string;

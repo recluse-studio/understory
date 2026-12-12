@@ -49,7 +49,7 @@ import {
   useSettingsSearchTargetId,
 } from "./settingsLayout";
 import { useSearchableSetting, sourceControlHostSettingsSearchId } from "./settingsSearch";
-import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
+import { PullRequestGlyph } from "~/components/forge/pullRequestIcons";
 import { sourceControlInstallHintText } from "@undrstrytools/client-runtime/contract-labels";
 import { isSourceControlProviderOffered } from "@undrstrytools/client-runtime/operations/projects";
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";

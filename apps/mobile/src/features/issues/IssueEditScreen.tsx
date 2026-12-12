@@ -7,7 +7,7 @@ import { Button } from "../../components/ui/Button";
 import { issueEnvironment, refreshIssueLists } from "../../state/issues";
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { PullRequestSheetContent } from "../pull-requests/PullRequestSheetContent";
+import { PullRequestSheetContent } from "../forge/PullRequestSheetContent";
 import { issueTarget, type IssueParams } from "./issueParams";
 import { issueCommandError, useIssueAccess } from "./issuePresentation";
 

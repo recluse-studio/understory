@@ -20,7 +20,7 @@ import { issueEnvironment, refreshIssueLists } from "../../state/issues";
 import { useEnvironmentQuery } from "../../state/query";
 import { useDebouncedValue } from "../../state/queries";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { PullRequestAvatar } from "../pull-requests/PullRequestPresentation";
+import { PullRequestAvatar } from "../forge/PullRequestPresentation";
 import { IssueCandidatesSheet } from "./IssueCandidatesSheet";
 import { issueParamsKey, issueTarget, type IssueParams } from "./issueParams";
 import { issueAssigneePicksFamily } from "./issuePicks";

@@ -14,7 +14,7 @@ import { EmptyState } from "../../components/ui/EmptyState";
 import { cn } from "../../lib/cn";
 import { useEnvironments } from "../../state/environments";
 import { voiceSpeechBenchmarksAtom } from "../voice-input/voiceDestination";
-import { PullRequestSearchSheet } from "../pull-requests/PullRequestSearchSheet";
+import { PullRequestSearchSheet } from "../forge/PullRequestSearchSheet";
 import { useVoiceModels, VoiceModelRow } from "./VoiceModelSection";
 
 export function SettingsVoiceModelsRouteScreen({

@@ -14,8 +14,8 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { issueEnvironment } from "../../state/issues";
 import { ENVIRONMENT_REQUEST_INTERRUPTED } from "../../state/query";
-import { pullRequestLabelColor } from "../pull-requests/pullRequestList";
-import { usePullRequestConnected } from "../pull-requests/usePullRequestConnected";
+import { pullRequestLabelColor } from "../forge/pullRequestList";
+import { usePullRequestConnected } from "../forge/usePullRequestConnected";
 import { issueTarget, type IssueParams } from "./issueParams";
 
 // Open and completed wear the pull request colors for open and merged; closed any other way

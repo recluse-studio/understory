@@ -5,7 +5,7 @@ import {
 } from "@undrstrytools/client-runtime/thread-pull-requests";
 
 import { reconciledThreadPullRequests } from "../../state/pullRequestObservations.ts";
-import { pullRequestStatus } from "../pull-requests/pullRequestPresentation.ts";
+import { pullRequestStatus } from "../forge/pullRequestPresentation.ts";
 
 type BadgeThread = Pick<EnvironmentThreadShell, "environmentId" | "pullRequests">;
 

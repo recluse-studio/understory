@@ -25,11 +25,8 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { reviewEnvironment } from "../../state/review";
 import type { MessageResolver } from "../../i18n/messages";
-import {
-  filterPullRequestTestFiles,
-  shownPatchIndices,
-} from "../pull-requests/pullRequestFileFilters";
-import { useHideTestFilesPreference } from "../pull-requests/usePullRequestFileFilter";
+import { filterPullRequestTestFiles, shownPatchIndices } from "../forge/pullRequestFileFilters";
+import { useHideTestFilesPreference } from "../forge/usePullRequestFileFilter";
 
 const EMPTY_INLINE_REVIEW_COMMENTS = Object.freeze([]);
 const NO_REVIEW_FILES: ReadonlyArray<ReviewRenderableFile> = Object.freeze([]);

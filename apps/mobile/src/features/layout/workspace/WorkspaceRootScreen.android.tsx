@@ -13,7 +13,6 @@ import { WorkspaceEmptyDetail } from "../WorkspaceEmptyDetail";
 import { ScreenContent } from "../../../components/ui/ScreenContent";
 import { useAndroidControlSizing } from "../../../components/ui/useAndroidControlSizing";
 import { HomeRouteScreen } from "../../home/HomeRouteScreen";
-import { PullRequestsScreen } from "../../pull-requests/PullRequestsScreen";
 import { ListSearchToolbar } from "./ListSearchToolbar.android";
 import { IssuesScreen } from "../../issues/IssuesScreen";
 import { useAdaptiveWorkspaceLayout } from "../AdaptiveWorkspaceLayout";
@@ -118,16 +117,7 @@ function WorkspaceRoot() {
           </>
         )}
       />
-    ) : (
-      <PullRequestsScreen
-        renderFrame={(filters, list) => (
-          <>
-            <ListSearchToolbar tab="pullRequests" filters={filters} />
-            <ScreenContent>{list}</ScreenContent>
-          </>
-        )}
-      />
-    );
+    ) : null;
 
   return (
     <WorkspaceTabsContext value={panes[tab].context}>

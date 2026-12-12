@@ -7,7 +7,7 @@ import { LinearIcon, type Icon } from "~/components/Icons";
 import { getSourceControlPresentationForKind } from "~/sourceControlPresentation";
 
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
-import { PULL_REQUEST_STATE_PRESENTATION } from "../pullRequest/pullRequestIcons";
+import { PULL_REQUEST_STATE_PRESENTATION } from "../forge/pullRequestIcons";
 
 export const IssueGlyph = { issue: CircleDotIcon } as const;
 

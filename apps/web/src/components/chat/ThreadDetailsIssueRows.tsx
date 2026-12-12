@@ -22,11 +22,8 @@ import {
   PULL_REQUEST_ROW_CLASS,
   PULL_REQUEST_ROW_NUMBER_CLASS,
   PullRequestRowLines,
-} from "../pullRequest/PullRequestListRow";
-import {
-  PullRequestActorAvatar,
-  PullRequestActorLabel,
-} from "../pullRequest/pullRequestPresentation";
+} from "../forge/PullRequestListRow";
+import { PullRequestActorAvatar, PullRequestActorLabel } from "../forge/pullRequestPresentation";
 import { ThreadDetailsControl, ThreadDetailsMoreButton } from "./ThreadDetailsControl";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

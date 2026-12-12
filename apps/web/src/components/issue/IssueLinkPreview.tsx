@@ -7,7 +7,7 @@ import { RelativeTime } from "~/components/RelativeTime";
 import { issueEnvironment } from "~/state/issues";
 import { useEnvironmentQuery } from "~/state/query";
 
-import { PullRequestActorAvatar } from "../pullRequest/pullRequestPresentation";
+import { PullRequestActorAvatar } from "../forge/pullRequestPresentation";
 import { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from "../ui/preview-card";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { issueStatePresentation } from "./issuePresentation";

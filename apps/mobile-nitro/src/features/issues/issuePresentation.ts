@@ -3,7 +3,7 @@ import type { IssueComment, IssueDetail, IssueEvent, IssueState } from "@undrstr
 
 import type { MessageResolver } from "../../i18n/messages.ts";
 
-import type { Tone } from "../pull-requests/pullRequestPresentation.ts";
+import type { Tone } from "../forge/pullRequestPresentation.ts";
 
 // Open and completed wear the pull request colors for open and merged; closed any other way
 // than completed is grey, because work that stopped must not look like work that finished.

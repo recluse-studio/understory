@@ -438,7 +438,7 @@ export default defineConfig({
         },
       },
       {
-        files: ["apps/web/src/components/pullRequest/pullRequestIcons.tsx"],
+        files: ["apps/web/src/components/forge/pullRequestIcons.tsx"],
         rules: { "eslint/no-restricted-imports": ["error", { paths: RESTRICTED_IMPORT_PATHS }] },
       },
       {
@@ -513,7 +513,7 @@ export default defineConfig({
         excludeFiles: [
           "apps/mobile/src/components/ui/AppSymbol.tsx",
           "apps/mobile/src/components/ui/AppSymbol.android.tsx",
-          "apps/mobile/src/features/pull-requests/pullRequestGlyphs.ts",
+          "apps/mobile/src/features/forge/pullRequestGlyphs.ts",
         ],
         rules: { "undrstrycode/no-mobile-pull-request-glyph-literals": "error" },
       },

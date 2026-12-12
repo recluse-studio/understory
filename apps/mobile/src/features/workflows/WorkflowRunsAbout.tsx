@@ -15,7 +15,7 @@ import { cn } from "../../lib/cn";
 import { useServerConfigs } from "../../state/entities";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
-import { PullRequestSectionHeading } from "../pull-requests/PullRequestSectionHeading";
+import { PullRequestSectionHeading } from "../forge/PullRequestSectionHeading";
 import { WORKFLOW_TONE_CLASS, WorkflowChip } from "./WorkflowsScreen";
 
 /** The workflow runs whose subject is `item`, on its own screen; hidden while there are none. */

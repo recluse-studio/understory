@@ -5,7 +5,7 @@ import type {
   ChangeRequestTerminology,
   SourceControlDefinition,
 } from "@undrstrytools/client-runtime/source-control-clients";
-import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
+import { PullRequestGlyph } from "~/components/forge/pullRequestIcons";
 import { SourceControlIconArtwork } from "./components/SourceControlIconArtwork";
 
 export type { ChangeRequestTerminology } from "@undrstrytools/client-runtime/source-control-clients";

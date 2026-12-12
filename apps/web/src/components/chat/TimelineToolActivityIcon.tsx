@@ -1,4 +1,4 @@
-import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
+import { PullRequestGlyph } from "../forge/pullRequestIcons";
 import { type ToolActivityIcon } from "@undrstrytools/contracts";
 import { toolActivityFaviconUrl } from "@undrstrytools/shared/favicon";
 import { getProjectFaviconCacheKey } from "@undrstrytools/shared/projectFavicon";

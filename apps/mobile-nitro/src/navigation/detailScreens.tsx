@@ -20,17 +20,6 @@ import { NewChatRepositoriesScreen } from "../features/newChat/NewChatRepositori
 import { NewChatScreen } from "../features/newChat/NewChatScreen.tsx";
 import { ThreadWorkspaceFolderScreen } from "../features/projects/AddProjectScreens.tsx";
 import { addProjectScreens } from "../features/projects/addProjectStack.tsx";
-import { PullRequestDiffScreen } from "../features/pull-requests/PullRequestDiffScreen.tsx";
-import { PullRequestDiscussionScreen } from "../features/pull-requests/PullRequestDiscussionScreen.tsx";
-import { PullRequestEditScreen } from "../features/pull-requests/PullRequestEditScreen.tsx";
-import { PullRequestFilesScreen } from "../features/pull-requests/PullRequestFilesScreen.tsx";
-import { PullRequestFilterSearchScreen } from "../features/pull-requests/PullRequestFilterSearchScreen.tsx";
-import { PullRequestGuideStopScreen } from "../features/pull-requests/guide/PullRequestGuideStopScreen.tsx";
-import { PullRequestInlineCommentScreen } from "../features/pull-requests/PullRequestInlineCommentScreen.tsx";
-import { PullRequestLabelsScreen } from "../features/pull-requests/PullRequestLabelsScreen.tsx";
-import { PullRequestReviewersScreen } from "../features/pull-requests/PullRequestReviewersScreen.tsx";
-import { PullRequestReviewScreen } from "../features/pull-requests/PullRequestReviewScreen.tsx";
-import { PullRequestScreen } from "../features/pull-requests/PullRequestScreen.tsx";
 import { ReviewCommentScreen } from "../features/review/ReviewCommentScreen.tsx";
 import { ThreadReviewScreen } from "../features/review/ThreadReviewScreen.tsx";
 import { TerminalOutputScreen } from "../features/terminal/TerminalOutputScreen.tsx";
@@ -56,7 +45,6 @@ import type { MessageResolver } from "../i18n/messages.ts";
 import type { DetailRoutes } from "../routes.ts";
 import { sideSafe } from "../ui/sideSafe.tsx";
 
-const SideSafePullRequestDiff = sideSafe(PullRequestDiffScreen);
 const SideSafeThreadReview = sideSafe(ThreadReviewScreen);
 function StandaloneWorkflowsScreen() {
   return <WorkflowsScreen standalone />;
@@ -99,74 +87,6 @@ export function detailScreens(m: MessageResolver) {
         component={ThreadScreen}
         getId={({ params }) => `${params.environmentId}:${params.threadId}`}
         options={({ route }) => ({ title: route.params.title })}
-      />
-      <DetailStack.Screen
-        name="PullRequest"
-        component={PullRequestScreen}
-        getId={({ params }) =>
-          `${params.environmentId}:${params.projectId}:${params.host ?? ""}:${params.repository}:${params.number}`
-        }
-        options={({ route }) => ({ title: route.params.title })}
-      />
-      <DetailStack.Screen
-        name="PullRequestFiles"
-        component={PullRequestFilesScreen}
-        options={{ title: m(msg("Files changed")) }}
-      />
-      <DetailStack.Screen
-        name="PullRequestDiff"
-        component={SideSafePullRequestDiff}
-        options={({ route }) => ({
-          title: m(msg`#${{ number: route.params.number }} changes`),
-        })}
-      />
-      <DetailStack.Screen
-        name="PullRequestGuideStop"
-        component={PullRequestGuideStopScreen}
-        options={({ route }) => ({
-          title: m(msg`Stop ${{ position: route.params.position + 1 }}`),
-        })}
-      />
-      <DetailStack.Screen
-        name="PullRequestInlineComment"
-        component={PullRequestInlineCommentScreen}
-        options={{ title: m(msg("Review comment")) }}
-      />
-      <DetailStack.Screen
-        name="PullRequestReview"
-        component={PullRequestReviewScreen}
-        options={({ route }) => ({
-          title: route.params.mode === "review" ? m(msg("Submit review")) : m(msg("Add comment")),
-        })}
-      />
-      <DetailStack.Screen
-        name="PullRequestDiscussion"
-        component={PullRequestDiscussionScreen}
-        options={{ title: m(msg("Discussion")) }}
-      />
-      <DetailStack.Screen
-        name="PullRequestEdit"
-        component={PullRequestEditScreen}
-        options={({ route }) => ({
-          title:
-            route.params.field === "title"
-              ? m(msg("Edit title"))
-              : route.params.field === "body"
-                ? m(msg("Edit description"))
-                : m(msg("Edit comment")),
-        })}
-      />
-      <DetailStack.Screen
-        name="PullRequestLabels"
-        component={PullRequestLabelsScreen}
-        options={{
-          title: m(msg({ context: "pull request labels sheet title" })`Labels`),
-        }}
-      />
-      <DetailStack.Screen
-        name="PullRequestReviewers"
-        component={PullRequestReviewersScreen}
-        options={{ title: m(msg("Request review")) }}
       />
       <DetailStack.Screen
         name="ThreadTerminal"
@@ -363,14 +283,6 @@ export function detailScreens(m: MessageResolver) {
             route.params.kind === "labels"
               ? m(msg("Filter by label"))
               : m(msg("Filter by assignee")),
-        })}
-      />
-      <DetailStack.Screen
-        name="PullRequestFilterSearch"
-        component={PullRequestFilterSearchScreen}
-        options={({ route }) => ({
-          title:
-            route.params.kind === "labels" ? m(msg("Filter by label")) : m(msg("Filter by author")),
         })}
       />
     </>

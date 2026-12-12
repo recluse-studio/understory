@@ -13,7 +13,6 @@ import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { useRightPanelStore } from "~/rightPanelStore";
 import { DeviceSetup } from "../device/DeviceSetup";
-import { PullRequestThreadDialog } from "../PullRequestThreadDialog";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -73,7 +72,7 @@ export function openPullRequestThreadDialog(threadKey: string, reference?: strin
   });
 }
 
-export function PullRequestThreadDialogHost(props: {
+export function PullRequestThreadDialogHost(_props: {
   readonly threadKey: string | null;
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
@@ -84,24 +83,7 @@ export function PullRequestThreadDialogHost(props: {
     pullRequestUrl: string;
   }) => Promise<void> | void;
 }) {
-  const state = useThreadOverlay(pullRequestThreadDialogAtom, props.threadKey);
-  if (state === null) return null;
-  // A checkout can finish after its dialog was replaced or its route left; ignore it then.
-  const isCurrent = () => appAtomRegistry.get(pullRequestThreadDialogAtom)?.value === state;
-  return (
-    <PullRequestThreadDialog
-      key={state.key}
-      open
-      environmentId={props.environmentId}
-      threadId={props.threadId}
-      cwd={props.cwd}
-      initialReference={state.initialReference}
-      onOpenChange={(open) => {
-        if (!open && isCurrent()) closeThreadOverlay(pullRequestThreadDialogAtom);
-      }}
-      onPrepared={(input) => (isCurrent() ? props.onPrepared(input) : undefined)}
-    />
-  );
+  return null;
 }
 
 const deviceSetupDialogAtom = makeThreadOverlayAtom<true>("device-setup-dialog");

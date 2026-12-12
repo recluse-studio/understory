@@ -19,8 +19,8 @@ import { NavigationBar } from "../../../ui/NavigationBar.tsx";
 import { ScrollPage } from "../../../ui/ScrollPage.tsx";
 import { useTheme } from "../../../ui/theme.ts";
 import { dismissKeyboard } from "../../../ui/uikit.ts";
-import { CardGroup } from "../../pull-requests/PullRequestUI.tsx";
-import { SelectionRow } from "../../pull-requests/PullRequestLabelsScreen.tsx";
+import { CardGroup } from "../../forge/PullRequestUI.tsx";
+import { SelectionRow } from "../../forge/SelectionRow.tsx";
 import {
   pendingCreatedBranchForDraft,
   reconcileCommitSelectionBranch,

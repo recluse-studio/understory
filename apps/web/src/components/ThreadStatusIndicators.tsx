@@ -1,4 +1,4 @@
-import { changeRequestTermKind, type ChangeRequestTermKind } from "./pullRequest/changeRequestTerm";
+import { changeRequestTermKind, type ChangeRequestTermKind } from "./forge/changeRequestTerm";
 import {
   scopeProjectRef,
   scopedThreadKey,
@@ -65,8 +65,8 @@ import {
   PULL_REQUEST_STATE_PRESENTATION,
   PullRequestGlyph,
   type PullRequestGlyphIcon,
-} from "./pullRequest/pullRequestIcons";
-import { resolvePullRequestState } from "./pullRequest/pullRequestPresentation";
+} from "./forge/pullRequestIcons";
+import { resolvePullRequestState } from "./forge/pullRequestPresentation";
 
 export interface PrStatusIndicator {
   label: string;

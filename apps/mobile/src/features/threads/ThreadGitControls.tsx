@@ -22,7 +22,7 @@ import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import { useEnvironmentScope } from "../../state/session";
-import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
+import { PullRequestGlyph } from "../forge/pullRequestGlyphs";
 import {
   basename,
   getTerminalStatusLabel,

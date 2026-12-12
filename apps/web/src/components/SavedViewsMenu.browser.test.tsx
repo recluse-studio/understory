@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { act, render, type Screen } from "../../test/render";
-import type { PullRequestListPreferences } from "./pullRequest/pullRequestListPreferences";
-import { PULL_REQUEST_SAVED_VIEWS } from "./pullRequest/pullRequestSavedViews";
+import type { PullRequestListPreferences } from "./forge/pullRequestListPreferences";
+import { PULL_REQUEST_SAVED_VIEWS } from "./forge/pullRequestSavedViews";
 import { SavedViewsMenu, type SavedView } from "./SavedViewsMenu";
 
 const PULL_REQUEST_SAVED_VIEWS_KEY = PULL_REQUEST_SAVED_VIEWS.storageKey;

@@ -16,9 +16,8 @@ import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import type { PreparedConnection } from "../connection/model.ts";
 import * as ManagedRelay from "../relay/managedRelay.ts";
 import { type RemoteEnvironmentRequestError } from "../rpc/http.ts";
-import { executeAuthenticatedEnvironmentHttpRequest } from "./environmentHttpAuth.ts";
 
-const DEFAULT_PULL_REQUEST_DIFF_TIMEOUT_MS = 60_000;
+const _DEFAULT_PULL_REQUEST_DIFF_TIMEOUT_MS = 60_000;
 
 export class PullRequestDiffCredentialRejectedError extends Schema.TaggedError<PullRequestDiffCredentialRejectedError>()(
   "PullRequestDiffCredentialRejectedError",
@@ -46,9 +45,7 @@ export type PullRequestDiffLoadError =
   | RemoteEnvironmentRequestError
   | PullRequestDiffCredentialRejectedError;
 
-export const fetchEnvironmentPullRequestDiff = Effect.fn(
-  "clientRuntime.state.fetchEnvironmentPullRequestDiff",
-)(function* (input: {
+export const fetchEnvironmentPullRequestDiff = (input: {
   readonly prepared: PreparedConnection;
   readonly diff: PullRequestDiffInput;
   readonly signer: Option.Option<ManagedRelay.ManagedRelayDpopSigner["Service"]>;
@@ -56,27 +53,19 @@ export const fetchEnvironmentPullRequestDiff = Effect.fn(
     RemoteEnvironmentAuthorization.RemoteEnvironmentAuthorization["Service"]
   >;
   readonly timeoutMs?: number;
-}) {
-  return yield* executeAuthenticatedEnvironmentHttpRequest({
-    ...input,
-    group: "pullRequests",
-    method: "POST",
-    url: (urls) => urls.diff(),
-    timeoutMs: input.timeoutMs ?? DEFAULT_PULL_REQUEST_DIFF_TIMEOUT_MS,
-    request: ({ client, headers }) => client.diff({ payload: input.diff, headers }),
-  }).pipe(
-    Effect.mapError((error) =>
-      error._tag === "EnvironmentAuthInvalidError" && error.reason === "invalid_credential"
-        ? new PullRequestDiffCredentialRejectedError({
-            repository: input.diff.repository,
-            number: input.diff.number,
-            traceId: error.traceId,
-            cause: error,
-          })
-        : error,
-    ),
+}): Effect.Effect<PullRequestDiffResult, PullRequestDiffLoadError, HttpClient.HttpClient> =>
+  Effect.fail(
+    new PullRequestDiffCredentialRejectedError({
+      repository: input.diff.repository,
+      number: input.diff.number,
+      traceId: "removed",
+      cause: new EnvironmentAuthInvalidError({
+        code: "auth_invalid",
+        reason: "invalid_credential",
+        traceId: "removed",
+      }),
+    }),
   );
-});
 
 export class PullRequestDiffLoader extends Context.Service<
   PullRequestDiffLoader,

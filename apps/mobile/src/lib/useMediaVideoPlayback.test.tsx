@@ -119,7 +119,7 @@ import {
   PullRequestMedia,
   PullRequestMediaContext,
   PullRequestMediaVisibleContext,
-} from "../features/pull-requests/PullRequestMedia";
+} from "../features/forge/PullRequestMedia";
 import { MediaVideoPlayer } from "../components/MediaVideoPlayer";
 
 function createPlayer() {

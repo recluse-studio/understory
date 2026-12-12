@@ -7,8 +7,8 @@ import { RelativeTime } from "../../components/RelativeTime";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { cn } from "../../lib/cn";
-import { ListRowLabel } from "../pull-requests/PullRequestListRow";
-import { PullRequestAvatar } from "../pull-requests/PullRequestPresentation";
+import { ListRowLabel } from "../forge/PullRequestListRow";
+import { PullRequestAvatar } from "../forge/PullRequestPresentation";
 import {
   selectedThreadRowColors,
   THREAD_LIST_V2_SIDEBAR_ROW_CONTAINER_STYLE,

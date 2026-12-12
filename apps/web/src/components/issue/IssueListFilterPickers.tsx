@@ -33,8 +33,8 @@ import {
   PullRequestFilterRadioSubmenu,
   pullRequestProjectKey,
   type PullRequestFilterOption,
-} from "../pullRequest/PullRequestListFilters";
-import { pullRequestLabelColor } from "../pullRequest/pullRequestList.logic";
+} from "../forge/PullRequestListFilters";
+import { pullRequestLabelColor } from "../forge/pullRequestList.logic";
 import {
   issueFilterAssigneeChoices,
   issueFilterLabelChoices,

@@ -5,13 +5,13 @@ import { ExternalLinkIcon } from "lucide-react";
 import { formatRelativeTimeLabel } from "~/timestampFormat";
 
 import { Button } from "../ui/button";
-import { PullRequestDetailTitleRow } from "../pullRequest/PullRequestDetailLayout";
-import { GhostBar } from "../pullRequest/PullRequestGhosts";
+import { PullRequestDetailTitleRow } from "../forge/PullRequestDetailLayout";
+import { GhostBar } from "../forge/PullRequestGhosts";
 import {
   PullRequestActorLabel,
   PullRequestLabelChip,
   PullRequestMetaLine,
-} from "../pullRequest/pullRequestPresentation";
+} from "../forge/pullRequestPresentation";
 import { IssueStateGlyph, issueTrackerPresentation } from "./issuePresentation";
 
 /** The issue panel while its detail loads, showing what the list row already knows. */

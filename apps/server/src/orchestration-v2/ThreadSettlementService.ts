@@ -33,7 +33,6 @@ import * as Stream from "effect/Stream";
 import * as GitManager from "../git/GitManager.ts";
 import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
-import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
@@ -48,7 +47,6 @@ import { makeNoPullRequestRechecks } from "./noPullRequestRechecks.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as PendingSettleScripts from "./PendingSettleScripts.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import { QUIET_AFTER_MS, QUIET_SYNC_INTERVAL_MS } from "./PullRequestSyncReactor.ts";
 
 export interface SettlementPullRequest {
   readonly state: "open" | "closed" | "merged";
@@ -330,7 +328,6 @@ export const make = Effect.gen(function* () {
   const projectStore = yield* ProjectStore.ProjectStoreV2;
   const settingsService = yield* ServerSettings.ServerSettingsService;
   const git = yield* GitManager.GitManager;
-  const pullRequests = yield* PullRequestService.PullRequestService;
   const repositoryIdentities = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
   const random = yield* SecureRandom.SecureRandom;
   const fileSystem = yield* FileSystem.FileSystem;
@@ -349,9 +346,9 @@ export const make = Effect.gen(function* () {
   // A host can finish a merge minutes after the app's merge action and its refresh, and Azure's
   // updatedAt never moves while open, so pull requests stay on the fast cadence for a while after.
   // Sweeps that started before the pause fail the same check, so their reads record nothing.
-  let quietPausedAtMs = Number.NEGATIVE_INFINITY;
+  let _quietPausedAtMs = Number.NEGATIVE_INFINITY;
   const pauseQuietReads = Effect.fn("ThreadSettlementServiceV2.pauseQuietReads")(function* () {
-    quietPausedAtMs = DateTime.toEpochMillis(yield* DateTime.now);
+    _quietPausedAtMs = DateTime.toEpochMillis(yield* DateTime.now);
     quietOpenReadAt.clear();
   });
   const terminals = yield* TerminalManager.TerminalManager;
@@ -361,7 +358,12 @@ export const make = Effect.gen(function* () {
   const noPullRequestRechecks = makeNoPullRequestRechecks();
 
   const sweep = Effect.fn("ThreadSettlementServiceV2.sweep")(function* (
-    mergedPullRequest: PullRequestService.PullRequestMergeEvent | null,
+    mergedPullRequest: {
+      readonly projectId: string;
+      readonly repository: string;
+      readonly number: number;
+      readonly mergedAt: string;
+    } | null,
     threadId?: ThreadId,
   ) {
     // A thread that is not a candidate now (still running) must not keep a merged PR's quiet entry.
@@ -373,9 +375,7 @@ export const make = Effect.gen(function* () {
     const projectShells = yield* projectStore.listShells();
     const nowMs = DateTime.toEpochMillis(yield* DateTime.now);
     const projects = new Map(projectShells.map((project) => [project.id, project]));
-    for (const [key, readAtMs] of quietOpenReadAt) {
-      if (nowMs - readAtMs >= QUIET_SYNC_INTERVAL_MS) quietOpenReadAt.delete(key);
-    }
+    quietOpenReadAt.clear();
     // Merge events resweep all candidates because unlinked threads settle through branch lookup.
     const candidates = threads.filter(
       (thread) =>
@@ -594,28 +594,12 @@ export const make = Effect.gen(function* () {
         else if (!matchesMerge && quietOpenReadAt.has(readKey)) {
           return { state: "open", closedAt: null, mergedAt: null } satisfies SettlementPullRequest;
         }
-        const summary = matchesMerge
-          ? ({
-              state: "merged",
-              closedAt: null,
-              mergedAt: mergedPullRequest.mergedAt,
-            } satisfies SettlementPullRequest)
-          : yield* pullRequests.summary(
-              {
-                projectId: reference.projectId,
-                repository: reference.repository,
-                number: reference.number,
-              },
-              { recoverTransientFailure: false, bypassCache: shellClosed },
-            );
-        if (
-          "updatedAt" in summary &&
-          summary.state === "open" &&
-          nowMs - quietPausedAtMs >= QUIET_SYNC_INTERVAL_MS &&
-          nowMs - Date.parse(summary.updatedAt) >= QUIET_AFTER_MS
-        ) {
-          quietOpenReadAt.set(readKey, nowMs);
-        }
+        if (!matchesMerge) return null;
+        const summary: SettlementPullRequest = {
+          state: "merged",
+          closedAt: null,
+          mergedAt: mergedPullRequest.mergedAt,
+        };
         const terminal = {
           state: summary.state,
           closedAt: summary.closedAt ?? null,
@@ -737,7 +721,12 @@ export const make = Effect.gen(function* () {
   });
 
   const runSweep = (
-    mergedPullRequest: PullRequestService.PullRequestMergeEvent | null,
+    mergedPullRequest: {
+      readonly projectId: string;
+      readonly repository: string;
+      readonly number: number;
+      readonly mergedAt: string;
+    } | null,
     threadId?: ThreadId,
   ) =>
     sweep(mergedPullRequest, threadId).pipe(
@@ -985,7 +974,6 @@ export const make = Effect.gen(function* () {
     "ThreadSettlementServiceV2.start",
   )(function* () {
     const settingsChanges = yield* settingsService.subscribeChanges;
-    const mergedPullRequests = yield* pullRequests.subscribeMerges;
     const events = orchestrator.streamDomainEvents;
     const initialSettings = yield* settingsService.getSettings.pipe(Effect.orDie);
     let lastSettlementSettings = autoSettlementSettingsKey(initialSettings);
@@ -1011,8 +999,6 @@ export const make = Effect.gen(function* () {
         return enqueueFullSweep();
       }),
     );
-    yield* forkParked(Stream.runForEach(mergedPullRequests, (event) => runSweep(event)));
-    yield* forkParked(Stream.runForEach(pullRequests.subscribeRefreshes, pauseQuietReads));
     yield* forkParked(
       Stream.runForEach(events, processEvent).pipe(
         Effect.catchCause((cause) =>

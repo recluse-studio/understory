@@ -27,7 +27,6 @@ import * as Schema from "effect/Schema";
 
 import * as IssueService from "../issue/IssueService.ts";
 import * as ProjectService from "../project/ProjectService.ts";
-import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import {
   normalizeThreadPullRequestKey,
@@ -362,7 +361,6 @@ export const layer = Layer.effect(
   WorkflowForge,
   Effect.gen(function* () {
     const issues = yield* IssueService.IssueService;
-    const pullRequests = yield* PullRequestService.PullRequestService;
     const projects = yield* ProjectService.ProjectService;
 
     const projectIdOf = Effect.fn("WorkflowForge.projectIdOf")(function* (project: string) {
@@ -407,7 +405,7 @@ export const layer = Layer.effect(
       } satisfies IssueRef;
     });
 
-    const pullRequestRef = Effect.fn("WorkflowForge.pullRequestRef")(function* (
+    const _pullRequestRef = Effect.fn("WorkflowForge.pullRequestRef")(function* (
       pullRequest: PullRequestAddress,
     ) {
       if (!("project" in pullRequest)) {
@@ -440,37 +438,11 @@ export const layer = Layer.effect(
     });
     const issueTouched = (ref: IssueRef, address: IssueAddress) =>
       noteReference({ ...issueReference(ref), ...seenOf(address) });
-    const pullRequestTouched = (ref: PullRequestRef, seen: PullRequestSeen) =>
-      noteReference(pullRequestReferenceOf(ref, seen));
 
-    const listPullRequestPage = Effect.fn("WorkflowForge.pullRequests.listPage")(function* (
-      query: PullRequestQuery & { readonly cursors?: PullRequestListCursors | undefined },
-    ) {
-      const result = yield* pullRequests
-        .list({
-          projectId: yield* projectIdOf(query.project),
-          state: query.state ?? "open",
-          ...(query.query === undefined ? {} : { query: query.query }),
-          ...(query.limit === undefined ? {} : { limit: query.limit }),
-          ...(query.cursors === undefined ? {} : { cursors: query.cursors }),
-        })
-        .pipe(
-          Effect.mapError(
-            (cause) => new WorkflowForgeError({ reason: "Could not list pull requests", cause }),
-          ),
-        );
-      const problem = result.errors[0];
-      if (result.entries.length === 0 && problem !== undefined) {
-        return yield* new WorkflowForgeError({
-          reason: "Could not list pull requests",
-          cause: problem,
-        });
-      }
-      return {
-        entries: result.entries,
-        cursors: Object.keys(result.nextCursors).length === 0 ? undefined : result.nextCursors,
-      };
-    });
+    const pullRequestWorkbenchRemoved = <A>() =>
+      Effect.fail(
+        new WorkflowForgeError({ reason: "Pull request workbench has been removed." }),
+      ) as Effect.Effect<A, WorkflowForgeError>;
 
     return WorkflowForge.of({
       issues: {
@@ -572,51 +544,11 @@ export const layer = Layer.effect(
         }),
       },
       pullRequests: {
-        list: (query) => Effect.map(listPullRequestPage(query), (page) => page.entries),
-        listPage: listPullRequestPage,
-        read: Effect.fn("WorkflowForge.pullRequests.read")(function* (pullRequest) {
-          const ref = yield* pullRequestRef(pullRequest);
-          // Fresh, not a held copy: checks that passed before a push must not end a wait after it.
-          const detail = yield* pullRequests
-            .detail({ ...ref, allowStale: false })
-            .pipe(
-              Effect.mapError(
-                (cause) =>
-                  new WorkflowForgeError({ reason: "Could not read the pull request", cause }),
-              ),
-            );
-          yield* pullRequestTouched(ref, detail);
-          return detail;
-        }),
-        comment: Effect.fn("WorkflowForge.pullRequests.comment")(function* (pullRequest, body) {
-          const ref = yield* pullRequestRef(pullRequest);
-          yield* pullRequests.comment({ ...ref, body }).pipe(
-            Effect.mapError(
-              (cause) =>
-                new WorkflowForgeError({
-                  reason: "Could not comment on the pull request",
-                  cause,
-                }),
-            ),
-          );
-          yield* pullRequestTouched(ref, seenOf(pullRequest));
-        }),
-        act: Effect.fn("WorkflowForge.pullRequests.act")(function* (pullRequest, action, options) {
-          const ref = yield* pullRequestRef(pullRequest);
-          yield* pullRequests
-            .runAction({
-              ...ref,
-              action,
-              ...(options?.mergeMethod === undefined ? {} : { mergeMethod: options.mergeMethod }),
-            })
-            .pipe(
-              Effect.mapError(
-                (cause) =>
-                  new WorkflowForgeError({ reason: `Could not ${action} the pull request`, cause }),
-              ),
-            );
-          yield* pullRequestTouched(ref, seenOf(pullRequest));
-        }),
+        list: () => pullRequestWorkbenchRemoved(),
+        listPage: () => pullRequestWorkbenchRemoved(),
+        read: () => pullRequestWorkbenchRemoved(),
+        comment: () => pullRequestWorkbenchRemoved(),
+        act: () => pullRequestWorkbenchRemoved(),
       },
     });
   }),

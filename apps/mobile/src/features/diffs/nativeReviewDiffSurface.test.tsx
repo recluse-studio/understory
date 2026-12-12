@@ -148,7 +148,7 @@ import { useNativeReviewDiffBridge } from "../review/useNativeReviewDiffBridge";
 import {
   handlePullRequestDiffDebugEvent,
   pullRequestDiffInitialPosition,
-} from "../pull-requests/pullRequestDiffDebug";
+} from "../forge/pullRequestDiffDebug";
 
 function setup(integrated = false) {
   vi.useFakeTimers();

@@ -116,8 +116,8 @@ import {
   useThreadHostPressureNote,
 } from "./ThreadHostPressureIcon";
 import { useScaledTextRole } from "../settings/appearance/useScaledTextRole";
-import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
-import { pullRequestStatus } from "../pull-requests/pullRequestStatus";
+import { PullRequestGlyph } from "../forge/pullRequestGlyphs";
+import { pullRequestStatus } from "../forge/pullRequestStatus";
 import {
   resolveSidebarRowLines,
   type SidebarRowLayout,

@@ -61,23 +61,22 @@ import {
   type IssueListPreferences,
 } from "~/components/issue/issueListPreferences";
 import { IssueGlyph, issueTrackerPresentation } from "~/components/issue/issuePresentation";
-import { PullRequestDetailPanel } from "~/components/pullRequest/PullRequestDetailPanel";
-import { PullRequestMarkdownPanelContext } from "~/components/pullRequest/PullRequestMarkdown";
-import { PullRequestListGhost } from "~/components/pullRequest/PullRequestGhosts";
+import { PullRequestMarkdownPanelContext } from "~/components/forge/PullRequestMarkdown";
+import { PullRequestListGhost } from "~/components/forge/PullRequestGhosts";
 import {
   PullRequestFilterOptionIcon,
   pullRequestProjectKey,
   PullRequestSearchInput,
   type PullRequestFilterOption,
-} from "~/components/pullRequest/PullRequestListFilters";
+} from "~/components/forge/PullRequestListFilters";
 import { m, type MessageResolver, type Unresolved } from "~/i18n/messages";
-import { resolveFilterOptions } from "../pullRequest/pullRequestListOptions";
+import { resolveFilterOptions } from "../forge/pullRequestListOptions";
 import { IssueFiltersMenu } from "./IssueListFilterPickers";
 import { issueFilterProjects, issueListTargets, issueProjectKeys } from "./issuesSearch.logic";
 import { ISSUE_SAVED_VIEWS } from "./issueSavedViews";
 import { SavedViewsMenu } from "~/components/SavedViewsMenu";
-import { PullRequestCompactFilterMenu } from "../pullRequest/PullRequestCompactFilterMenu";
-import { PullRequestsUnavailableState } from "~/components/pullRequest/PullRequestsUnavailableState";
+import { PullRequestCompactFilterMenu } from "../forge/PullRequestCompactFilterMenu";
+import { PullRequestsUnavailableState } from "~/components/forge/PullRequestsUnavailableState";
 import { RightPanelTabs, type RightPanelTabsHandle } from "~/components/RightPanelTabs";
 import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "~/components/WorkspaceBreadcrumb";
 import { WorkspacePageContainer } from "~/components/WorkspacePageContainer";
@@ -108,7 +107,6 @@ import {
   selectSelectedRightPanelSurface,
   selectThreadRightPanelState,
   useRightPanelStore,
-  type PullRequestSurface,
   type RightPanelSurface,
 } from "~/rightPanelStore";
 import { useAtomCommand } from "~/state/use-atom-command";
@@ -932,22 +930,7 @@ export function IssuesPage() {
                     })
                   }
                 />
-              ) : (
-                <PullRequestDetailPanel
-                  key={renderedSurface.id}
-                  getShortcutContext={getShortcutContext}
-                  shortcutsEnabled={panelSurface?.id === renderedSurface.id}
-                  environmentId={panelEnvironmentId}
-                  reference={{
-                    projectId: (renderedSurface as PullRequestSurface).projectId as ProjectId,
-                    repository: (renderedSurface as PullRequestSurface).repository,
-                    number: (renderedSurface as PullRequestSurface).number,
-                    ...((renderedSurface as PullRequestSurface).host
-                      ? { host: (renderedSurface as PullRequestSurface).host }
-                      : {}),
-                  }}
-                />
-              )}
+              ) : null}
             </PullRequestMarkdownPanelContext>
           </RightPanelTabs>
         ) : null}

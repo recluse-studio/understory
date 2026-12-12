@@ -5,9 +5,9 @@ import { useGT } from "gt-react-native";
 import { useState } from "react";
 
 import { refreshIssueFilterCandidates, useIssueFilterCandidates } from "../../state/issues";
-import { PullRequestLabelDot } from "../pull-requests/PullRequestLabelDot";
-import { PullRequestAvatar } from "../pull-requests/PullRequestPresentation";
-import { pullRequestLabelColor } from "../pull-requests/pullRequestList";
+import { PullRequestLabelDot } from "../forge/PullRequestLabelDot";
+import { PullRequestAvatar } from "../forge/PullRequestPresentation";
+import { pullRequestLabelColor } from "../forge/pullRequestList";
 import { IssueCandidatesSheet } from "./IssueCandidatesSheet";
 import { unofferedIssueFilters } from "@undrstrytools/client-runtime/issue-list";
 import { issueListFiltersAtom } from "./issueListFilters";
