@@ -10,7 +10,6 @@ import * as Runtime from "effect/Runtime";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { renderBootServicePlist, renderBootServiceUnit } from "./cloud/bootService.ts";
-import { ServiceLauncherHostProcess } from "./cloud/serviceLauncherClient.ts";
 import { SERVICE_LAUNCHER_CONTEXT_ENV } from "./cloud/serviceProtocol.ts";
 import * as ProcessRunner from "./processRunner.ts";
 import * as ServerOwnership from "./serverOwnership.ts";
@@ -119,12 +118,6 @@ const startBesideBootService = Effect.fn("test.startBesideBootService")(function
     Effect.provideService(HostProcess.UserId, 501),
     Effect.provideService(HostProcess.HomeDirectory, root),
     Effect.provideService(HostProcess.Environment, input.environment ?? {}),
-    Effect.provideService(ServiceLauncherHostProcess, {
-      connected: input.connected ?? false,
-      send: () => false,
-      on: () => undefined,
-      off: () => undefined,
-    }),
     Effect.result,
   );
   assert.includeMembers(

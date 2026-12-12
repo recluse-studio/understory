@@ -28,10 +28,6 @@ import {
   type ServerAuthPolicy,
   type ServerDirectEndpoint,
 } from "@undrstrytools/contracts";
-import {
-  getDesktopUpdateDownloadedVersion,
-  resolveDesktopUpdateButtonAction,
-} from "../desktopUpdate.logic";
 
 /** Keep terminal:read with terminal:operate to avoid creating unseen shells on every script run. */
 export function togglePairingScopeSelection(
@@ -95,31 +91,9 @@ export function resolveTailscaleServeBaseUrl(
  * including retryable failures. Rechecks retain downloaded-update labels; `state` is null outside desktop.
  */
 export function resolveLocalVersionStatusLabel(
-  state: DesktopUpdateState | null,
+  _state: DesktopUpdateState | null,
   resolve: MessageResolver = m,
 ): string {
-  if (!state) return resolve(msg("Up to date"));
-  if (state.status === "downloading") {
-    return state.availableVersion
-      ? resolve(msg`Downloading update ${{ version: state.availableVersion }}`)
-      : resolve(msg("Downloading update"));
-  }
-  const action = resolveDesktopUpdateButtonAction(state);
-  if (
-    action === "install" ||
-    state.status === "downloaded" ||
-    (state.status === "checking" && state.downloadedVersion !== null)
-  ) {
-    const version = getDesktopUpdateDownloadedVersion(state);
-    return version
-      ? resolve(msg`Update ${{ version }} downloaded`)
-      : resolve(msg("Update downloaded"));
-  }
-  if (action === "download") {
-    return state.availableVersion
-      ? resolve(msg`Update ${{ version: state.availableVersion }} available`)
-      : resolve(msg("Update available"));
-  }
   return resolve(msg("Up to date"));
 }
 

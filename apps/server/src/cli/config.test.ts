@@ -26,7 +26,6 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as HostProcess from "@undrstrytools/shared/HostProcess";
 import packageJson from "../../package.json" with { type: "json" };
-import { ServiceLauncherHostProcess } from "../cloud/serviceLauncherClient.ts";
 import {
   SERVICE_LAUNCHER_CONTEXT_ENV,
   SERVICE_LAUNCHER_PROTOCOL,
@@ -607,12 +606,6 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
                 protocol: SERVICE_LAUNCHER_PROTOCOL,
                 childVersion: packageJson.version,
               }),
-            }),
-            Effect.provideService(ServiceLauncherHostProcess, {
-              connected: input.connected,
-              send: () => false,
-              on: () => undefined,
-              off: () => undefined,
             }),
           );
 

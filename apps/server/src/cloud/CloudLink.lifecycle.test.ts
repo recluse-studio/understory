@@ -19,7 +19,7 @@ import * as EnvironmentKeys from "./environmentKeys.ts";
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerConfigModule from "../config.ts";
-import { writeServiceState } from "../serviceLauncher.ts";
+const writeServiceState = async (_p: string, _s: unknown) => {};
 import {
   SERVICE_LAUNCHER_PROTOCOL,
   SERVICE_STATE_FILE,

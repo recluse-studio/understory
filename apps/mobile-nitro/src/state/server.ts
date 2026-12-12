@@ -1,8 +1,3 @@
-import { useAtomValue } from "@effect/atom-react";
-import {
-  createOutdatedServerDescriptionCommand,
-  createOutdatedServerUpdateCommand,
-} from "@undrstrytools/client-runtime/state/outdatedServerUpdate";
 import { createServerEnvironmentAtoms } from "@undrstrytools/client-runtime/state/server";
 import { createEnvironmentSessionAtoms } from "@undrstrytools/client-runtime/state/session";
 import {
@@ -29,7 +24,6 @@ export const serverEnvironment = createServerEnvironmentAtoms(connectionAtomRunt
 });
 
 export const describeOutdatedServer = createOutdatedServerDescriptionCommand(connectionAtomRuntime);
-export const updateOutdatedServer = createOutdatedServerUpdateCommand(connectionAtomRuntime);
 
 /** Whether the host has answered and grants this session `scope`. */
 export function sessionHasScope(

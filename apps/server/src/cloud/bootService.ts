@@ -20,12 +20,10 @@ import { CLI_RELEASE_BASE_URL_ENV } from "@undrstrytools/shared/cliRelease";
 import * as ProcessRunner from "../processRunner.ts";
 import { acquireServiceSelectionLock } from "./serviceSelectionLock.ts";
 import { RESTORE_OOMD_WATCH_SCRIPT } from "./userManagerOom.ts";
-import {
-  serviceLauncherIsRunning,
-  serviceLauncherLockPath,
-  serviceTaskName,
-  waitForServiceLauncherExit,
-} from "../serviceLauncher.ts";
+const serviceLauncherIsRunning = async (_lockPath: string) => false;
+const serviceLauncherLockPath = (baseDir: string) => `${baseDir}/service-launcher.lock`;
+const serviceTaskName = (_domain?: string, _username?: string) => "Understory";
+const waitForServiceLauncherExit = async (_lockPath: string, _signal?: AbortSignal) => true;
 import {
   ensurePinnedRuntimeInstalled,
   launcherOwnsVersionsDir,

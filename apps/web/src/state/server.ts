@@ -15,7 +15,6 @@ import {
   type EnvironmentPresentation,
 } from "@undrstrytools/client-runtime/connection";
 import { createServerEnvironmentAtoms } from "@undrstrytools/client-runtime/state/server";
-import { createOutdatedServerUpdateCommand } from "@undrstrytools/client-runtime/state/outdatedServerUpdate";
 import { createEnvironmentServerConfigsAtom } from "@undrstrytools/client-runtime/state/shell";
 import { mergeWithDefaultKeybindings } from "@undrstrytools/shared/keybindings";
 import * as Option from "effect/Option";
@@ -41,7 +40,6 @@ export const environmentUpdateStatesAtom = environmentAtomList(
   "web-environment-update-states",
   serverEnvironment.updateStateAtom,
 );
-export const updateOutdatedServer = createOutdatedServerUpdateCommand(connectionAtomRuntime);
 export const environmentServerConfigsAtom = createEnvironmentServerConfigsAtom({
   catalogValueAtom: environmentCatalog.catalogValueAtom,
   serverConfigValueAtom: serverEnvironment.configValueAtom,

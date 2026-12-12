@@ -25,7 +25,8 @@ import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
 import * as CliService from "./service.ts";
 import { awaitDetachedSpawn } from "../process/windowsVerbatimSpawn.ts";
 import { windowsSystem32Path } from "@undrstrytools/shared/windowsSystem";
-import { findWindowsShim } from "./update.ts";
+
+const findWindowsShim = (_launchedAs: string) => Effect.succeed<string | undefined>(undefined);
 
 export class CliUninstallError extends Schema.TaggedError<CliUninstallError>()(
   "CliUninstallError",

@@ -46,6 +46,15 @@
           <a href="#parts"><i data-i="grip"></i>Parts</a>
         </li>
         <li>
+          <a href="#woodland-standard"><i data-i="fir"></i>Woodland standard</a>
+        </li>
+        <li>
+          <a href="#experience-map"><i data-i="web"></i>Experience map</a>
+        </li>
+        <li>
+          <a href="#renders"><i data-i="window"></i>Screen renders</a>
+        </li>
+        <li>
           <a href="#notes"><i data-i="book"></i>Notes</a>
         </li>
         <li>
@@ -830,6 +839,1576 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="ch wide" id="woodland-standard">
+        <header>
+          <i data-i="fir"></i>
+          <h2>Woodland standard: styling, UI conventions &amp; calm computing</h2>
+        </header>
+        <p class="cap">
+          Calibrated directly against Woodland's shipped SwiftUI app (<code>Look.swift</code>,
+          <code>ScreenView.swift</code>, <code>Drawers.swift</code>, <code>Talk.swift</code>,
+          <code>Box.swift</code>, <code>Calm.swift</code>, <code>Fades.swift</code>,
+          <code>Columns.swift</code>) and its <code>calm.html</code> research standard. Understory
+          keeps all of its own capabilities across web, desktop, and mobile — while adopting
+          Woodland's ink-wash depth, borderless translucent architecture, Box grammar, and calm
+          attention discipline.
+        </p>
+
+        <h3>1. Bone-wash elevation ladder (<code>Look.wash</code>)</h3>
+        <p class="cap">
+          No opaque grey borders or arbitrary card fills. Every surface above the
+          <code>#0b0b0e</code> ground is a translucent wash of bone (<code
+            >rgba(236, 235, 230, α)</code
+          >) or dark frosted glass. Brightness alone carries depth and state.
+        </p>
+        <div class="wash-strip">
+          <div class="wash-chip" style="background: var(--w-03)">
+            <b>0.03</b><span>Open slot / worklog</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-035)">
+            <b>0.035</b><span>Done / resting well</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-06)">
+            <b>0.06</b><span>Input / user bubble</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-07)">
+            <b>0.07</b><span>Calm hover / active</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-10)">
+            <b>0.10</b><span>Focused field</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-11)">
+            <b>0.11</b><span>Active rail / ready ✓</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-13)">
+            <b>0.13</b><span>Selected row / chip</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-14)">
+            <b>0.14</b><span>Waiting on you</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-16)">
+            <b>0.16</b><span>Chosen / open card</span>
+          </div>
+          <div class="wash-chip" style="background: var(--w-20)">
+            <b>0.20</b><span>Live working peak</span>
+          </div>
+        </div>
+
+        <h3>2. The eight Woodland UI conventions</h3>
+        <div class="wl-grid-2">
+          <div class="wl-note">
+            <h3><i data-i="sidebar"></i>Persistent slim icon rail (<code>Nav</code>)</h3>
+            <p>
+              A narrow far-left strip fading softly into the ground holds calm line icons in
+              <code>44×44</code> rounded-12 hit targets at <code>0.8</code> opacity. It never
+              disappears, never steals focus, and uses <code>wash(0.07)</code> on hover and
+              <code>wash(0.11)</code> when active.
+            </p>
+          </div>
+          <div class="wl-note">
+            <h3><i data-i="mist"></i>Zero dividing lines &amp; soft edge fades</h3>
+            <p>
+              Columns and drawers never carry borders or hairlines. Drawers sit on frosted
+              <code>rgba(11,11,14,.76)</code> and fade at their inner edges; scroll containers hide
+              scrollbars and fade softly at top and bottom (<code>earlier</code> above faded chat
+              history).
+            </p>
+          </div>
+          <div class="wl-note">
+            <h3><i data-i="frame"></i>The Woodland Box (<code>Box.swift</code>)</h3>
+            <p>
+              Every modal, picker, or confirmation is a frosted <code>28px</code> rounded box
+              (<code>rgba(24,24,30,.90)</code>, blur <code>14px</code>). Universal corners:
+              <code>x</code> top-right (cancels &amp; discards draft),
+              <code>check</code> bottom-right (<code>0.3</code> dim until ready, <code>1.0</code> on
+              <code>wash(0.11)</code> when ready), optional <code>strike</code> bottom-left.
+            </p>
+          </div>
+          <div class="wl-note">
+            <h3><i data-i="grip"></i>Invisible column resizing (<code>Columns.swift</code>)</h3>
+            <p>
+              Every pane boundary carries an invisible <code>8px</code> drag strip — zero drawn
+              divider. On narrower windows, side drawers shrink proportionally while preserving a
+              readable centre reading column (<code>≥ 360px</code>).
+            </p>
+          </div>
+          <div class="wl-note">
+            <h3><i data-i="eyes"></i>Calm hover &amp; two-click inline arming</h3>
+            <p>
+              Hovering a control reveals only a quiet <code>wash(0.07)</code> fill. Routine
+              interruptive actions (like stopping a thread) reveal <code>stop?</code> inline on
+              first click and execute on second click — disarming automatically when the pointer
+              leaves. Modal boxes stay reserved for true deletion.
+            </p>
+          </div>
+          <div class="wl-note">
+            <h3><i data-i="book"></i>Serif for reading, mono for apparatus</h3>
+            <p>
+              Agent prose, user prompts, and box titles use <code>Iowan Old Style</code> (15px body,
+              generous leading). Every tree node, kebab-case thread name, button, path, diff, and
+              metadata field speaks in <code>12–13px</code> monospace.
+            </p>
+          </div>
+          <div class="wl-note">
+            <h3><i data-i="reach"></i>Alphabetical calm &amp; graceful degradation</h3>
+            <p>
+              Machines list local first then alphabetically; projects alphabetically; threads in
+              kebab-case. When a remote host or provider drops out of reach, its entire subtree dims
+              to <code>0.35</code> grayscale and holds still while local and reachable hosts keep
+              working.
+            </p>
+          </div>
+          <div class="wl-note">
+            <h3><i data-i="lantern"></i>Calm never means hidden (Yvonne Rogers)</h3>
+            <p>
+              Periphery stays quiet, never opaque. Every thread, subagent, tool call, diff, terminal
+              line, checkpoint, and host metric moves from periphery to centre in one click.
+            </p>
+          </div>
+        </div>
+
+        <h3>3. Calm computing attention ladder (Pousman &amp; Stasko, 5 rungs)</h3>
+        <p class="cap">
+          Only two motions exist in the entire product: <b>fade in place</b> (<code>500ms</code>
+          ease-in-out; nothing slides, bounces, spins, or shimmers) and
+          <b>one slow breath</b> (<code>4.0s</code> cosine wave + soft bone halo, strictly reserved
+          for what is waiting on the person — and <b>paused while typing</b> so it never interrupts
+          mid-thought).
+        </p>
+        <div class="calm-ladder">
+          <div class="calm-rung">
+            <span class="rung-n">RUNG 0</span>
+            <span class="rung-name">Look when you choose</span>
+            <span class="rung-desc"
+              >Routine agent work: reading, editing, running commands, subagents. Zero pull.</span
+            >
+            <span class="rung-sample"><i data-i="smoke"></i>units-and-sums · reading</span>
+          </div>
+          <div class="calm-rung">
+            <span class="rung-n">RUNG 1</span>
+            <span class="rung-name">Too gentle to notice</span>
+            <span class="rung-desc"
+              >Long jobs (flag/smoke), completed turns (dim + check), background updates (sprout
+              pill).</span
+            >
+            <span class="rung-sample" style="color: var(--dim)"
+              ><i data-i="check"></i>tide-tables · done</span
+            >
+          </div>
+          <div class="calm-rung is-away">
+            <span class="rung-n">RUNG 2</span>
+            <span class="rung-name">Aware, in place</span>
+            <span class="rung-desc"
+              >Tool failure (dust + one dim mono line, no red alert panel) or host out of reach
+              (entire subtree dims to <code>0.35</code> grayscale, still).</span
+            >
+            <span class="rung-sample"><i data-i="reach"></i>studio-mac · out of reach</span>
+          </div>
+          <div class="calm-rung is-wait">
+            <span class="rung-n">RUNG 3</span>
+            <span class="rung-name">Waiting on you</span>
+            <span class="rung-desc"
+              >Approvals, user questions, proposed plans. <b>The only thing that breathes</b> (4.0s
+              cosine wave; pauses while you type; holds bright under reduced motion).</span
+            >
+            <span class="rung-sample wl-breath"><i data-i="eyes"></i>the-window · approval</span>
+          </div>
+          <div class="calm-rung">
+            <span class="rung-n">RUNG 4</span>
+            <span class="rung-name">Once, in background</span>
+            <span class="rung-desc"
+              >When app is unfocused and a thread waits: one quiet OS notice + coalesced Dock count.
+              No bouncing icon. Sound off by default; one soft tone if enabled.</span
+            >
+            <span class="rung-sample"><i data-i="bell"></i>2 threads waiting</span>
+          </div>
+          <div class="calm-rung">
+            <span class="rung-n">RUNG 5</span>
+            <span class="rung-name">Demand (modal box)</span>
+            <span class="rung-desc"
+              >Destructive deletion, security boundary, or explicit user request only. Frosted 28px
+              Box with <code>x</code> and <code>check</code>.</span
+            >
+            <span class="rung-sample"><i data-i="strike"></i>Delete worktree?</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ch wide" id="experience-map">
+        <header>
+          <i data-i="web"></i>
+          <h2>Complete Understory experience map</h2>
+        </header>
+        <p class="cap">
+          Every surface, flow, reverse state, and client in Understory mapped into one calm
+          architecture — zero features removed, every capability reachable by UI, keybindings, and
+          agents.
+        </p>
+
+        <div class="exp-map">
+          <article class="exp-group">
+            <header><i data-i="door"></i>1. Entry, Pairing &amp; Multi-Environment</header>
+            <ul class="exp-list">
+              <li>
+                <b>Welcome &amp; Onboarding</b> First-run setup in centered Woodland Box
+                <span class="exp-tag">web · desktop</span>
+              </li>
+              <li>
+                <b>Pair &amp; Connect</b> QR + mono code, LAN / Tailscale / Connect relay
+                <span class="exp-tag">all</span>
+              </li>
+              <li>
+                <b>Guest &amp; Agent Approval</b> Scoped guest links &amp; MCP approve-agent
+                <span class="exp-tag">web</span>
+              </li>
+              <li>
+                <b>Environment Switcher</b> Local, remote peers, out-of-reach dimming
+                <span class="exp-tag">all</span>
+              </li>
+              <li>
+                <b>Reverse states</b> Unpair device, revoke guest link, reconnect peer
+                <span class="exp-tag">2-way</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="exp-group">
+            <header><i data-i="sidebar"></i>2. Persistent Shell &amp; Navigation</header>
+            <ul class="exp-list">
+              <li>
+                <b>Far-Left Slim Rail</b> Mark, New, ⌘K, PRs, Issues, Workflows, Usage, Settings
+                <span class="exp-tag">44×44</span>
+              </li>
+              <li>
+                <b>Left Drawer</b> Environments → Projects → Threads (5 brightness rungs)
+                <span class="exp-tag">fade</span>
+              </li>
+              <li>
+                <b>Row Micro-Actions</b> Hover rename, snooze/unsnooze, inline <code>stop?</code>
+                <span class="exp-tag">no modal</span>
+              </li>
+              <li>
+                <b>Command Palette (⌘K)</b> Instant search over threads, actions, settings
+                <span class="exp-tag">28px Box</span>
+              </li>
+              <li>
+                <b>System Signals</b> Update sprout pill, host pressure thorn, Quit hold
+                <span class="exp-tag">calm</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="exp-group">
+            <header><i data-i="speech"></i>3. Core Thread &amp; Composer Lifecycle</header>
+            <ul class="exp-list">
+              <li>
+                <b>Empty / New Thread</b> Project, provider/model, effort, worktree Box
+                <span class="exp-tag">Draft</span>
+              </li>
+              <li>
+                <b>Turn Stream</b> <code>earlier</code> fade, wash user bubble, serif agent prose
+                <span class="exp-tag">15px serif</span>
+              </li>
+              <li>
+                <b>Calm Work Log</b> Collapsible tool calls, subagents, streaming command
+                <span class="exp-tag">Rung 0</span>
+              </li>
+              <li>
+                <b>Waiting Surfaces</b> Approvals, user input, plan, handoff, secret, MCP auth
+                <span class="exp-tag">Rung 3</span>
+              </li>
+              <li>
+                <b>Composer</b> Mentions, slash, attach, voice, effort moons, queue/stash
+                <span class="exp-tag">18px well</span>
+              </li>
+              <li>
+                <b>Navigation &amp; History</b> Checkpoints/rewind, find-in-thread, minimap
+                <span class="exp-tag">1-click</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="exp-group">
+            <header><i data-i="diff"></i>4. Right Inspector &amp; Split Panes</header>
+            <ul class="exp-list">
+              <li>
+                <b>Diff Viewer</b> Moss/ember 9% tint, line comments, stage/commit/push
+                <span class="exp-tag">split</span>
+              </li>
+              <li>
+                <b>Ghostty Terminal</b> Hollow <code>#070709</code> ground, still bone cursor
+                <span class="exp-tag">multi-tab</span>
+              </li>
+              <li>
+                <b>File Tree &amp; Viewer</b> Code, markdown, image, PDF, audio, mermaid
+                <span class="exp-tag">read</span>
+              </li>
+              <li>
+                <b>Live Browser Preview</b> Embedded preview, viewport picker, annotations
+                <span class="exp-tag">live</span>
+              </li>
+              <li>
+                <b>Device Stream</b> iOS/Android simulator mirror &amp; device controls
+                <span class="exp-tag">mobile</span>
+              </li>
+              <li>
+                <b>Thread Details &amp; Side Chat</b> Linked threads, subagents, checkpoints
+                <span class="exp-tag">full state</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="exp-group">
+            <header><i data-i="merge"></i>5. PRs, Issues, Workflows &amp; Usage</header>
+            <ul class="exp-list">
+              <li>
+                <b>Pull Requests</b> Stacks, review comments, checks — brightness not badges
+                <span class="exp-tag">merge</span>
+              </li>
+              <li>
+                <b>Issues</b> Filterable list + detail + start thread from issue
+                <span class="exp-tag">mushroom</span>
+              </li>
+              <li>
+                <b>Workflows &amp; Schedules</b> Multi-step runs, sundial cadences, run inbox
+                <span class="exp-tag">web</span>
+              </li>
+              <li>
+                <b>Usage &amp; Limits</b> Bone-line SVG charts with soft fade, mono figures
+                <span class="exp-tag">pulse</span>
+              </li>
+              <li>
+                <b>Reverse states</b> Snooze/unsnooze, settle/reopen, archive/restore
+                <span class="exp-tag">2-way</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="exp-group">
+            <header><i data-i="gear"></i>6. Settings (28 Pages, 6 Calm Families)</header>
+            <ul class="exp-list">
+              <li>
+                <b>Workspace &amp; Look</b> General, Appearance, Keybindings, Notifications
+                <span class="exp-tag">word-led</span>
+              </li>
+              <li>
+                <b>Models &amp; Agents</b> Providers, Default models, MCP servers, Skills, Rules
+                <span class="exp-tag">chips</span>
+              </li>
+              <li>
+                <b>Git &amp; Worktrees</b> Branches, Worktrees, PR conventions, Scripts
+                <span class="exp-tag">mono</span>
+              </li>
+              <li>
+                <b>Connections &amp; Devices</b> Paired devices, Connect relay, Peer hosts
+                <span class="exp-tag">remote</span>
+              </li>
+              <li>
+                <b>Automation &amp; Secrets</b> Scheduled tasks, Secrets vault, Permissions
+                <span class="exp-tag">box</span>
+              </li>
+              <li>
+                <b>System</b> Storage, Archived threads, Diagnostics, Updates
+                <span class="exp-tag">quiet</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="exp-group">
+            <header><i data-i="phone"></i>7. Multi-Surface Clients</header>
+            <ul class="exp-list">
+              <li>
+                <b>Desktop (Electron)</b> macOS vibrancy translucency, 13px window, 3px tile gaps
+                <span class="exp-tag">native</span>
+              </li>
+              <li>
+                <b>Web (app.undrstry.codes)</b> Opaque tiles over hollow <code>#060608</code> ground
+                <span class="exp-tag">browser</span>
+              </li>
+              <li>
+                <b>Mobile (React Native)</b> Same tokens, 20px top-radius sheets, thumb controls
+                <span class="exp-tag">iOS · And</span>
+              </li>
+              <li>
+                <b>Mobile Nitro</b> Template-image Woodland icon catalogue, native nav bar
+                <span class="exp-tag">Nitro</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="ch wide" id="renders">
+        <header>
+          <i data-i="window"></i>
+          <h2>Full screen renders: how every screen should work</h2>
+        </header>
+        <p class="cap">
+          Ten interactive, full-content renders applying Woodland's ink-wash elevation, persistent
+          far-left rail, frosted drawers, 28px Box grammar, and calm computing rules across the
+          entire Understory experience. Try clicking tabs, chips, inline <code>stop?</code>, and the
+          typing-pause composer below.
+        </p>
+
+        <div class="render-bar" role="toolbar" aria-label="Filter renders">
+          <button class="render-pill on" type="button" data-filter="all">All 10 screens</button>
+          <button class="render-pill" type="button" data-filter="core">Core workspace</button>
+          <button class="render-pill" type="button" data-filter="boxes">Boxes &amp; flows</button>
+          <button class="render-pill" type="button" data-filter="views">
+            PRs, Issues, Workflows, Usage
+          </button>
+          <button class="render-pill" type="button" data-filter="system">
+            Settings, Remote &amp; Mobile
+          </button>
+          <label class="render-toggle">
+            <input type="checkbox" id="toggle-reduced-motion" />
+            <span>Preview reduced motion</span>
+          </label>
+        </div>
+
+        <div class="render-stack">
+          <!-- RENDER 01: MAIN WORKSPACE -->
+          <article class="render-card" data-group="core">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">01</span>Main workspace: rail, frosted drawer, active
+                thread &amp; split inspector
+              </h3>
+              <span class="render-meta"
+                >Persistent 52px rail · zero borders · 5 brightness rungs · interactive stop? &amp;
+                inspector tabs</span
+              >
+            </div>
+            <div class="wl-desk">
+              <div class="wl-window">
+                <div class="wl-shell">
+                  <aside class="wl-rail" aria-label="Primary rail">
+                    <span class="wl-rail-btn on" title="Threads"
+                      ><img src="mark.png" alt="Understory"
+                    /></span>
+                    <span class="wl-rail-btn" title="New thread"><i data-i="plus"></i></span>
+                    <span class="wl-rail-btn" title="Command palette (⌘K)"
+                      ><i data-i="lantern"></i
+                    ></span>
+                    <span class="wl-rail-btn" title="Pull requests"><i data-i="merge"></i></span>
+                    <span class="wl-rail-btn" title="Issues"><i data-i="mushroom"></i></span>
+                    <span class="wl-rail-btn" title="Workflows"><i data-i="web"></i></span>
+                    <span class="wl-rail-btn" title="Usage"><i data-i="pulse"></i></span>
+                    <div class="wl-rail-foot">
+                      <span class="wl-rail-btn" title="Settings"><i data-i="gear"></i></span>
+                    </div>
+                  </aside>
+
+                  <aside class="wl-left" aria-label="Environments and threads">
+                    <div class="wl-sec"><i data-i="folder"></i>understory</div>
+                    <div class="wl-row work">
+                      <span>units-and-sums</span>
+                      <span class="end">
+                        <button
+                          class="wl-arm-btn"
+                          type="button"
+                          data-arm-stop
+                          title="First click arms, second stops"
+                        >
+                          x
+                        </button>
+                        <i data-i="smoke"></i>
+                      </span>
+                    </div>
+                    <div class="wl-row wait wl-breath">
+                      <span>the-window</span>
+                      <span class="end"><i data-i="eyes"></i></span>
+                    </div>
+                    <div class="wl-row sel">
+                      <span>tide-tables</span>
+                      <span class="end"><i data-i="check"></i></span>
+                    </div>
+                    <div class="wl-row fail">
+                      <span>old-notebooks</span>
+                      <span class="end"><i data-i="dust"></i></span>
+                    </div>
+                    <div class="wl-row">
+                      <span>harbour-data</span>
+                    </div>
+
+                    <div class="wl-sec" style="margin-top: 10px">
+                      <i data-i="reach"></i>studio-mac · out of reach
+                    </div>
+                    <div class="wl-row away">
+                      <span>field-notes</span>
+                      <span class="end"><i data-i="reach"></i></span>
+                    </div>
+                    <div class="wl-row away">
+                      <span>glass-bench</span>
+                    </div>
+
+                    <div
+                      style="
+                        margin-top: auto;
+                        padding-top: 10px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                      "
+                    >
+                      <div class="wl-row" style="background: var(--w-06); color: var(--ink)">
+                        <i data-i="sprout"></i><span>update ready · 0.9.4</span>
+                      </div>
+                    </div>
+                  </aside>
+
+                  <section class="wl-centre" aria-label="Active thread">
+                    <header class="wl-topbar">
+                      <span class="title">the-window</span>
+                      <span>·</span>
+                      <span>claude-sonnet</span>
+                      <span>·</span>
+                      <span>main</span>
+                      <span class="spacer"></span>
+                      <span class="wl-icon-btn" title="Find in thread"
+                        ><i data-i="search"></i
+                      ></span>
+                      <span class="wl-icon-btn" title="Checkpoints"><i data-i="rings"></i></span>
+                      <span class="wl-icon-btn on" title="Toggle inspector"
+                        ><i data-i="sidebar"></i
+                      ></span>
+                    </header>
+
+                    <div class="wl-earlier">earlier</div>
+
+                    <div class="wl-stream">
+                      <div class="wl-user">
+                        Remove the inner divider lines in the drawer and replace the spinner with a
+                        still wash block.
+                      </div>
+
+                      <div class="wl-worklog">
+                        <div><i data-i="page"></i>read <code>apps/web/src/index.css</code></div>
+                        <div>
+                          <i data-i="quill"></i>edited <code>Sidebar.tsx</code> and
+                          <code>ThreadList.tsx</code>
+                        </div>
+                        <div>
+                          <i data-i="run"></i><code>vp run check:changed</code> · passed in 4.2s
+                        </div>
+                      </div>
+
+                      <div class="wl-prose">
+                        The drawer divider is gone and its right edge now fades into the ground over
+                        twenty-two percent of the column width. The loading spinner in
+                        <code>ThreadList.tsx</code> is replaced with a still
+                        <code>wash(0.06)</code> block that fades in over <code>500ms</code>.
+                      </div>
+
+                      <div class="wl-ask wl-breath">
+                        <i data-i="eyes"></i>
+                        <div class="ask-body">
+                          <div class="ask-title">
+                            Run browser verification against isolated dev state?
+                          </div>
+                          <div class="ask-sub">vp run dev · port 5173 · Replay (dev) provider</div>
+                        </div>
+                        <span class="wl-icon-btn" title="Decline"><i data-i="x"></i></span>
+                        <span class="wl-icon-btn on" title="Approve"><i data-i="check"></i></span>
+                      </div>
+                    </div>
+
+                    <div class="wl-composer">
+                      <input
+                        type="text"
+                        placeholder="Reply to the-window…"
+                        aria-label="Reply to the-window"
+                      />
+                      <div class="wl-comp-bar">
+                        <span class="wl-icon-btn" title="Attach"><i data-i="attach"></i></span>
+                        <span class="wl-icon-btn" title="Effort: high"
+                          ><i data-i="effort-high"></i
+                        ></span>
+                        <span class="wl-icon-btn" title="Plan mode"><i data-i="plan"></i></span>
+                        <span class="wl-icon-btn" title="Voice input"><i data-i="mic"></i></span>
+                        <span class="wl-send lit"><i data-i="send"></i>send</span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <aside class="wl-right" aria-label="Right inspector">
+                    <div class="wl-right-tabs" data-inspector-tabs>
+                      <button
+                        class="wl-rtab on"
+                        type="button"
+                        data-tab="diff"
+                        title="Diff + Terminal"
+                      >
+                        <i data-i="diff"></i>
+                      </button>
+                      <button class="wl-rtab" type="button" data-tab="files" title="Files">
+                        <i data-i="folder"></i>
+                      </button>
+                      <button class="wl-rtab" type="button" data-tab="preview" title="Live preview">
+                        <i data-i="globe"></i>
+                      </button>
+                      <button
+                        class="wl-rtab"
+                        type="button"
+                        data-tab="details"
+                        title="Thread details"
+                      >
+                        <i data-i="rings"></i>
+                      </button>
+                    </div>
+
+                    <div
+                      data-inspector-pane="diff"
+                      style="display: flex; flex-direction: column; gap: 10px; flex: 1"
+                    >
+                      <div class="wl-pane-well" style="flex: 1">
+                        <div style="color: var(--bone); font-size: 11.5px">Sidebar.tsx · +3 −2</div>
+                        <div class="s-diff">
+                          <div class="d">- border-r border-border</div>
+                          <div class="a">
+                            + mask-image: linear-gradient(90deg, #000 78%, transparent)
+                          </div>
+                          <div>background: rgba(11,11,14,0.76);</div>
+                          <div class="d">- &lt;Spinner className="animate-spin" /&gt;</div>
+                          <div class="a">+ &lt;StillWashBlock /&gt;</div>
+                        </div>
+                      </div>
+                      <div class="wl-term-well">
+                        <div><b>$</b> vp run check:changed</div>
+                        <div>typecheck · 0 errors</div>
+                        <div>oxlint · 0 warnings</div>
+                        <div><b>$</b> <span class="wl-cursor"></span></div>
+                      </div>
+                    </div>
+
+                    <div
+                      data-inspector-pane="files"
+                      style="display: none; flex-direction: column; gap: 6px; flex: 1"
+                    >
+                      <div class="wl-pane-well" style="flex: 1">
+                        <div style="color: var(--bone); font-size: 11.5px">
+                          apps/web/src/components
+                        </div>
+                        <div class="wl-row sel"><i data-i="page"></i>Sidebar.tsx</div>
+                        <div class="wl-row"><i data-i="page"></i>ThreadList.tsx</div>
+                        <div class="wl-row"><i data-i="page"></i>Composer.tsx</div>
+                        <div class="wl-row"><i data-i="page"></i>ProposedPlanCard.tsx</div>
+                        <div class="wl-row"><i data-i="page"></i>DiffViewer.tsx</div>
+                      </div>
+                    </div>
+
+                    <div
+                      data-inspector-pane="preview"
+                      style="display: none; flex-direction: column; gap: 8px; flex: 1"
+                    >
+                      <div class="wl-field" style="font-size: 11px; color: var(--mid)">
+                        <i data-i="globe"></i>localhost:5173/the-window
+                      </div>
+                      <div
+                        class="wl-pane-well"
+                        style="
+                          flex: 1;
+                          align-items: center;
+                          justify-content: center;
+                          text-align: center;
+                          color: var(--dim);
+                        "
+                      >
+                        <i data-i="window"></i>
+                        <div style="color: var(--ink)">Live preview surface</div>
+                        <div style="font-size: 11px">Click any element to annotate</div>
+                      </div>
+                    </div>
+
+                    <div
+                      data-inspector-pane="details"
+                      style="display: none; flex-direction: column; gap: 8px; flex: 1"
+                    >
+                      <div class="wl-pane-well">
+                        <div style="color: var(--bone)">Checkpoints</div>
+                        <div style="color: var(--mid); font-size: 11.5px">
+                          3 saved · rewind anytime
+                        </div>
+                      </div>
+                      <div class="wl-pane-well">
+                        <div style="color: var(--bone)">Subagents</div>
+                        <div style="color: var(--mid); font-size: 11.5px">
+                          search-ui · done (1.4s)
+                        </div>
+                      </div>
+                      <div class="wl-pane-well">
+                        <div style="color: var(--bone)">Worktree</div>
+                        <div style="color: var(--mid); font-size: 11.5px">
+                          main · clean except 2 files
+                        </div>
+                      </div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 02: NEW THREAD WOODLAND BOX -->
+          <article class="render-card" data-group="boxes">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">02</span>New thread: the Woodland Box pattern (interactive
+                Draft)
+              </h3>
+              <span class="render-meta"
+                >28px frosted Box · x top-right discards · check bottom-right lights only when
+                ready</span
+              >
+            </div>
+            <div class="wl-desk">
+              <div class="wl-window">
+                <div class="wl-box-stage">
+                  <div class="wl-box" id="demo-new-thread-box">
+                    <button
+                      class="wl-box-x"
+                      type="button"
+                      id="demo-box-reset"
+                      title="Close and discard draft"
+                    >
+                      <i data-i="x"></i>
+                    </button>
+                    <h4 class="wl-box-title">New thread</h4>
+
+                    <div class="wl-form-row">
+                      <label>machine</label>
+                      <div class="wl-chips" data-chip-group="machine">
+                        <button class="wl-chip on" type="button">macbook-air</button>
+                        <button class="wl-chip" type="button">studio-mini</button>
+                        <button class="wl-chip gone" type="button" disabled>
+                          studio-mac (away)
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="wl-form-row">
+                      <label>project</label>
+                      <div class="wl-field">
+                        <i data-i="folder"></i>
+                        <input
+                          type="text"
+                          id="demo-box-project"
+                          value="understory"
+                          aria-label="Project name"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="wl-form-row">
+                      <label>provider</label>
+                      <div class="wl-chips" data-chip-group="provider">
+                        <button class="wl-chip on" type="button">claude</button>
+                        <button class="wl-chip" type="button">codex</button>
+                        <button class="wl-chip" type="button">cursor</button>
+                        <button class="wl-chip" type="button">replay (dev)</button>
+                      </div>
+                    </div>
+
+                    <div class="wl-form-row">
+                      <label>effort</label>
+                      <div class="wl-chips" data-chip-group="effort">
+                        <button class="wl-chip" type="button">
+                          <i data-i="effort-low"></i>low
+                        </button>
+                        <button class="wl-chip" type="button">
+                          <i data-i="effort-medium"></i>medium
+                        </button>
+                        <button class="wl-chip on" type="button">
+                          <i data-i="effort-high"></i>high
+                        </button>
+                        <button class="wl-chip" type="button">
+                          <i data-i="effort-max"></i>max
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="wl-form-row">
+                      <label>workspace</label>
+                      <div class="wl-chips" data-chip-group="workspace">
+                        <button class="wl-chip on" type="button">main (in-place)</button>
+                        <button class="wl-chip" type="button">new worktree</button>
+                      </div>
+                    </div>
+
+                    <div
+                      style="font-size: 11px; color: var(--dim); margin-top: 4px"
+                      id="demo-box-status"
+                    >
+                      Ready · press ✓ to open thread (clear project name to see ✓ dim)
+                    </div>
+
+                    <button
+                      class="wl-box-ok ready"
+                      type="button"
+                      id="demo-box-ok"
+                      title="Create thread"
+                    >
+                      <i data-i="check"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 03: TYPING PAUSE & PLAN / USER INPUT FLOW -->
+          <article class="render-card" data-group="core">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">03</span>Waiting on you: proposed plan, user input &amp;
+                the Typing-Pause rule
+              </h3>
+              <span class="render-meta"
+                >Type in the composer below — the breathing card pauses immediately while you
+                write</span
+              >
+            </div>
+            <div class="wl-desk">
+              <div class="wl-window" style="padding: 20px 24px">
+                <div class="wl-split-2">
+                  <div style="display: flex; flex-direction: column; gap: 12px">
+                    <div
+                      class="wl-pane-well"
+                      style="padding: 14px 16px; border-radius: 16px; background: var(--w-06)"
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 8px;
+                          color: var(--bone);
+                          margin-bottom: 6px;
+                        "
+                      >
+                        <i data-i="plan"></i>
+                        <span style="font-family: var(--serif); font-size: 16px"
+                          >Proposed plan · calm-motion</span
+                        >
+                        <span style="margin-left: auto; color: var(--dim); font-size: 11px"
+                          >3 stages</span
+                        >
+                      </div>
+                      <div
+                        style="
+                          font-size: 12px;
+                          color: var(--mid);
+                          display: flex;
+                          flex-direction: column;
+                          gap: 5px;
+                        "
+                      >
+                        <div>1. Replace spin/shimmer keyframes with 500ms fades</div>
+                        <div>2. Gate waiting breath on typing-pause idle window</div>
+                        <div>3. Verify 120Hz GPU idle + reduced-motion static hold</div>
+                      </div>
+                      <div
+                        style="display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px"
+                      >
+                        <span class="wl-icon-btn" title="Revise"><i data-i="x"></i></span>
+                        <span class="wl-icon-btn on" title="Approve plan"
+                          ><i data-i="check"></i
+                        ></span>
+                      </div>
+                    </div>
+
+                    <div class="wl-ask wl-breath" id="demo-typing-card">
+                      <i data-i="eyes"></i>
+                      <div class="ask-body">
+                        <div class="ask-title">Which mobile target should we verify first?</div>
+                        <div class="ask-sub" id="demo-typing-state">
+                          Breathing calmly (waiting on you)
+                        </div>
+                      </div>
+                      <span class="wl-chip on">iOS</span>
+                      <span class="wl-chip">Android</span>
+                    </div>
+                  </div>
+
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                      gap: 12px;
+                    "
+                  >
+                    <div class="wl-prose">
+                      In Woodland's <code>Talk.swift</code>, any breathing indicator watches the
+                      composer's typing state. While your fingers are on the keys, the glow holds
+                      still so peripheral motion never breaks a sentence in half. Once you pause,
+                      the slow four-second breath resumes.
+                    </div>
+                    <div class="wl-composer">
+                      <input
+                        type="text"
+                        id="demo-typing-input"
+                        placeholder="Type here to test the typing-pause rule…"
+                        aria-label="Test typing pause"
+                      />
+                      <div class="wl-comp-bar">
+                        <span style="font-size: 11px; color: var(--dim)"
+                          >Pause typing for 1.2s to watch the breath return</span
+                        >
+                        <span class="wl-send"><i data-i="send"></i>send</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 04: COMMAND PALETTE & CONFIRM BOX -->
+          <article class="render-card" data-group="boxes">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">04</span>Command palette (⌘K) &amp; destructive
+                confirmation Box
+              </h3>
+              <span class="render-meta"
+                >Words kept in ⌘K · grouped by space not rules · destructive Box uses x / strike /
+                check</span
+              >
+            </div>
+            <div class="wl-desk">
+              <div class="wl-window" style="padding: 22px">
+                <div class="wl-split-2">
+                  <div class="wl-box" style="width: 100%; padding: 18px 18px 20px">
+                    <div class="wl-field" style="height: 36px; background: var(--w-10)">
+                      <i data-i="search"></i>
+                      <span style="color: var(--bone)">worktree</span>
+                      <span style="margin-left: auto" class="u-kbd">esc</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 3px; margin-top: 4px">
+                      <div class="wl-row sel">
+                        <i data-i="twig"></i><span>New thread in worktree</span
+                        ><span class="end"><span class="u-kbd">⌘⇧N</span></span>
+                      </div>
+                      <div class="wl-row">
+                        <i data-i="folder"></i><span>Open worktree in terminal</span
+                        ><span class="end"><span class="u-kbd">⌘J</span></span>
+                      </div>
+                      <div class="wl-row">
+                        <i data-i="strike"></i><span>Remove merged worktrees</span>
+                      </div>
+                      <div class="wl-sec" style="padding-top: 8px">threads</div>
+                      <div class="wl-row">
+                        <i data-i="smoke"></i><span>units-and-sums</span
+                        ><span class="end" style="color: var(--dim)">understory</span>
+                      </div>
+                      <div class="wl-row">
+                        <i data-i="eyes"></i><span>the-window</span
+                        ><span class="end" style="color: var(--dim)">understory</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="wl-box" style="width: 100%; justify-content: center">
+                    <button class="wl-box-x" type="button" title="Cancel">
+                      <i data-i="x"></i>
+                    </button>
+                    <h4 class="wl-box-title">Delete worktree?</h4>
+                    <div class="wl-prose" style="font-size: 14.5px">
+                      Remove <code>units-and-sums</code> and discard 3 uncommitted files on
+                      <code>macbook-air</code>? This cannot be undone.
+                    </div>
+                    <button class="wl-box-strike" type="button" title="Destructive action">
+                      <i data-i="strike"></i>
+                    </button>
+                    <button class="wl-box-ok danger" type="button" title="Delete permanently">
+                      <i data-i="check"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 05: PULL REQUESTS & ISSUES -->
+          <article class="render-card" data-group="views">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">05</span>Pull requests &amp; issues: state by brightness,
+                zero coloured chips
+              </h3>
+              <span class="render-meta"
+                >merge &amp; mushroom icons · stacks &amp; review comments · monochrome check
+                summary</span
+              >
+            </div>
+            <div class="wl-desk">
+              <div class="wl-window">
+                <div class="wl-shell two-col" style="min-height: 400px">
+                  <aside class="wl-rail">
+                    <span class="wl-rail-btn"><img src="mark.png" alt="Understory" /></span>
+                    <span class="wl-rail-btn"><i data-i="plus"></i></span>
+                    <span class="wl-rail-btn"><i data-i="lantern"></i></span>
+                    <span class="wl-rail-btn on"><i data-i="merge"></i></span>
+                    <span class="wl-rail-btn"><i data-i="mushroom"></i></span>
+                    <span class="wl-rail-btn"><i data-i="web"></i></span>
+                    <span class="wl-rail-btn"><i data-i="pulse"></i></span>
+                  </aside>
+
+                  <aside class="wl-left">
+                    <div class="wl-sec"><i data-i="merge"></i>pull requests · 4 open</div>
+                    <div class="wl-row wait wl-breath">
+                      <i data-i="eyes"></i><span>#418 calm-drawer-fade</span>
+                    </div>
+                    <div class="wl-row sel">
+                      <i data-i="merge"></i><span>#415 bone-wash-tokens</span>
+                    </div>
+                    <div class="wl-row work">
+                      <i data-i="smoke"></i><span>#412 typing-pause-breath</span>
+                    </div>
+                    <div class="wl-row">
+                      <i data-i="check"></i><span>#409 ghostty-still-cursor</span>
+                    </div>
+                    <div class="wl-sec" style="margin-top: 10px">
+                      <i data-i="mushroom"></i>issues · 3 open
+                    </div>
+                    <div class="wl-row">
+                      <i data-i="mushroom"></i><span>#392 mobile-sheet-radius</span>
+                    </div>
+                    <div class="wl-row">
+                      <i data-i="mushroom"></i><span>#388 remote-peer-dimming</span>
+                    </div>
+                  </aside>
+
+                  <section class="wl-centre" style="padding-top: 14px; gap: 12px">
+                    <div style="display: flex; align-items: baseline; gap: 10px">
+                      <span style="font: 500 20px var(--serif); color: var(--bone)"
+                        >#415 bone-wash-tokens</span
+                      >
+                      <span style="color: var(--dim)">recluse-studio/understory · main</span>
+                    </div>
+                    <div class="wl-chips">
+                      <span class="wl-chip on"><i data-i="check"></i>6 checks passed</span>
+                      <span class="wl-chip"><i data-i="diff"></i>9 files · +184 −92</span>
+                      <span class="wl-chip"><i data-i="speech"></i>2 review notes</span>
+                    </div>
+                    <div class="wl-prose">
+                      Replaces opaque grey panel borders across sidebar, chat, and inspector with
+                      Woodland's <code>Look.wash</code> opacity ladder and inner-edge alpha fades.
+                      Verified on desktop vibrancy and opaque browser host.
+                    </div>
+                    <div class="wl-pane-well">
+                      <div style="color: var(--bone); font-size: 11.5px">
+                        Review thread · Sidebar.tsx:48
+                      </div>
+                      <div style="color: var(--mid); font-size: 12px">
+                        Confirm the 22% right-edge mask doesn't clip the inline <code>stop?</code>
+                        confirmation on narrow 180px drawers.
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 06: WORKFLOWS, SCHEDULED TASKS & USAGE -->
+          <article class="render-card" data-group="views">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">06</span>Workflows, scheduled tasks &amp; usage charts
+              </h3>
+              <span class="render-meta"
+                >web &amp; sundial icons · monochrome bone-line usage chart with soft gradient
+                fade</span
+              >
+            </div>
+            <div class="wl-desk">
+              <div class="wl-window" style="padding: 20px 24px">
+                <div class="wl-split-2">
+                  <div style="display: flex; flex-direction: column; gap: 10px">
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        color: var(--bone);
+                        font: 500 17px var(--serif);
+                      "
+                    >
+                      <i data-i="web"></i>Workflows &amp; schedules
+                    </div>
+                    <div class="wl-set-row">
+                      <div><b>nightly-ci-triage</b><span>every day 07:00 · understory</span></div>
+                      <span class="wl-chip on"><i data-i="sundial"></i>active</span>
+                    </div>
+                    <div class="wl-set-row">
+                      <div><b>dependency-audit</b><span>mondays 09:00 · macbook-air</span></div>
+                      <span class="wl-chip"><i data-i="check"></i>ran 2d ago</span>
+                    </div>
+                    <div class="wl-set-row">
+                      <div><b>release-notes-draft</b><span>manual · 4 steps</span></div>
+                      <span class="wl-chip"><i data-i="run"></i>run</span>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; flex-direction: column; gap: 10px">
+                    <div
+                      style="display: flex; align-items: baseline; justify-content: space-between"
+                    >
+                      <span
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 8px;
+                          color: var(--bone);
+                          font: 500 17px var(--serif);
+                        "
+                      >
+                        <i data-i="pulse"></i>Usage · 7 days
+                      </span>
+                      <span style="color: var(--dim); font-size: 11.5px"
+                        >42% of weekly window · resets Thu</span
+                      >
+                    </div>
+                    <div class="wl-pane-well" style="padding: 14px">
+                      <svg
+                        class="wl-chart"
+                        viewBox="0 0 360 120"
+                        preserveAspectRatio="none"
+                        aria-label="Monochrome usage trend"
+                      >
+                        <defs>
+                          <linearGradient id="boneFade" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ecebe6" stop-opacity="0.22" />
+                            <stop offset="100%" stop-color="#ecebe6" stop-opacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M0 95 C45 88, 70 62, 115 68 C160 74, 195 36, 240 42 C285 48, 315 26, 360 32 L360 120 L0 120 Z"
+                          fill="url(#boneFade)"
+                        />
+                        <path
+                          d="M0 95 C45 88, 70 62, 115 68 C160 74, 195 36, 240 42 C285 48, 315 26, 360 32"
+                          fill="none"
+                          stroke="#ecebe6"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M0 105 C50 100, 90 92, 140 94 C190 96, 240 82, 360 78"
+                          fill="none"
+                          stroke="#7d7b78"
+                          stroke-width="1.2"
+                          stroke-dasharray="3 5"
+                        />
+                      </svg>
+                      <div
+                        style="
+                          display: flex;
+                          justify-content: space-between;
+                          font-size: 11px;
+                          color: var(--dim);
+                          margin-top: 6px;
+                        "
+                      >
+                        <span>claude · 1.8M tok</span>
+                        <span>codex · 0.6M tok</span>
+                        <span>cache hit · 84%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 07: SETTINGS (28 PAGES, WORD-LED & BORDERLESS) -->
+          <article class="render-card" data-group="system">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">07</span>Settings: all 28 pages in 6 borderless, word-led
+                families
+              </h3>
+              <span class="render-meta"
+                >Words lead here · space replaces rules · Chip, Field, and Switch rows</span
+              >
+            </div>
+            <div class="wl-desk">
+              <div class="wl-window">
+                <div class="wl-shell two-col" style="min-height: 410px">
+                  <aside class="wl-rail">
+                    <span class="wl-rail-btn"><img src="mark.png" alt="Understory" /></span>
+                    <span class="wl-rail-btn"><i data-i="plus"></i></span>
+                    <span class="wl-rail-btn"><i data-i="lantern"></i></span>
+                    <div class="wl-rail-foot">
+                      <span class="wl-rail-btn on"><i data-i="gear"></i></span>
+                    </div>
+                  </aside>
+
+                  <aside class="wl-left">
+                    <div class="wl-sec">workspace &amp; look</div>
+                    <div class="wl-row"><i data-i="gear"></i>General</div>
+                    <div class="wl-row sel"><i data-i="moon"></i>Appearance</div>
+                    <div class="wl-row"><i data-i="keys"></i>Keybindings</div>
+                    <div class="wl-row"><i data-i="bell"></i>Notifications</div>
+                    <div class="wl-sec">models &amp; agents</div>
+                    <div class="wl-row"><i data-i="cauldron"></i>Providers</div>
+                    <div class="wl-row"><i data-i="hammer"></i>MCP servers</div>
+                    <div class="wl-sec">connections &amp; system</div>
+                    <div class="wl-row"><i data-i="phone"></i>Paired devices</div>
+                    <div class="wl-row"><i data-i="key"></i>Secrets</div>
+                  </aside>
+
+                  <section class="wl-centre" style="padding-top: 16px; gap: 10px">
+                    <div
+                      style="font: 500 20px var(--serif); color: var(--bone); margin-bottom: 4px"
+                    >
+                      Appearance
+                    </div>
+                    <div class="wl-set-row">
+                      <div><b>Theme</b><span>Understory night ground (#0b0b0e)</span></div>
+                      <div class="wl-chips">
+                        <span class="wl-chip on">Understory</span>
+                        <span class="wl-chip">Daylight</span>
+                      </div>
+                    </div>
+                    <div class="wl-set-row">
+                      <div>
+                        <b>Desktop vibrancy</b><span>Translucent 88% tiles with 3px gaps</span>
+                      </div>
+                      <span class="u-switch on" aria-label="Enabled"></span>
+                    </div>
+                    <div class="wl-set-row">
+                      <div>
+                        <b>Pause breathing while typing</b
+                        ><span>Holds waiting glow still until you pause</span>
+                      </div>
+                      <span class="u-switch on" aria-label="Enabled"></span>
+                    </div>
+                    <div class="wl-set-row">
+                      <div>
+                        <b>Background notification sound</b
+                        ><span>Off by default; single soft tone when on</span>
+                      </div>
+                      <span class="u-switch" aria-label="Disabled"></span>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 08: PAIRING, CONNECT & GRACEFUL DEGRADATION -->
+          <article class="render-card" data-group="system">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">08</span>Standalone Pairing &amp; Remote Out-of-Reach
+                degradation
+              </h3>
+              <span class="render-meta"
+                >Serif title + single 28px Box · offline hosts dim to 0.35 grayscale without
+                interrupting local work</span
+              >
+            </div>
+            <div class="wl-desk">
+              <div class="wl-window" style="padding: 22px">
+                <div class="wl-split-2">
+                  <div
+                    class="wl-box"
+                    style="width: 100%; align-items: center; text-align: center; padding: 30px 28px"
+                  >
+                    <h4 class="wl-box-title" style="margin: 0">Pair a device</h4>
+                    <div style="color: var(--dim); font-size: 12px">
+                      Scan from Understory on iOS, Android, or app.undrstry.codes
+                    </div>
+                    <div
+                      style="
+                        width: 112px;
+                        height: 112px;
+                        border-radius: 16px;
+                        background: var(--w-06);
+                        display: grid;
+                        place-items: center;
+                        color: var(--bone);
+                      "
+                    >
+                      <i data-i="frame" style="width: 48px; height: 48px"></i>
+                    </div>
+                    <div class="wl-field" style="justify-content: center; width: 200px">
+                      <span>UND-482-91K</span>
+                      <i data-i="copy"></i>
+                    </div>
+                    <div style="font-size: 11px; color: var(--dim)">
+                      One-time link · expires in 5 minutes · local LAN or Connect relay
+                    </div>
+                  </div>
+
+                  <div class="wl-pane-well" style="padding: 18px; border-radius: 20px; gap: 10px">
+                    <div style="font: 500 17px var(--serif); color: var(--bone)">
+                      Multi-environment graceful degradation
+                    </div>
+                    <div style="color: var(--mid); font-size: 12px">
+                      When a remote host sleeps or drops off Tailscale, no red modal interrupts you.
+                      Its entire branch dims to <code>0.35</code> grayscale and holds still while
+                      reachable hosts continue unaffected.
+                    </div>
+                    <div class="wl-row work">
+                      <i data-i="smoke"></i><span>macbook-air · 3 active threads</span
+                      ><span class="end">local</span>
+                    </div>
+                    <div class="wl-row sel">
+                      <i data-i="check"></i><span>studio-mini · connected</span
+                      ><span class="end">tailscale</span>
+                    </div>
+                    <div class="wl-row away">
+                      <i data-i="reach"></i><span>studio-mac · out of reach</span
+                      ><span class="end">retrying</span>
+                    </div>
+                    <div class="wl-row away" style="padding-left: 26px">
+                      <span>field-notes · paused</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 09: DESKTOP VIBRANCY VS HOSTED BROWSER -->
+          <article class="render-card" data-group="system">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">09</span>Desktop translucent tiles vs. hosted web browser
+                opaque framing
+              </h3>
+              <span class="render-meta"
+                >Same layout &amp; tokens · 3px tile gaps · vibrancy on macOS, hollow #060608 in
+                browser</span
+              >
+            </div>
+            <div class="wl-split-2">
+              <div class="wl-desk" style="padding: 16px">
+                <div style="font-size: 11px; color: var(--mid); margin-bottom: 8px">
+                  Desktop (Electron · macOS vibrancy · 88% opaque tiles · 3px gaps)
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 36% 1fr;
+                    gap: 3px;
+                    padding: 3px;
+                    border-radius: 13px;
+                    background: rgba(6, 6, 8, 0.35);
+                    height: 180px;
+                  "
+                >
+                  <div
+                    style="
+                      border-radius: 10px;
+                      background: rgba(11, 11, 14, 0.86);
+                      padding: 12px;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 6px;
+                      font: 11.5px var(--mono);
+                    "
+                  >
+                    <span style="color: var(--bone)">understory</span>
+                    <span style="color: var(--ink)">units-and-sums</span>
+                    <span
+                      style="
+                        color: var(--bone);
+                        background: var(--w-13);
+                        padding: 3px 6px;
+                        border-radius: 6px;
+                      "
+                      >the-window</span
+                    >
+                    <span style="color: var(--dim)">harbour-data</span>
+                  </div>
+                  <div
+                    style="
+                      border-radius: 10px;
+                      background: rgba(11, 11, 14, 0.86);
+                      padding: 12px;
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                    "
+                  >
+                    <span style="font: 13.5px/1.5 var(--serif); color: var(--ink)"
+                      >Translucent ground lets the wallpaper breathe faintly through the seams
+                      without hurting legibility.</span
+                    >
+                    <div class="wl-field" style="height: 26px; font-size: 11px; color: var(--dim)">
+                      Reply…
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="browser" style="padding: 0">
+                <div class="bar"><i></i><i></i><i></i><span>app.undrstry.codes</span></div>
+                <div
+                  style="
+                    padding: 3px;
+                    background: #060608;
+                    display: grid;
+                    grid-template-columns: 36% 1fr;
+                    gap: 3px;
+                    height: 180px;
+                  "
+                >
+                  <div
+                    style="
+                      border-radius: 10px;
+                      background: #0b0b0e;
+                      padding: 12px;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 6px;
+                      font: 11.5px var(--mono);
+                    "
+                  >
+                    <span style="color: var(--bone)">understory</span>
+                    <span style="color: var(--ink)">units-and-sums</span>
+                    <span
+                      style="
+                        color: var(--bone);
+                        background: var(--w-13);
+                        padding: 3px 6px;
+                        border-radius: 6px;
+                      "
+                      >the-window</span
+                    >
+                    <span style="color: var(--dim)">harbour-data</span>
+                  </div>
+                  <div
+                    style="
+                      border-radius: 10px;
+                      background: #0b0b0e;
+                      padding: 12px;
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                    "
+                  >
+                    <span style="font: 13.5px/1.5 var(--serif); color: var(--ink)"
+                      >In a browser tab nothing sits behind the page, so tiles stay solid #0b0b0e
+                      over #060608 seams.</span
+                    >
+                    <div class="wl-field" style="height: 26px; font-size: 11px; color: var(--dim)">
+                      Reply…
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RENDER 10: MOBILE (REACT NATIVE & NITRO) -->
+          <article class="render-card" data-group="system">
+            <div class="render-head">
+              <h3>
+                <span class="render-num">10</span>Mobile (React Native &amp; Nitro): thumb-reach
+                controls &amp; 20px sheets
+              </h3>
+              <span class="render-meta"
+                >Same bone washes &amp; Woodland icons · bottom controls in thumb reach · 20px
+                top-radius sheets</span
+              >
+            </div>
+            <div class="phones">
+              <figure>
+                <div class="phone">
+                  <div class="ph-top"><img src="mark.png" alt="" /><span>Understory</span></div>
+                  <div class="ph-proj"><i data-i="folder"></i><span>understory</span></div>
+                  <div class="wl-row wait wl-breath">
+                    <span>the-window</span><span class="end"><i data-i="eyes"></i></span>
+                  </div>
+                  <div class="wl-row work">
+                    <span>units-and-sums</span><span class="end"><i data-i="smoke"></i></span>
+                  </div>
+                  <div class="wl-row sel">
+                    <span>tide-tables</span><span class="end"><i data-i="check"></i></span>
+                  </div>
+                  <div class="wl-row fail">
+                    <span>old-notebooks</span><span class="end"><i data-i="dust"></i></span>
+                  </div>
+                  <div class="ph-proj" style="margin-top: 8px">
+                    <i data-i="reach"></i><span>studio-mac</span>
+                  </div>
+                  <div class="wl-row away">
+                    <span>field-notes</span><span class="end"><i data-i="reach"></i></span>
+                  </div>
+                  <div class="ph-tabs">
+                    <i data-i="speech"></i><i data-i="merge"></i><i data-i="web"></i
+                    ><i data-i="gear"></i>
+                  </div>
+                </div>
+                <figcaption>Threads list · brightness carries every state</figcaption>
+              </figure>
+
+              <figure>
+                <div class="phone">
+                  <div class="ph-top"><i data-i="back"></i><span>the-window</span></div>
+                  <div class="ph-chat">
+                    <div class="wl-user" style="font-size: 13px">
+                      Check the drawer edge fade on iOS.
+                    </div>
+                    <div class="wl-prose" style="font-size: 13px">
+                      Done. The left drawer mask is smooth at 22%, and the waiting card pauses
+                      breathing while the keyboard is active.
+                    </div>
+                    <div class="wl-ask wl-breath" style="padding: 9px 10px">
+                      <i data-i="eyes"></i>
+                      <div class="ask-body">
+                        <div class="ask-title" style="font-size: 11.5px">Approve merge?</div>
+                      </div>
+                      <i data-i="check"></i>
+                    </div>
+                  </div>
+                  <div class="ph-comp">
+                    <i data-i="attach"></i>
+                    <span>Reply…</span>
+                    <span class="u-btn primary u-ib" style="width: 28px; height: 28px"
+                      ><i data-i="send"></i
+                    ></span>
+                  </div>
+                </div>
+                <figcaption>Active thread · serif prose, bottom composer</figcaption>
+              </figure>
+
+              <figure>
+                <div class="phone">
+                  <div class="ph-top" style="opacity: 0.35">
+                    <i data-i="back"></i><span>the-window</span>
+                  </div>
+                  <div
+                    class="ph-sheet"
+                    style="background: var(--wl-box); backdrop-filter: blur(14px)"
+                  >
+                    <span class="grab"></span>
+                    <div
+                      style="font: 500 15px var(--serif); color: var(--bone); padding: 4px 6px 8px"
+                    >
+                      Thread controls
+                    </div>
+                    <div class="wl-row sel">
+                      <i data-i="effort-high"></i><span>Effort · high</span>
+                    </div>
+                    <div class="wl-row"><i data-i="plan"></i><span>Plan mode</span></div>
+                    <div class="wl-row"><i data-i="diff"></i><span>Open diff (+3 −2)</span></div>
+                    <div class="wl-row"><i data-i="terminal"></i><span>Open terminal</span></div>
+                    <div class="wl-row"><i data-i="moon"></i><span>Snooze thread</span></div>
+                  </div>
+                </div>
+                <figcaption>20px top-rounded frosted sheet · thumb reach</figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
       </section>
 

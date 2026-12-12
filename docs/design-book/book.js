@@ -473,4 +473,127 @@
       void settle.offsetWidth;
       settle.classList.add("settle");
     }, 5000);
+
+  // Screen render gallery filter pills
+  const filterButtons = [...document.querySelectorAll(".render-pill[data-filter]")];
+  const renderCards = [...document.querySelectorAll(".render-card[data-group]")];
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.filter;
+      filterButtons.forEach((b) => b.classList.toggle("on", b === btn));
+      renderCards.forEach((card) => {
+        card.classList.toggle("is-hidden", target !== "all" && card.dataset.group !== target);
+      });
+    });
+  });
+
+  // Live reduced-motion preview toggle
+  const rmToggle = $("#toggle-reduced-motion");
+  if (rmToggle) {
+    rmToggle.addEventListener("change", () => {
+      document.body.classList.toggle("force-reduced-motion", rmToggle.checked);
+    });
+  }
+
+  // Interactive Right Inspector tabs (Render 01)
+  document.querySelectorAll("[data-inspector-tabs]").forEach((tabBar) => {
+    const inspector = tabBar.closest(".wl-right");
+    if (!inspector) return;
+    const tabs = [...tabBar.querySelectorAll(".wl-rtab[data-tab]")];
+    const panes = [...inspector.querySelectorAll("[data-inspector-pane]")];
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.tab;
+        tabs.forEach((t) => t.classList.toggle("on", t === tab));
+        panes.forEach((p) => {
+          p.style.display = p.dataset.inspectorPane === key ? "flex" : "none";
+        });
+      });
+    });
+  });
+
+  // Interactive two-click inline stop? arming (Woodland Drawers.swift convention)
+  document.querySelectorAll("[data-arm-stop]").forEach((btn) => {
+    const disarm = () => {
+      btn.classList.remove("armed");
+      btn.textContent = "x";
+    };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!btn.classList.contains("armed")) {
+        btn.classList.add("armed");
+        btn.textContent = "stop?";
+      } else {
+        btn.textContent = "stopped";
+        btn.classList.remove("armed");
+        setTimeout(disarm, 1600);
+      }
+    });
+    btn.closest(".wl-row")?.addEventListener("mouseleave", () => {
+      if (btn.classList.contains("armed")) disarm();
+    });
+  });
+
+  // Interactive Woodland New Thread Box (Render 02: Draft + x discard + check ready)
+  const box = $("#demo-new-thread-box");
+  if (box) {
+    const projInput = $("#demo-box-project");
+    const okBtn = $("#demo-box-ok");
+    const resetBtn = $("#demo-box-reset");
+    const statusEl = $("#demo-box-status");
+
+    const syncBoxReady = () => {
+      const ready = Boolean(projInput && projInput.value.trim().length > 0);
+      okBtn.classList.toggle("ready", ready);
+      okBtn.disabled = !ready;
+      if (statusEl) {
+        statusEl.textContent = ready
+          ? "Ready · press ✓ to open thread (clear project name to see ✓ dim)"
+          : "Project name required · ✓ stays dim until ready";
+      }
+    };
+
+    box.querySelectorAll("[data-chip-group]").forEach((group) => {
+      const chips = [...group.querySelectorAll(".wl-chip:not(.gone)")];
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.toggle("on", c === chip));
+          syncBoxReady();
+        });
+      });
+    });
+
+    projInput?.addEventListener("input", syncBoxReady);
+    okBtn?.addEventListener("click", () => {
+      if (!okBtn.classList.contains("ready")) return;
+      if (statusEl) statusEl.textContent = `Opened thread in ${projInput.value.trim()}`;
+    });
+    resetBtn?.addEventListener("click", () => {
+      if (projInput) projInput.value = "understory";
+      box.querySelectorAll("[data-chip-group]").forEach((group) => {
+        const chips = [...group.querySelectorAll(".wl-chip:not(.gone)")];
+        chips.forEach((c, idx) => c.classList.toggle("on", idx === 0));
+      });
+      syncBoxReady();
+      if (statusEl) statusEl.textContent = "Draft discarded (x changes nothing)";
+    });
+    syncBoxReady();
+  }
+
+  // Interactive Typing-Pause breathing simulator (Render 03: Talk.swift convention)
+  const typingInput = $("#demo-typing-input");
+  const typingCard = $("#demo-typing-card");
+  const typingState = $("#demo-typing-state");
+  if (typingInput && typingCard) {
+    let resumeTimer = null;
+    typingInput.addEventListener("input", () => {
+      typingCard.classList.add("typing-paused");
+      if (typingState) typingState.textContent = "Held still while you type…";
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        typingCard.classList.remove("typing-paused");
+        if (typingState) typingState.textContent = "Breathing calmly (waiting on you)";
+      }, 1200);
+    });
+  }
 }

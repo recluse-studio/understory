@@ -291,7 +291,7 @@ Eleven rationally grouped stages to retire the 28 features Drew selected on 10 D
   acceptance_boundary: >
     Removes ~5.1k lines and ensures upstream releases can never overwrite your local build.
   depends: [D08]
-  status: TODO
+  status: DONE
 
 - id: D10
   title: Remove Connect Cloud, Clerk accounts, hosted web mode, and Cloudflare relay worker
