@@ -162,10 +162,10 @@ export function FirstRunGate({
   // Setup opens by itself only from the home route. A direct link, such as
   // Settings, opens as asked so setup can never lock a user out of the app.
   const wizardOwnsRoute = pathname === "/";
-  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- navigates from the home route to /welcome when the gate decides on the wizard
+  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- navigates from the home route to /setup when the gate decides on the wizard
   useEffect(() => {
     if (decision === "wizard" && wizardOwnsRoute) {
-      void navigate({ to: "/welcome", replace: true });
+      void navigate({ to: "/setup", replace: true });
     }
   }, [decision, navigate, wizardOwnsRoute]);
 

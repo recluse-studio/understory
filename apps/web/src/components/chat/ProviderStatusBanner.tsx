@@ -199,8 +199,8 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
     const instanceId = status.instanceId;
     if (welcomeGuidesInstance(allowed, instanceId)) {
       void navigate({
-        to: "/welcome",
-        search: { setup: instanceId },
+        to: "/setup",
+        state: { setupAgent: { environmentId, instanceId } },
         hash: `agents:${environmentId}`,
       });
     } else {

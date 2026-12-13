@@ -2,7 +2,7 @@
 
 [6.3 hand-off](../../HANDOFF.md) · 13 December 2026 · Local `main` · Original baseline `6fbdfdf564`
 
-**H01 and H02 complete.** The server typecheck and the [pairing and reconnection test](#verification) passed. [Web type errors](#web) come next. The H02 web check and the last React Native and Nitro checks leave 289 errors in 65 files.
+**H01–H03 complete.** The server and web typechecks and the [pairing and reconnection test](#verification) passed. The last [React Native](#react-native) and [Nitro](#nitro) checks recorded 242 errors in 53 files.
 
 [Open work](#open-work) · [Completed work](#completed-work) · [Optional and deferred](#optional-and-deferred) · [Type errors by file](#type-errors-by-file)
 
@@ -12,17 +12,16 @@ Checked items have code, a commit or a recorded test result behind them. An empt
 
 ### Typechecks
 
-The table counts remaining errors. The [file breakdown](#type-errors-by-file) tracks all 73 original files. Four server files cleared in H01 and four web files cleared in H02. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check the result.
+The table counts remaining errors. The [file breakdown](#type-errors-by-file) tracks all 73 original files. H01 cleared four server files. H02 cleared four web files and H03 cleared the remaining twelve. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check the result.
 
-| App                           |  Errors |  Files | Start here                                                            |
-| ----------------------------- | ------: | -----: | --------------------------------------------------------------------- |
-| [Server](#server)             |       0 |      0 | H01 passed the server typecheck                                       |
-| [Web](#web)                   |      47 |     12 | Command palette and the old hosted pairing form account for 36 errors |
-| [React Native](#react-native) |     207 |     47 | Server state, startup and removed services before dependent screens   |
-| [Nitro](#nitro)               |      35 |      6 | Live activities, account state and outdated server actions            |
-| **Total**                     | **289** | **65** |                                                                       |
+| App                           |  Errors |  Files | Start here                                                          |
+| ----------------------------- | ------: | -----: | ------------------------------------------------------------------- |
+| [Server](#server)             |       0 |      0 | H01 passed the server typecheck                                     |
+| [Web](#web)                   |       0 |      0 | H03 passed the web typecheck                                        |
+| [React Native](#react-native) |     207 |     47 | Server state, startup and removed services before dependent screens |
+| [Nitro](#nitro)               |      35 |      6 | Live activities, account state and outdated server actions          |
+| **Total**                     | **242** | **53** |                                                                     |
 
-- [ ] Get the web package to zero errors and rerun the affected browser tests.
 - [ ] Get React Native to zero errors and rerun the affected screen and state tests.
 - [ ] Get Nitro to zero errors and rerun the affected settings, notification and device tests.
 
@@ -126,6 +125,8 @@ All 11 [planned stages](DEPRECATION-PLAN.md) have commits and passing [retiremen
 
 The original 13 December run covered 22 test files. H02 rebuilt the web, server and desktop bundles. Separately from the single H02 test, 102 focused tests and 44 Chrome tests passed.
 
+H03 used the web typecheck as its single stage test. The web build also passed, along with 115 focused tests, 82 browser tests, 1,421 React Compiler checks and four checks for retired services and translations. In Chromium, the sidebar, chat menu, command palette and keyboard shortcut all copied the same sample thread and it pasted back into the composer. In Electron, setup stayed complete after reload, the command palette reopened setup through Settings and the project picker opened and closed.
+
 - [x] Install dependencies with the lockfile frozen.
 - [x] Build the web production bundle.
 - [x] Build the server bundle and verify its desktop source map.
@@ -136,6 +137,7 @@ The original 13 December run covered 22 test files. H02 rebuilt the web, server 
 - [x] Pass all 1,420 React Compiler checks.
 - [x] **H01** Pass the server typecheck with zero errors and rerun all 12 startup, automatic pull and webhook tests successfully.
 - [x] **H02** Start Electron and two isolated servers. Check direct HTTP and HTTPS links, one-time use in Chrome and removal of the credential from history. Keep the same session, project and thread through local, LAN, Tailscale HTTPS and SSH test routes. Recover an offline edit, confirm live updates, read from a linked peer and deny another read after unlinking. No managed relay, updater or Cloud sign-in requests were observed.
+- [x] **H03** Pass the web typecheck. It failed with 47 errors in 12 files before the changes and passed with zero afterward. The built app in Chromium handled direct pairing in new and open tabs, rejected a spent link, accepted a replacement token and opened project import for the selected computer.
 - [x] Pass the desktop package typecheck.
 - [x] Pass the shared package typecheck.
 - [x] Pass the client runtime package typecheck.
@@ -172,28 +174,28 @@ The number in parentheses counts the original errors in each file on 13 December
 
 #### Pairing and navigation
 
-- [x] [pairingUrls.ts](../../apps/web/src/components/settings/pairingUrls.ts#L3) (1) — Use the supplied pairing credential in the fragment of the selected server’s direct link.
-- [ ] [PairingRouteSurface.tsx](../../apps/web/src/components/auth/PairingRouteSurface.tsx#L154) (7) — Remove the unreachable hosted pairing flow while keeping direct pairing.
-- [ ] [ProviderStatusBanner.tsx](../../apps/web/src/components/chat/ProviderStatusBanner.tsx#L202) (2) — Replace the deleted welcome route and its setup parameters in the provider banner.
-- [ ] [FirstRunGate.tsx](../../apps/web/src/components/onboarding/FirstRunGate.tsx#L168) (1) — Send first-run setup to an available destination.
-- [ ] [ProjectsSettings.tsx](../../apps/web/src/components/settings/ProjectsSettings.tsx#L52) (1) — Replace the deleted welcome link in project settings.
-- [ ] [SettingsPanels.tsx](../../apps/web/src/components/settings/SettingsPanels.tsx#L2135) (1) — Replace the deleted welcome link in the settings panels.
+- [x] [pairingUrls.ts](../../apps/web/src/components/settings/pairingUrls.ts) (1) — Use the supplied pairing credential in the fragment of the selected server’s direct link.
+- [x] [PairingRouteSurface.tsx](../../apps/web/src/components/auth/PairingRouteSurface.tsx) (7) — Remove hosted pairing and redeem each direct link once, including a replacement in the same tab.
+- [x] [ProviderStatusBanner.tsx](../../apps/web/src/components/chat/ProviderStatusBanner.tsx) (2) — Open setup for the selected provider on the correct computer.
+- [x] [FirstRunGate.tsx](../../apps/web/src/components/onboarding/FirstRunGate.tsx) (1) — Send fresh workspaces to [self-hosted setup](../../apps/web/src/routes/setup.tsx).
+- [x] [ProjectsSettings.tsx](../../apps/web/src/components/settings/ProjectsSettings.tsx) (1) — Open project import on the selected computer.
+- [x] [SettingsPanels.tsx](../../apps/web/src/components/settings/SettingsPanels.tsx) (1) — Reopen setup from About.
 
 #### Chat, palette and sidebar
 
-- [x] [ChatView.tsx](../../apps/web/src/components/ChatView.tsx#L651) (31) — Restore consistent empty values on initial render and reset so a saved thread opens without crashing.
-- [ ] [CommandPalette.tsx](../../apps/web/src/components/CommandPalette.tsx#L328) (29) — Align selection, search and composer state with the types expected by their callers.
-- [ ] [Sidebar.tsx](../../apps/web/src/components/Sidebar.tsx#L3068) (24) — H02 cleared 23 errors in initial state, refs and drag handling. One remains in the copy-thread action.
-- [ ] [useThreadActionMenu.ts](../../apps/web/src/hooks/useThreadActionMenu.ts#L322) (1) — Pass the supported empty value when copying a thread reference.
+- [x] [ChatView.tsx](../../apps/web/src/components/ChatView.tsx) (31) — Restore consistent empty values on initial render and reset so a saved thread opens without crashing.
+- [x] [CommandPalette.tsx](../../apps/web/src/components/CommandPalette.tsx) (29) — Start and reset search, selection, project and composer state consistently so the palette opens without crashing.
+- [x] [Sidebar.tsx](../../apps/web/src/components/Sidebar.tsx) (24) — H02 cleared 23 errors in initial state, refs and drag handling. H03 fixed the copy-thread action.
+- [x] [useThreadActionMenu.ts](../../apps/web/src/hooks/useThreadActionMenu.ts) (1) — Pass the supported empty value when copying a thread reference.
 
 #### Runtime and English text
 
-- [ ] [runtime.ts](../../apps/web/src/lib/runtime.ts#L24) (1) — Bring the disabled relay signer’s proof function into line with the Effect rules.
-- [x] [projects.ts](../../apps/web/src/state/projects.ts#L19) (1) — Supply secure command IDs through the [web runtime](../../apps/web/src/lib/runtime.ts).
-- [x] [threads.ts](../../apps/web/src/state/threads.ts#L38) (1) — Restore the same service for thread commands, including recording a thread visit.
-- [ ] [ScheduledTasksSettings.tsx](../../apps/web/src/components/settings/ScheduledTasksSettings.tsx#L301) (1) — Handle a missing webhook filter label before resolving its text.
-- [ ] [fileContextMenu.test.ts](../../apps/web/src/fileContextMenu.test.ts#L22) (1) — Remove the test dependency on the retired web translation package.
-- [ ] [render.tsx](../../apps/web/test/render.tsx#L92) (1) — Use the current translation snapshot signature in the browser test helper.
+- [x] [runtime.ts](../../apps/web/src/lib/runtime.ts) (1) — Bring the disabled relay signer’s proof function into line with the Effect rules.
+- [x] [projects.ts](../../apps/web/src/state/projects.ts) (1) — Supply secure command IDs through the [web runtime](../../apps/web/src/lib/runtime.ts).
+- [x] [threads.ts](../../apps/web/src/state/threads.ts) (1) — Restore the same service for thread commands, including recording a thread visit.
+- [x] [ScheduledTasksSettings.tsx](../../apps/web/src/components/settings/ScheduledTasksSettings.tsx) (1) — Handle a missing webhook filter label before resolving its text.
+- [x] [fileContextMenu.test.ts](../../apps/web/src/fileContextMenu.test.ts) (1) — Remove the test dependency on the retired web translation package.
+- [x] [render.tsx](../../apps/web/test/render.tsx) (1) — Run browser tests without loading the retired translation catalogs.
 
 ### React Native
 

@@ -59,7 +59,11 @@ import { isChunkLoadError } from "../lib/chunkReloadGuard";
 import { shouldResumeSnapShotSetupOnStartup } from "../lib/snapShotSetupResume";
 
 export const Route = createRootRoute({
-  beforeLoad: async () => {
+  beforeLoad: async ({ location: target }) => {
+    // Existing provider sign-in callbacks return here with the selected computer in the hash.
+    if (target.pathname === "/welcome") {
+      throw redirect({ to: "/setup", hash: target.hash, replace: true });
+    }
     if (isLocalEnvironmentDisabled()) {
       return {
         authGateState: {
@@ -116,7 +120,7 @@ function RootRouteNotFoundView() {
 
 function RootRouteView() {
   // Above every branch: app services raise toasts for the whole page, so the surface they write to
-  // must not unmount when the root switches branches (for example /welcome to the app shell).
+  // must not unmount when the root switches branches (for example /setup to the app shell).
   return (
     <ToastProvider>
       <AnchoredToastProvider>
@@ -136,25 +140,20 @@ function RootRouteBranch() {
   const primaryEnvironmentAuthenticated = authGateState.status === "authenticated";
   // A sync IPC read; the setting only changes across a relaunch.
   const [localEnvironmentDisabled] = useState(isLocalEnvironmentDisabled);
-  // Once true, stays true: a visit to /welcome means the bootstrap already chose a route.
-  const [returningFromWelcome, setReturningFromWelcome] = useState(pathname === "/welcome");
-  if (pathname === "/welcome" && !returningFromWelcome) setReturningFromWelcome(true);
+  // Once true, stays true: a visit to /setup means the bootstrap already chose a route.
+  const [returningFromWelcome, setReturningFromWelcome] = useState(pathname === "/setup");
+  if (pathname === "/setup" && !returningFromWelcome) setReturningFromWelcome(true);
 
-  if (
-    pathname === "/pair" ||
-    pathname === "/connect" ||
-    pathname === "/connect-agent" ||
-    pathname === "/approve-agent"
-  ) {
+  if (pathname === "/pair") {
     return <Outlet />;
   }
 
-  const isWelcome = pathname === "/welcome";
+  const isWelcome = pathname === "/setup";
   if (authGateState.status !== "authenticated" && authGateState.status !== "hosted-static") {
     return <Outlet />;
   }
 
-  // Settings can reopen /welcome mid-session, so it mounts everything the app does except the
+  // Settings can reopen /setup mid-session, so it mounts everything the app does except the
   // first-run gate and the event router, whose first navigation would leave the page.
   const appHosts = (
     <>
@@ -208,7 +207,6 @@ function RootRouteBranch() {
           {appShell}
         </FirstRunGate>
       )}
-      {/* Above both shells and the router, so drafts survive navigation, including to /welcome. */}
     </>
   );
 }

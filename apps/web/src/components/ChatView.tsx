@@ -2674,7 +2674,6 @@ export default function ChatView(props: ChatViewProps) {
             openPanelPullRequestUrl,
             pullRequests: activeThread?.pullRequests,
             linkedPullRequestUrl: null,
-            hostedAppUrl: undefined as unknown as string,
           },
           messages,
         );

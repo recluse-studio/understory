@@ -62,7 +62,6 @@ export const welcomeGuidesInstance = (
  * Splits allowed providers into first-class agents (each driver's default instance, else its
  * first), other agents already on the computer, and agents to add. Other groups sort by state,
  * then name. Agents still being checked go with the ones to add, so a slow check drops none.
- * `readyCount` leaves out the dev-only replay agent, which goes with the ones to add.
  */
 export function groupWelcomeAgents(
   providers: ReadonlyArray<ServerProvider> | null | undefined,
@@ -116,17 +115,4 @@ export function turnedOnInstance(instance: ProviderInstanceConfig): ProviderInst
 /** A CLI the server knows is too old or otherwise broken for Understory; Settings updates it. */
 export function isBrokenVersion(provider: ServerProvider) {
   return provider.installed && provider.compatibilityAdvisory?.status === "broken";
-}
-
-/**
- * The phone joins by signing in to Undrstry Connect, which shares the primary computer. Another
- * computer, a build without Undrstry Connect, or a policy that turns it off gets no Phone section.
- */
-export function welcomeOffersPhone(input: {
-  readonly isPrimary: boolean;
-  readonly cloud: boolean;
-  // Relay read and write access, which sharing this computer through Undrstry Connect needs.
-  readonly canShare: boolean;
-}) {
-  return input.isPrimary && input.cloud && input.canShare;
 }

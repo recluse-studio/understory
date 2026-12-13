@@ -298,7 +298,10 @@ function WebhookFiltersField({
               <div className="grid w-44 shrink-0 grid-cols-1">
                 <SelectTrigger size="sm" aria-label={gt`Filter ${{ number: index + 1 }} test`}>
                   <SelectValue>
-                    {messages(WEBHOOK_FILTER_OPS.find((option) => option.op === filter.op)?.label)}
+                    {messages(
+                      WEBHOOK_FILTER_OPS.find((option) => option.op === filter.op)?.label ??
+                        filter.op,
+                    )}
                   </SelectValue>
                 </SelectTrigger>
               </div>
