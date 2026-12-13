@@ -45,7 +45,8 @@ describe("sidebar chrome", () => {
     const name = [...home.querySelectorAll("span")].findLast(
       (span) => span.textContent === "Understory",
     );
-    expect(getComputedStyle(name!).fontFamily).toMatch(/^"Iowan Old Style"/);
+    const nameStyle = getComputedStyle(name!);
+    expect(nameStyle.fontFamily).toBe(nameStyle.getPropertyValue("--font-prose").trim());
     expect(screen.container.querySelector("[data-stage-art]")).toBeNull();
   });
 });
