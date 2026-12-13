@@ -1,8 +1,7 @@
 # Remote architecture
 
-Each connection joins a client to one environment over HTTP and WebSocket. Direct access, Tailscale,
-SSH, and Undrstry Connect change how the client reaches the server; they do not introduce a different
-execution model.
+Each connection joins a client to one environment over HTTP and WebSocket. The same execution
+model applies whether the client reaches the server directly, over Tailscale or through SSH.
 
 ## Identity is independent of the route
 
@@ -45,12 +44,12 @@ side lists and revokes it in Sharing & access like any other session, and owns i
   [`PeerThreadRelay`](../../apps/server/src/peer/PeerThreadRelay.ts) proxies the same stream format
   read-only so there is no second transcript schema to maintain.
 
-## Hosted web is a client
+## Pair directly with the selected server
 
-The hosted web app stores its connection catalog in the browser and connects directly to each
-environment without proxying traffic. A [hosted pairing URL](../../apps/web/src/hostedPairing.ts)
-puts the backend target in the query and the pairing secret in the URL fragment so the secret never
-reaches the hosted origin, then strips it from history.
+The [pairing link](../../apps/web/src/components/settings/pairingUrls.ts) opens `/pair` on the
+selected HTTP or HTTPS origin. The one-use credential belongs in the fragment so the initial
+request and its access logs omit it. The [browser](../../apps/web/src/environments/primary/auth.ts)
+removes it from the current history entry and exchanges it for a session on that origin.
 
 ## Desktop previews tunnel loopback
 

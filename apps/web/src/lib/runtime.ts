@@ -1,6 +1,7 @@
 import * as ManagedRuntime from "effect/ManagedRuntime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Socket from "effect/socket/Socket";
 
 import { ManagedRelay } from "@undrstrytools/client-runtime/relay";
@@ -38,6 +39,7 @@ const layerDisabledManagedRelay = ManagedRelay.layer({
 
 type RuntimeLayerSource =
   | typeof layerHttpClient
+  | typeof SecureRandom.layerWebCrypto
   | typeof layerDisabledDpopSigner
   | typeof layerDisabledManagedRelay
   | typeof Socket.layerWebSocketConstructorGlobal
@@ -66,6 +68,7 @@ export function __setPrimaryHttpRunnerForTests(runner?: PrimaryHttpEffectRunner)
 
 const layerRuntime = Layer.mergeAll(
   layerHttpClient,
+  SecureRandom.layerWebCrypto,
   layerDisabledDpopSigner,
   layerDisabledManagedRelay,
   Socket.layerWebSocketConstructorGlobal,

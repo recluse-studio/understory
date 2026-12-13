@@ -19,15 +19,15 @@ Yes.
 
 ## How much does Understory cost?
 
-Nothing. You pay your own model/agent providers. Undrstry Connect is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
+Understory is free to self-host. You pay your own model and agent providers.
 
 ## Can I fork or redistribute Understory?
 
 Yes, for the source code. The [MIT License](https://github.com/pingdotgg/undrstrycode/blob/main/LICENSE) covers source code only—not Understory's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Undrstry Tools, Inc. See [TRADEMARK.md](https://github.com/pingdotgg/undrstrycode/blob/main/TRADEMARK.md).
 
-## Can I connect more than 3 machines with Undrstry Connect?
+## Can I connect more than one machine?
 
-Yes. Link a paid Undrstry Chat account from your account menu → **Undrstry Chat → Link Undrstry Chat**: Undrstry Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with Undrstry Chat](./remote-access.md#more-machines-with-undrstry-chat).
+Yes. [Pair with each host](./remote-access.md#pair-over-a-lan-or-private-network) separately. To reach an existing host another way, [add a route](./remote-access.md#reach-one-machine-several-ways).
 
 ## Why is my Claude 5-hour limit draining so fast?
 
@@ -35,15 +35,15 @@ Since v0.1.7, Claude in Understory drains your 5-hour limit at the same rate as 
 
 ## How do I use Understory remotely?
 
-Your agents run wherever the Understory server runs (desktop, server, or VPS). Run `undrstry up` on that machine and connect via Undrstry Connect, LAN, Tailscale, or [app.undrstry.codes](https://app.undrstry.codes). See [Remote access](./remote-access.md).
+Keep Understory running on the host and create a one-time link in **Settings → Sharing & access**. Open that link from a device that can reach the host. See [Remote access](./remote-access.md).
 
 ## How do I use Understory on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/undrstry-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=com.undrstrytools.undrstrycode) app and connect it to your computer with Undrstry Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Install the [iOS](https://apps.apple.com/us/app/undrstry-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=com.undrstrytools.undrstrycode) app and connect it to your computer with a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
-## Why does Undrstry Connect keep disconnecting?
+## Why does my connection keep dropping?
 
-Open **Settings → Environments**, select the machine, and choose **Details**—the first failed check identifies the cause. See [Undrstry Connect troubleshooting](./undrstry-connect-troubleshooting.md). Tailscale also works great as a direct fallback.
+Check that the host stays awake and that your network can reach it. In **Settings → Environments**, select the machine and choose **Details**. You can [add a second route](./remote-access.md#reach-one-machine-several-ways) for times when the first one is unavailable.
 
 ## Will I get banned for using my subscription?
 

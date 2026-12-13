@@ -75,7 +75,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { msg, T, useGT, useMessages, Var, plural, part, n } from "@undrstrytools/client-runtime/en";
+import { msg, T, useGT, useMessages, Var, plural, part } from "@undrstrytools/client-runtime/en";
 
 import type { MessageResolver } from "../../i18n/messages";
 
@@ -1470,8 +1470,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const subagentsLabel = gt`${plural(
     { count: runningSubagents },
     {
-      one: part`${n} subagent running`,
-      other: part`${n} subagents running`,
+      one: part`${{ count: runningSubagents }} subagent running`,
+      other: part`${{ count: runningSubagents }} subagents running`,
     },
   )}`;
   const subagentsBadge =

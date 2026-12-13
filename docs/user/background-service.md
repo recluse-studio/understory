@@ -22,7 +22,7 @@ Install the `undrstry` CLI first ([Command line](./install.md#command-line)), th
 
 ## Local network access
 
-New services bind to localhost only. Run `undrstry up --lan` (sets `UNDRSTRYCODE_LAN=true` in `service.env`) to listen on LAN and Tailscale addresses for direct desktop/mobile connections, or `undrstry up --no-lan` to disable it. Anyone on that network can reach the port (gated by pairing). `UNDRSTRYCODE_HOST` overrides `UNDRSTRYCODE_LAN`. Hosted `app.undrstry.codes` always uses Undrstry Connect.
+New services bind to localhost only. Run `undrstry up --lan` (sets `UNDRSTRYCODE_LAN=true` in `service.env`) to listen on LAN and Tailscale addresses for direct browser, desktop and mobile connections, or `undrstry up --no-lan` to disable it. Anyone on that network can reach the port (gated by pairing). `UNDRSTRYCODE_HOST` overrides `UNDRSTRYCODE_LAN`. Run `undrstry pair` to [pair another device](./remote-access.md#pair-over-a-lan-or-private-network).
 
 ## Configure the service environment
 
@@ -41,8 +41,6 @@ UNDRSTRYCODE_HOST=127.0.0.1
 - **Linux**: Requires systemd user services with lingering enabled so Understory starts at boot and survives logout.
 - **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `undrstry` path in `~/Library/LaunchAgents/com.undrstrytools.undrstrycode.service.plist`.
 - **Windows**: Runs windowless via Task Scheduler (`undrstrycode-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
-
-> Note: Signing out of Undrstry Connect does not stop or uninstall the background service.
 
 ## Keep the server responsive under memory pressure (Linux)
 
@@ -84,7 +82,7 @@ Run `undrstry service status` on the host to see the log path and health checks:
 | `service-disabled` / `service-stopped` | Check the log and `systemctl --user status undrstrycode.service`, then run `undrstry service install`.                                             |
 | `restart-pending`                      | Run `undrstry service restart` to switch to the newly installed version.                                                                           |
 
-For Undrstry Connect issues, see [Undrstry Connect troubleshooting](./undrstry-connect-troubleshooting.md).
+For pairing and reconnection issues, see [Remote access](./remote-access.md#troubleshooting).
 
 ## Reclaim database space
 

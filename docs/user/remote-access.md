@@ -1,49 +1,25 @@
 # Remote access
 
-Drive Understory from your phone, browser (`app.undrstry.codes`), or another desktop app while your agents run on a host computer or server. The host must stay awake and running while you work.
-
-## Undrstry Connect (recommended)
-
-Undrstry Connect links your host to your other devices without router port-forwarding.
-
-- **Desktop host**: Open **Settings → Sharing & access**, sign in, and turn on **Undrstry Connect** (note: closing the desktop app's last window stops its local server—use the [background service](./background-service.md) for unattended access).
-- **CLI / headless host**: Run `undrstry up` (or `undrstry connect` / `undrstry up --connect --lan --yes` for non-interactive scripts) and complete the printed sign-in link on any device. Check status with `undrstry status [--json]`.
-- **Other devices**: Sign in to the same Undrstry Connect account. Every environment on the account is added and connects by itself. To leave one out on a device, switch it off or remove it in **Settings → Environments**. A removed environment stays removed on that device until you add it again or sign out.
-
-### Add a machine without signing in on it
-
-On the machine you want to add, run this command with a verified email address on your Undrstry account. Check the address carefully. Whoever owns it can approve the request and control this machine.
-
-```sh
-undrstry connect --for you@example.com
-```
-
-Save the code the command prints. You can close the terminal. Within 7 days, open your account menu → **Undrstry Connect** on a signed-in device. Check that the code matches before you approve the machine. The background service connects it automatically.
-
-Run `undrstry connect request status` to check progress or `undrstry connect request cancel` to withdraw the request. If setup fails after the machine uses your approval, run the command again and approve the new code.
-
-### Name your environments
-
-Environments use their machine's name. To rename one on every device, choose **Rename…** from its menu in **Settings → Environments**, run `undrstry environment name "Big Box"` on the host, or set `"environmentName"` in its `userdata/settings.json`. Connected devices show the new name right away.
-
-### Approve new devices
-
-By default, any device signed into your Undrstry Connect account can connect. Turn on **Require approval for new devices** in **Settings → Sharing & access** on the host so new devices must present a short code (valid 10 minutes) that you approve from an existing device or via `undrstry auth connect-device approve <code>`. Revoke devices anytime in **Settings → Sharing & access** or `undrstry auth connect-device revoke <code>`.
-
-### More machines with Undrstry Chat
-
-Free Undrstry Connect accounts can link up to **3 host machines** (phones and browsers don't count). Link a paid Undrstry Chat account from your account menu → **Undrstry Chat → Link Undrstry Chat** to raise the limit to **10** (Pro) or **100** (Premier).
+Keep Understory running on the computer that hosts your projects. Pair your browser, phone or another desktop directly with that computer. Closing the desktop app’s last window stops its local server. For unattended access, use the [background service](./background-service.md).
 
 ## Pair over a LAN or private network
 
-- **Desktop host**: Enable **Settings → Sharing & access → Network access** (restarts desktop) and create a one-time pairing link.
-- **CLI host**: Run `undrstry up --lan` (background service) or `undrstry serve --lan` (foreground), then run `undrstry pair` to generate a QR code / pairing URL (`undrstrycode://pair` opens directly in the desktop app).
-- **Hosted web app (`app.undrstry.codes`)**: Requires an HTTPS endpoint (Undrstry Connect or Tailscale HTTPS). For plain HTTP on a LAN, open the direct pairing URL in a local browser or pair from the desktop/mobile app. For custom CAs on Android, install the CA certificate in Android security settings.
-- **Session lifetime**: Paired devices stay signed in while active; sessions unused for 30 days must re-pair.
+1. On the host, open **Settings → Sharing & access** and turn on **Network access** if needed. Understory restarts when you change this setting.
+2. Under **Authorized clients**, choose **Create link**. Give the device a name and choose the permissions it needs.
+3. Choose an address the other device can reach. Use the LAN address on a trusted local network or [Tailscale HTTPS](#tailscale-https) on your tailnet. A loopback address works only on the host itself.
+4. Scan the QR code or open the full link on the other device. Both HTTP and HTTPS links open the selected server directly. The browser removes the one-time code from the address as it pairs.
+
+For a command-line host, run `undrstry up --lan` for the background service or `undrstry serve --lan` in a terminal. Run `undrstry pair` on that host to get a link and QR code.
+
+Create a fresh link for each device. If you shared an unused link by mistake, revoke it in **Sharing & access**. If someone already used it, revoke the resulting client session there. Sessions expire after 30 days of inactivity.
+
+### Name your environments
+
+Environments use their machine’s name. To rename one on every device, choose **Rename…** from its menu in **Settings → Environments** or run `undrstry environment name "Big Box"` on the host.
 
 ### Reach one machine several ways
 
-A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH, Undrstry Connect). Understory automatically learns LAN and Tailscale routes when network access is enabled, connects over the fastest working route, and switches back to higher-priority routes when you return home. On Android, connections follow the saved order. For example, placing LAN and Tailscale above Undrstry Connect gives both direct routes time to respond before the app tries the relay. Reorder or add routes in **Settings → Environments** (**Add route**).
+Open **Settings → Environments** and choose **Add route** on the existing machine. You can reach the same projects and threads over a LAN, Tailscale or [desktop-managed SSH](#desktop-managed-ssh). After a disconnection, the app tries the available routes and catches up on changes when it reconnects.
 
 ### Tailscale HTTPS
 
@@ -122,8 +98,7 @@ Over a link with less than full access, the thread arrives limited the way that 
 
 Manage pairing links and active client sessions in **Settings → Sharing & access** or via `undrstry auth --help`.
 
-- **Scoped tokens**: Pass `--scope <scope>` (repeatable) to `undrstry pair`, `undrstry auth pairing create`, or `undrstry auth session issue` to restrict permissions (e.g. `orchestration:read`, `source-control:write`, `filesystem:read`, `filesystem:write`, `terminal:operate`, `relay:configure`). Re-pair with a fresh link to change an existing client's scopes.
-- **Deregister from Undrstry Connect**: Open your account menu → **Undrstry Connect → Deregister** (or `undrstry connect unlink` / `undrstry connect logout` on CLI hosts). Idle tunnels are automatically cleaned up after 5–10 minutes offline and recreated on reconnect (hosts on older versions offline for 7+ days need an update first).
+- To restrict access, pass `--scope` once for each permission you want to grant with `undrstry pair`, `undrstry auth pairing create` or `undrstry auth session issue`. Revoke the old session and pair again to change permissions.
 - Treat pairing URLs and codes as passwords—never paste them into logs or screenshots.
 
 ## Desktop app as a remote only
@@ -132,4 +107,4 @@ Switch off **Settings → Environments → Local environment** in the desktop ap
 
 ## Troubleshooting
 
-See [Undrstry Connect troubleshooting](./undrstry-connect-troubleshooting.md) for step-by-step connection diagnostics, and [Outside agents](./outside-agents.md) for MCP connections.
+If pairing fails, check that the host is awake and that the receiving device can reach the selected address. A used or expired link requires a new one. For a saved connection, open **Settings → Environments**, select the machine and choose **Details** to find the failed check. See [Outside agents](./outside-agents.md) for MCP connections.

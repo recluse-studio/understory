@@ -1,6 +1,8 @@
 # Undrstry Connect troubleshooting
 
-A Undrstry Connect connection passes through four stages:
+This page applies to older builds with Undrstry Connect. For self-hosted Understory, see [direct pairing](./remote-access.md#pair-over-a-lan-or-private-network) and [connection troubleshooting](./remote-access.md#troubleshooting).
+
+An Undrstry Connect connection passes through four stages.
 
 1. **This device** reaches Undrstry Connect over the internet.
 2. **Undrstry Connect** verifies your sign-in and host link.
@@ -52,8 +54,8 @@ The issue is on the client device's network:
 - **Undrstry Connect disabled on host**: Turn on **Settings → Sharing & access → Undrstry Connect** or run `undrstry connect`.
 - **Link not yet applied**: Restart Understory on the host (`undrstry service restart` or restart desktop app).
 - **Expired session**: Sign out of Undrstry Connect and sign back in.
-- **Waiting for device approval**: Approve the displayed code from an existing device or run `undrstry auth connect-device approve <code>` on the host ([Approve new devices](./remote-access.md#approve-new-devices)).
-- **Machine limit reached**: Deregister an unused host or [link a paid Undrstry Chat account](./remote-access.md#more-machines-with-undrstry-chat), then restart the host.
+- **Waiting for device approval**: Approve the displayed code from an existing device or run `undrstry auth connect-device approve <code>` on the host.
+- **Machine limit reached**: Deregister an unused host, then restart the host.
 
 ## The clock is off
 
