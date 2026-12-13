@@ -1,37 +1,18 @@
 # Understory · 6.3-hand-off
 
-Updated 12 December 2026, 19:12 CST · `/Users/drewwiberg/dev/understory` · local `main`
+Updated 13 December 2026 · `/Users/drewwiberg/dev/understory` · local `main`
 
-Understory now focuses on self-hosted, English-language use. All 11 deprecation stages and the first performance pass are committed. The web client now uses the Woodland design. **The next priority is to restore passing typechecks.** The web and server bundles build, but four app packages still report errors.
+Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. The next priority is to restore passing typechecks.
 
-## Current checklist
+## [Full checklist](docs/understory/CHECKLIST.md)
 
-### Done
+| Status on 13 December                                                       | Items | Scope                                                                                 |
+| --------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------- |
+| [Open](docs/understory/CHECKLIST.md#open-work)                              |    25 | Typechecks, build and release scripts, live review, typography and mobile styling     |
+| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    56 | Repository cleanup, design, feature removals, performance, packaging and verification |
+| [Optional and deferred](docs/understory/CHECKLIST.md#optional-and-deferred) |     9 | Interaction ideas, further optimization and platform checks                           |
 
-- [x] **Repository** — Consolidated local work on `main`. Both old branch tips and the detached worktree commit were already in its history. Only the main checkout remains. Nothing was pushed.
-- [x] **D01–D11** — All 11 stages in the [deprecation plan](docs/understory/DEPRECATION-PLAN.md) have commits and passing retirement tests. Some callers of removed code remain in the typecheck results below.
-- [x] **P01** — The original measurements showed an 82% shorter web build and an 81% shorter server cold start against the post-D06 baseline.
-- [x] **Woodland** — Added the [design book](docs/design-book/index.html), shared wash colors, frosted web surfaces, typing pause, and waiting and offline states. The latest web changes use IBM Plex Mono for controls and Bodoni for prose, with a 12px minimum for dense labels (`44df2bb976`, `1aac9246ec`).
-- [x] **Packaging and runtime** — Updated the lockfile, English helper imports, error handling for the disabled web relay, and desktop packaging (`d99f697fe9`). The previously failing composer browser test passes. The sidebar test now checks the configured prose font (`df09b2d695`).
-- [x] **Verification** — The frozen install and web and server builds passed, including source map generation for desktop packaging. All 83 focused tests in 21 files and 1,420 React Compiler checks passed. Desktop, shared, client runtime, and scripts passed their package typechecks.
-
-### Remaining, in order
-
-- [ ] **Restore the four failing typechecks.** The four apps reported 350 TypeScript errors at `df09b2d695`. Several share a cause. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the affected package to reproduce.
-- [ ] **Review the live Understory theme** in web and desktop. Check the sidebar, composer focus, approval and input cards, dialogs, and offline rows for contrast, spacing, and clipping. Component tests passed, but the integrated Browser panel was unavailable for this review.
-- [ ] **Reconcile typography and mobile styling.** The design book and iOS prose still specify Iowan Old Style. Confirm the intended font choices across platforms, then apply `UNDERSTORY_WASH` and matching sheet radii in both mobile clients.
-
-| Package             | Errors | Where to start                                                                                                                                                                                                               |
-| ------------------- | -----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/server`       |      4 | Three test imports reference removed Cloud or relay modules. The Effect service key in `environmentKeys.ts` also needs attention.                                                                                            |
-| `apps/web`          |    104 | 84 are in `ChatView`, `CommandPalette`, and `Sidebar`. Check nullable React refs and state initializers first. Other issues include a stale `gt-react` test import and the disabled relay signer's `createProof` definition. |
-| `apps/mobile`       |    207 | Start with removed updater and Connect references in startup, settings, notifications, and agent awareness.                                                                                                                  |
-| `apps/mobile-nitro` |     35 | Check live activity preferences, Cloud state, environment settings, and the removed translation config.                                                                                                                      |
-
-### Optional
-
-- [ ] Try inline two-click `stop?` confirmation in the sidebar and header, and add drawer scroll fades where missing.
-- [ ] Measure lazy loading of non-`serve` CLI commands. Review the five bundled 3D models only if device previews are no longer needed.
+All 1,503 focused checks passed. Four apps still reported [350 type errors across 73 files](docs/understory/CHECKLIST.md#type-errors-by-file). Those file entries break down the four open typechecks. Desktop, shared, client runtime and scripts passed their typechecks. The web and server bundles built at the previous hand-off.
 
 ---
 
@@ -42,7 +23,7 @@ Understory now focuses on self-hosted, English-language use. All 11 deprecation 
 
 ### Deprecation history
 
-The stage tests cover the planned removals. The package typechecks above also cover callers outside those tests.
+The stage tests cover the planned removals. The [package checks](docs/understory/CHECKLIST.md#typechecks) also cover callers outside those tests.
 
 | Stage | Commit       | Summary                                                                                                                                                                           |
 | ----- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -117,7 +98,7 @@ Implemented the core Woodland-standard adjustments scoped cleanly to `html.dark[
 
 ### Original Woodland verification at `44df2bb976`
 
-These results cover the earlier design changes. The checklist above has the current package results.
+These results cover the earlier design changes. The [verification checklist](docs/understory/CHECKLIST.md#verification) records the more recent checks.
 
 - `vp test run apps/web/src/lib/typingPause.browser.test.ts` — **3/3 passed** (Chromium).
 - `vp test run apps/web/src/reactCompilerCoverage.test.ts` — **1,420/1,420 passed**.

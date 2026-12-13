@@ -1,0 +1,272 @@
+# Understory checklist
+
+[6.3 hand-off](../../HANDOFF.md) · 13 December 2026 · Checked against `6fbdfdf564` on local `main`
+
+**Start with the four failing app typechecks.** The web and server builds passed at hand-off. The compiler still reports 350 errors in 73 files. Several errors can come from one missing import or service, so recheck each package after fixing shared dependencies.
+
+[Open work](#open-work) · [Completed work](#completed-work) · [Optional and deferred](#optional-and-deferred) · [Type errors by file](#type-errors-by-file)
+
+Checked items have code, a commit or a recorded test result behind them. An empty box means work or verification remains. In the separate [feature selection form](DEPRECATION-CHECKLIST.md), a check means a feature was selected for removal. Features kept on purpose do not count as unfinished work here.
+
+## Open work
+
+### Typechecks
+
+Each app links to its affected files. The 73 file entries are a breakdown of the four tasks below. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check the result.
+
+| App                           |  Errors |  Files | Start here                                                          |
+| ----------------------------- | ------: | -----: | ------------------------------------------------------------------- |
+| [Server](#server)             |       4 |      4 | Three stale test imports and one service identifier                 |
+| [Web](#web)                   |     104 |     16 | Chat, command palette and sidebar account for 84 errors             |
+| [React Native](#react-native) |     207 |     47 | Server state, startup and removed services before dependent screens |
+| [Nitro](#nitro)               |      35 |      6 | Live activities, account state and outdated server actions          |
+| **Total**                     | **350** | **73** |                                                                     |
+
+- [ ] Get the server package to zero errors and rerun startup and webhook tests.
+- [ ] Get the web package to zero errors and rerun the affected browser tests.
+- [ ] Get React Native to zero errors and rerun the affected screen and state tests.
+- [ ] Get Nitro to zero errors and rerun the affected settings, notification and device tests.
+
+### Build, release and contributor instructions
+
+- [ ] Remove the obsolete translation check from [CI](../../.github/workflows/ci.yml) and the [changed-file checks](../../scripts/check-changed.ts). The root package no longer defines `i18n:check`.
+- [ ] Remove the deleted relay workspace and Clerk configuration from the [release workflow](../../.github/workflows/release.yml). Check [desktop packaging](../../.github/workflows/release-desktop.yml) and macOS preview jobs for the same assumptions.
+- [ ] Update the [README](../../README.md) and [development guide](../operations/00_development.md) where they still refer to catalog generation, Replay or WSL.
+- [ ] Reconcile the [web testing instructions](../../.agents/skills/test-undrstry-app/SKILL.md) with the removal of the Replay provider. Document a working way to exercise approval and input states without spending model credits.
+
+### Live app review
+
+The original design pass predates the latest typography and removal work. The latest component tests passed. The integrated Browser panel was unavailable for the hand-off review.
+
+- [ ] Start a fresh local server and desktop app with isolated data. Check that startup and reconnection work without an update check or Cloud sign-in.
+- [ ] Pair locally and over LAN. Reconnect after going offline and confirm that projects and threads reappear.
+- [ ] Verify Tailscale, SSH and peer links with the managed relay disabled.
+- [ ] Check the web and desktop sidebars in both row layouts. Compare idle, selected, unread, waiting and offline rows, including long names.
+- [ ] Check new and existing thread composers. Verify focus, dense labels, model tooltips, effort bars and stop controls at narrow widths.
+- [ ] Exercise an approval and an input request. Verify the waiting highlight clears after the response.
+- [ ] Check that waiting motion pauses while typing and resumes after 1.2 seconds of inactivity or on focus loss. Verify reduced motion, the end of the animation and stillness on offline rows.
+- [ ] Check dialogs, dropdowns and input controls for clipping, contrast and readable focus states.
+- [ ] Check Settings, the command palette and shortcuts. Switch between system, dark and light appearance and back, then check custom font overrides.
+
+### Typography and mobile
+
+- [ ] Reconcile the [design book](../design-book/index.html) and [mobile font choices](../../packages/shared/src/understoryMobile.ts) with the web defaults. Web uses IBM Plex Mono and Bodoni, while the book and iOS prose still use Iowan Old Style.
+- [ ] Verify the actual rendered fonts and fallbacks on a device without the preferred fonts installed.
+- [ ] Apply the shared `UNDERSTORY_WASH` colors to React Native surfaces and interaction states.
+- [ ] Apply the same colors to Nitro surfaces and interaction states.
+- [ ] Bring React Native sheet corners and materials into line with Woodland. The current shared sheet radius is 20 px.
+- [ ] Review Nitro’s native sheet radius and materials against the web’s 28 px frosted surfaces.
+- [ ] Check both iOS clients after the changes. Review home, thread list, prose, code, settings, sheets and offline states.
+- [ ] Verify the React Native changes on Android, including icons, labels and sheet corners.
+
+## Completed work
+
+### Fork and repository
+
+- [x] Rebrand the app as Understory and rename the installers (`18c5a5ee0e`, `db2ea7a7f3`).
+- [x] Rename project identifiers and update the iOS development client’s build name (`a67f8492c8`, `f12876e093`).
+- [x] Commit the 31 pending files on local `main` in separate build and web changes (`d99f697fe9`, `1aac9246ec`).
+- [x] Verify the old branch tips and detached checkout were already in the history of `main`. Remove both extra local branches and the extra worktree. Leave remotes untouched.
+
+### Original design stages
+
+The [design implementation record](../design-book/IMPLEMENTATION.md) covers these stages. S12 records the earlier whole-app review. The newer Woodland changes have their own review above.
+
+- [x] Build the [design book](../design-book/index.html) and [54-screen atlas](../design-book/atlas/index.html) (`04c6da79e0`, `5f72dbd1a3`).
+- [x] **S01** Make Understory the default dark palette and retain light mode (`f4acb08922`).
+- [x] **S02** Use monospace for the interface and serif for prose (`e1fbca2902`).
+- [x] **S03** Give panes rounded corners, 3 px gaps and soft separators (`1668e4f5b1`).
+- [x] **S04** Add subtle background translucency on web and desktop (`550ea3c79c`).
+- [x] **S05** Map the Understory icons and standardize stroke weight (`25ee1f9cc5`).
+- [x] **S06** Show the composer model as an icon with a tooltip and use effort bars by default (`e23f271cf4`, `12b9c9a959`).
+- [x] **S07** Remove looping motion and let waiting indicators breathe three times, then settle (`f90e9fb293`).
+- [x] **S08** Use brightness for interface state and a pale circular stop control (`0a20771a2f`, `629ebac2dd`).
+- [x] **S09** Style the sidebar brand, controls, inputs and project icons (`e896993503`).
+- [x] **S10** Apply the design to Markdown, code, diffs and terminals (`b29c378b5a`).
+- [x] **S11** Bring the base palette, prose and app icons to React Native and Nitro. Check both on the iOS simulator (`1f9ceb0cb4`).
+- [x] **S12** Compare the original app against the atlas and verify the earlier design in a running thread (`36af8eeeea`).
+
+### Feature removals
+
+All 11 [planned stages](DEPRECATION-PLAN.md) have commits and passing [retirement tests](../../scripts/deprecation). The open tasks cover surviving callers and checks outside those tests.
+
+- [x] **D01** Remove public marketing and docs sites, the CI cache worker and the mobile showcase (`97d97c97fd`).
+- [x] **D02** Remove WSL, EPUB narration and reader, Jupyter preview and corporate policy controls (`c98b66f1b3`).
+- [x] **D03** Remove public guest links and shareable prompt links (`851d348a30`).
+- [x] **D04** Remove Jira and retain Linear and the Issues workbench (`41e6eee2c5`).
+- [x] **D05** Retire fx, Kiro, the ACP registry and the Replay development harness. Keep internal ACP support needed by retained providers (`7dba550222`).
+- [x] **D06** Remove GitLab, Azure DevOps, Forgejo/Gitea, TanStack Source, Bitbucket and GitCafe. Keep GitHub and Cursor Origin (`cb0c03b639`).
+- [x] **D07** Remove the pull request workbench, background processing and agent tools. Retain local Git and diffs (`2842a7d8ef`).
+- [x] **D08** Remove the theme editor and VS Code/OpenVSX importer. Retain built-in appearance options (`9920b27f6e`).
+- [x] **D09** Remove the automatic updater, nightly update channel and rollback launcher (`c64aeb8531`).
+- [x] **D10** Remove Connect Cloud, Clerk packages, hosted web mode and the managed relay worker (`923626d472`).
+- [x] **D11** Remove 11 non-English catalogs and the translation runtime packages. Add local English helpers (`475186bfe1`).
+
+### Performance and packaging
+
+- [x] **P01** Avoid a synchronous login shell when the application already has a populated search path. Retain the fallback for minimal environments (`83932247ab`).
+- [x] Remove unused CJK font assets from the web build and make web and server source maps opt-in.
+- [x] Record the [original P01 measurements](../../HANDOFF.md#performance-measurements-at-83932247ab). Web build time fell 82.3% and server cold start fell 80.9% against the post-D06 baseline.
+- [x] Record the original web and server output size reductions of 59.8% and 64.7%.
+- [x] Refresh the workspace lockfile and clean up outdated dependencies and patches (`d99f697fe9`).
+- [x] Fix English helper imports, preview title resolution and disabled web relay error construction.
+- [x] Skip absent Clerk binaries and generate the server source map needed for desktop package verification.
+
+### Woodland refinements
+
+- [x] Add the [Woodland standard](../design-book/index.html#woodland-standard), [experience map](../design-book/index.html#experience-map) and [ten interactive previews](../design-book/index.html#renders).
+- [x] Define the shared wash colors and matching web variables (`44df2bb976`).
+- [x] Apply 28 px frosted web dialogs and menus with borderless footers.
+- [x] Pause waiting motion while typing and respect reduced motion.
+- [x] Highlight pending approvals and questions and dim offline environments.
+- [x] Apply waiting and offline states in both sidebar row layouts (`1aac9246ec`).
+- [x] Set web defaults to IBM Plex Mono and Bodoni and enforce a 12 px minimum for dense label sizes.
+- [x] Refine sidebar contrast, input focus, composer surfaces and waiting cards.
+- [x] Make the browser test for the sidebar brand follow the configured prose font (`df09b2d695`).
+
+### Verification
+
+The 13 December run covered 22 test files. The build results below come from the 12 December hand-off on the same application code.
+
+- [x] Install dependencies with the lockfile frozen.
+- [x] Build the web production bundle.
+- [x] Build the server bundle and verify its desktop source map.
+- [x] Pass 15 retirement tests across all 11 stages, including registration of Claude Code, Codex, Cursor, OpenCode, Antigravity, Pi and Muse.
+- [x] Pass 26 desktop packaging tests and 5 server startup path tests.
+- [x] Pass 18 shared thread link tests and the mobile appearance test.
+- [x] Pass 18 web tests for the theme, sidebar, typing pause and composer input. The earlier composer import failure no longer reproduces.
+- [x] Pass all 1,420 React Compiler checks.
+- [x] Pass the desktop package typecheck.
+- [x] Pass the shared package typecheck.
+- [x] Pass the client runtime package typecheck.
+- [x] Pass the scripts package typecheck.
+
+## Optional and deferred
+
+These are separate from the typecheck fixes and the current visual review.
+
+- [ ] Decide whether to bring the design book’s two-click `stop?` interaction to the sidebar and thread header. Check cancellation on pointer exit if adopted.
+- [ ] Add subtle drawer scroll fades where existing lists lack them.
+- [ ] Measure the effect of loading non-`serve` CLI commands on demand.
+- [ ] Decide whether to retain 3D device previews before considering removal of the five bundled models, about 12 MB.
+- [ ] Revisit keyboard-only focus rings on text fields without weakening keyboard accessibility.
+- [ ] Compare mobile code colors, input chips and project badges with the web design.
+- [ ] Review Android app icons and Nitro’s native home title against platform conventions.
+- [ ] Check desktop translucency on Windows and Linux when those platforms are available.
+- [ ] Measure GPU use during the waiting animation on a 120 Hz display.
+
+The original design deliberately kept labeled right-panel tabs, monospace code comments and native navigation symbols. Store submission and TestFlight were outside this hand-off.
+
+## Type errors by file
+
+Each link points to the first diagnostic reported in that file on 13 December. The number in parentheses counts all diagnostics in that file. Check a box when that file no longer reports errors, including when another fix clears them. A single change can clear several files.
+
+### Server
+
+- [ ] [webhookRoute.test.ts](../../apps/server/src/scheduledTasks/webhookRoute.test.ts#L29) (1) — Replace the removed Cloud configuration fixture in the webhook tests.
+- [ ] [serverRuntimeStartup.test.ts](../../apps/server/src/serverRuntimeStartup.test.ts#L42) (1) — Update the startup test setup to run without the deleted awareness relay.
+- [ ] [serverRuntimeStartup.autoPull.test.ts](../../apps/server/src/serverRuntimeStartup.autoPull.test.ts#L29) (1) — Remove the same relay dependency from the automatic pull tests.
+- [ ] [environmentKeys.ts](../../apps/server/src/service/environmentKeys.ts#L128) (1) — Align the signing key’s Effect service identifier with its current module.
+
+### Web
+
+#### Pairing and navigation
+
+- [ ] [pairingUrls.ts](../../apps/web/src/components/settings/pairingUrls.ts#L6) (1) — Use the supplied pairing credential when building the desktop link.
+- [ ] [PairingRouteSurface.tsx](../../apps/web/src/components/auth/PairingRouteSurface.tsx#L154) (7) — Remove the unreachable hosted pairing flow while keeping direct pairing.
+- [ ] [ProviderStatusBanner.tsx](../../apps/web/src/components/chat/ProviderStatusBanner.tsx#L202) (2) — Replace the deleted welcome route and its setup parameters in the provider banner.
+- [ ] [FirstRunGate.tsx](../../apps/web/src/components/onboarding/FirstRunGate.tsx#L168) (1) — Send first-run setup to an available destination.
+- [ ] [ProjectsSettings.tsx](../../apps/web/src/components/settings/ProjectsSettings.tsx#L52) (1) — Replace the deleted welcome link in project settings.
+- [ ] [SettingsPanels.tsx](../../apps/web/src/components/settings/SettingsPanels.tsx#L2135) (1) — Replace the deleted welcome link in the settings panels.
+
+#### Chat, palette and sidebar
+
+- [ ] [ChatView.tsx](../../apps/web/src/components/ChatView.tsx#L661) (31) — Make initial values, refs and reset paths agree on how an empty value is represented.
+- [ ] [CommandPalette.tsx](../../apps/web/src/components/CommandPalette.tsx#L328) (29) — Align selection, search and composer state with the types expected by their callers.
+- [ ] [Sidebar.tsx](../../apps/web/src/components/Sidebar.tsx#L1068) (24) — Align initial state, DOM refs and drag state with their declared types.
+- [ ] [useThreadActionMenu.ts](../../apps/web/src/hooks/useThreadActionMenu.ts#L322) (1) — Pass the supported empty value when copying a thread reference.
+
+#### Runtime and English text
+
+- [ ] [runtime.ts](../../apps/web/src/lib/runtime.ts#L23) (1) — Bring the disabled relay signer’s proof function into line with the Effect rules.
+- [ ] [projects.ts](../../apps/web/src/state/projects.ts#L19) (1) — Reconcile project state with the connection runtime’s random-number service requirement.
+- [ ] [threads.ts](../../apps/web/src/state/threads.ts#L38) (1) — Reconcile thread state with the same connection runtime requirement.
+- [ ] [ScheduledTasksSettings.tsx](../../apps/web/src/components/settings/ScheduledTasksSettings.tsx#L301) (1) — Handle a missing webhook filter label before resolving its text.
+- [ ] [fileContextMenu.test.ts](../../apps/web/src/fileContextMenu.test.ts#L22) (1) — Remove the test dependency on the retired web translation package.
+- [ ] [render.tsx](../../apps/web/test/render.tsx#L92) (1) — Use the current translation snapshot signature in the browser test helper.
+
+### React Native
+
+#### Startup and shared state
+
+- [ ] [server.ts](../../apps/mobile/src/state/server.ts#L7) (2) — Restore server configuration access and remove the obsolete updater command. Recheck dependent screens first.
+- [ ] [App.tsx](../../apps/mobile/src/App.tsx#L229) (1) — Remove the call to the deleted update checker at launch.
+- [ ] [Stack.tsx](../../apps/mobile/src/Stack.tsx#L808) (2) — Remove the obsolete Connect setup route and handle missing screen titles.
+- [ ] [runtime.ts](../../apps/mobile/src/lib/runtime.ts#L23) (3) — Use the current error fields and Effect function form for the disabled relay signer.
+- [ ] [projects.ts](../../apps/mobile/src/state/projects.ts#L14) (1) — Align project state with the services supplied by the connection runtime.
+- [ ] [threads.ts](../../apps/mobile/src/state/threads.ts#L39) (1) — Align thread state with the services supplied by the connection runtime.
+- [ ] [entities.ts](../../apps/mobile/src/state/entities.ts#L132) (1) — Restore typed access to the scratch workspace root.
+- [ ] [threadOutboxDelivery.ts](../../apps/mobile/src/state/threadOutboxDelivery.ts#L894) (12) — Restore typed provider and environment data when delivering queued messages.
+- [ ] [usage.ts](../../apps/mobile/src/state/usage.ts#L80) (6) — Restore the types of usage snapshots and access requests.
+- [ ] [tracing.ts](../../apps/mobile/src/features/observability/tracing.ts#L8) (1) — Remove the dependency on deleted Cloud configuration in tracing.
+
+#### Connections and notifications
+
+- [ ] [CloudEnvironmentRows.tsx](../../apps/mobile/src/features/connection/CloudEnvironmentRows.tsx#L36) (4) — Remove leftover Cloud-only rows and imports. Preserve the direct connection list.
+- [ ] [ConnectionEnvironmentRow.tsx](../../apps/mobile/src/features/connection/ConnectionEnvironmentRow.tsx#L92) (2) — Handle environment details and the most recent event loop stall with the correct types.
+- [ ] [ConnectionsNewRouteScreen.tsx](../../apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx#L36) (2) — Remove the retired hosted setup path from the new connection screen.
+- [ ] [liveActivityPreferences.ts](../../apps/mobile/src/features/agent-awareness/liveActivityPreferences.ts#L7) (5) — Remove the dependency on Cloud linking from live activity preferences.
+- [ ] [liveActivityPreferences.test.ts](../../apps/mobile/src/features/agent-awareness/liveActivityPreferences.test.ts#L16) (8) — Update preference fixtures and the services provided by the tests.
+- [ ] [remoteRegistration.ts](../../apps/mobile/src/features/agent-awareness/remoteRegistration.ts#L49) (1) — Remove the missing Cloud configuration dependency from remote registration.
+- [ ] [remoteRegistration.test.ts](../../apps/mobile/src/features/agent-awareness/remoteRegistration.test.ts#L19) (11) — Replace the deleted relay and signing fixtures in registration tests.
+
+#### Settings
+
+- [ ] [SettingsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsRouteScreen.tsx#L32) (3) — Remove obsolete account and Cloud configuration reads from the settings home screen.
+- [ ] [SettingsAboutRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsAboutRouteScreen.tsx#L19) (3) — Remove updater imports and callbacks from About.
+- [ ] [SettingsEnvironmentDetailRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsEnvironmentDetailRouteScreen.tsx#L37) (17) — Remove the old update section and restore typed provider details.
+- [ ] [SettingsLanguageRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsLanguageRouteScreen.tsx#L7) (1) — Remove the leftover dependency on the retired language preference hook.
+- [ ] [SettingsNotificationsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsNotificationsRouteScreen.tsx#L62) (22) — Separate supported notification settings from deleted Cloud and relay services.
+- [ ] [SettingsProviderAccountsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsProviderAccountsRouteScreen.tsx#L164) (22) — Restore typed provider sign-in state, interaction details and progress.
+- [ ] [SettingsScheduledTasksRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx#L787) (15) — Handle missing schedule data and restore typed task and time zone fields.
+- [ ] [DatabaseStorageNotice.tsx](../../apps/mobile/src/features/settings/components/DatabaseStorageNotice.tsx#L30) (5) — Restore typed storage recommendations and environment IDs.
+
+#### Threads, tasks and hand-offs
+
+- [ ] [McpServerIconsContext.tsx](../../apps/mobile/src/features/threads/McpServerIconsContext.tsx#L23) (3) — Restore typed access to gateway settings and server icons.
+- [ ] [SecretRequestCard.tsx](../../apps/mobile/src/features/threads/SecretRequestCard.tsx#L102) (2) — Provide the environment settings expected by the request card.
+- [ ] [ThreadFeed.tsx](../../apps/mobile/src/features/threads/ThreadFeed.tsx#L1834) (2) — Restore the task type used by the thread feed.
+- [ ] [ThreadHeader.tsx](../../apps/mobile/src/features/threads/ThreadHeader.tsx#L62) (2) — Restore the environment and available editor types in the header.
+- [ ] [ThreadQueueControl.tsx](../../apps/mobile/src/features/threads/ThreadQueueControl.tsx#L99) (2) — Restore typed queued task data.
+- [ ] [ThreadSettingsSheet.tsx](../../apps/mobile/src/features/threads/ThreadSettingsSheet.tsx#L538) (1) — Read limits from a typed settings result.
+- [ ] [new-task-flow-provider.tsx](../../apps/mobile/src/features/threads/new-task-flow-provider.tsx#L676) (1) — Handle the prepared triage result during new task creation.
+- [ ] [thread-handoff-row.tsx](../../apps/mobile/src/features/threads/thread-handoff-row.tsx#L118) (6) — Restore the typed provider list and candidate lookup for hand-offs.
+- [ ] [thread-subagent-group.tsx](../../apps/mobile/src/features/threads/thread-subagent-group.tsx#L161) (1) — Pass the expected environment details to grouped subagents.
+- [ ] [useStartTriage.ts](../../apps/mobile/src/features/triage/useStartTriage.ts#L104) (1) — Handle the typed result of triage preparation.
+
+#### Usage and workflows
+
+- [ ] [UsageAccessCard.tsx](../../apps/mobile/src/features/usage/UsageAccessCard.tsx#L77) (1) — Restore access to typed usage settings.
+- [ ] [UsageLimitsSection.tsx](../../apps/mobile/src/features/usage/UsageLimitsSection.tsx#L280) (3) — Resolve the limits result before indexing it by provider.
+- [ ] [WorkflowRunRouteScreen.tsx](../../apps/mobile/src/features/workflows/WorkflowRunRouteScreen.tsx#L251) (7) — Handle loading states and restore typed run details and flags.
+- [ ] [WorkflowRunsAbout.tsx](../../apps/mobile/src/features/workflows/WorkflowRunsAbout.tsx#L38) (3) — Restore runs and questions in the workflow summary.
+- [ ] [WorkflowStepSheet.tsx](../../apps/mobile/src/features/workflows/WorkflowStepSheet.tsx#L44) (2) — Handle unavailable workflow data before showing step details.
+- [ ] [WorkflowsScreen.tsx](../../apps/mobile/src/features/workflows/WorkflowsScreen.tsx#L247) (12) — Restore typed live and saved workflow lists and handle missing snapshots.
+
+#### Messages, devices and tests
+
+- [ ] [DeviceStreamWebView.tsx](../../apps/mobile/src/features/devices/DeviceStreamWebView.tsx#L33) (2) — Resolve nested device status messages with the current English helper.
+- [ ] [voiceTranscription.android.ts](../../apps/mobile/src/native/voiceTranscription.android.ts#L103) (1) — Fall back safely when a native speech error has no matching message.
+- [ ] [mediaActions.test.ts](../../apps/mobile/src/lib/mediaActions.test.ts#L34) (1) — Replace the retired translation mock in media action tests.
+- [ ] [assets.test.ts](../../apps/mobile/src/state/assets.test.ts#L60) (1) — Replace the retired translation mock in asset tests.
+- [ ] [queries.filesystem.test.ts](../../apps/mobile/src/state/queries.filesystem.test.ts#L25) (1) — Replace the retired translation mock in filesystem query tests.
+- [ ] [thread-task-permissions.test.ts](../../apps/mobile/src/state/thread-task-permissions.test.ts#L96) (1) — Replace the retired translation mock in task permission tests.
+
+### Nitro
+
+- [ ] [server.ts](../../apps/mobile-nitro/src/state/server.ts#L26) (3) — Remove the obsolete updater command, restore atom reads and type the result.
+- [ ] [EnvironmentSections.tsx](../../apps/mobile-nitro/src/features/settings/EnvironmentSections.tsx#L36) (5) — Remove unavailable server update actions and handle missing environment details.
+- [ ] [cloud.ts](../../apps/mobile-nitro/src/state/cloud.ts#L133) (5) — Remove calls to retired account methods for configuration, session access and sign-out.
+- [ ] [liveActivityPreferences.ts](../../apps/mobile-nitro/src/features/notifications/liveActivityPreferences.ts#L136) (18) — Remove calls to retired Connect endpoints from live activity preferences.
+- [ ] [messages.ts](../../apps/mobile-nitro/src/i18n/messages.ts#L5) (2) — Remove the dependency on the deleted mobile language configuration.
+- [ ] [DeviceStreamWebView.tsx](../../apps/mobile-nitro/src/features/devices/DeviceStreamWebView.tsx#L26) (2) — Resolve nested device status messages with the current English helper.
