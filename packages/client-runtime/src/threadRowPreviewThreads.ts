@@ -259,7 +259,8 @@ function previewThread(
   const { environmentId, providerInstanceId, now } = context;
   const project = context.projects[spec.project];
   const id = ThreadId.make(`preview-thread-${index}`);
-  const title = context.resolve(TITLES[spec.title]) ?? "";
+  const titleMsg = TITLES[spec.title];
+  const title = titleMsg === undefined ? "" : context.resolve(titleMsg);
   const at = (minutesAgo: number) => DateTime.makeUnsafe(iso(now, minutesAgo));
   const ran = spec.status !== "idle" || spec.minutesAgo < 600;
   const running =

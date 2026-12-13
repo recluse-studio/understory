@@ -4,8 +4,8 @@ import type {
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
 } from "@undrstrytools/contracts";
-import { mFallback, msg, plural, part, type Msg } from "./en";
-import type { M } from "./en";
+import { mFallback, msg, plural, part, type Msg } from "./en.ts";
+import type { M } from "./en.ts";
 
 import {
   collectExternalUsageLinks as collectExternalUsageLinksWith,

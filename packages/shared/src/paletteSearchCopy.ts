@@ -1,5 +1,5 @@
-import { mFallback, msg, type Msg } from "./en";
-import type { M } from "./en";
+import { mFallback, msg, type Msg } from "./en.ts";
+import type { M } from "./en.ts";
 
 import type { SearchMatchHintField } from "./paletteSearch.ts";
 

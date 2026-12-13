@@ -1,8 +1,10 @@
+// @effect-diagnostics-next-line nodeBuiltinImport:off
 import * as NodeFS from "node:fs";
+// @effect-diagnostics-next-line nodeBuiltinImport:off
 import * as NodePath from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
-import { WS_METHODS } from "../../packages/contracts/src/rpc.ts";
+import { WS_METHODS } from "@undrstrytools/contracts";
 
 const REPO_ROOT = NodePath.resolve(import.meta.dirname, "../..");
 

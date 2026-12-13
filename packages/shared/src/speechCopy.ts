@@ -1,6 +1,6 @@
 import { CLOUD_SPEECH_PROVIDER_NAMES, type CloudSpeechProvider } from "@undrstrytools/contracts";
-import { mFallback, msg } from "./en";
-import type { M } from "./en";
+import { mFallback, msg } from "./en.ts";
+import type { M } from "./en.ts";
 
 /** @public */
 export function cloudSpeechDisclosure(

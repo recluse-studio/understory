@@ -18,8 +18,8 @@ import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
 } from "@undrstrytools/contracts";
-import { mFallback, msg } from "./en";
-import type { M } from "./en";
+import { mFallback, msg } from "./en.ts";
+import type { M } from "./en.ts";
 
 export const AUTH_SCOPE_OPTIONS: ReadonlyArray<{
   readonly scope: AuthGrantScope;

@@ -1,6 +1,8 @@
+// @effect-diagnostics-next-line nodeBuiltinImport:off
 import * as NodeFS from "node:fs";
+// @effect-diagnostics-next-line nodeBuiltinImport:off
 import * as NodePath from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 const ROOT = NodePath.resolve(import.meta.dirname, "../..");
 

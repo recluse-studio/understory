@@ -1,6 +1,6 @@
 import type { UsageSource } from "@undrstrytools/contracts";
-import { mFallback, msg, plural, part } from "./en";
-import type { M } from "./en";
+import { mFallback, msg, plural, part } from "./en.ts";
+import type { M } from "./en.ts";
 
 import {
   formatRelativeHourShort as formatRelativeHourShortWith,

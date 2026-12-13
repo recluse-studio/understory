@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@undrstrytools/contracts";
-import { mFallback } from "./en";
+import { mFallback } from "./en.ts";
 import type { Nodes } from "mdast";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
-import type { M } from "./en";
+import type { M } from "./en.ts";
 
 import {
   formatThreadLink,

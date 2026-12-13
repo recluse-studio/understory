@@ -24,7 +24,6 @@
     "@undrstrytools/client-runtime": "workspace:*",
     "@undrstrytools/contracts": "workspace:*",
     "@undrstrytools/shared": "workspace:*",
-    "app-undrstryclerk": "workspace:*",
     "app-undrstryhighlights": "workspace:*",
     "app-undrstrymarkdown": "workspace:*",
     "app-undrstryplatform": "workspace:*",

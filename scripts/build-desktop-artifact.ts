@@ -1566,9 +1566,16 @@ const stageClerkPasskeyNativeBinaries = Effect.fn("stageClerkPasskeyNativeBinari
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const packageEntryPath = yield* fs.realPath(
-    path.join(stageAppDir, "node_modules", "@clerk", "electron-passkeys", "index.js"),
+  const clerkEntryPath = path.join(
+    stageAppDir,
+    "node_modules",
+    "@clerk",
+    "electron-passkeys",
+    "index.js",
   );
+  // Connect Cloud and Clerk accounts were retired (D10); skip when the package is no longer staged.
+  if (!(yield* fs.exists(clerkEntryPath))) return;
+  const packageEntryPath = yield* fs.realPath(clerkEntryPath);
   const packageDir = path.dirname(packageEntryPath);
   const packageRequire = NodeModule.createRequire(packageEntryPath);
 
@@ -1875,7 +1882,8 @@ const buildDesktopBundlesUnlocked = Effect.fn("buildDesktopBundlesUnlocked")(fun
           ChildProcess.make(spawnCommand.command, spawnCommand.args, {
             cwd: repoRoot,
             shell: spawnCommand.shell,
-            env: { APP_VERSION: appVersion },
+            // The inlined-package guard scans the server sourcemap, so release builds must emit it.
+            env: { APP_VERSION: appVersion, UNDRSTRYCODE_SERVER_SOURCEMAP: "1" },
             extendEnv: true,
           }),
           { label: "vp run build:desktop", verbose },
