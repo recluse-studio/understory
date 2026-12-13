@@ -10,13 +10,8 @@ import {
   MIN_PROMPT_FONT_SIZE,
 } from "@undrstrytools/contracts";
 
-// Some engines map `ui-monospace` to a proportional font, so prefer concrete names.
-export const DEFAULT_CODE_FONT_STACK =
-  '"SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace';
-
-// Understory sets the interface in the monospace; index.css mirrors this stack.
-export const DEFAULT_SANS_FONT_STACK =
-  '"SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace';
+export const DEFAULT_CODE_FONT_STACK = '"IBM Plex Mono", monospace';
+export const DEFAULT_SANS_FONT_STACK = DEFAULT_CODE_FONT_STACK;
 
 export const TYPOGRAPHY_ADVANCED_STORAGE_KEY = "undrstrycode:typography-advanced";
 

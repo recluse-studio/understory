@@ -22,7 +22,12 @@ describe("Understory look", () => {
   it("type: monospace for the interface, serif for prose", () => {
     expect(declaration("--font-sans")).toBe(DEFAULT_CODE_FONT_STACK);
     expect(DEFAULT_SANS_FONT_STACK).toBe(DEFAULT_CODE_FONT_STACK);
-    expect(declaration("--font-prose")).toMatch(/^"Iowan Old Style", /);
+    expect(declaration("--font-mono")).toBe('"IBM Plex Mono", monospace');
+    expect(declaration("--font-prose")).toMatch(/^"Bodoni 72", /);
+    expect(declaration("--text-min")).toBe("12px");
+    for (const size of ["5xs", "4xs", "3xs", "2xs", "xs", "sm"]) {
+      expect(declaration(`--text-${size}`)).toContain("max(var(--text-min),");
+    }
     expect(rule(".chat-markdown")).toContain("font-family: var(--font-prose)");
   });
 

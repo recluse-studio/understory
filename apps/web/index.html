@@ -410,8 +410,7 @@
       body {
         background: #ffffff;
         color: #262626;
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
+        font-family: "IBM Plex Mono", monospace;
       }
 
       html.dark body {
@@ -507,7 +506,7 @@
 
       #boot-error code,
       #boot-error pre {
-        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-family: "IBM Plex Mono", monospace;
         font-size: 12px;
         overflow-wrap: anywhere;
       }
@@ -663,7 +662,7 @@
         overflow: auto;
         border: 1px solid var(--boot-error-line);
         border-radius: 6px;
-        font-size: 11px;
+        font-size: var(--text-min, 12px);
         line-height: 16px;
         white-space: pre-wrap;
         opacity: 0.8;

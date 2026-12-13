@@ -881,6 +881,11 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
 
   const isUnread = hasUnseenCompletion({ ...thread, lastVisitedAt });
   const status = resolveThreadListRowStatus({ ...thread, lastVisitedAt });
+  const awaitingResponse = status === "approval" || status === "input";
+  const rowState = {
+    "data-environment-reachable": status === "offline" ? "false" : undefined,
+    "data-calm-waiting": awaitingResponse ? "row" : undefined,
+  };
   const lastVisitedDate = lastVisitedAt === undefined ? null : parseTimestampDate(lastVisitedAt);
   const wokeAtDate = props.wokeAt === null ? null : parseTimestampDate(props.wokeAt);
   const isWoke =
@@ -1518,7 +1523,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         className={cn(
           "inline-flex items-center gap-1 font-medium",
           topStatus.className,
-          (status === "approval" || status === "input") && "motion-safe:animate-breathe",
+          awaitingResponse && "motion-safe:animate-breathe",
         )}
       >
         <TopStatusIcon icon={topStatus.icon} className="size-4" />
@@ -1729,8 +1734,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     return (
       <li
         data-thread-item={threadKey}
-        data-environment-reachable={status === "offline" ? "false" : undefined}
-        data-calm-waiting={status === "approval" || status === "input" ? "row" : undefined}
+        {...rowState}
         {...sortableRootProps}
         {...(fileDropHandlers ?? {})}
         className={cn(
@@ -1977,6 +1981,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   return (
     <li
       data-thread-item={threadKey}
+      {...rowState}
       {...sortableRootProps}
       {...(fileDropHandlers ?? {})}
       // The hints are the rendered heights inside py-0.5. Revealing the open thread measures rows

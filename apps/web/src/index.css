@@ -203,26 +203,27 @@ html[data-theme-id="understory"] {
    default stacks are mirrored in `appearanceFonts.ts`. */
 @theme {
   /* Understory: the interface is set in the monospace, prose in the serif. */
-  --font-sans: "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  --font-mono:
-    ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  --font-prose: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: "IBM Plex Mono", monospace;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-prose: "Bodoni 72", "Bodoni MT", "Bodoni Moda", serif;
+}
+
+:root {
+  --text-min: 12px;
 }
 
 @theme inline {
-  /* Two steps below Tailwind's text-xs (12px) for dense UI: metadata rows,
-     badges, counters, keyboard hints and diagnostics tables. 2xs is 11px,
-     3xs is 10px. Provider icon overlays use 4xs (8px) and 5xs (7px) to fit
-     their smaller badges. Registered with tailwind-merge in
-     lib/utils.ts so cn() treats them as font sizes, not colours. */
-  --text-2xs: 0.6875rem;
-  --text-2xs--line-height: calc(1 / 0.6875);
-  --text-3xs: 0.625rem;
-  --text-3xs--line-height: calc(0.875 / 0.625);
-  --text-4xs: 0.5rem;
-  --text-4xs--line-height: 1;
-  --text-5xs: 0.4375rem;
+  /* Dense labels follow the interface size down to the reading minimum. */
+  --text-5xs: max(var(--text-min), 0.4375rem);
   --text-5xs--line-height: 1;
+  --text-4xs: max(var(--text-min), 0.5rem);
+  --text-4xs--line-height: 1;
+  --text-3xs: max(var(--text-min), 0.625rem);
+  --text-3xs--line-height: 1.25;
+  --text-2xs: max(var(--text-min), 0.6875rem);
+  --text-2xs--line-height: 1.3333;
+  --text-xs: max(var(--text-min), 0.75rem);
+  --text-sm: max(var(--text-min), 0.875rem);
   /* Motion. drawer is the decelerating curve for surfaces that slide or pop in
      (composer context, pills). */
   --inset-shadow-control-highlight: 0 1px rgb(255 255 255 / 16%);
@@ -1425,6 +1426,8 @@ html.dark[data-theme-id="understory"] {
   --understory-drawer-surface: rgb(11 11 14 / 76%);
   --understory-box-surface: rgb(24 24 30 / 90%);
   --understory-waiting-halo: 0 0 28px rgb(236 235 230 / 14%);
+  --placeholder: var(--app-theme-text-muted);
+  --muted-foreground: var(--app-theme-text-muted);
   /* No colour for state (design book): bone waits on you, ink works or failed, mid is done. */
   --tone-caution: var(--app-theme-text);
   --tone-plan: var(--app-theme-text);
@@ -1458,6 +1461,22 @@ html.dark[data-theme-id="understory"] {
 /* Understory chrome: controls are lift wells with no outline and chosen is bone; inputs are lift
    at 10 px; project icons stay grey until their row is hovered or chosen. */
 html.dark[data-theme-id="understory"] {
+  & [data-app-sidebar] {
+    --sidebar-row-hover: var(--wash-07);
+    --sidebar-row-active: var(--wash-11);
+    --sidebar-row-selected: var(--wash-13);
+    --sidebar-muted-foreground: var(--app-theme-text-muted);
+    --muted-foreground: var(--app-theme-text-muted);
+    border-color: transparent;
+  }
+  & [data-slot="composer-shell"] {
+    --chat-composer-outline: transparent;
+    --chat-composer-highlight: transparent;
+    --chat-composer-glass-surface: color-mix(in srgb, var(--app-theme-text) 6%, var(--background));
+  }
+  & [data-slot="composer-shell"]:has([contenteditable="true"]:focus) {
+    --chat-composer-glass-surface: color-mix(in srgb, var(--app-theme-text) 10%, var(--background));
+  }
   & [data-slot="switch"][data-checked] {
     background-color: var(--app-theme-text);
   }
@@ -1482,7 +1501,10 @@ html.dark[data-theme-id="understory"] {
   & [data-slot="input-control"] {
     border-color: transparent;
     border-radius: 10px;
-    background-color: var(--app-theme-surface-raised);
+    background-color: var(--wash-06);
+    &:focus-within {
+      background-color: var(--wash-10);
+    }
     box-shadow: none;
     &::before {
       border-radius: 10px;
@@ -1530,8 +1552,19 @@ html.dark[data-theme-id="understory"] {
   /* Calm computing: waiting cards carry a subtle bone wash and halo; out-of-reach environments
      recede uniformly to 0.35 grayscale and stay still. */
   & [data-calm-waiting="card"] {
+    border-radius: 14px;
+    color: var(--app-theme-text);
+    --muted-foreground: var(--app-theme-secondary-foreground);
+    --secondary-label: var(--app-theme-secondary-foreground);
     background-color: var(--wash-14);
     box-shadow: var(--understory-waiting-halo);
+  }
+  & [data-calm-waiting="card"][data-v2-item-type="approval_request"] {
+    padding: 0.625rem 0.875rem;
+  }
+  & [data-calm-waiting="row"] [data-sidebar-row]:not([aria-current="page"]) {
+    background-color: var(--wash-14);
+    color: var(--app-theme-text);
   }
   & [data-environment-reachable="false"] {
     opacity: 0.35;
@@ -1660,7 +1693,7 @@ html[data-theme-token-probe] *::after {
   background: var(--popover);
   box-shadow: 0 4px 16px rgb(0 0 0 / 24%);
   color: var(--contrast-popover-foreground);
-  font-size: 0.6875rem;
+  font-size: max(var(--text-min), 0.6875rem);
   font-weight: 600;
   line-height: 1rem;
   text-overflow: ellipsis;
@@ -2187,7 +2220,7 @@ html.dark[data-theme-id="understory"] .pele {
 :is(.chat-markdown, .composer-tiptap) h4,
 :is(.chat-markdown, .composer-tiptap) h5,
 :is(.chat-markdown, .composer-tiptap) h6 {
-  font-size: 0.875rem;
+  font-size: max(var(--text-min), 0.875rem);
 }
 
 :is(.chat-markdown, .composer-tiptap) h6 {
@@ -2414,7 +2447,7 @@ html.dark[data-theme-id="understory"] .pele {
   border-top: 1px solid var(--contrast-border);
   padding-top: 0.75rem;
   color: var(--contrast-muted-foreground);
-  font-size: 0.75rem;
+  font-size: max(var(--text-min), 0.75rem);
 }
 
 .chat-markdown section[data-footnotes] ol {
@@ -2433,7 +2466,7 @@ html.dark[data-theme-id="understory"] .pele {
   justify-content: center;
   border-radius: 0.25rem;
   text-decoration: none;
-  font-size: 0.6875rem;
+  font-size: max(var(--text-min), 0.6875rem);
   font-weight: 600;
 }
 
@@ -2445,7 +2478,7 @@ html.dark[data-theme-id="understory"] .pele {
   background: color-mix(in srgb, var(--contrast-foreground) 10%, transparent);
   padding: 0.1em 0.35em;
   color: var(--contrast-foreground);
-  font-size: 0.85em;
+  font-size: max(var(--text-min), 0.85em);
 }
 
 .chat-markdown.user-message-markdown :not(pre) > code {
@@ -2572,7 +2605,7 @@ html.dark[data-theme-id="understory"] .pele {
   overflow-wrap: normal;
   word-break: normal;
   /* One step under 15px prose. */
-  font-size: 0.875rem;
+  font-size: max(var(--text-min), 0.875rem);
 }
 
 /* Top-aligned so wrapped rows share a first line, and the outer columns sit
@@ -2832,7 +2865,7 @@ html.dark[data-theme-id="understory"] .pele {
 
 .composer-tiptap :not(pre) > code {
   font-family: var(--font-mono);
-  font-size: 0.92em;
+  font-size: max(var(--text-min), 0.92em);
   background: color-mix(in oklab, var(--muted-foreground) 12%, transparent);
   border-radius: 0.3em;
   padding: 0.05em 0.25em;
