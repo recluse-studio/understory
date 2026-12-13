@@ -94,7 +94,6 @@ import { SettingsAppearanceRouteScreen } from "./features/settings/SettingsAppea
 import { SettingsClientStorageRouteScreen } from "./features/settings/SettingsClientStorageRouteScreen";
 import { SettingsDiagnosticsRouteScreen } from "./features/diagnostics/SettingsDiagnosticsRouteScreen";
 import { SettingsProviderAccountsRouteScreen } from "./features/settings/SettingsProviderAccountsRouteScreen";
-import { SettingsAuthRouteScreen } from "./features/settings/SettingsAuthRouteScreen";
 import { SettingsEnvironmentDetailRouteScreen } from "./features/settings/SettingsEnvironmentDetailRouteScreen";
 import {
   SettingsIssueTrackerRouteScreen,
@@ -102,7 +101,6 @@ import {
 } from "./features/settings/SettingsSourceControlDetailRouteScreens";
 import { SettingsEnvironmentsRouteScreen } from "./features/settings/SettingsEnvironmentsRouteScreen";
 import { SettingsFollowUpRouteScreen } from "./features/settings/SettingsFollowUpRouteScreen";
-import { SettingsLanguageRouteScreen } from "./features/settings/SettingsLanguageRouteScreen";
 import {
   SettingsEnvironmentMaintenanceRouteScreen,
   SettingsThreadsRouteScreen,
@@ -181,7 +179,6 @@ const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   SettingsAppearance: msg("Appearance"),
   SettingsProjectGrouping: msg("General"),
   SettingsOrganization: msg("General"),
-  SettingsLanguage: msg("Language"),
   SettingsProjectOverview: msg("Projects"),
   SettingsKeyboard: msg("Keyboard"),
   SettingsVoice: msg("Voice"),
@@ -206,7 +203,6 @@ const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   ThreadFiles: msg("Files"),
   WorkflowRun: msg({ context: "noun, page title for one workflow run" })`Run`,
   SettingsLegal: msg("Legal"),
-  ConnectOnboarding: msg`Set up ${{ product: "Undrstry Connect" }}`,
   Connections: msg("Environments"),
   ConnectionsNew: msg("Add Environment"),
 };
@@ -337,11 +333,6 @@ const SETTINGS_SCREENS = {
     linking: "settings/organization",
     options: settingsPage(),
   }),
-  SettingsLanguage: createNativeStackScreen({
-    screen: SettingsLanguageRouteScreen,
-    linking: "settings/language",
-    options: settingsPage(),
-  }),
   SettingsProjectOverview: createNativeStackScreen({
     screen: SettingsProjectOverviewRouteScreen,
     linking: "settings/project",
@@ -425,16 +416,6 @@ const SETTINGS_SCREENS = {
     screen: UsageRouteScreen,
     linking: "settings/usage",
     options: settingsPage(),
-  }),
-  SettingsAuth: createNativeStackScreen({
-    screen: SettingsAuthRouteScreen,
-    linking: "settings/auth",
-    options: { headerShown: false, presentation: "modal" },
-  }),
-  SettingsWaitlist: createNativeStackScreen({
-    screen: SettingsAuthRouteScreen,
-    linking: "settings/waitlist",
-    options: { headerShown: false, presentation: "modal" },
   }),
 };
 
@@ -804,15 +785,6 @@ const RootStackConfig = createWorkspaceStackNavigator({
       linking: "settings/legal",
       options: modalRoute({ header: "solid" }),
     }),
-    ConnectOnboarding: createNativeStackScreen({
-      screen: ConnectOnboardingRouteScreen,
-      linking: "connect-onboarding",
-      options: sheetRoute({
-        header: "solid",
-        detent: 0.6,
-        androidMaxDetent: 0.95,
-      }),
-    }),
     Connections: createNativeStackScreen({
       screen: ConnectionsRouteScreen,
       linking: "connections",
@@ -883,12 +855,13 @@ export const RootStack = RootStackConfig.with(function AdaptiveRootStack({ Navig
     <Navigator
       screenLayout={(props) => <GuardedScreenLayout {...props} />}
       screenOptions={({ route, navigation, theme }) => {
+        const routeTitle = ROUTE_TITLES[route.name];
         const title =
           route.name === "Home"
             ? getCompactBrandHeaderOptions(undefined, resolve).title
-            : ROUTE_TITLES[route.name] === undefined
+            : routeTitle === undefined
               ? undefined
-              : resolve(ROUTE_TITLES[route.name]);
+              : resolve(routeTitle);
         return {
           ...(title === undefined ? {} : { title }),
           // In release builds react-native-screens decides the iOS status bar style, and its

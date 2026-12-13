@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppBar } from "../../components/ui/AppBar";
 import { AppText as Text } from "../../components/ui/AppText";
 import { useRemoteConnections } from "../../state/use-remote-environment-registry";
+import { splitEnvironmentSections } from "./environmentSections";
 import { LocalEnvironmentList } from "./LocalEnvironmentList";
 import { PullRequestRoutingSettings } from "./PullRequestRoutingSettings";
 import { LinkedEnvironmentsSection } from "./LinkedEnvironmentsSection";
@@ -25,8 +26,8 @@ export function ConnectionsRouteScreen() {
     onSetEnvironmentPinned,
     onUpdateEnvironment,
   } = useRemoteConnections();
-  const pinnedEnvironments = connectedEnvironments.filter((environment) => environment.isPinned);
-  const unpinnedEnvironments = connectedEnvironments.filter((environment) => !environment.isPinned);
+  const { pinnedEnvironments, unpinnedEnvironments } =
+    splitEnvironmentSections(connectedEnvironments);
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const [expandedId, setExpandedId] = useState<EnvironmentId | null>(null);

@@ -2,7 +2,7 @@
 
 [6.3 hand-off](../../HANDOFF.md) · 13 December 2026 · Local `main` · Original baseline `6fbdfdf564`
 
-**H01–H03 complete.** The server and web typechecks and the [pairing and reconnection test](#verification) passed. The last [React Native](#react-native) and [Nitro](#nitro) checks recorded 242 errors in 53 files.
+**H01–H04 complete.** The server, web and React Native typechecks and the [pairing and reconnection test](#verification) passed. The last [Nitro](#nitro) check recorded 35 errors in six files.
 
 [Open work](#open-work) · [Completed work](#completed-work) · [Optional and deferred](#optional-and-deferred) · [Type errors by file](#type-errors-by-file)
 
@@ -12,17 +12,16 @@ Checked items have code, a commit or a recorded test result behind them. An empt
 
 ### Typechecks
 
-The table counts remaining errors. The [file breakdown](#type-errors-by-file) tracks all 73 original files. H01 cleared four server files. H02 cleared four web files and H03 cleared the remaining twelve. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check the result.
+The table counts remaining errors. The [file breakdown](#type-errors-by-file) tracks all 73 original files. H01 cleared four server files. H02 cleared four web files and H03 cleared the remaining twelve. H04 cleared all 47 React Native files. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check the result.
 
-| App                           |  Errors |  Files | Start here                                                          |
-| ----------------------------- | ------: | -----: | ------------------------------------------------------------------- |
-| [Server](#server)             |       0 |      0 | H01 passed the server typecheck                                     |
-| [Web](#web)                   |       0 |      0 | H03 passed the web typecheck                                        |
-| [React Native](#react-native) |     207 |     47 | Server state, startup and removed services before dependent screens |
-| [Nitro](#nitro)               |      35 |      6 | Live activities, account state and outdated server actions          |
-| **Total**                     | **242** | **53** |                                                                     |
+| App                           | Errors | Files | Start here                                                 |
+| ----------------------------- | -----: | ----: | ---------------------------------------------------------- |
+| [Server](#server)             |      0 |     0 | H01 passed the server typecheck                            |
+| [Web](#web)                   |      0 |     0 | H03 passed the web typecheck                               |
+| [React Native](#react-native) |      0 |     0 | H04 passed the React Native typecheck                      |
+| [Nitro](#nitro)               |     35 |     6 | Live activities, account state and outdated server actions |
+| **Total**                     | **35** | **6** |                                                            |
 
-- [ ] Get React Native to zero errors and rerun the affected screen and state tests.
 - [ ] Get Nitro to zero errors and rerun the affected settings, notification and device tests.
 
 ### Build, release and contributor instructions
@@ -127,6 +126,8 @@ The original 13 December run covered 22 test files. H02 rebuilt the web, server 
 
 H03 used the web typecheck as its single stage test. The web build also passed, along with 115 focused tests, 82 browser tests, 1,421 React Compiler checks and four checks for retired services and translations. In Chromium, the sidebar, chat menu, command palette and keyboard shortcut all copied the same sample thread and it pasted back into the composer. In Electron, setup stayed complete after reload, the command palette reopened setup through Settings and the project picker opened and closed.
 
+H04 used the React Native typecheck as its single stage test. The final focused run passed 321 tests in 71 files. The iOS and Android JavaScript bundles built successfully, and the screen tests ran with both platform settings. All 1,118 React Compiler checks and 22 checks for shared agent status and retired services passed. The [notification tests](../../apps/mobile/src/features/settings/SettingsNotificationsRouteScreen.test.tsx) used stand-ins for device controls. No simulator or Xcode was used. Appearance and notification delivery on a physical device remain unverified.
+
 - [x] Install dependencies with the lockfile frozen.
 - [x] Build the web production bundle.
 - [x] Build the server bundle and verify its desktop source map.
@@ -138,6 +139,7 @@ H03 used the web typecheck as its single stage test. The web build also passed, 
 - [x] **H01** Pass the server typecheck with zero errors and rerun all 12 startup, automatic pull and webhook tests successfully.
 - [x] **H02** Start Electron and two isolated servers. Check direct HTTP and HTTPS links, one-time use in Chrome and removal of the credential from history. Keep the same session, project and thread through local, LAN, Tailscale HTTPS and SSH test routes. Recover an offline edit, confirm live updates, read from a linked peer and deny another read after unlinking. No managed relay, updater or Cloud sign-in requests were observed.
 - [x] **H03** Pass the web typecheck. It failed with 47 errors in 12 files before the changes and passed with zero afterward. The built app in Chromium handled direct pairing in new and open tabs, rejected a spent link, accepted a replacement token and opened project import for the selected computer.
+- [x] **H04** Pass the React Native typecheck. It failed with 207 errors in 47 files before the changes and passed with zero afterward.
 - [x] Pass the desktop package typecheck.
 - [x] Pass the shared package typecheck.
 - [x] Pass the client runtime package typecheck.
@@ -199,70 +201,72 @@ The number in parentheses counts the original errors in each file on 13 December
 
 ### React Native
 
+H04 restored the shared [server settings](../../apps/mobile/src/state/server.ts) and supplied secure command IDs through the [mobile runtime](../../apps/mobile/src/lib/runtime.ts). Those two changes cleared 135 errors, including the errors in the dependent thread, usage and workflow screens. The counts below record the original failures.
+
 #### Startup and shared state
 
-- [ ] [server.ts](../../apps/mobile/src/state/server.ts#L7) (2) — Restore server configuration access and remove the obsolete updater command. Recheck dependent screens first.
-- [ ] [App.tsx](../../apps/mobile/src/App.tsx#L229) (1) — Remove the call to the deleted update checker at launch.
-- [ ] [Stack.tsx](../../apps/mobile/src/Stack.tsx#L808) (2) — Remove the obsolete Connect setup route and handle missing screen titles.
-- [ ] [runtime.ts](../../apps/mobile/src/lib/runtime.ts#L23) (3) — Use the current error fields and Effect function form for the disabled relay signer.
-- [ ] [projects.ts](../../apps/mobile/src/state/projects.ts#L14) (1) — Align project state with the services supplied by the connection runtime.
-- [ ] [threads.ts](../../apps/mobile/src/state/threads.ts#L39) (1) — Align thread state with the services supplied by the connection runtime.
-- [ ] [entities.ts](../../apps/mobile/src/state/entities.ts#L132) (1) — Restore typed access to the scratch workspace root.
-- [ ] [threadOutboxDelivery.ts](../../apps/mobile/src/state/threadOutboxDelivery.ts#L894) (12) — Restore typed provider and environment data when delivering queued messages.
-- [ ] [usage.ts](../../apps/mobile/src/state/usage.ts#L80) (6) — Restore the types of usage snapshots and access requests.
-- [ ] [tracing.ts](../../apps/mobile/src/features/observability/tracing.ts#L8) (1) — Remove the dependency on deleted Cloud configuration in tracing.
+- [x] [server.ts](../../apps/mobile/src/state/server.ts) (2) — Restore server configuration access and remove the obsolete updater command.
+- [x] [App.tsx](../../apps/mobile/src/App.tsx) (1) — Remove the call to the deleted update checker at launch.
+- [x] [Stack.tsx](../../apps/mobile/src/Stack.tsx) (2) — Remove the obsolete Connect setup route and handle missing screen titles.
+- [x] [runtime.ts](../../apps/mobile/src/lib/runtime.ts) (3) — Supply secure randomness for commands and use the current error fields and Effect function form for the disabled relay signer.
+- [x] [projects.ts](../../apps/mobile/src/state/projects.ts) (1) — Align project state with the services supplied by the connection runtime.
+- [x] [threads.ts](../../apps/mobile/src/state/threads.ts) (1) — Align thread state with the services supplied by the connection runtime.
+- [x] [entities.ts](../../apps/mobile/src/state/entities.ts) (1) — Restore typed access to the scratch workspace root.
+- [x] [threadOutboxDelivery.ts](../../apps/mobile/src/state/threadOutboxDelivery.ts) (12) — Restore typed provider and environment data when delivering queued messages.
+- [x] [usage.ts](../../apps/mobile/src/state/usage.ts) (6) — Restore the types of usage snapshots and access requests.
+- [x] [tracing.ts](../../apps/mobile/src/features/observability/tracing.ts) (1) — Remove the dependency on deleted Cloud configuration in tracing.
 
 #### Connections and notifications
 
-- [ ] [CloudEnvironmentRows.tsx](../../apps/mobile/src/features/connection/CloudEnvironmentRows.tsx#L36) (4) — Remove leftover Cloud-only rows and imports. Preserve the direct connection list.
-- [ ] [ConnectionEnvironmentRow.tsx](../../apps/mobile/src/features/connection/ConnectionEnvironmentRow.tsx#L92) (2) — Handle environment details and the most recent event loop stall with the correct types.
-- [ ] [ConnectionsNewRouteScreen.tsx](../../apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx#L36) (2) — Remove the retired hosted setup path from the new connection screen.
-- [ ] [liveActivityPreferences.ts](../../apps/mobile/src/features/agent-awareness/liveActivityPreferences.ts#L7) (5) — Remove the dependency on Cloud linking from live activity preferences.
-- [ ] [liveActivityPreferences.test.ts](../../apps/mobile/src/features/agent-awareness/liveActivityPreferences.test.ts#L16) (8) — Update preference fixtures and the services provided by the tests.
-- [ ] [remoteRegistration.ts](../../apps/mobile/src/features/agent-awareness/remoteRegistration.ts#L49) (1) — Remove the missing Cloud configuration dependency from remote registration.
-- [ ] [remoteRegistration.test.ts](../../apps/mobile/src/features/agent-awareness/remoteRegistration.test.ts#L19) (11) — Replace the deleted relay and signing fixtures in registration tests.
+- [x] `CloudEnvironmentRows.tsx` (4) — Remove the Cloud-only rows. Keep saved and pinned entries together in the [direct connection list](../../apps/mobile/src/features/connection/environmentSections.ts).
+- [x] [ConnectionEnvironmentRow.tsx](../../apps/mobile/src/features/connection/ConnectionEnvironmentRow.tsx) (2) — Handle environment details and the most recent event loop stall with the correct types.
+- [x] [ConnectionsNewRouteScreen.tsx](../../apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx) (2) — Remove the retired hosted setup path from the new connection screen.
+- [x] `liveActivityPreferences.ts` (5) — Replace Cloud linking with [preferences stored on this phone](../../apps/mobile/src/persistence/mobile-preferences.ts).
+- [x] `liveActivityPreferences.test.ts` (8) — Check [notification permissions and independent iOS Live Activity settings](../../apps/mobile/src/features/settings/SettingsNotificationsRouteScreen.test.tsx) without an account.
+- [x] `remoteRegistration.ts` (1) — Replace hosted push registration with [local activity updates](../../apps/mobile/src/features/agent-awareness/installLocalAgentActivity.ts) while connected.
+- [x] `remoteRegistration.test.ts` (11) — Replace relay fixtures with [checks for reconnects, multiple computers, approvals and ended work](../../apps/mobile/src/features/agent-awareness/localAgentActivity.test.ts).
 
 #### Settings
 
-- [ ] [SettingsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsRouteScreen.tsx#L32) (3) — Remove obsolete account and Cloud configuration reads from the settings home screen.
-- [ ] [SettingsAboutRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsAboutRouteScreen.tsx#L19) (3) — Remove updater imports and callbacks from About.
-- [ ] [SettingsEnvironmentDetailRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsEnvironmentDetailRouteScreen.tsx#L37) (17) — Remove the old update section and restore typed provider details.
-- [ ] [SettingsLanguageRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsLanguageRouteScreen.tsx#L7) (1) — Remove the leftover dependency on the retired language preference hook.
-- [ ] [SettingsNotificationsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsNotificationsRouteScreen.tsx#L62) (22) — Separate supported notification settings from deleted Cloud and relay services.
-- [ ] [SettingsProviderAccountsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsProviderAccountsRouteScreen.tsx#L164) (22) — Restore typed provider sign-in state, interaction details and progress.
-- [ ] [SettingsScheduledTasksRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx#L787) (15) — Handle missing schedule data and restore typed task and time zone fields.
-- [ ] [DatabaseStorageNotice.tsx](../../apps/mobile/src/features/settings/components/DatabaseStorageNotice.tsx#L30) (5) — Restore typed storage recommendations and environment IDs.
+- [x] [SettingsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsRouteScreen.tsx) (3) — Remove obsolete account and Cloud configuration reads from the settings home screen.
+- [x] [SettingsAboutRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsAboutRouteScreen.tsx) (3) — Remove updater imports and callbacks from About.
+- [x] [SettingsEnvironmentDetailRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsEnvironmentDetailRouteScreen.tsx) (17) — Remove the old update section and restore typed provider details.
+- [x] `SettingsLanguageRouteScreen.tsx` (1) — Remove the retired language picker and ignore links to it.
+- [x] [SettingsNotificationsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsNotificationsRouteScreen.tsx) (22) — Offer local alerts on iOS and Android and opt-in Live Activities on supported iPhones.
+- [x] [SettingsProviderAccountsRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsProviderAccountsRouteScreen.tsx) (22) — Restore typed provider sign-in state, interaction details and progress.
+- [x] [SettingsScheduledTasksRouteScreen.tsx](../../apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx) (15) — Restore typed task data and time zones through the shared server configuration.
+- [x] [DatabaseStorageNotice.tsx](../../apps/mobile/src/features/settings/components/DatabaseStorageNotice.tsx) (5) — Restore typed storage recommendations and environment IDs.
 
 #### Threads, tasks and hand-offs
 
-- [ ] [McpServerIconsContext.tsx](../../apps/mobile/src/features/threads/McpServerIconsContext.tsx#L23) (3) — Restore typed access to gateway settings and server icons.
-- [ ] [SecretRequestCard.tsx](../../apps/mobile/src/features/threads/SecretRequestCard.tsx#L102) (2) — Provide the environment settings expected by the request card.
-- [ ] [ThreadFeed.tsx](../../apps/mobile/src/features/threads/ThreadFeed.tsx#L1834) (2) — Restore the task type used by the thread feed.
-- [ ] [ThreadHeader.tsx](../../apps/mobile/src/features/threads/ThreadHeader.tsx#L62) (2) — Restore the environment and available editor types in the header.
-- [ ] [ThreadQueueControl.tsx](../../apps/mobile/src/features/threads/ThreadQueueControl.tsx#L99) (2) — Restore typed queued task data.
-- [ ] [ThreadSettingsSheet.tsx](../../apps/mobile/src/features/threads/ThreadSettingsSheet.tsx#L538) (1) — Read limits from a typed settings result.
-- [ ] [new-task-flow-provider.tsx](../../apps/mobile/src/features/threads/new-task-flow-provider.tsx#L676) (1) — Handle the prepared triage result during new task creation.
-- [ ] [thread-handoff-row.tsx](../../apps/mobile/src/features/threads/thread-handoff-row.tsx#L118) (6) — Restore the typed provider list and candidate lookup for hand-offs.
-- [ ] [thread-subagent-group.tsx](../../apps/mobile/src/features/threads/thread-subagent-group.tsx#L161) (1) — Pass the expected environment details to grouped subagents.
-- [ ] [useStartTriage.ts](../../apps/mobile/src/features/triage/useStartTriage.ts#L104) (1) — Handle the typed result of triage preparation.
+- [x] [McpServerIconsContext.tsx](../../apps/mobile/src/features/threads/McpServerIconsContext.tsx) (3) — Restore typed access to gateway settings and server icons.
+- [x] [SecretRequestCard.tsx](../../apps/mobile/src/features/threads/SecretRequestCard.tsx) (2) — Provide the environment settings expected by the request card.
+- [x] [ThreadFeed.tsx](../../apps/mobile/src/features/threads/ThreadFeed.tsx) (2) — Restore the task type used by the thread feed.
+- [x] [ThreadHeader.tsx](../../apps/mobile/src/features/threads/ThreadHeader.tsx) (2) — Restore the environment and available editor types in the header.
+- [x] [ThreadQueueControl.tsx](../../apps/mobile/src/features/threads/ThreadQueueControl.tsx) (2) — Restore typed queued task data.
+- [x] [ThreadSettingsSheet.tsx](../../apps/mobile/src/features/threads/ThreadSettingsSheet.tsx) (1) — Read limits from a typed settings result.
+- [x] [new-task-flow-provider.tsx](../../apps/mobile/src/features/threads/new-task-flow-provider.tsx) (1) — Handle the prepared triage result during new task creation.
+- [x] [thread-handoff-row.tsx](../../apps/mobile/src/features/threads/thread-handoff-row.tsx) (6) — Restore the typed provider list and candidate lookup for hand-offs.
+- [x] [thread-subagent-group.tsx](../../apps/mobile/src/features/threads/thread-subagent-group.tsx) (1) — Pass the expected environment details to grouped subagents.
+- [x] [useStartTriage.ts](../../apps/mobile/src/features/triage/useStartTriage.ts) (1) — Handle the typed result of triage preparation.
 
 #### Usage and workflows
 
-- [ ] [UsageAccessCard.tsx](../../apps/mobile/src/features/usage/UsageAccessCard.tsx#L77) (1) — Restore access to typed usage settings.
-- [ ] [UsageLimitsSection.tsx](../../apps/mobile/src/features/usage/UsageLimitsSection.tsx#L280) (3) — Resolve the limits result before indexing it by provider.
-- [ ] [WorkflowRunRouteScreen.tsx](../../apps/mobile/src/features/workflows/WorkflowRunRouteScreen.tsx#L251) (7) — Handle loading states and restore typed run details and flags.
-- [ ] [WorkflowRunsAbout.tsx](../../apps/mobile/src/features/workflows/WorkflowRunsAbout.tsx#L38) (3) — Restore runs and questions in the workflow summary.
-- [ ] [WorkflowStepSheet.tsx](../../apps/mobile/src/features/workflows/WorkflowStepSheet.tsx#L44) (2) — Handle unavailable workflow data before showing step details.
-- [ ] [WorkflowsScreen.tsx](../../apps/mobile/src/features/workflows/WorkflowsScreen.tsx#L247) (12) — Restore typed live and saved workflow lists and handle missing snapshots.
+- [x] [UsageAccessCard.tsx](../../apps/mobile/src/features/usage/UsageAccessCard.tsx) (1) — Restore access to typed usage settings.
+- [x] [UsageLimitsSection.tsx](../../apps/mobile/src/features/usage/UsageLimitsSection.tsx) (3) — Restore typed access to provider limits through the shared server configuration.
+- [x] [WorkflowRunRouteScreen.tsx](../../apps/mobile/src/features/workflows/WorkflowRunRouteScreen.tsx) (7) — Restore the types of workflow run details and flags.
+- [x] [WorkflowRunsAbout.tsx](../../apps/mobile/src/features/workflows/WorkflowRunsAbout.tsx) (3) — Restore runs and questions in the workflow summary.
+- [x] [WorkflowStepSheet.tsx](../../apps/mobile/src/features/workflows/WorkflowStepSheet.tsx) (2) — Restore the type of the workflow step snapshot.
+- [x] [WorkflowsScreen.tsx](../../apps/mobile/src/features/workflows/WorkflowsScreen.tsx) (12) — Restore typed live and saved workflow lists and snapshots.
 
 #### Messages, devices and tests
 
-- [ ] [DeviceStreamWebView.tsx](../../apps/mobile/src/features/devices/DeviceStreamWebView.tsx#L33) (2) — Resolve nested device status messages with the current English helper.
-- [ ] [voiceTranscription.android.ts](../../apps/mobile/src/native/voiceTranscription.android.ts#L103) (1) — Fall back safely when a native speech error has no matching message.
-- [ ] [mediaActions.test.ts](../../apps/mobile/src/lib/mediaActions.test.ts#L34) (1) — Replace the retired translation mock in media action tests.
-- [ ] [assets.test.ts](../../apps/mobile/src/state/assets.test.ts#L60) (1) — Replace the retired translation mock in asset tests.
-- [ ] [queries.filesystem.test.ts](../../apps/mobile/src/state/queries.filesystem.test.ts#L25) (1) — Replace the retired translation mock in filesystem query tests.
-- [ ] [thread-task-permissions.test.ts](../../apps/mobile/src/state/thread-task-permissions.test.ts#L96) (1) — Replace the retired translation mock in task permission tests.
+- [x] [DeviceStreamWebView.tsx](../../apps/mobile/src/features/devices/DeviceStreamWebView.tsx) (2) — Resolve nested device status messages with the current English helper.
+- [x] [voiceTranscription.android.ts](../../apps/mobile/src/native/voiceTranscription.android.ts) (1) — Fall back safely when a native speech error has no matching message.
+- [x] [mediaActions.test.ts](../../apps/mobile/src/lib/mediaActions.test.ts) (1) — Remove the retired translation mock in media action tests.
+- [x] [assets.test.ts](../../apps/mobile/src/state/assets.test.ts) (1) — Remove the retired translation mock in asset tests.
+- [x] [queries.filesystem.test.ts](../../apps/mobile/src/state/queries.filesystem.test.ts) (1) — Remove the retired translation mock in filesystem query tests.
+- [x] [thread-task-permissions.test.ts](../../apps/mobile/src/state/thread-task-permissions.test.ts) (1) — Remove the retired translation mock in task permission tests.
 
 ### Nitro
 

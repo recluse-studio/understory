@@ -1,11 +1,9 @@
 import * as Dialog from "../components/ui/Dialog";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { useNavigation } from "@react-navigation/native";
-import { Discovery } from "@undrstrytools/client-runtime/relay";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import * as Cause from "effect/Cause";
-import { msg, type Msg } from "@undrstrytools/client-runtime/en";
+import { msg } from "@undrstrytools/client-runtime/en";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 
@@ -24,14 +22,7 @@ import {
   createSavedEnvironmentLabelsAtom,
 } from "./remote-environment-projections";
 import { serverEnvironment } from "./server";
-import { relayEnvironmentDiscovery } from "./relay";
 import { connectPairingUrl as connectPairingUrlCommand } from "../connection/onboarding";
-
-const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string | Msg> = {
-  registered: msg`It stays on your ${{ connect: "Undrstry Connect" }} account and keeps its host space. Deregister it under ${{ account: "Undrstry Account" }} → ${{ connect: "Undrstry Connect" }} to free it.`,
-  unregistered: msg`It's no longer on your ${{ connect: "Undrstry Connect" }} account.`,
-  unknown: msg`This doesn't change your ${{ connect: "Undrstry Connect" }} account. To deregister it there, use ${{ account: "Undrstry Account" }} → ${{ connect: "Undrstry Connect" }}.`,
-};
 
 const connectionPairingUrlAtom = Atom.make("").pipe(
   Atom.keepAlive,
@@ -167,7 +158,6 @@ export function useRemoteConnectionStatus() {
 
 export function useRemoteConnections() {
   const controller = useConnectionController();
-  const navigation = useNavigation();
   const connectionPairingUrl = useAtomValue(connectionPairingUrlAtom);
   const { connectedEnvironments, connectionError, connectionState } = useRemoteConnectionStatus();
 
@@ -202,27 +192,7 @@ export function useRemoteConnections() {
         void controller.removeEnvironment(environmentId);
       },
     } as const;
-    if (environment.isRelayManaged) {
-      const registration = Discovery.relayEnvironmentRegistration(
-        appAtomRegistry.get(relayEnvironmentDiscovery.stateValueAtom),
-        environmentId,
-      );
-      const openAccount = {
-        text: m(msg`Open ${{ account: "Undrstry Account" }}`),
-        onPress: () => navigation.navigate("SettingsAuth"),
-      };
-      const cancel = { text: m(msg("Cancel")), style: "cancel" } as const;
-      Dialog.alert(
-        m(msg("Remove from this device?")),
-        `${m(
-          msg`Forget ${{ name: environment.environmentLabel }} and its cached threads on this device.`,
-        )}\n\n${m(RELAY_REMOVAL_ACCOUNT_NOTE[registration])}`,
-        registration === "unregistered" || !false
-          ? [cancel, remove]
-          : [cancel, openAccount, remove],
-      );
-      return;
-    }
+
     Dialog.alert(
       m(msg("Remove from this device?")),
       m(

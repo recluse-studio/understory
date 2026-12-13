@@ -1,8 +1,6 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
-import { serverUpdateFailureText } from "@undrstrytools/client-runtime/state/server";
 import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
-import * as Dialog from "../../components/ui/Dialog";
-import { useAtom, useAtomValue } from "@effect/atom-react";
+import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import {
   AuthProvidersManageScope,
@@ -11,12 +9,10 @@ import {
   type ServerProvider,
 } from "@undrstrytools/contracts";
 import {
-  settlePromise,
+  type AtomCommandResult,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
 import { sessionPermissionsUnavailableMessage } from "@undrstrytools/shared/authScopeOptions";
-import * as Cause from "effect/Cause";
-import * as Exit from "effect/Exit";
 import { AsyncResult } from "effect/reactivity";
 import { useRef, useState } from "react";
 import { View } from "react-native";
@@ -26,7 +22,6 @@ import { m } from "../../i18n/messages";
 import { AppText as Text } from "../../components/ui/AppText";
 import { ProviderIcon } from "../../components/ProviderIcon";
 import { ScreenScrollView } from "../../components/ui/ScreenScrollView";
-import { appAtomRegistry } from "../../state/atom-registry";
 import { environmentPresentations } from "../../state/presentation";
 import { serverEnvironment } from "../../state/server";
 import { environmentSession, useEnvironmentScope, readEnvironmentScope } from "../../state/session";
@@ -34,17 +29,14 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { useRemoteConnections } from "../../state/use-remote-environment-registry";
 import { ConnectionEnvironmentRow } from "../connection/ConnectionEnvironmentRow";
 import { EnvironmentRoutesSection } from "./EnvironmentRoutesSection";
-import { OutdatedServerUpdateSection } from "./OutdatedServerUpdateSection";
 import { ListActionRow as SettingsActionRow } from "../../components/ui/ListActionRow";
 import { SettingsScreen } from "./components/SettingsScreen";
 import { SettingsSection } from "./components/SettingsSection";
 import { SettingsSwitchRow } from "./components/SettingsSwitchRow";
 import {
-  canMaintainEnvironment,
+  canManageEnvironmentProviders,
   canUpdateEnvironmentProvider,
-  supportsEnvironmentUpdate,
 } from "./environment-maintenance";
-import { environmentReleaseCheckAtom, releaseCheckValue } from "./environmentUpdateCheck";
 
 export function SettingsEnvironmentDetailRouteScreen({
   route,
@@ -71,59 +63,72 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
   const config = useAtomValue(serverEnvironment.configValueAtom(environmentId));
   const session = useAtomValue(environmentSession.sessionStateValueAtom(environmentId));
   const sessionResult = useAtomValue(environmentSession.sessionStateAtom(environmentId));
-  const updateState = useAtomValue(serverEnvironment.updateStateAtom(environmentId));
   const outdated =
     useAtomValue(environmentPresentations.presentationAtom(environmentId))?.entry
       .serverUpdateRequired === true;
-  const updateServer = useAtomCommand(serverEnvironment.updateServer);
   const updateProvider = useAtomCommand(serverEnvironment.updateProvider);
   const refreshProviders = useAtomCommand(serverEnvironment.refreshProviders);
   const [connectionExpanded, setConnectionExpanded] = useState(false);
-  const [pending, setPending] = useState<string | null>(null);
-  const pendingRef = useRef(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const refreshingRef = useRef(false);
   const [updatingProviders, setUpdatingProviders] = useState<
     ReadonlySet<ServerProvider["instanceId"]>
   >(() => new Set());
   const updatingProvidersRef = useRef(new Set<ServerProvider["instanceId"]>());
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [releaseCheck, checkRelease] = useAtom(environmentReleaseCheckAtom(environmentId), {
-    mode: "promiseExit",
-  });
-  const release = releaseCheckValue(releaseCheck);
 
   const connected = environment?.isEnabled === true && environment.connectionState === "connected";
-  const allowed =
-    !AsyncResult.isFailure(sessionResult) && canMaintainEnvironment(session, connected);
-  const running = updateState.status === "running";
+  const permissionsFailed = AsyncResult.isFailure(sessionResult);
+  const canManageProviders =
+    !permissionsFailed && canManageEnvironmentProviders(session, connected);
+  const permissionNotice =
+    permissionsFailed || !session?.authenticated
+      ? sessionPermissionsUnavailableMessage(
+          {
+            connected,
+            failed: permissionsFailed,
+            rejected: !permissionsFailed && session?.authenticated === false,
+          },
+          messages,
+        )
+      : !canManageProviders && config?.providers.some(canUpdateEnvironmentProvider)
+        ? gt`This connection does not have permission to update providers.`
+        : null;
   const providerBusy =
     config?.providers.some(
       (provider) =>
         provider.updateState?.status === "running" || provider.updateState?.status === "queued",
     ) ?? false;
-  const canManageProviders = useEnvironmentScope(environmentId, AuthProvidersManageScope);
   const canRead = useEnvironmentScope(environmentId, AuthOrchestrationReadScope);
   // Provider updates run concurrently on the server; only environment-wide actions wait for them.
-  const providerUpdateBlocked = !connected || pending !== null || running;
+  const providerUpdateBlocked = !connected || refreshing;
   const busy = providerUpdateBlocked || providerBusy || updatingProviders.size > 0;
-  const disabled = !allowed || busy;
   const version = config?.environment.serverVersion;
-  const checkedRelease = release?.fromVersion === version ? release : null;
-  const capabilities = config?.environment.capabilities;
 
-  async function run(label: string, action: () => Promise<void>) {
-    if (pendingRef.current) return;
-    pendingRef.current = true;
-    setPending(label);
+  async function refresh() {
+    if (
+      busy ||
+      refreshingRef.current ||
+      updatingProvidersRef.current.size > 0 ||
+      !readEnvironmentScope(environmentId, AuthOrchestrationReadScope)
+    )
+      return;
+    refreshingRef.current = true;
+    setRefreshing(true);
     setError(null);
     setNotice(null);
-    const result = await settlePromise(action);
-    pendingRef.current = false;
-    setPending(null);
-    reportFailure(result);
+    const result = await refreshProviders({
+      environmentId,
+      input: { refreshModels: true, reloadSecrets: true },
+    });
+    refreshingRef.current = false;
+    setRefreshing(false);
+    if (AsyncResult.isSuccess(result)) setNotice(gt`Provider status refreshed.`);
+    else reportFailure(result);
   }
 
-  function reportFailure(result: Awaited<ReturnType<typeof settlePromise>>) {
+  function reportFailure(result: AtomCommandResult<unknown, unknown>) {
     if (AsyncResult.isFailure(result)) {
       const cause = squashAtomCommandFailure(result);
       setError(
@@ -134,50 +139,11 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
     }
   }
 
-  function requestServerUpdate() {
-    const targetVersion = checkedRelease?.targetVersion;
-    if (disabled || !targetVersion || !capabilities || !supportsEnvironmentUpdate(capabilities))
-      return;
-    Dialog.alert(
-      environment
-        ? gt`Update ${{ environment: environment.environmentLabel }}?`
-        : gt`Update environment?`,
-      capabilities.serverSelfUpdate === "desktop-managed"
-        ? gt`Install ${{ product: "Understory" }} ${{ version: targetVersion }}. The desktop app will close and relaunch. Running threads may be interrupted.`
-        : gt`Install ${{ product: "Understory" }} ${{ version: targetVersion }}. The server will restart and reconnect. Running threads may be interrupted.`,
-      [
-        { text: gt`Cancel`, style: "cancel" },
-        {
-          text: gt({ context: "verb, install an update" })`Update`,
-          onPress: () =>
-            void run("server", async () => {
-              if (
-                AsyncResult.isFailure(
-                  appAtomRegistry.get(environmentSession.sessionStateAtom(environmentId)),
-                ) ||
-                !canMaintainEnvironment(
-                  appAtomRegistry.get(environmentSession.sessionStateValueAtom(environmentId)),
-                  connected,
-                )
-              )
-                return;
-              const result = await updateServer({
-                environmentId,
-                input: { targetVersion },
-              });
-              if (AsyncResult.isFailure(result)) throw squashAtomCommandFailure(result);
-              setNotice(gt`Updated to ${{ version: result.value.targetVersion }}.`);
-            }),
-        },
-      ],
-    );
-  }
-
   function requestProviderUpdate(provider: ServerProvider) {
     const instanceId = provider.instanceId;
     if (
       providerUpdateBlocked ||
-      pendingRef.current ||
+      refreshingRef.current ||
       updatingProvidersRef.current.has(instanceId) ||
       !readEnvironmentScope(environmentId, AuthProvidersManageScope) ||
       !canUpdateEnvironmentProvider(provider)
@@ -187,12 +153,9 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
     setUpdatingProviders((previous) => new Set(previous).add(instanceId));
     setError(null);
     setNotice(null);
-    void settlePromise(async () => {
-      const result = await updateProvider({
-        environmentId,
-        input: { provider: provider.driver, instanceId },
-      });
-      if (AsyncResult.isFailure(result)) throw squashAtomCommandFailure(result);
+    void updateProvider({
+      environmentId,
+      input: { provider: provider.driver, instanceId },
     }).then((result) => {
       updatingProvidersRef.current.delete(instanceId);
       setUpdatingProviders((previous) => {
@@ -247,28 +210,15 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
               }
             />
             {outdated ? (
-              <OutdatedServerUpdateSection
-                environmentId={environmentId}
-                label={environment.environmentLabel}
-              />
+              <Text className="px-2 text-sm text-foreground-muted">
+                <T>Update Understory on this computer, then reconnect.</T>
+              </Text>
             ) : !connected ? (
               <Text className="px-2 text-sm text-foreground-muted">
                 <T>Connect this environment to manage it.</T>
               </Text>
-            ) : !allowed ? (
-              <Text className="px-2 text-sm text-foreground-muted">
-                {AsyncResult.isFailure(sessionResult) || session === null || !session.authenticated
-                  ? sessionPermissionsUnavailableMessage(
-                      {
-                        connected,
-                        failed: AsyncResult.isFailure(sessionResult),
-                        rejected:
-                          !AsyncResult.isFailure(sessionResult) && session?.authenticated === false,
-                      },
-                      messages,
-                    )
-                  : gt`This connection does not have permission to manage the environment.`}
-              </Text>
+            ) : permissionNotice ? (
+              <Text className="px-2 text-sm text-foreground-muted">{permissionNotice}</Text>
             ) : null}
             {error ? (
               <Text selectable className="px-2 text-sm text-danger-foreground">
@@ -285,78 +235,15 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                         Version <Var>{version}</Var>
                       </T>
                     </Text>
-                    {running ? (
-                      <Text className="text-sm text-foreground-muted">
-                        {updateState.stage === "resuming"
-                          ? gt`Restarting and reconnecting…`
-                          : gt`Downloading update…`}
-                      </Text>
-                    ) : updateState.status === "failed" ? (
-                      <Text selectable className="text-sm text-danger-foreground">
-                        {serverUpdateFailureText(updateState, messages)}
-                      </Text>
-                    ) : null}
-                    {checkedRelease ? (
-                      <Text className="text-sm text-foreground-muted">
-                        {checkedRelease.targetVersion
-                          ? gt`Version ${{ version: checkedRelease.targetVersion }} is available.`
-                          : gt`You are up to date.`}
-                      </Text>
-                    ) : null}
-                    {checkedRelease?.targetVersion &&
-                    !supportsEnvironmentUpdate(config.environment.capabilities) ? (
-                      <Text className="text-sm text-foreground-muted">
-                        {capabilities?.serverSelfUpdate === "desktop-managed"
-                          ? gt`Update the desktop app on this machine.`
-                          : gt`Update and restart ${{ product: "Understory" }} on this machine.`}
-                      </Text>
-                    ) : null}
                   </View>
-                  <SettingsActionRow
-                    icon="arrow.clockwise"
-                    label={gt`Check for updates`}
-                    disabled={disabled}
-                    loading={pending === "check"}
-                    onPress={() => {
-                      if (disabled) return;
-                      const fromVersion = config.environment.serverVersion;
-                      void run("check", async () => {
-                        const exit = await checkRelease(async () => fromVersion);
-                        // `run` owns the error message, so a failed lookup rethrows to it.
-                        if (Exit.isFailure(exit)) throw Cause.squash(exit.cause);
-                      });
-                    }}
-                  />
-                  {checkedRelease?.targetVersion &&
-                  supportsEnvironmentUpdate(config.environment.capabilities) ? (
-                    <SettingsActionRow
-                      icon="arrow.up.circle"
-                      label={gt`Update to ${{ version: checkedRelease.targetVersion }}`}
-                      disabled={disabled}
-                      loading={pending === "server" || running}
-                      onPress={requestServerUpdate}
-                    />
-                  ) : null}
                 </SettingsSection>
                 <SettingsSection title={gt`Providers`}>
                   <SettingsActionRow
                     icon="arrow.clockwise"
                     label={gt`Refresh providers`}
                     disabled={busy || !canRead}
-                    loading={pending === "refresh"}
-                    onPress={() => {
-                      if (busy || !canRead) return;
-                      void run("refresh", async () => {
-                        if (!readEnvironmentScope(environmentId, AuthOrchestrationReadScope))
-                          return;
-                        const result = await refreshProviders({
-                          environmentId,
-                          input: { refreshModels: true, reloadSecrets: true },
-                        });
-                        if (AsyncResult.isFailure(result)) throw squashAtomCommandFailure(result);
-                        setNotice(gt`Provider status refreshed.`);
-                      });
-                    }}
+                    loading={refreshing}
+                    onPress={() => void refresh()}
                   />
                   {config.providers
                     .filter((provider) => provider.enabled)

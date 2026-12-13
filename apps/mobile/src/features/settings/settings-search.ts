@@ -11,13 +11,6 @@ import type { SettingsPageTarget } from "./components/settings-page-targets";
 
 /** What each page holds besides its row's label, so search finds a setting by its own name. */
 const SETTINGS_SEARCH_TERMS = {
-  account: [
-    msg({ context: "settings search keyword" })`sign in`,
-    msg({ context: "settings search keyword" })`sign out`,
-    msg({ context: "settings search keyword" })`login`,
-    "clerk",
-    msg({ context: "settings search keyword" })`connect`,
-  ],
   SettingsEnvironments: [
     msg({ context: "settings search keyword" })`servers`,
     msg({ context: "settings search keyword" })`connections`,
@@ -27,7 +20,6 @@ const SETTINGS_SEARCH_TERMS = {
     "tailscale",
   ],
   SettingsNotifications: [
-    msg({ context: "settings search keyword" })`push`,
     msg({ context: "settings search keyword" })`alerts`,
     msg({ context: "settings search keyword" })`live activity`,
     msg({ context: "settings search keyword" })`agent activity`,
@@ -113,10 +105,6 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`pinned projects`,
   ],
   SettingsOrganization: [
-    msg({ context: "settings search keyword" })`language`,
-    msg({ context: "settings search keyword" })`locale`,
-    msg({ context: "settings search keyword" })`translation`,
-    msg({ context: "settings search keyword" })`english`,
     msg({ context: "settings search keyword" })`project grouping`,
     msg({ context: "settings search keyword" })`group projects`,
     msg({ context: "settings search keyword" })`organization`,
@@ -206,7 +194,7 @@ const SETTINGS_SEARCH_TERMS = {
     msg({ context: "settings search keyword" })`terms`,
     msg({ context: "settings search keyword" })`open source licenses`,
   ],
-} satisfies Partial<Record<SettingsPageTarget | "account", readonly (string | Msg)[]>>;
+} satisfies Partial<Record<SettingsPageTarget, readonly (string | Msg)[]>>;
 const termsById: ReadonlyMap<string, readonly (string | Msg)[]> = new Map(
   Object.entries(SETTINGS_SEARCH_TERMS),
 );

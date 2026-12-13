@@ -5,14 +5,9 @@ import {
 } from "@undrstrytools/shared/releaseResource";
 import * as RelayTracing from "@undrstrytools/shared/relayTracing";
 
-import { hasTracingPublicConfig, resolveCloudPublicConfig } from "../cloud/publicConfig";
 import { connectionTracesEnabled } from "./diagnosticsSetting";
 
-export interface TracingConfig {
-  readonly tracesUrl: string;
-  readonly tracesDataset: string;
-  readonly tracesToken: string;
-}
+export type TracingConfig = RelayTracing.RelayClientTracingConfig;
 
 export interface TracingResource {
   readonly serviceVersion?: string;
@@ -27,12 +22,20 @@ const RELEASE_CHANNEL_BY_VARIANT: Readonly<Record<string, ReleaseChannel | undef
 };
 
 export function resolveTracingConfig(): TracingConfig | null {
-  const config = resolveCloudPublicConfig();
-  if (!hasTracingPublicConfig(config)) {
+  const config: Partial<Record<keyof TracingConfig, unknown>> | undefined =
+    Constants.expoConfig?.extra?.observability;
+  const tracesUrl = typeof config?.tracesUrl === "string" ? config.tracesUrl.trim() : "";
+  const tracesDataset =
+    typeof config?.tracesDataset === "string" ? config.tracesDataset.trim() : "";
+  const tracesToken = typeof config?.tracesToken === "string" ? config.tracesToken.trim() : "";
+  if (!tracesUrl || !tracesDataset || !tracesToken) return null;
+  try {
+    const url = new URL(tracesUrl);
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    return { tracesUrl: url.toString(), tracesDataset, tracesToken };
+  } catch {
     return null;
   }
-  const { tracesUrl, tracesDataset, tracesToken } = config.observability;
-  return { tracesUrl, tracesDataset, tracesToken };
 }
 
 export function layerFromConfig(config: TracingConfig | null, resource: TracingResource) {

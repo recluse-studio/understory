@@ -1,6 +1,8 @@
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as ManagedRuntime from "effect/ManagedRuntime";
+import * as SecureRandom from "effect/crypto/SecureRandom";
+import { getRandomValues } from "expo-crypto";
 
 import { ManagedRelay } from "@undrstrytools/client-runtime/relay";
 import { layerRemoteHttpClient } from "@undrstrytools/client-runtime/rpc";
@@ -14,21 +16,29 @@ import { whenProtectedDataAvailable } from "./protectedData";
 declare const module: { readonly hot?: FoundationHotModule } | undefined;
 
 const layerHttpClient = layerRemoteHttpClient(fetch);
+const layerSecureRandom = Layer.succeed(
+  SecureRandom.SecureRandom,
+  SecureRandom.make((size) => getRandomValues(new Uint8Array(size))),
+);
 
 const layerDisabledDpopSigner = Layer.succeed(
   ManagedRelay.ManagedRelayDpopSigner,
   ManagedRelay.ManagedRelayDpopSigner.of({
     thumbprint: Effect.fail(
       new ManagedRelay.ManagedRelayDpopKeyLoadError({
-        detail: "Undrstry Connect is disabled in this build.",
+        keyStore: "expo-secure-store",
+        cause: new Error("Undrstry Connect is disabled in this build."),
       }),
     ),
-    createProof: () =>
+    createProof: Effect.fn("ManagedRelayDpopSigner.createProof")(({ method, url }) =>
       Effect.fail(
         new ManagedRelay.ManagedRelayDpopProofCreationError({
-          detail: "Undrstry Connect is disabled in this build.",
+          method,
+          url,
+          cause: new Error("Undrstry Connect is disabled in this build."),
         }),
       ),
+    ),
   }),
 );
 
@@ -42,10 +52,15 @@ type RuntimeLayerSource =
   | typeof NativeWebSocket.layer
   | typeof layerDisabledDpopSigner
   | typeof layerHttpClient
+  | typeof layerSecureRandom
   | typeof Persistence.layer
   | typeof Tracing.layer;
 
-const layerRuntime = Layer.merge(layerDisabledManagedRelay, NativeWebSocket.layer).pipe(
+const layerRuntime = Layer.mergeAll(
+  layerDisabledManagedRelay,
+  NativeWebSocket.layer,
+  layerSecureRandom,
+).pipe(
   Layer.provideMerge(layerDisabledDpopSigner),
   Layer.provideMerge(layerHttpClient),
   Layer.provideMerge(Tracing.layer.pipe(Layer.provide(layerHttpClient))),

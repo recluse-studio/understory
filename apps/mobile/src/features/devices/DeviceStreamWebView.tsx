@@ -8,7 +8,6 @@ import {
   useState,
   type Ref,
 } from "react";
-import { isMarked, type Marked } from "@undrstrytools/client-runtime/errors";
 import { msg, useGT } from "@undrstrytools/client-runtime/en";
 import { Platform, View } from "react-native";
 import { WebView } from "react-native-webview";
@@ -16,7 +15,7 @@ import type { DeviceStreamStatus } from "@undrstrytools/client-runtime/device/st
 
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { AppText } from "../../components/ui/AppText";
-import { m, type MessageResolver } from "../../i18n/messages";
+import { m } from "../../i18n/messages";
 
 import {
   deviceStreamBaseUrl,
@@ -24,20 +23,6 @@ import {
   deviceStreamMessage,
   type DeviceStreamConfiguration,
 } from "./device-stream-document";
-
-/** Resolves a status detail the WebView left marked, including marked values inside it. */
-function streamDetailText(detail: Marked, resolve: MessageResolver): string {
-  if (typeof detail === "string") return detail;
-  return resolve({
-    ...detail,
-    values: Object.fromEntries(
-      Object.entries(detail.values).map(([name, value]) => [
-        name,
-        typeof value === "object" && isMarked(value) ? streamDetailText(value, resolve) : value,
-      ]),
-    ),
-  });
-}
 
 export interface DeviceStreamRef {
   home: () => void;
@@ -210,9 +195,7 @@ function DeviceStreamDocumentView({
             clearBootstrapTimer();
             if (message.status === "error")
               fail(
-                message.detail === undefined
-                  ? m(msg("Device stream failed."))
-                  : streamDetailText(message.detail, m),
+                message.detail === undefined ? m(msg("Device stream failed.")) : m(message.detail),
               );
             else {
               setStatus(message.status);

@@ -49,6 +49,7 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
+    "@babel/runtime": "^7.29.7",
     "@effect/atom-react": "catalog:",
     "@exodus/bytes": "1.15.1",
     "@expo-google-fonts/dm-sans": "^0.4.2",

@@ -1,20 +1,17 @@
 # Mobile notifications
 
-Get push alerts, Live Activities, and home-screen widgets on iOS and Android when agents finish, fail, or need your approval or input.
+Understory can alert you when an agent finishes, fails, needs approval or asks for input. The phone must be running Understory and connected to the computer when the status changes. Background push is unavailable. Reconnecting does not send alerts for work that finished while you were offline.
 
-## Prerequisites
+## Turn alerts on or off
 
-- Sign in to **Undrstry Connect** on both your phone and host machine (direct/Tailscale connections alone do not deliver background push notifications).
-- Enable **Publish agent activity** in **Settings → Sharing & access** on the host.
-- Enable **Device Notifications** in **Settings → Notifications** on mobile (Android requires Android 7.0+ and Google Play services).
+1. Open **Settings → Notifications** on your phone.
+2. Turn on **Device Notifications** and allow notifications when your phone asks. If access is blocked, choose **Open Device Settings** to allow it, then return to Understory.
+3. Tap an alert to open the thread on the computer that ran it. Understory silences alerts for the thread already on screen.
 
-## Live updates and widgets
+Turn off **Device Notifications** to stop alerts on this phone.
 
-- **Live progress**: Enable **Live Activity Updates** (iOS), **Agent Live Updates** (Android 16+, check **Live Update Settings** if missing), or **Ongoing Agent Activity** (older Android). Finished results stay visible for up to 15 minutes.
-- **Silent live updates (Android 8+)**: Keep **Ongoing agent activity** on and disable **Agent alerts** in Android system notification settings.
-- **iOS widget**: Add the **Agent Activity** widget to your Home Screen or Lock Screen (refreshes when you open Undrstry; marks unfinished work stale after 10 minutes).
+## See active work on iPhone
 
-## Notes
+Turn on **Live Activity Updates** in **Settings → Notifications**. This can show project and thread names on the Lock Screen. You can also add the **Agent Activity** widget to your Home Screen or Lock Screen.
 
-- Ordinary alerts are muted while the mobile app is in the foreground, though viewing a thread on another device does not silence your phone.
-- Force-stopping Understory in Android system Settings pauses push delivery until you reopen the app.
+Understory refreshes these views while connected. The widget marks unfinished work out of date after ten minutes without an update. Turn off **Live Activity Updates** to clear the names and stop updates. This setting is separate from alert permissions.

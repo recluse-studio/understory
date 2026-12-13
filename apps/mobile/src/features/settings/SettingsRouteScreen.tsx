@@ -14,22 +14,13 @@ import {
 } from "../layout/workspace/WorkspaceTabsContext";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { EmptyState } from "../../components/ui/EmptyState";
-const getDisabledAuth = () => ({
-  isLoaded: true,
-  isSignedIn: false,
-  userId: null,
-  getToken: async () => null,
-  signOut: async () => {},
-});
-const getDisabledUser = () => ({ isLoaded: true, isSignedIn: false, user: null });
-import { useNavigation, useNavigationState } from "@react-navigation/native";
+import { useNavigationState } from "@react-navigation/native";
 import { use, type ComponentProps } from "react";
 import { Platform, View } from "react-native";
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";
 import { deriveProjectGroupLabel } from "@undrstrytools/client-runtime/state/project-grouping";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { hasCloudPublicConfig } from "../cloud/publicConfig";
 import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace-context";
 import { useSavedRemoteConnections } from "../../state/use-remote-environment-registry";
 import { SettingsRow } from "./components/SettingsRow";
@@ -73,10 +64,6 @@ function useSettingsListPlacement() {
   return { sidebar, selected };
 }
 
-function SettingsListContent() {
-  return hasCloudPublicConfig() ? <ConfiguredSettingsRouteScreen /> : <LocalSettingsRouteScreen />;
-}
-
 export function SettingsListScreen(props: {
   readonly sidebar: boolean;
   readonly selected: string | null;
@@ -117,64 +104,25 @@ interface SettingsListSection {
   readonly rows: readonly SettingsListRow[];
 }
 
-function ConfiguredSettingsRouteScreen() {
-  const gt = useGT();
-  const navigation = useNavigation();
-  const { isLoaded, isSignedIn } = getDisabledAuth({ treatPendingAsSignedOut: false });
-  const { user } = getDisabledUser();
-  const { savedConnectionsById } = useSavedRemoteConnections();
-  const accountLabel = !isLoaded
-    ? gt`Checking`
-    : !isSignedIn
-      ? gt`Sign in`
-      : (user?.primaryEmailAddress?.emailAddress ?? gt`Signed in`);
-
-  return (
-    <SettingsList
-      connections={[
-        {
-          id: "account",
-          icon: "person.crop.circle",
-          label: gt`Undrstry Account`,
-          value: accountLabel,
-          disabled: !isLoaded,
-          onPress: () => navigation.navigate("SettingsAuth"),
-        },
-        environmentsRow(gt`Environments`, Object.keys(savedConnectionsById).length),
-        {
-          id: "SettingsNotifications",
-          icon: "bell.badge",
-          label: gt`Notifications`,
-          target: "SettingsNotifications",
-        },
-      ]}
-    />
-  );
-}
-
-function LocalSettingsRouteScreen() {
+function SettingsListContent() {
   const gt = useGT();
   const { savedConnectionsById } = useSavedRemoteConnections();
-  return (
-    <SettingsList
-      connections={[environmentsRow(gt`Environments`, Object.keys(savedConnectionsById).length)]}
-    />
-  );
-}
-
-function environmentsRow(label: string, count: number): SettingsListRow {
-  return {
-    id: "SettingsEnvironments",
-    icon: "desktopcomputer",
-    label,
-    value: `${count}`,
-    valuePosition: "trailing",
-    target: "SettingsEnvironments",
-  };
-}
-
-function SettingsList(props: { readonly connections: readonly SettingsListRow[] }) {
-  const gt = useGT();
+  const connections: SettingsListRow[] = [
+    {
+      id: "SettingsEnvironments",
+      icon: "desktopcomputer",
+      label: gt`Environments`,
+      value: String(Object.keys(savedConnectionsById).length),
+      valuePosition: "trailing",
+      target: "SettingsEnvironments",
+    },
+    {
+      id: "SettingsNotifications",
+      icon: "bell.badge",
+      label: gt`Notifications`,
+      target: "SettingsNotifications",
+    },
+  ];
   const m = useMessages();
   // UIKit's scroll-edge material takes the scroll view's own color; like the chat list, match
   // the sidebar's surface so the bar doesn't darken over content at rest.
@@ -188,7 +136,7 @@ function SettingsList(props: { readonly connections: readonly SettingsListRow[] 
   const overflowRows = useOverflowRows();
   const indexSections = useSettingsIndexSections();
   const sections = filterSettingsSections(
-    [{ rows: overflowRows }, { title: gt`Connections`, rows: props.connections }, ...indexSections],
+    [{ rows: overflowRows }, { title: gt`Connections`, rows: connections }, ...indexSections],
     query,
     m,
   );

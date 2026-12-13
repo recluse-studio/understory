@@ -14,18 +14,18 @@ import {
 
 describe("shouldHandleAppLink", () => {
   it.each(["undrstrycode://"])("ignores scheme-only URL %s", (url) => {
-    expect(shouldHandleAppLink(url, true)).toBe(false);
+    expect(shouldHandleAppLink(url)).toBe(false);
   });
 
   it.each(["undrstrycode://threads/env-1/thread-1", "undrstrycode://pair?pairingUrl=x"])(
     "handles path-bearing URL %s",
     (url) => {
-      expect(shouldHandleAppLink(url, true)).toBe(true);
+      expect(shouldHandleAppLink(url)).toBe(true);
     },
   );
 
   it.each(["undrstrycode://expo-sharing/anything"])("ignores lifecycle URL %s", (url) => {
-    expect(shouldHandleAppLink(url, true)).toBe(false);
+    expect(shouldHandleAppLink(url)).toBe(false);
   });
 });
 
@@ -43,7 +43,6 @@ describe("consumeInitialAppURL", () => {
         getInitialURL: async () => activityUrl,
         clearInitialURL,
         consumeNativeLaunchIntent,
-        cloudConfigured: true,
         isAndroid: true,
       });
 
@@ -66,7 +65,6 @@ describe("consumeInitialAppURL", () => {
           "undrstrycode-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1",
         clearInitialURL,
         consumeNativeLaunchIntent,
-        cloudConfigured: true,
         isAndroid: true,
       }),
     ).resolves.toBe("undrstrycode-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1");
@@ -76,7 +74,6 @@ describe("consumeInitialAppURL", () => {
         getInitialURL: async () => "undrstrycode://expo-sharing/anything",
         clearInitialURL,
         consumeNativeLaunchIntent,
-        cloudConfigured: true,
         isAndroid: true,
       }),
     ).resolves.toBe("undrstrycode://expo-sharing/anything");
@@ -86,7 +83,6 @@ describe("consumeInitialAppURL", () => {
         getInitialURL: async () => "undrstrycode://threads/env-1/thread-1",
         clearInitialURL,
         consumeNativeLaunchIntent,
-        cloudConfigured: true,
         isAndroid: false,
       }),
     ).resolves.toBe("undrstrycode://threads/env-1/thread-1");
@@ -110,7 +106,6 @@ describe("consumeInitialAppURL", () => {
           getInitialURL: async () => "undrstrycode://threads/env-1/thread-1",
           clearInitialURL,
           consumeNativeLaunchIntent,
-          cloudConfigured: true,
           isAndroid: true,
         }),
       ).resolves.toBe("undrstrycode://threads/env-1/thread-1");
@@ -150,14 +145,27 @@ describe("file deep links", () => {
   });
 });
 
-describe("cloud-only deep links", () => {
-  it.each(["undrstrycode://connect-onboarding"])("ignores %s without cloud config", (url) => {
-    expect(shouldHandleAppLink(url, false)).toBe(false);
-    expect(shouldHandleAppLink(url, true)).toBe(true);
+describe("retired settings links", () => {
+  it.each([
+    "undrstrycode://connect-onboarding",
+    "undrstrycode://settings/auth",
+    "undrstrycode://settings/waitlist",
+    "undrstrycode://settings/language",
+    "exp://example.test/--/settings/language?from=home",
+    "https://app.undrstry.codes/settings/auth?from=settings",
+    "https://app.undrstry.codes/settings/language/",
+    "https://app.undrstry.codes/connect-onboarding#start",
+  ])("ignores %s", (url) => {
+    expect(shouldHandleAppLink(url)).toBe(false);
   });
 
-  it.each(["undrstrycode://settings"])("still handles %s without cloud config", (url) => {
-    expect(shouldHandleAppLink(url, false)).toBe(true);
+  it.each([
+    "undrstrycode://settings",
+    "undrstrycode://threads/env/id/files/settings/language",
+    "https://app.undrstry.codes/threads/env/id/files/settings/auth",
+    "https://app.undrstry.codes/settings/notifications",
+  ])("still handles %s", (url) => {
+    expect(shouldHandleAppLink(url)).toBe(true);
   });
 });
 

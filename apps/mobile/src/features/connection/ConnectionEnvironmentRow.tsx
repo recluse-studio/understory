@@ -258,7 +258,7 @@ export function ConnectionEnvironmentRow(props: {
           ) : null}
           {props.environment.isRelayManaged ? (
             <Text className="text-sm text-foreground-muted">
-              {gt`Managed by ${{ product: "Undrstry Connect" }}. Tunnel details update automatically.`}
+              <T>Undrstry Connect is unavailable. Add a direct route in environment settings.</T>
             </Text>
           ) : (
             <ConnectionFormField

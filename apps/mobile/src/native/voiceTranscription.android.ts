@@ -97,15 +97,18 @@ async function runOperation<T>(
     throwIfVoiceTranscriptionAborted(signal);
     const code =
       typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
+    const detail =
+      typeof code === "string" && Object.hasOwn(nativeErrorMessages, code)
+        ? nativeErrorMessages[code]
+        : undefined;
     throw new VoiceTranscriptionError({
       code: code === "unavailable" || code === "unsupported-locale" ? code : fallbackCode,
-      message:
-        m(typeof code === "string" ? nativeErrorMessages[code] : undefined) ??
-        (fallbackCode === "preparation-failed"
-          ? m(
-              msg`Voice transcription could not prepare this language. Check ${{ service: "Google speech services" }} and try again.`,
-            )
-          : m(msg("Voice transcription failed."))),
+      message: m(
+        detail ??
+          (fallbackCode === "preparation-failed"
+            ? msg`Voice transcription could not prepare this language. Check ${{ service: "Google speech services" }} and try again.`
+            : msg("Voice transcription failed.")),
+      ),
       cause: error,
     });
   } finally {

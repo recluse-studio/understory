@@ -1,11 +1,9 @@
 import { AuthOrchestrationOperateScope } from "@undrstrytools/contracts";
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 
-import { canMaintainEnvironment, findEnvironmentUpdate } from "./environment-maintenance";
+import { canManageEnvironmentProviders } from "./environment-maintenance";
 
-afterEach(() => vi.unstubAllGlobals());
-
-describe("environment maintenance access", () => {
+describe("environment provider updates", () => {
   it("requires a connected authenticated session with operate permission", () => {
     const session = {
       authenticated: true,
@@ -17,23 +15,23 @@ describe("environment maintenance access", () => {
       },
       scopes: [AuthOrchestrationOperateScope],
     };
-    expect(canMaintainEnvironment(session, true)).toBe(true);
-    expect(canMaintainEnvironment(session, false)).toBe(false);
-    expect(canMaintainEnvironment({ ...session, authenticated: false }, true)).toBe(false);
-    expect(canMaintainEnvironment({ ...session, scopes: [] }, true)).toBe(false);
+    expect(canManageEnvironmentProviders(session, true)).toBe(true);
+    expect(canManageEnvironmentProviders(session, false)).toBe(false);
+    expect(canManageEnvironmentProviders({ ...session, authenticated: false }, true)).toBe(false);
+    expect(canManageEnvironmentProviders({ ...session, scopes: [] }, true)).toBe(false);
     const { scopes: _, ...legacy } = session;
-    expect(canMaintainEnvironment(legacy, true)).toBe(false);
-    expect(canMaintainEnvironment(null, true)).toBe(false);
+    expect(canManageEnvironmentProviders(legacy, true)).toBe(false);
+    expect(canManageEnvironmentProviders(null, true)).toBe(false);
   });
 
   it.each([
-    { permissions: ["environment:maintain"], expected: true },
-    { permissions: ["providers:manage"], expected: false },
+    { permissions: ["environment:maintain"], expected: false },
+    { permissions: ["providers:manage"], expected: true },
   ] as const)(
     "honors exact permissions over legacy scopes: $permissions",
     ({ permissions, expected }) => {
       expect(
-        canMaintainEnvironment(
+        canManageEnvironmentProviders(
           {
             authenticated: true,
             auth: {
@@ -51,39 +49,4 @@ describe("environment maintenance access", () => {
       ).toBe(expected);
     },
   );
-});
-
-describe("environment release checks", () => {
-  const signal = new AbortController().signal;
-  const feed = (...tags: ReadonlyArray<string>) =>
-    new Response(
-      `<feed><id>tag:github.com,2008:https://github.com/pingdotgg/undrstrycode/releases</id>${tags
-        .map((tag) => `<entry><id>tag:github.com,2008:Repository/1/${tag}</id></entry>`)
-        .join("")}</feed>`,
-    );
-
-  it("keeps nightly and preview hosts on their channel without using the anonymous API quota", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (url: string) =>
-        url === "https://github.com/pingdotgg/undrstrycode/releases.atom"
-          ? feed(
-              "desktop-preview",
-              "v1.0.0-preview.20260924.3",
-              "v1.0.0-nightly.20260924.2",
-              "v1.0.0",
-              "v1.0.0-nightly.20260923.1",
-            )
-          : new Response(null, { status: 403 }),
-      ),
-    );
-    expect(await findEnvironmentUpdate("1.0.0-nightly.20260923.1", signal)).toBe(
-      "1.0.0-nightly.20260924.2",
-    );
-    expect(await findEnvironmentUpdate("1.0.0-nightly.20260924.2", signal)).toBeNull();
-    expect(await findEnvironmentUpdate("1.0.0-preview.20260923.1", signal)).toBe(
-      "1.0.0-preview.20260924.3",
-    );
-    expect(await findEnvironmentUpdate("1.0.0-preview.20260925.1", signal)).toBeNull();
-  });
 });

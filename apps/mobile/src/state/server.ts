@@ -1,3 +1,4 @@
+import { createServerEnvironmentAtoms } from "@undrstrytools/client-runtime/state/server";
 import { createEnvironmentServerConfigsAtom } from "@undrstrytools/client-runtime/state/shell";
 
 import { environmentCatalog } from "../connection/catalog";
@@ -17,7 +18,6 @@ export const serverEnvironment = createServerEnvironmentAtoms(connectionAtomRunt
   modelCapabilityProfiles: true,
   omitRefreshedProviders: true,
 });
-export const describeOutdatedServer = createOutdatedServerDescriptionCommand(connectionAtomRuntime);
 export const environmentServerConfigsAtom = createEnvironmentServerConfigsAtom({
   catalogValueAtom: environmentCatalog.catalogValueAtom,
   serverConfigValueAtom: serverEnvironment.configValueAtom,

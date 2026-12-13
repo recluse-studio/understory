@@ -98,7 +98,7 @@ Understory is an open-source control plane for coding agents. It gives the codin
 
 - [Remote access](./remote-access.md) — Undrstry Connect, LAN/Tailscale pairing, desktop SSH, multi-route failover, load balancing, and linked environments.
 - [Undrstry Connect troubleshooting](./undrstry-connect-troubleshooting.md) — Diagnosing tunnel, port 7844, DNS, clock, and account errors.
-- [Mobile notifications](./mobile-notifications.md) — Push alerts, iOS Live Activities/widgets, and Android Live Updates.
+- [Mobile notifications](./mobile-notifications.md) — Alerts while connected, iOS Live Activities and the Agent Activity widget.
 - [Guest links](./guest-links.md) — Sharing a live thread with a teammate in their browser (no account needed).
 - [Outside agents](./outside-agents.md) — Connecting Claude Code, Codex, ChatGPT, or bots to Understory over MCP, plus `undrstry thread` host scripting.
 - [Secrets](./secrets.md) — 1Password CLI references and private in-thread agent secret cards.

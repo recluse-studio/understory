@@ -10,13 +10,37 @@ import { withRelayClientTracing } from "@undrstrytools/shared/relayTracing";
 import { setConnectionTracesEnabled } from "./diagnosticsSetting";
 import * as Tracing from "./tracing";
 
-vi.mock("expo-constants", () => ({
-  default: {
-    expoConfig: {
-      extra: {},
-    },
-  },
+const extra = vi.hoisted(() => ({ observability: undefined as unknown }));
+vi.mock("expo-constants", () => ({ default: { expoConfig: { extra } } }));
+vi.mock("../../persistence/imperative", () => ({
+  loadPreferences: async () => ({ connectionTracesEnabled: false }),
 }));
+
+it("only enables a complete HTTPS tracing destination without URL credentials", () => {
+  const config = {
+    tracesUrl: "https://traces.example.test/ingest",
+    tracesDataset: "mobile",
+    tracesToken: "ingest-token",
+  };
+  for (const observability of [
+    undefined,
+    { ...config, tracesDataset: " " },
+    { ...config, tracesToken: 1 },
+    { ...config, tracesUrl: "http://traces.example.test" },
+    { ...config, tracesUrl: "https://user:password@traces.example.test" },
+    { ...config, tracesUrl: "invalid" },
+  ]) {
+    extra.observability = observability;
+    expect(Tracing.resolveTracingConfig()).toBeNull();
+  }
+  extra.observability = {
+    ...config,
+    tracesUrl: " " + config.tracesUrl,
+    tracesToken: " ingest-token ",
+  };
+  expect(Tracing.resolveTracingConfig()).toEqual(config);
+  extra.observability = undefined;
+});
 
 const layerTracingTo = (fetchFn: typeof fetch) =>
   Tracing.layerFromConfig(

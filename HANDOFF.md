@@ -2,21 +2,23 @@
 
 Updated 13 December 2026 · `/Users/drewwiberg/dev/understory` · local `main`
 
-Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. H01 cleared the server type errors. H02 passed the [direct pairing and reconnection check](docs/understory/CHECKLIST.md#verification). H03 cleared the [web type errors](docs/understory/CHECKLIST.md#web).
+Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. H01 cleared the server type errors. H02 passed the [direct pairing and reconnection check](docs/understory/CHECKLIST.md#verification). H03 cleared the [web type errors](docs/understory/CHECKLIST.md#web). H04 cleared the [React Native type errors](docs/understory/CHECKLIST.md#react-native).
 
 ## [Full checklist](docs/understory/CHECKLIST.md)
 
 | Status on 13 December                                                       | Items | Scope                                                                                 |
 | --------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------- |
-| [Open](docs/understory/CHECKLIST.md#open-work)                              |    22 | Mobile typechecks, build and release scripts, live review, typography and styling     |
-| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    59 | Repository cleanup, design, feature removals, performance, packaging and verification |
+| [Open](docs/understory/CHECKLIST.md#open-work)                              |    21 | Nitro typecheck, build and release scripts, live review, typography and styling       |
+| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    60 | Repository cleanup, design, feature removals, performance, packaging and verification |
 | [Optional and deferred](docs/understory/CHECKLIST.md#optional-and-deferred) |     9 | Interaction ideas, further optimization and platform checks                           |
 
 In H02, Electron issued a one-use link that Chrome redeemed directly. The desktop session kept one copy of the original project and thread across route changes and recovered an edit made while offline. A second server read the thread and lost access on unlink. Both servers ran locally. LAN, Tailscale HTTPS and SSH used isolated test routes. [Live network checks](docs/understory/CHECKLIST.md#live-app-review) remain open.
 
 In H03 the web typecheck went from 47 errors in 12 files to zero. The command palette opens again. First launch, provider setup and project imports use the [self-hosted setup page](apps/web/src/routes/setup.tsx). A browser can redeem a fresh pairing link even when the pairing page is already open.
 
-The last [React Native and Nitro checks](docs/understory/CHECKLIST.md#typechecks) recorded 242 errors in 53 files. Desktop passed in H02. The server typecheck and 12 startup, automatic pull and webhook tests passed in H01.
+H04 brought the React Native typecheck from 207 errors in 47 files to zero. The app now uses saved connections and direct pairing. Provider updates and local notifications are independent of hosted accounts. The iOS and Android JavaScript bundles built successfully, and [321 focused checks passed](docs/understory/CHECKLIST.md#verification). [Mobile alerts](docs/user/mobile-notifications.md) follow live connections. They cannot reach a suspended or disconnected app through background push.
+
+The last [Nitro check](docs/understory/CHECKLIST.md#nitro) recorded 35 errors in six files. Desktop passed in H02. The server typecheck and 12 startup, automatic pull and webhook tests passed in H01.
 
 At the previous hand-off, all 1,503 focused checks passed. Desktop, shared, client runtime and scripts passed their typechecks. The web and server bundles built successfully.
 

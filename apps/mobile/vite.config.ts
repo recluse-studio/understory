@@ -32,6 +32,7 @@ const reactTests = [
   "src/components/ui/SearchField.test.tsx",
   "src/features/files/ZipArchiveView.test.tsx",
   "src/features/pull-requests/guide/useReviewGuide.test.tsx",
+  "src/features/settings/SettingsNotificationsRouteScreen.test.tsx",
   "src/features/settings/SettingsServerControlsRouteScreen.test.tsx",
   "src/features/settings/SettingsScheduledTasksRouteScreen.test.tsx",
   "src/features/settings/components/BranchNamingSettings.test.tsx",
@@ -69,10 +70,6 @@ const babelConfig = require("./babel.config.js")({ cache: () => {} });
 const testPlatform = process.env.UNDRSTRY_MOBILE_TEST_PLATFORM === "android" ? "android" : "ios";
 
 export default defineConfig({
-  resolve: {
-    // gt-react-native loads react-native; its testing entry does not, and renders English with no provider.
-    alias: [{ find: /^gt-react-native$/, replacement: "gt-react-native/testing" }],
-  },
   test: {
     hookTimeout: 60_000,
     testTimeout: 60_000,

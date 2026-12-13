@@ -96,8 +96,7 @@ project. pnpm gives each patch hash a new package path; Pods can otherwise keep 
 previous directory.
 
 If your Xcode account only has a Personal Team, use a bundle identifier you control and opt into the
-reduced-capability local build. Personal Team builds omit the widget and share extensions, push
-entitlement, and native Sign in with Apple entitlement; builds without this opt-in are unchanged.
+reduced-capability local build. Personal Team builds omit the widget and share extensions and the push entitlement.
 
 ```bash
 UNDRSTRYCODE_IOS_PERSONAL_TEAM=1 \
@@ -146,9 +145,7 @@ Preview and production variants use Expo fingerprinting so OTA updates only reac
 
 The development variant uses `appVersion` to avoid recalculating the native fingerprint for each Metro launch manifest. `MOBILE_VERSION_POLICY` can override either default. If you distribute a custom Release build with the development identity and publish OTA updates to it, set `MOBILE_VERSION_POLICY=fingerprint` for both its build and updates. Changing the runtime policy requires a native rebuild for OTA matching; an existing dev client can still load local Metro bundles.
 
-For preview or production EAS environments, set `UNDRSTRYCODE_CLERK_PUBLISHABLE_KEY`,
-`UNDRSTRYCODE_CLERK_JWT_TEMPLATE`, and `UNDRSTRYCODE_RELAY_URL`
-as EAS environment variables. Expo config maps the canonical values into the mobile build.
+Preview and production builds support direct pairing without hosted account credentials.
 
 Create a PR preview dev-client build manually:
 

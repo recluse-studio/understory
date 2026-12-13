@@ -50,6 +50,8 @@ it.each([false, true])(
 it.each([
   ["preparation", "storage", /disk|storage|space/i],
   ["transcription", "storage", /disk|storage|space/i],
+  ["preparation", "unknown", /could not prepare this language/i],
+  ["transcription", "constructor", /voice transcription failed/i],
 ] as const)("preserves an actionable %s error: %s", async (phase, code, expected) => {
   vi.resetAllMocks();
   resetVoiceInputGlobalsForTests();

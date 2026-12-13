@@ -1,4 +1,3 @@
-import type { RelayAgentActivityAggregateState } from "@undrstrytools/contracts/relay";
 import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../i18n/messages";
@@ -10,10 +9,8 @@ import type { AgentActivityProps, AgentActivityText } from "./AgentActivity";
 export const AGENT_ACTIVITY_WIDGET_STALE_AFTER_MS = 10 * 60_000;
 
 export type AgentActivityWidgetSource =
-  | { readonly kind: "signed-out" }
-  | { readonly kind: "unavailable" }
-  | { readonly kind: "loading" }
-  | { readonly kind: "snapshot"; readonly aggregate: RelayAgentActivityAggregateState | null };
+  | { readonly kind: "disabled" }
+  | { readonly kind: "snapshot"; readonly aggregate: AgentActivityProps | null };
 
 function countTable(maxCount: number, format: (count: number) => string) {
   return Object.fromEntries(
@@ -94,13 +91,9 @@ export function agentActivityWidgetTimeline(
       text: agentActivityText(0, resolve),
       title: "Understory",
       subtitle:
-        source.kind === "signed-out"
-          ? resolve(msg`Sign in to ${{ product: "Undrstry Connect" }} to see agents`)
-          : source.kind === "unavailable"
-            ? resolve(msg`Couldn't reach ${{ product: "Undrstry Connect" }}`)
-            : source.kind === "loading"
-              ? resolve(msg("Loading agents…"))
-              : resolve(msg("No active agents")),
+        source.kind === "disabled"
+          ? resolve(msg("Enable Live Activity Updates in Notifications"))
+          : resolve(msg("No active agents")),
       activeCount: 0,
       updatedAt,
       activities: [],

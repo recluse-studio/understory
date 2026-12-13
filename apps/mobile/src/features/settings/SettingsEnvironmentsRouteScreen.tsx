@@ -1,25 +1,18 @@
 import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useNavigation } from "@react-navigation/native";
-import { useAtomValue } from "@effect/atom-react";
-import { managedRelaySessionAtom } from "@undrstrytools/client-runtime/relay";
 import type { EnvironmentId } from "@undrstrytools/contracts";
-import { useRef, useState } from "react";
 import { View } from "react-native";
-import { RefreshControl } from "../../components/ui/RefreshControl";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText as Text } from "../../components/ui/AppText";
 
 import { SettingsScreen } from "./components/SettingsScreen";
-import { CloudEnvironmentRows } from "../connection/CloudEnvironmentRows";
 import { LocalEnvironmentList } from "../connection/LocalEnvironmentList";
 import { PullRequestRoutingSettings } from "../connection/PullRequestRoutingSettings";
 import { splitEnvironmentSections } from "../connection/environmentSections";
 import { useUniwindTheme } from "../../lib/useUniwindTheme";
 import { useRemoteConnections } from "../../state/use-remote-environment-registry";
-import { relayEnvironmentDiscovery } from "../../state/relay";
-import { useAtomCommand } from "../../state/use-atom-command";
 
 export function SettingsEnvironmentsRouteScreen() {
   const gt = useGT();
@@ -33,55 +26,16 @@ export function SettingsEnvironmentsRouteScreen() {
   } = useRemoteConnections();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const environmentSections = splitEnvironmentSections({
-    connectedEnvironments,
-    cloudEnvironments: null,
-  });
-  const { localEnvironments, connectedCloudEnvironments } = environmentSections;
-  const pinnedEnvironments = [
-    ...localEnvironments.filter((environment) => environment.isPinned),
-    ...connectedCloudEnvironments.filter((environment) => environment.isPinned),
-  ];
-  const unpinnedLocalEnvironments = localEnvironments.filter(
-    (environment) => !environment.isPinned,
-  );
-  const unpinnedCloudEnvironments = connectedCloudEnvironments.filter(
-    (environment) => !environment.isPinned,
-  );
+  const { pinnedEnvironments, unpinnedEnvironments } =
+    splitEnvironmentSections(connectedEnvironments);
   const headerIconColor = useUniwindTheme()["--color-icon"];
-  const relaySession = useAtomValue(managedRelaySessionAtom);
-  const refreshRelayEnvironments = useAtomCommand(
-    relayEnvironmentDiscovery.refresh,
-    "relay environment refresh",
-  );
-  const [isRefreshingCloud, setIsRefreshingCloud] = useState(false);
-  const cloudRefreshPendingRef = useRef(false);
-  async function refreshCloudEnvironments() {
-    if (!relaySession || cloudRefreshPendingRef.current) return;
-    cloudRefreshPendingRef.current = true;
-    setIsRefreshingCloud(true);
-    await refreshRelayEnvironments();
-    cloudRefreshPendingRef.current = false;
-    setIsRefreshingCloud(false);
-  }
-
   const openEnvironment = (environmentId: EnvironmentId) => {
     navigation.navigate("SettingsEnvironmentDetail", { environmentId });
   };
-  const handleUpdateEnvironment = onUpdateEnvironment;
 
   return (
     <SettingsScreen
       title={gt`Environments`}
-      refresh={
-        relaySession
-          ? {
-              accessibilityLabel: gt`Refresh cloud environments`,
-              disabled: isRefreshingCloud,
-              onPress: () => void refreshCloudEnvironments(),
-            }
-          : undefined
-      }
       actions={[
         {
           accessibilityLabel: gt`Add environment`,
@@ -100,14 +54,6 @@ export function SettingsEnvironmentsRouteScreen() {
         contentContainerStyle={{
           paddingBottom: Math.max(insets.bottom, 18) + 18,
         }}
-        refreshControl={
-          relaySession ? (
-            <RefreshControl
-              refreshing={isRefreshingCloud}
-              onRefresh={() => void refreshCloudEnvironments()}
-            />
-          ) : undefined
-        }
       >
         {pinnedEnvironments.length > 0 ? (
           <View collapsable={false} className="mb-5 gap-3">
@@ -125,14 +71,12 @@ export function SettingsEnvironmentsRouteScreen() {
               onRemove={onRemoveEnvironmentPress}
               onSetEnabled={onSetEnvironmentEnabled}
               onSetPinned={onSetEnvironmentPinned}
-              onUpdate={handleUpdateEnvironment}
+              onUpdate={onUpdateEnvironment}
             />
           </View>
         ) : null}
 
-        {/* Its empty state would claim nothing is connected while saved Undrstry Connect rows are listed below. */}
-        {unpinnedLocalEnvironments.length > 0 ||
-        (pinnedEnvironments.length === 0 && connectedCloudEnvironments.length === 0) ? (
+        {unpinnedEnvironments.length > 0 || pinnedEnvironments.length === 0 ? (
           <View collapsable={false} className={pinnedEnvironments.length > 0 ? "gap-3" : undefined}>
             {pinnedEnvironments.length > 0 ? (
               <View className="px-1">
@@ -142,7 +86,7 @@ export function SettingsEnvironmentsRouteScreen() {
               </View>
             ) : null}
             <LocalEnvironmentList
-              environments={unpinnedLocalEnvironments}
+              environments={unpinnedEnvironments}
               expandedId={null}
               onToggle={openEnvironment}
               opensDetails
@@ -150,19 +94,11 @@ export function SettingsEnvironmentsRouteScreen() {
               onRemove={onRemoveEnvironmentPress}
               onSetEnabled={onSetEnvironmentEnabled}
               onSetPinned={onSetEnvironmentPinned}
-              onUpdate={handleUpdateEnvironment}
+              onUpdate={onUpdateEnvironment}
             />
           </View>
         ) : null}
 
-        {/* Keep connected relays visible and removable without cloud config or sign-in; this component gates discovery. */}
-        <CloudEnvironmentRows
-          connectedCloudEnvironments={unpinnedCloudEnvironments}
-          onOpenEnvironment={openEnvironment}
-          onSetEnvironmentEnabled={onSetEnvironmentEnabled}
-          onSetEnvironmentPinned={onSetEnvironmentPinned}
-          onRemoveEnvironment={onRemoveEnvironmentPress}
-        />
         <PullRequestRoutingSettings />
       </ScrollView>
     </SettingsScreen>
