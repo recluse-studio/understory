@@ -2,17 +2,19 @@
 
 Updated 13 December 2026 · `/Users/drewwiberg/dev/understory` · local `main`
 
-Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. The next priority is to restore passing typechecks.
+Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. H01 cleared the server type errors. H02 covers [direct pairing and reconnection](docs/understory/CHECKLIST.md#live-app-review).
 
 ## [Full checklist](docs/understory/CHECKLIST.md)
 
 | Status on 13 December                                                       | Items | Scope                                                                                 |
 | --------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------- |
-| [Open](docs/understory/CHECKLIST.md#open-work)                              |    25 | Typechecks, build and release scripts, live review, typography and mobile styling     |
-| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    56 | Repository cleanup, design, feature removals, performance, packaging and verification |
+| [Open](docs/understory/CHECKLIST.md#open-work)                              |    24 | Typechecks, build and release scripts, live review, typography and mobile styling     |
+| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    57 | Repository cleanup, design, feature removals, performance, packaging and verification |
 | [Optional and deferred](docs/understory/CHECKLIST.md#optional-and-deferred) |     9 | Interaction ideas, further optimization and platform checks                           |
 
-All 1,503 focused checks passed. Four apps still reported [350 type errors across 73 files](docs/understory/CHECKLIST.md#type-errors-by-file). Those file entries break down the four open typechecks. Desktop, shared, client runtime and scripts passed their typechecks. The web and server bundles built at the previous hand-off.
+The server typecheck passed with zero errors in H01. All 12 startup, automatic pull and webhook tests passed. The last checks of web, React Native and Nitro reported [346 type errors across 69 files](docs/understory/CHECKLIST.md#type-errors-by-file).
+
+At the previous hand-off, all 1,503 focused checks passed. Desktop, shared, client runtime and scripts passed their typechecks. The web and server bundles built successfully.
 
 ---
 

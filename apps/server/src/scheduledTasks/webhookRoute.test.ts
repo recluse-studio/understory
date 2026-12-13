@@ -26,7 +26,6 @@ import {
   type WebhookTriggerResult,
 } from "./ScheduledTaskService.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
-import { CLOUD_MINT_PUBLIC_KEY, RELAY_ISSUER_SECRET } from "../cloud/config.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as RelayDeliveryProof from "./RelayDeliveryProof.ts";
 import { WEBHOOK_MAX_BODY_BYTES } from "./webhookRoute.ts";
@@ -42,8 +41,8 @@ const mintKeys = NodeCrypto.generateKeyPairSync("ed25519", {
   publicKeyEncoding: { format: "pem", type: "spki" },
 });
 const linkedSecrets: ReadonlyMap<string, string> = new Map([
-  [CLOUD_MINT_PUBLIC_KEY, mintKeys.publicKey],
-  [RELAY_ISSUER_SECRET, relayIssuer],
+  ["cloud_mint_public_key", mintKeys.publicKey],
+  ["relay_issuer", relayIssuer],
 ]);
 
 const relayProof = Effect.fn("relayProof")(function* (claims: {
@@ -89,7 +88,6 @@ const handlerFor = (
   trigger: (
     request: WebhookTriggerRequest,
   ) => Effect.Effect<WebhookTriggerResult, ScheduledTaskError>,
-  secrets: ReadonlyMap<string, string> = linkedSecrets,
 ) =>
   HttpRouter.toWebHandler(
     HttpApiBuilder.layer(WebhookTestApi).pipe(
@@ -101,7 +99,7 @@ const handlerFor = (
         Layer.mock(ServerSecretStore.ServerSecretStore)({
           get: (name) =>
             Effect.succeed(
-              Option.map(Option.fromUndefinedOr(secrets.get(name)), (value) =>
+              Option.map(Option.fromUndefinedOr(linkedSecrets.get(name)), (value) =>
                 new TextEncoder().encode(value),
               ),
             ),

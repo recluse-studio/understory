@@ -1,8 +1,8 @@
 # Understory checklist
 
-[6.3 hand-off](../../HANDOFF.md) · 13 December 2026 · Checked against `6fbdfdf564` on local `main`
+[6.3 hand-off](../../HANDOFF.md) · 13 December 2026 · Local `main` · Original baseline `6fbdfdf564`
 
-**Start with the four failing app typechecks.** The web and server builds passed at hand-off. The compiler still reports 350 errors in 73 files. Several errors can come from one missing import or service, so recheck each package after fixing shared dependencies.
+**H01 complete.** The server now has zero type errors. [Direct pairing and reconnection](#live-app-review) come next. The last checks of web, React Native and Nitro reported 346 errors in 69 files.
 
 [Open work](#open-work) · [Completed work](#completed-work) · [Optional and deferred](#optional-and-deferred) · [Type errors by file](#type-errors-by-file)
 
@@ -12,17 +12,16 @@ Checked items have code, a commit or a recorded test result behind them. An empt
 
 ### Typechecks
 
-Each app links to its affected files. The 73 file entries are a breakdown of the four tasks below. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check the result.
+The table counts remaining errors. The [file breakdown](#type-errors-by-file) tracks all 73 original files, including the four resolved in H01. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check the result.
 
 | App                           |  Errors |  Files | Start here                                                          |
 | ----------------------------- | ------: | -----: | ------------------------------------------------------------------- |
-| [Server](#server)             |       4 |      4 | Three stale test imports and one service identifier                 |
+| [Server](#server)             |       0 |      0 | H01 passed the server typecheck                                     |
 | [Web](#web)                   |     104 |     16 | Chat, command palette and sidebar account for 84 errors             |
 | [React Native](#react-native) |     207 |     47 | Server state, startup and removed services before dependent screens |
 | [Nitro](#nitro)               |      35 |      6 | Live activities, account state and outdated server actions          |
-| **Total**                     | **350** | **73** |                                                                     |
+| **Total**                     | **346** | **69** |                                                                     |
 
-- [ ] Get the server package to zero errors and rerun startup and webhook tests.
 - [ ] Get the web package to zero errors and rerun the affected browser tests.
 - [ ] Get React Native to zero errors and rerun the affected screen and state tests.
 - [ ] Get Nitro to zero errors and rerun the affected settings, notification and device tests.
@@ -126,7 +125,7 @@ All 11 [planned stages](DEPRECATION-PLAN.md) have commits and passing [retiremen
 
 ### Verification
 
-The 13 December run covered 22 test files. The build results below come from the 12 December hand-off on the same application code.
+The original 13 December run covered 22 test files. The build results below come from the 12 December hand-off, before H01.
 
 - [x] Install dependencies with the lockfile frozen.
 - [x] Build the web production bundle.
@@ -136,6 +135,7 @@ The 13 December run covered 22 test files. The build results below come from the
 - [x] Pass 18 shared thread link tests and the mobile appearance test.
 - [x] Pass 18 web tests for the theme, sidebar, typing pause and composer input. The earlier composer import failure no longer reproduces.
 - [x] Pass all 1,420 React Compiler checks.
+- [x] **H01** Pass the server typecheck with zero errors and rerun all 12 startup, automatic pull and webhook tests successfully.
 - [x] Pass the desktop package typecheck.
 - [x] Pass the shared package typecheck.
 - [x] Pass the client runtime package typecheck.
@@ -159,14 +159,14 @@ The original design deliberately kept labeled right-panel tabs, monospace code c
 
 ## Type errors by file
 
-Each link points to the first diagnostic reported in that file on 13 December. The number in parentheses counts all diagnostics in that file. Check a box when that file no longer reports errors, including when another fix clears them. A single change can clear several files.
+The number in parentheses counts the original errors in each file on 13 December. Open entries link to the first reported error. Check a box when that file no longer reports errors, including when another fix clears them.
 
 ### Server
 
-- [ ] [webhookRoute.test.ts](../../apps/server/src/scheduledTasks/webhookRoute.test.ts#L29) (1) — Replace the removed Cloud configuration fixture in the webhook tests.
-- [ ] [serverRuntimeStartup.test.ts](../../apps/server/src/serverRuntimeStartup.test.ts#L42) (1) — Update the startup test setup to run without the deleted awareness relay.
-- [ ] [serverRuntimeStartup.autoPull.test.ts](../../apps/server/src/serverRuntimeStartup.autoPull.test.ts#L29) (1) — Remove the same relay dependency from the automatic pull tests.
-- [ ] [environmentKeys.ts](../../apps/server/src/service/environmentKeys.ts#L128) (1) — Align the signing key’s Effect service identifier with its current module.
+- [x] [webhookRoute.test.ts](../../apps/server/src/scheduledTasks/webhookRoute.test.ts#L43) (1) — Supply signed delivery test data through the secret store without the deleted Cloud configuration.
+- [x] [serverRuntimeStartup.test.ts](../../apps/server/src/serverRuntimeStartup.test.ts#L116) (1) — Run startup tests without the retired awareness relay.
+- [x] [serverRuntimeStartup.autoPull.test.ts](../../apps/server/src/serverRuntimeStartup.autoPull.test.ts#L178) (1) — Remove the relay and use the current startup signal to verify when automatic pull begins.
+- [x] [environmentKeys.ts](../../apps/server/src/service/environmentKeys.ts#L128) (1) — Match the signing key’s Effect service identifier to its current module.
 
 ### Web
 

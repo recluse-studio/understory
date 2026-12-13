@@ -5,7 +5,6 @@ import { DEFAULT_SIGNAL_EXPORT } from "@undrstrytools/shared/observability";
 import * as OtelEnvironment from "@undrstrytools/shared/otelEnvironment";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
-import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import { HttpServer } from "effect/http";
@@ -26,20 +25,18 @@ import * as ThreadLaunch from "./orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadManagement from "./orchestration-v2/ThreadManagementService.ts";
 import * as ExternalLauncher from "./process/externalLauncher.ts";
 import * as ProjectService from "./project/ProjectService.ts";
-import * as AgentAwarenessRelay from "./relay/AgentAwarenessRelay.ts";
 import { ServerActivation } from "./serverActivation.ts";
 import * as ServerLifecycleEvents from "./serverLifecycleEvents.ts";
 import * as ServerRuntimeStartup from "./serverRuntimeStartup.ts";
 import * as ServerSettings from "./serverSettings.ts";
-import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
 import * as AnalyticsService from "./telemetry/AnalyticsService.ts";
 import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
 
 it.effect("parks automatic pull until activation without delaying command readiness", () =>
   Effect.gen(function* () {
     const activation = yield* Deferred.make<void>();
-    const prepared = yield* Deferred.make<void>();
-    const commitTrial = yield* Deferred.make<void>();
+    const waitingForAuxiliary = yield* Deferred.make<void>();
+    const auxiliaryParked = yield* Deferred.make<void>();
     const statusCalled = yield* Deferred.make<string>();
     const statusInterrupted = yield* Deferred.make<void>();
     const cwd = "/auto-pull-project";
@@ -115,7 +112,6 @@ it.effect("parks automatic pull until activation without delaying command readin
       }),
       Layer.mock(Orchestrator.OrchestratorV2)({ recoverDelegatedTasks: Effect.void }),
       Layer.mock(ProviderSessionManager.ProviderSessionManagerV2)({ shutdown: Effect.void }),
-      Layer.mock(AgentAwarenessRelay.AgentAwarenessRelay)({ start: () => Effect.void }),
       Layer.mock(EffectWorker.OrchestrationEffectWorkerV2)({ runOnce: () => Effect.never }),
       Layer.mock(ServerLifecycleEvents.ServerLifecycleEvents)({
         publish: (event) => Effect.succeed({ ...event, sequence: 1 }),
@@ -149,10 +145,10 @@ it.effect("parks automatic pull until activation without delaying command readin
             Effect.onInterrupt(() => Deferred.succeed(statusInterrupted, undefined)),
           ),
       }),
-      Layer.mock(AnalyticsService.AnalyticsService)({ record: () => Effect.succeed(true) }),
-      // No provider logins or Connect link, so startup records no owners.
-      FileSystem.layerNoop({}),
-      Layer.mock(ServerSecretStore.ServerSecretStore)({ get: () => Effect.succeedNone }),
+      Layer.mock(AnalyticsService.AnalyticsService)({
+        record: () => Effect.succeed(true),
+        recordOwners: () => Effect.void,
+      }),
       NodeCrypto.layer,
       Layer.mock(EnvironmentAuth.EnvironmentAuth)({}),
       Layer.mock(ExternalLauncher.ExternalLauncher)({}),
@@ -166,12 +162,12 @@ it.effect("parks automatic pull until activation without delaying command readin
       const startup = yield* ServerRuntimeStartup.ServerRuntimeStartup;
       yield* startup.markHttpListening;
 
-      yield* Effect.raceFirst(Deferred.await(prepared), Deferred.await(statusCalled));
+      yield* Effect.raceFirst(Deferred.await(waitingForAuxiliary), Deferred.await(statusCalled));
       expect(yield* Deferred.isDone(activation)).toBe(false);
       expect(yield* Deferred.isDone(statusCalled)).toBe(false);
-      expect(yield* Deferred.isDone(prepared)).toBe(true);
+      expect(yield* Deferred.isDone(waitingForAuxiliary)).toBe(true);
 
-      yield* Deferred.succeed(commitTrial, undefined);
+      yield* Deferred.succeed(auxiliaryParked, undefined);
       yield* Deferred.await(activation);
       expect(yield* Deferred.await(statusCalled)).toBe(cwd);
       yield* startup.awaitCommandReady;
@@ -179,7 +175,9 @@ it.effect("parks automatic pull until activation without delaying command readin
       Effect.provide(
         ServerRuntimeStartup.layerWithOptions({
           activate: Deferred.succeed(activation, undefined).pipe(Effect.asVoid),
-          awaitAuxiliaryParked: Effect.void,
+          awaitAuxiliaryParked: Deferred.succeed(waitingForAuxiliary, undefined).pipe(
+            Effect.andThen(Deferred.await(auxiliaryParked)),
+          ),
         }).pipe(Layer.provide(dependencies)),
       ),
       Effect.provideService(ServerActivation, Deferred.await(activation)),
