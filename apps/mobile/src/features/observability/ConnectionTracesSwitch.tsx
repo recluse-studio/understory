@@ -9,7 +9,7 @@ import { SettingsSwitchRow } from "../settings/components/SettingsSwitchRow";
 import { setConnectionTracesEnabled } from "./diagnosticsSetting";
 import { resolveTracingConfig } from "./tracing";
 
-/** False in builds without relay tracing configured, where there is nothing to turn off. */
+/** False in builds without tracing configured, where there is nothing to turn off. */
 export const connectionTracesAvailable = resolveTracingConfig() !== null;
 
 // Shared by every switch, so a save that finishes after a newer change cannot turn sending back on.
@@ -32,7 +32,6 @@ async function applyConnectionTracesChange(
   if (value) setConnectionTracesEnabled(true);
 }
 
-/** The phone's Undrstry Connect connection traces, separate from crash reports. */
 export function ConnectionTracesSwitch() {
   const preferences = useAtomValue(mobilePreferencesAtom);
   const savePreferences = useAtomCommand(saveMobilePreferences, { reportFailure: false });

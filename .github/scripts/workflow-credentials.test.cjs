@@ -24,13 +24,13 @@ const runsProjectCode = (block) =>
     block,
   );
 
-test("the web preview gives the Vercel token to the deploy step only, after an install without lifecycle scripts", () => {
-  const deploy = jobs("workflows/web-preview.yml").deploy;
-  assert.doesNotMatch(deploy.split(/^ {4}steps:\n/m)[0], /secrets\./);
-  const withSecrets = steps(deploy).filter((step) => step.includes("secrets."));
-  assert.equal(withSecrets.length, 1);
-  assert.match(withSecrets[0], /name: Deploy preview/);
-  assert.match(deploy, /run-install: \|\n {12}args:\n {14}- --ignore-scripts\n/);
+test("the macOS preview builds the untrusted bundle without signing secrets or write access", () => {
+  const preview = read("workflows/desktop-macos-preview.yml");
+  assert.match(preview, /^permissions:\n  contents: read$/m);
+  assert.doesNotMatch(preview, /secrets\.|: write$|write-all/m);
+  const { build } = jobs("workflows/desktop-macos-preview-publish.yml");
+  assert.match(build, /^      ref: \$\{\{ github\.sha \}\}$/m);
+  assert.match(build, /^      untrusted_bundle: true$/m);
 });
 
 const mobileWorkflows = [
@@ -67,14 +67,9 @@ test("jobs that push run this workflow's own actions", () => {
   }
 });
 
-test("release deploys give the Vercel token to the deploy step only", () => {
-  const all = jobs("workflows/release.yml");
-  for (const name of ["build_web", "build_marketing"]) {
-    assert.doesNotMatch(all[name].split(/^ {4}steps:\n/m)[0], /secrets\.VERCEL/);
-    const withToken = steps(all[name]).filter((step) => step.includes("secrets.VERCEL_TOKEN"));
-    assert.equal(withToken.length, 1);
-    assert.match(withToken[0], /name: Build staged deployment/);
-  }
+test("the shared release bundle builds without deployment credentials", () => {
+  const { build_bundle } = jobs("workflows/release.yml");
+  assert.doesNotMatch(build_bundle, /secrets\.|: write$|write-all/m);
 });
 
 test("the version override token covers this repository only", () => {

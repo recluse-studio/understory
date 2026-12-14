@@ -40,7 +40,6 @@ describe("shouldBundleCliDependency", () => {
       "transcribe-cpp",
       "@transcribe-cpp/win32-x64-cpu-vulkan",
       "koffi",
-      "@clerk/electron-passkeys",
       "node-addon-api",
     ]) {
       assert.strictEqual(shouldBundleCliDependency(id), false, id);
@@ -119,7 +118,7 @@ it.layer(NodeServices.layer)("external package dependency closure", (it) => {
       assert.deepStrictEqual(
         violations,
         [],
-        `these dependencies of external packages would be bundled away and fail to resolve under WSL: ${violations.join(", ")}`,
+        `these dependencies of external packages would be bundled away and fail to resolve in the CLI archive: ${violations.join(", ")}`,
       );
     }),
   );

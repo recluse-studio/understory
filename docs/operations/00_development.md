@@ -12,7 +12,7 @@ curl -fsSL https://vite.plus | bash
 On Windows, clone with long paths enabled so `.repos/` checks out cleanly:
 
 ```powershell
-git clone -c core.longpaths=true https://github.com/pingdotgg/undrstrycode.git
+git clone -c core.longpaths=true https://github.com/recluse-studio/understory.git
 ```
 
 From the repository root:
@@ -26,15 +26,7 @@ Open the pairing URL printed by the dev runner (the bare origin does not authent
 
 ## Forge mirror (optional)
 
-GitHub is the source of truth; [source.tanstack.com/@pingdotgg/undrstrycode](https://source.tanstack.com/@pingdotgg/undrstrycode) is a two-way mirror for parallel agent work:
-
-```sh
-git remote set-url origin https://source.tanstack.com/@pingdotgg/undrstrycode.git
-git remote add github https://github.com/pingdotgg/undrstrycode.git
-src auth login --web && src auth setup-git
-```
-
-With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still merge on GitHub, and numbers can differ between forges—use the GitHub number in text that reaches GitHub.
+Check `git remote get-url origin` before using a forge CLI. The fork lives at [recluse-studio/understory](https://github.com/recluse-studio/understory). If you use a mirror, check which repository the CLI targets before creating issues or pull requests. Keep the upstream project on a separate remote.
 
 ## Running dev servers
 
@@ -45,9 +37,20 @@ With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still me
 - **Sharing:** `vp run dev --share` exposes the web port over Tailscale and prints a pairing URL. Add `--built` to serve `apps/web/dist` via `vp build --watch` (no HMR, faster over slow links). Never set `VITE_HTTP_URL` or `VITE_WS_URL` in dev—Vite proxies `/api` and `/ws` single-origin.
 - **Startup profiling:** `vp run profile:startup` captures the first 20 s of Node processes under `.undrstry/startup-profiles/<timestamp>`.
 
-### Replay provider
+### Approvals and questions without model credits
 
-`vp run dev` registers `Replay (dev)` ([dev-replay-agent.ts](../../apps/server/scripts/dev-replay-agent.ts)), a local ACP agent that streams recorded transcripts without calling a paid model. Add scenarios under `SCENARIOS` pointing at a generic ACP fixture (`registry_transcript.ndjson`) or a file in `apps/server/scripts/dev-replay`.
+After `vp i`, run these browser tests from the repository root. They use local requests in headless Chromium. They need no dev server, provider login or model calls. If Chromium is missing, install the version used by this checkout with `node apps/web/node_modules/playwright/cli.js install --only-shell chromium`.
+
+```sh
+vp test run \
+  apps/web/src/components/chat/MessagesTimeline.browser.test.tsx \
+  apps/web/src/components/chat/ComposerPendingUserInputPanel.browser.test.tsx \
+  apps/web/src/components/chat/ComposerPendingUserInputPanel.navigation.browser.test.tsx
+```
+
+The timeline test opens two pending approvals and checks that allowing or declining sends each decision to the right request. The input panel checks keyboard shortcuts with different controls in focus. The navigation test enters text, selects an option and verifies both answers and the current question after leaving and returning to chat.
+
+To isolate the two state changes, append `-t 'keeps concurrent approvals actionable|retains answers, selections and question position'`. These tests cover client behavior. Live provider handshakes, network delivery and visual review require a separate app session.
 
 ### Reusable dev credential
 
@@ -62,10 +65,11 @@ Restart `vp run dev --share` and open its printed pairing URL once per browser p
 
 ## Checks
 
-- `vp run check:changed` — CI's fast checks for your branch (format, lint, knip, i18n catalogs, affected typechecks, nearby tests, and React Compiler coverage).
+- `vp run check:changed` — CI's fast checks for your branch (format, lint, knip, affected typechecks, nearby tests, and React Compiler coverage).
 - Focused iteration: `vp test run <files>`, `vp lint <files>`, `vp run --filter <pkg> typecheck`, `vp run knip:check`, `vp run lint:mobile`.
 - `apps/web` uses real Chromium (`*.browser.test.{ts,tsx}`) for DOM/React tests (no jsdom) and Node for `*.test.ts`.
-- Typechecking uses `effect-tsgo tsrs --noEmit` (`@effect/tsgo`), not `typescript` (except `apps/marketing` for Astro). On Windows, open the workspace through WSL for VS Code's `.vscode/tsdk/tsgo`.
+- Typechecking uses `effect-tsgo tsrs --noEmit` (`@effect/tsgo`). Run the package’s `vp run typecheck` from its directory on macOS, Linux or Windows.
+- To verify release metadata or build the JavaScript used in desktop previews, see [local release checks](./03_release.md#local-release-checks).
 
 ## Desktop artifacts
 
@@ -111,4 +115,4 @@ Install Rust, Python 3, and Visual Studio Build Tools (**Desktop development wit
 rustup target add x86_64-pc-windows-msvc   # or aarch64-pc-windows-msvc
 ```
 
-WSL support also requires passing the Linux CLI archive via `--wsl-runtime`; see [release runbook](./03_release.md#windows-payload-topology-and-update-validation). For signing and macOS passkeys, see [release](./03_release.md) and [Connect setup](./02_connect-setup.md#desktop-passkeys).
+The Windows packager builds the server and its native dependencies for the selected Windows architecture. See the [release runbook](./03_release.md) for the package layout, signing and macOS browser passkeys.

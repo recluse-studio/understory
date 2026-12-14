@@ -1,6 +1,4 @@
-// GT validates every locale with Intl.Locale and English Intl.DisplayNames, and selects every plural
-// branch with Intl.PluralRules; Hermes has none of them, so plural messages would render as raw ICU.
-// gt-react-native's Babel plugin would inject these; plain imports keep the Metro and Babel config unchanged.
+// Hermes needs these APIs for voice language names and plural selection in Markdown.
 import "@formatjs/intl-getcanonicallocales/polyfill";
 import "@formatjs/intl-locale/polyfill";
 // Skip shouldPolyfill(): when native Intl.DisplayNames/PluralRules are missing, FormatJS runs

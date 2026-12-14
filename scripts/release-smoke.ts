@@ -7,56 +7,19 @@ import * as NodeURL from "node:url";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
+import { readWorkspace } from "../.github/scripts/ci-changes.cjs";
+import { releasePackageFiles } from "./lib/tagged-source-version.ts";
+
 const repoRoot = NodePath.resolve(NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)), "..");
 
 const workspaceFiles = [
   "package.json",
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
-  "apps/server/package.json",
-  "apps/desktop/package.json",
-  "apps/web/package.json",
-  "apps/mobile/package.json",
-  "apps/mobile/modules/undrstry-highlights/package.json",
-  "apps/mobile/modules/undrstry-source-text/package.json",
-  "apps/mobile/modules/undrstry-review-diff/package.json",
-  "apps/mobile/modules/undrstry-terminal/package.json",
-  "apps/mobile-nitro/package.json",
-  "apps/mobile-nitro/Modules/UndrstryClerk/package.json",
-  "apps/mobile-nitro/Modules/UndrstryHighlights/package.json",
-  "apps/mobile-nitro/Modules/UndrstryMarkdown/package.json",
-  "apps/mobile-nitro/Modules/UndrstryPlatform/package.json",
-  "apps/mobile-nitro/Modules/UndrstryReviewDiff/package.json",
-  "apps/mobile-nitro/Modules/UndrstryTerminal/package.json",
-  "apps/mobile-nitro/Modules/UndrstryUIKit/package.json",
-  "apps/mobile-nitro/Modules/UndrstryVoice/package.json",
-  "infra/relay/package.json",
-  "oxlint-plugin-undrstrycode/package.json",
-  "packages/audio-cpp/package.json",
-  "packages/client-runtime/package.json",
-  "packages/contracts/package.json",
-  "packages/shared/package.json",
-  "packages/ssh/package.json",
-  "packages/tailscale/package.json",
-  "packages/provider-core/package.json",
-  "packages/provider-testing/package.json",
-  "packages/provider-pi/package.json",
-  "packages/provider-acp/package.json",
-  "packages/provider-cursor/package.json",
-  "packages/provider-muse/package.json",
-  "packages/provider-opencode/package.json",
-  "packages/issue-tracker-linear/package.json",
-  "packages/secret-provider-core/package.json",
-  "packages/secret-provider-definitions/package.json",
-  "packages/secret-provider-onepassword/package.json",
-  "packages/source-control-core/package.json",
-  "packages/source-control-cursor-origin/package.json",
-  "packages/source-control-definitions/package.json",
-  "packages/source-control-github/package.json",
-  "packages/source-control-testing/package.json",
-  "packages/effect-acp/package.json",
-  "packages/effect-codex-app-server/package.json",
-  "scripts/package.json",
+  ".pnpmfile.cjs",
+  ...readWorkspace().map(({ dir }) => `${dir}/package.json`),
+  // These file: dependencies are outside the workspace globs.
+  ...NodeFS.globSync("apps/mobile/modules/*/package.json", { cwd: repoRoot }),
 ] as const;
 
 function copyWorkspaceManifestFixture(targetRoot: string): void {
@@ -221,12 +184,6 @@ function assertMissing(path: string, message: string): void {
 const tempRoot = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "undrstry-release-smoke-"));
 
 try {
-  NodeChildProcess.execFileSync(
-    process.execPath,
-    ["--test", NodePath.resolve(repoRoot, ".github/scripts/relay-state-output.test.cjs")],
-    { stdio: "inherit" },
-  );
-
   copyWorkspaceManifestFixture(tempRoot);
 
   NodeChildProcess.execFileSync(
@@ -243,20 +200,19 @@ try {
     },
   );
 
-  NodeChildProcess.execFileSync("vp", ["install", "--lockfile-only", "--ignore-scripts"], {
-    cwd: tempRoot,
-    stdio: "inherit",
-  });
+  NodeChildProcess.execFileSync(
+    "vp",
+    ["install", "--lockfile-only", "--frozen-lockfile", "--ignore-scripts"],
+    {
+      cwd: tempRoot,
+      stdio: "inherit",
+    },
+  );
 
   const lockfile = NodeFS.readFileSync(NodePath.resolve(tempRoot, "pnpm-lock.yaml"), "utf8");
-  assertContains(lockfile, "lockfileVersion:", "Expected pnpm-lock.yaml to be regenerated.");
+  assertContains(lockfile, "lockfileVersion:", "Expected a valid release workspace lockfile.");
 
-  for (const relativePath of [
-    "apps/server/package.json",
-    "apps/desktop/package.json",
-    "apps/web/package.json",
-    "packages/contracts/package.json",
-  ]) {
+  for (const relativePath of releasePackageFiles) {
     assertPackageVersion(NodePath.resolve(tempRoot, relativePath), "9.9.9-smoke.0");
   }
 

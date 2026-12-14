@@ -9,17 +9,16 @@
 > [!IMPORTANT]
 > **Understory is an unofficial fork based on the Understory source code.** It is not affiliated with, endorsed by, sponsored by, or maintained by Undrstry Tools, Inc. "Understory", "Undrstry Connect", "Undrstry Tools", and the Undrstry logos are trademarks of Undrstry Tools, Inc. The official project lives at [github.com/pingdotgg/undrstrycode](https://github.com/pingdotgg/undrstrycode). Please send Understory bugs to [this repository](https://github.com/recluse-studio/understory/issues), not to the Understory maintainers. See [NOTICE.md](./NOTICE.md).
 
-Understory runs the coding agents on your machine and gives them one interface on desktop, web, and phone. It works with the agents you are already signed in to, including Claude Code, Codex, OpenCode, Cursor, Grok, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent.
+Understory runs coding agents on your machine and gives them one interface on desktop, web and phone. You can use agents you already have signed in, including Claude Code, Codex, OpenCode, Cursor, Antigravity, Pi and Muse Code.
 
 ## What Understory changes
 
-Understory tracks upstream Understory closely. The changes so far are identity changes:
-
-- **Name.** The app calls itself Understory wherever a person reads its name: window titles, menus, settings, notifications, command-line messages, user documentation, and every translated language.
+- **Hosting.** The server runs on your computer and serves the web app. Pair other devices directly over a reachable network or use Tailscale or SSH for remote access.
+- **Language.** The interface is in English. [Local formatting helpers](./docs/internals/14_i18n.md) handle messages and plurals.
 - **Icon.** The app icon and in-app mark are the Recluse Studio spider with a U, built from the studio's spider master. No Undrstry logo, wordmark, or icon artwork is used, and the Undrstry blueprint and night-sky icon backgrounds are gone.
 - **Notices.** This README, [NOTICE.md](./NOTICE.md), and the fork notes at the top of [CONTRIBUTING.md](./CONTRIBUTING.md) and [SECURITY.md](./SECURITY.md).
 
-Internal names stay as upstream wrote them, so upstream changes merge cleanly. These include the `@undrstrytools/*` package names, the `undrstry` command, the `~/.undrstry` data folder (the "Undrstry home"), `UNDRSTRYCODE_*` environment variables, app bundle identifiers, and code comments. These are code identifiers, not branding.
+For compatibility with existing installs, the code keeps the `@undrstrytools/*` package names, the `undrstry` command, the `~/.undrstry` data folder, `UNDRSTRYCODE_*` environment variables and app bundle identifiers.
 
 ## Install
 
@@ -42,15 +41,12 @@ Understory does not publish release builds or app store listings yet. Build it f
 
 3. Open the pairing URL that the dev runner prints.
 
-You also need one agent installed and signed in, for example [Claude Code](https://claude.com/product/claude-code) (`claude auth login`) or [Codex CLI](https://developers.openai.com/codex/cli) (`codex login`). The [development runbook](./docs/operations/00_development.md) covers ports, test data, and dev containers.
+To run agent turns, install and sign in to a provider such as [Claude Code](https://claude.com/product/claude-code) (`claude auth login`) or [Codex CLI](https://developers.openai.com/codex/cli) (`codex login`). You can [exercise approvals and questions without model credits](./docs/operations/00_development.md#approvals-and-questions-without-model-credits) using local browser tests. The [development guide](./docs/operations/00_development.md) covers ports, test data and dev containers.
 
 Do not install the `undrstry` npm package, run the `undrstry.codes` install scripts, or use the Understory app store listings to get Understory. Those install official Understory.
 
 ## Services that still belong to Undrstry
 
-Some features call services that Undrstry Tools, Inc. runs. Understory has not replaced them, so they behave as they do in Understory:
-
-- **Undrstry Connect** remote access uses Undrstry's relay and account service, and Undrstry's terms apply.
 - **Usage analytics** go to Undrstry's analytics endpoint by default. Set `UNDRSTRYCODE_TELEMETRY_ENABLED=false` to turn them off.
 - **Feedback reports** that you approve inside the app go to the Undrstry team.
 
@@ -66,7 +62,7 @@ git fetch upstream
 git merge upstream/main
 ```
 
-When upstream adds new user-facing text that names Understory, rename it in the new strings and regenerate the translation catalogs with `vp run i18n:generate` in `apps/web`, `apps/mobile`, and `apps/desktop`.
+Review upstream changes for the fork’s branding and self-hosted configuration. Edit English text in the source and run focused checks for the affected clients.
 
 ## Documentation
 

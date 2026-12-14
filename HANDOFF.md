@@ -1,15 +1,15 @@
 # Understory · 6.3-hand-off
 
-Updated 13 December 2026 · `/Users/drewwiberg/dev/understory` · local `main`
+Updated 14 December 2026 · `/Users/drewwiberg/dev/understory` · local `main`
 
-Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. H01 cleared the server type errors. H02 passed the [direct pairing and reconnection check](docs/understory/CHECKLIST.md#verification). H03 cleared the [web type errors](docs/understory/CHECKLIST.md#web). H04 cleared the [React Native type errors](docs/understory/CHECKLIST.md#react-native). H05 cleared the [Nitro type errors](docs/understory/CHECKLIST.md#nitro).
+Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. H01 cleared the server type errors. H02 passed the [direct pairing and reconnection check](docs/understory/CHECKLIST.md#verification). H03 cleared the [web type errors](docs/understory/CHECKLIST.md#web). H04 cleared the [React Native type errors](docs/understory/CHECKLIST.md#react-native). H05 cleared the [Nitro type errors](docs/understory/CHECKLIST.md#nitro). H06 completed [build and release cleanup](docs/understory/CHECKLIST.md#build-release-and-contributor-instructions).
 
 ## [Full checklist](docs/understory/CHECKLIST.md)
 
-| Status on 13 December                                                       | Items | Scope                                                                                 |
+| Status on 14 December                                                       | Items | Scope                                                                                 |
 | --------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------- |
-| [Open](docs/understory/CHECKLIST.md#open-work)                              |    20 | Build and release scripts, contributor guidance, live review, typography and styling  |
-| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    61 | Repository cleanup, design, feature removals, performance, packaging and verification |
+| [Open](docs/understory/CHECKLIST.md#open-work)                              |    16 | Live visual and connectivity review, typography and mobile styling                    |
+| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    65 | Repository cleanup, design, feature removals, performance, packaging and verification |
 | [Optional and deferred](docs/understory/CHECKLIST.md#optional-and-deferred) |     9 | Interaction ideas, further optimization and platform checks                           |
 
 In H02, Electron issued a one-use link that Chrome redeemed directly. The desktop session kept one copy of the original project and thread across route changes and recovered an edit made while offline. A second server read the thread and lost access on unlink. Both servers ran locally. LAN, Tailscale HTTPS and SSH used isolated test routes. [Live network checks](docs/understory/CHECKLIST.md#live-app-review) remain open.
@@ -20,7 +20,11 @@ H04 brought the React Native typecheck from 207 errors in 47 files to zero. The 
 
 H05 brought Nitro from 35 errors in six files to zero. It keeps saved computers, direct pairing, server versions and provider updates. Both mobile clients now use the same rules for alerts during live connections. Nitro’s device alerts and activity displays are separate opt-ins. All 205 Nitro tests passed. The iOS and Android JavaScript and release bytecode bundles built successfully. [Verification details](docs/understory/CHECKLIST.md#verification) distinguish the automated checks from physical-device testing.
 
-All four [typechecks](docs/understory/CHECKLIST.md#typechecks) in the cleanup are clear. H06 is next for [build and release cleanup](docs/understory/CHECKLIST.md#build-release-and-contributor-instructions). Desktop passed in H02. The server typecheck and 12 startup, automatic pull and webhook tests passed in H01.
+H06 used `vp run release:smoke` as the single stage test. It failed on the removed Nitro sign-in module, then passed with the current 40-project workspace and frozen lockfile. The release and preview paths no longer depend on the hosted relay, account settings, translation tools, hosted web deployment or an extra Linux archive for Windows. The [release guide](docs/operations/03_release.md#local-release-checks) covers local checks without publishing. The standalone server built with the pinned Node version and reported `0.1.14`. Electron opened an older sample thread, and the built web client started in Chromium. The [free browser examples](docs/operations/00_development.md#approvals-and-questions-without-model-credits) ran successfully.
+
+Both React Native release bundles retained local alerts, startup crash logs and optional connection tracing. They no longer include the hosted crash uploader or require cloud messaging credentials. [Verification details](docs/understory/CHECKLIST.md#verification) cover the limits of these checks.
+
+All four [typechecks](docs/understory/CHECKLIST.md#typechecks) in the cleanup are clear. H07 is next for the [live app and connectivity review](docs/understory/CHECKLIST.md#live-app-review). The H06 browser fixtures covered approval and question behavior. The full live waiting-state review and physical network checks remain open.
 
 At the previous hand-off, all 1,503 focused checks passed. Desktop, shared, client runtime and scripts passed their typechecks. The web and server bundles built successfully.
 

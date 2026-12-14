@@ -1,12 +1,10 @@
 # Understory Mobile
 
-> [!NOTE]
-> To install the released app from the App Store or Google Play, see [Mobile app](../../docs/user/install.md#mobile-app). This guide covers building it from source.
+Build the self-hosted React Native client from source. For the separate Nitro client, see the [Nitro guide](../mobile-nitro/README.md).
 
 ## Quickstart
 
-> [!NOTE]
-> Uses native modules so using Expo Go is not supported. You need to use the Expo Dev Client.
+Use the Expo Dev Client. Expo Go lacks the native modules that Understory needs.
 
 This app has three variants:
 
@@ -16,9 +14,9 @@ This app has three variants:
 
 Run commands from `apps/mobile`.
 
-Undrstry Connect is optional and disabled in a fresh clone. Public configuration belongs in the
-repository-root `.env` or `.env.local`, not an `apps/mobile/.env` file. See
-[`../../.env.example`](../../.env.example).
+Pair directly with a running Understory server. A fresh checkout needs no account configuration.
+For optional diagnostics, use the repository-root `.env` or `.env.local`. See
+[the example settings](../../.env.example).
 
 ## Development
 

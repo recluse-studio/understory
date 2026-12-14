@@ -30,11 +30,7 @@ const EXTRA_OWNERS = [
   [/^native\/browser-secret\//, ["@undrstrytools/desktop"]],
   [/^native\/kde-snap-shot\//, ["@undrstrytools/desktop"]],
   [/^native\/libghostty-vt\//, ["@undrstrytools/web", "@undrstrytools/mobile-nitro"]],
-  // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/undrstry-connect-troubleshooting\.md$/, ["undrstry"]],
-  // apps/mobile-nitro imports/bundles/symlinks shared catalogs, assets, browser streams, and native sources from apps/mobile.
-  [/^apps\/mobile\/gt\.config\.json$/, ["@undrstrytools/mobile-nitro"]],
-  [/^apps\/mobile\/src\/i18n\/translations\//, ["@undrstrytools/mobile-nitro"]],
+  // Nitro also uses the mobile assets, browser streams and native sources below.
   [/^apps\/mobile\/assets\//, ["@undrstrytools/mobile-nitro"]],
   [
     /^apps\/mobile\/src\/features\/(browser\/preview-stream|devices\/device-stream)\.browser\.ts$/,

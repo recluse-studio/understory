@@ -19,36 +19,30 @@ describe("loadRepoEnv", () => {
     const repoRoot = makeTemporaryDirectory();
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env"),
-      "UNDRSTRYCODE_CLERK_PUBLISHABLE_KEY=pk_root\nUNDRSTRYCODE_CLERK_JWT_TEMPLATE=template_root\nUNDRSTRYCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nUNDRSTRYCODE_RELAY_URL=https://root.example.test\n",
+      "APP_VARIANT=development\nUNDRSTRYCODE_MOBILE_OTLP_TRACES_URL=https://root.example.test\n",
     );
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env.local"),
-      "UNDRSTRYCODE_CLERK_PUBLISHABLE_KEY=pk_local\nUNDRSTRYCODE_CLERK_JWT_TEMPLATE=template_local\nUNDRSTRYCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nUNDRSTRYCODE_RELAY_URL=https://local.example.test\n",
+      "APP_VARIANT=preview\nEXPO_PUBLIC_OTLP_TRACES_URL=https://local.example.test\n",
     );
 
-    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).UNDRSTRYCODE_RELAY_URL).toBe(
-      "https://local.example.test",
-    );
+    expect(loadRepoEnv({ baseEnv: {}, repoRoot })).toMatchObject({
+      APP_VARIANT: "preview",
+      UNDRSTRYCODE_MOBILE_OTLP_TRACES_URL: "https://local.example.test",
+    });
     expect(
       loadRepoEnv({
         baseEnv: {
-          UNDRSTRYCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-          UNDRSTRYCODE_CLERK_JWT_TEMPLATE: "template_ci",
-          UNDRSTRYCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-          UNDRSTRYCODE_RELAY_URL: "https://ci.example.test",
+          APP_VARIANT: "production",
+          UNDRSTRYCODE_MOBILE_OTLP_TRACES_URL: "https://ci.example.test",
+          EXPO_PUBLIC_OTLP_TRACES_DATASET: "fixture",
         },
         repoRoot,
       }),
     ).toMatchObject({
-      UNDRSTRYCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      UNDRSTRYCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-      VITE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      UNDRSTRYCODE_CLERK_JWT_TEMPLATE: "template_ci",
-      VITE_CLERK_JWT_TEMPLATE: "template_ci",
-      EXPO_PUBLIC_CLERK_JWT_TEMPLATE: "template_ci",
-      UNDRSTRYCODE_RELAY_URL: "https://ci.example.test",
-      VITE_UNDRSTRYCODE_RELAY_URL: "https://ci.example.test",
+      APP_VARIANT: "production",
+      EXPO_PUBLIC_OTLP_TRACES_URL: "https://ci.example.test",
+      UNDRSTRYCODE_MOBILE_OTLP_TRACES_DATASET: "fixture",
     });
   });
 });

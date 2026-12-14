@@ -1,21 +1,14 @@
 # Understory checklist
 
-[6.3 hand-off](../../HANDOFF.md) · 13 December 2026 · Local `main` · Original baseline `6fbdfdf564`
+[6.3 hand-off](../../HANDOFF.md) · 14 December 2026 · Local `main` · Original baseline `6fbdfdf564`
 
-**H01–H05 complete.** The server, web, React Native and Nitro [typechecks](#typechecks) passed, along with the [pairing and reconnection test](#verification). Of 90 items, 61 are complete, 20 are open and 9 are optional or deferred. The separate error inventory covers 73 files.
+**H01–H06 complete.** The server, web, React Native and Nitro [typechecks](#typechecks) passed, along with the [pairing, reconnection and release checks](#verification). Of 90 items, 65 are complete, 16 are open and 9 are optional or deferred. The separate error inventory covers 73 files.
 
 [Open work](#open-work) · [Completed work](#completed-work) · [Optional and deferred](#optional-and-deferred) · [Type errors by file](#type-errors-by-file)
 
 Checked items have code, a commit or a recorded test result behind them. An empty box means work or verification remains. In the separate [feature selection form](DEPRECATION-CHECKLIST.md), a check means a feature was selected for removal. Features kept on purpose do not count as unfinished work here.
 
 ## Open work
-
-### Build, release and contributor instructions
-
-- [ ] Remove the obsolete translation check from [CI](../../.github/workflows/ci.yml) and the [changed-file checks](../../scripts/check-changed.ts). The root package no longer defines `i18n:check`.
-- [ ] Remove the deleted relay workspace and Clerk configuration from the [release workflow](../../.github/workflows/release.yml). Check [desktop packaging](../../.github/workflows/release-desktop.yml) and macOS preview jobs for the same assumptions.
-- [ ] Update the [README](../../README.md) and [development guide](../operations/00_development.md) where they still refer to catalog generation, Replay or WSL.
-- [ ] Reconcile the [web testing instructions](../../.agents/skills/test-undrstry-app/SKILL.md) with the removal of the Replay provider. Document a working way to exercise approval and input states without spending model credits.
 
 ### Live app review
 
@@ -92,7 +85,7 @@ All 11 [planned stages](DEPRECATION-PLAN.md) have commits and passing [retiremen
 - [x] Record the original web and server output size reductions of 59.8% and 64.7%.
 - [x] Refresh the workspace lockfile and clean up outdated dependencies and patches (`d99f697fe9`).
 - [x] Fix English helper imports, preview title resolution and disabled web relay error construction.
-- [x] Skip absent Clerk binaries and generate the server source map needed for desktop package verification.
+- [x] Keep the server source maps needed for desktop package verification. Ordinary server builds leave them off.
 
 ### Woodland refinements
 
@@ -118,6 +111,13 @@ All 73 files in the [original error inventory](#type-errors-by-file) are clear. 
 | [Nitro](#nitro)               |                0 |                 0 | H05       |
 | **Total**                     |            **0** |             **0** |           |
 
+### Build, release and contributor instructions
+
+- [x] **H06** Remove the obsolete translation task from [CI](../../.github/workflows/ci.yml) and the [changed-file checks](../../scripts/check-changed.ts). Derive the release fixture from the current workspace.
+- [x] Remove the retired relay and sign-in requirements from the [release workflow](../../.github/workflows/release.yml), [desktop packager](../../.github/workflows/release-desktop.yml), [macOS preview build](../../.github/workflows/desktop-macos-preview.yml) and [preview publishing](../../.github/workflows/desktop-macos-preview-publish.yml). Remove obsolete mobile uploads and Windows payloads.
+- [x] Update the [README](../../README.md), [development guide](../operations/00_development.md) and [release guide](../operations/03_release.md) for English-only builds, self-hosted pairing and native Windows packaging.
+- [x] Replace the retired Replay steps in the [web testing guide](../../.agents/skills/test-undrstry-app/SKILL.md) with [tested Chromium examples](../operations/00_development.md#approvals-and-questions-without-model-credits) for approvals and questions that cost no model credits.
+
 ### Verification
 
 The original 13 December run covered 22 test files. H02 rebuilt the web, server and desktop bundles. Separately from the single H02 test, 102 focused tests and 44 Chrome tests passed.
@@ -129,6 +129,12 @@ H04 used the React Native typecheck as its single stage test. The final focused 
 H05 used the Nitro typecheck as its single stage test. The same command went from 35 errors in six files to zero. All 205 Nitro tests in 52 files passed with `vp test run --maxWorkers=2`. Limiting parallel work kept the native fingerprint check within its existing five-second timeout on the MacBook Air. Both platforms produced JavaScript and Hermes release bundles. The React Native and shared client typechecks passed, along with 1,117 React Compiler checks. The [shared activity logic](../../packages/client-runtime/src/state/localAgentActivity.ts) now handles both clients. Its [tests](../../apps/mobile/src/features/agent-awareness/localAgentActivity.test.ts) cover reconnection, matching thread IDs on different computers and disabling activity during an update.
 
 Another 25 temporary checks exercised pairing, saved computers, provider permissions, device messages, local alerts and password-protected ZIP previews. The screens used stand-ins for device controls. The Android platform module compiled against generated Nitro interfaces with a stand-in for the running app. The Swift sources passed syntax checks. No simulator or Xcode was used. Full native builds, appearance and actual delivery on a phone remain unverified.
+
+H06 used `vp run release:smoke` as its single stage test. The initial run stopped at the deleted `UndrstryClerk/package.json`. The same command now checks the release version against the frozen lockfile across all 40 projects and passes. A separate temporary workspace with a missing dependency entry failed as expected.
+
+The bundled web client started in Chromium. Electron opened an older sample thread in an isolated home. The staged macOS preview preserved all 868 indexed web assets and 51 server source maps. The standalone server build initially selected Node 26.15.0 in place of the pinned 26.13.1. It now uses the same build script as the regular server and reports `0.1.14`. The local verification covered 90 focused tests, 45 browser tests, 51 workflow tests and six preview archive tests.
+
+Both React Native release bundles kept local alerts, startup logs and optional connection tracing. The native module lists excluded the old sign-in and crash reporting packages. All 1,116 mobile React Compiler checks passed. Android notification and activity code compiled against Android libraries using stand-ins for generated resource IDs. No paid model, simulator, Xcode, signed installer, store upload, public release or physical device was used.
 
 - [x] Install dependencies with the lockfile frozen.
 - [x] Build the web production bundle.

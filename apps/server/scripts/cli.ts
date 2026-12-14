@@ -128,11 +128,11 @@ const buildExeCmd = Command.make(
         !target &&
         (yield* HostProcess.Platform) === "linux" &&
         (yield* HostProcess.Architecture) === "arm64";
-      const spawnCommand = yield* resolveSpawnCommand("vp", ["pack"]);
       const cliAssetDir = yield* fs.makeTempDirectoryScoped({ prefix: "undrstry-cli-asset-" });
+      // Starting vp directly in apps/server can select a newer Node from its runtime range.
       const pack = (packMode: "bundle" | "bootstrap" | "1") =>
         runCommand(
-          ChildProcess.make(spawnCommand.command, spawnCommand.args, {
+          ChildProcess.make(process.execPath, ["--run", "build:bundle"], {
             cwd: serverDir,
             env: {
               ...process.env,
@@ -142,7 +142,7 @@ const buildExeCmd = Command.make(
             },
             stdout: config.verbose ? "inherit" : "ignore",
             stderr: "inherit",
-            shell: spawnCommand.shell,
+            shell: false,
           }),
         );
 

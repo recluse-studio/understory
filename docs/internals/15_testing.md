@@ -45,18 +45,8 @@ Rules for writing tests, and for asking for them in review.
   });
   ```
 
-## Scenarios
+## Approvals and questions
 
-Scenarios are [e2e](https://e2e.com/docs) tests in [`scripts/scenarios`](../../scripts/scenarios) (`*.e2e.ts`) that drive the real app (server, HTTP/WS, web browser or pooled iOS simulator) using the free `Replay (dev)` agent. Use one as real-app proof for a user-reproducible bug fix:
+Use the [local browser examples](../operations/00_development.md#approvals-and-questions-without-model-credits) to exercise concurrent approvals, keyboard shortcuts and partial answers without spending model credits. The examples inject requests at the client boundary. A passing run verifies client interactions only.
 
-```sh
-vp run scenarios                                                  # run all
-vp run scenarios:prove scripts/scenarios/<name>.e2e.ts --base main --upload-command "ghdrop upload"
-```
-
-- One test per file (`WEB` from `./undrstry.ts` or `IOS` from `./undrstry-mobile.ts`). Seed projects and threads via `undrstry.project` / `undrstry.thread` before calling `undrstry.open(...)` so the app does not land on first-run setup.
-- In web scenarios, navigate directly with `undrstry.open(thread)` or `undrstry.open("/settings/...")` unless the scenario exercises sidebar navigation.
-- Put `expect` assertions only on the behavior the bug breaks, and take `app.screenshot("label")` where the bug shows so `scenarios:prove` pairs base and head captures. Never call `agent.act` or `agent.assert` (no model is configured).
-- The app starts with a minimal env (`PATH`, `HOME`, temp dir); pass extra env vars via `UNDRSTRY_SCENARIO_INHERIT_ENV='VAR,PREFIX_*'`. Run one scenario run at a time per checkout.
-- `scenarios:prove` exits `0` only when the test fails on base and passes on head (`1` = did not prove, `2` = app failed to start, `3` = scenario failed before its assertion). iOS scenarios lease a Simlock simulator and require `SIMLOCK_AGENT_DEVICE_URL` and `AGENT_DEVICE_DAEMON_AUTH_TOKEN`.
-- Scenarios cannot cover desktop shell/IPC, Android, provider-specific protocol behavior (replay speaks generic ACP), or timing/perf regressions.
+For a live flow, follow the [web and desktop testing guide](../../.agents/skills/test-undrstry-app/SKILL.md) with isolated state. Record which client you used and whether the provider and network traffic were real.
