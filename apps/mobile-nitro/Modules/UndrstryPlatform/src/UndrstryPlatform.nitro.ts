@@ -14,8 +14,6 @@ export interface AppBuild {
   readonly version: string;
   readonly systemVersion: string;
   readonly deviceName: string;
-  /** `sandbox` for Debug builds, `production` for Release (TestFlight and the App Store). */
-  readonly apsEnvironment: string;
 }
 
 /** A prefetched startup HTTP GET response captured before JS booted. */
@@ -168,12 +166,12 @@ export declare class UndrstryPlatform extends HybridObject {
   /** Asks for alerts, badges and sounds when undetermined; resolves the resulting permission. */
   requestNotificationPermission(): Promise<string>;
 
-  /** Registers with APNs; resolves the device token as hex, or rejects with APNs' error. */
-  registerForPushNotifications(): Promise<string>;
+  /** Posts a local alert that opens the thread on its originating computer. */
+  showAgentNotification(title: string, deepLink: string): Promise<void>;
 
   /**
-   * Calls `listener` with the JSON of each opened notification's `body` (the relay's
-   * `{ environmentId, threadId, deepLink }`), starting with the tap that launched the app.
+   * Calls `listener` with the JSON of each opened notification's `body` (including its
+   * thread link), starting with the tap that launched the app.
    */
   setNotificationResponseListener(listener: ((body: string) => void) | undefined): void;
 
@@ -210,49 +208,8 @@ export declare class UndrstryPlatform extends HybridObject {
   /** Whether iOS ActivityKit Live Activities (or Android notifications) are currently enabled. */
   areLiveActivitiesEnabled(): boolean;
 
-  /**
-   * Starts a new `AgentActivity` Live Activity with initial `propsJson` and `staleDateMs` epoch
-   * timestamp. Returns the ActivityKit activity id, or `undefined` when unavailable.
-   */
-  startAgentLiveActivity(propsJson: string, staleDateMs: number): Promise<string | undefined>;
-
-  /** Updates an existing `AgentActivity` Live Activity by id. */
-  updateAgentLiveActivity(
-    activityId: string,
-    propsJson: string,
-    staleDateMs: number,
-  ): Promise<void>;
-
-  /** Immediately ends all active or ended `AgentActivity` Live Activities. */
-  endAllAgentLiveActivities(): Promise<void>;
-
-  /** Dismisses any `.ended` `AgentActivity` Live Activities still frozen on the Lock Screen. */
-  dismissEndedAgentLiveActivities(): void;
-
-  /** Returns ids of currently active or stale `AgentActivity` Live Activities. */
-  getActiveAgentLiveActivityIds(): string[];
-
-  /** Returns the current hex push token for `activityId`, or `undefined` if not yet minted. */
-  getAgentLiveActivityPushToken(activityId: string): string | undefined;
-
-  /**
-   * Observes Live Activity push token generation and rotation (`activityId`, `pushToken` hex).
-   * Pass `undefined` to stop listening.
-   */
-  setLiveActivityPushTokenListener(
-    listener: ((activityId: string, pushToken: string) => void) | undefined,
-  ): void;
-
-  /** Configures Android native agent-activity FCM push handling and ongoing Live Updates card. */
-  configureAndroidAgentNotifications(
-    deviceId: string,
-    userId: string,
-    scheme: string,
-    ongoingEnabled: boolean,
-  ): void;
-
-  /** Clears Android native agent-activity notifications and stored relay identity. */
-  clearAndroidAgentNotifications(): void;
+  /** Updates the iOS Live Activity or ongoing Android notification. No snapshot clears it. */
+  syncAgentLiveActivity(propsJson: string | undefined, staleDateMs: number): Promise<void>;
 
   /** Opens Android 16+ Live Update / promoted notification settings; returns false when unsupported. */
   openAndroidLiveUpdateSettings(): boolean;

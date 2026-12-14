@@ -1,14 +1,14 @@
 import { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
-import type { RelayAgentActivityAggregateState } from "@undrstrytools/contracts/relay";
+import type { agentWidgetSnapshot } from "@undrstrytools/client-runtime/state/local-agent-activity";
 import { describe, expect, it } from "vite-plus/test";
 import {
   AGENT_ACTIVITY_WIDGET_STALE_AFTER_MS,
   buildAgentActivityWidgetPayload,
 } from "./agentActivityWidgetTimeline.ts";
 
-function makeAggregate(
-  activities: RelayAgentActivityAggregateState["activities"],
-): RelayAgentActivityAggregateState {
+type Snapshot = NonNullable<ReturnType<typeof agentWidgetSnapshot>>;
+
+function makeAggregate(activities: Snapshot["activities"]): Snapshot {
   return {
     title: "Understory",
     subtitle: "Agent activity",
@@ -19,15 +19,17 @@ function makeAggregate(
 }
 
 describe("agentActivityWidget", () => {
-  it("builds signed-out and loading empty states without expiries", () => {
+  it("clears names, links and refresh deadlines when disabled or disconnected", () => {
     const now = Date.parse("2026-12-01T10:00:00.000Z");
-    const signedOut = buildAgentActivityWidgetPayload({ kind: "signed-out" }, now);
-    expect(signedOut.props.activities).toEqual([]);
-    expect(signedOut.props.subtitle).toContain("Undrstry Connect");
-    expect(signedOut.expiries).toEqual([]);
-
-    const loading = buildAgentActivityWidgetPayload({ kind: "loading" }, now);
-    expect(loading.props.subtitle).toBe("Loading agents…");
+    const disabled = buildAgentActivityWidgetPayload({ kind: "disabled" }, now);
+    const idle = buildAgentActivityWidgetPayload({ kind: "snapshot", aggregate: null }, now);
+    for (const empty of [disabled, idle]) {
+      expect(empty.props.activities).toEqual([]);
+      expect(empty.props.activeCount).toBe(0);
+      expect(empty.expiries).toEqual([]);
+    }
+    expect(disabled.props.subtitle).toBe("Agent activity is off");
+    expect(idle.props.subtitle).toBe("No active agents");
   });
 
   it("schedules a staleness expiry when in-flight rows exist", () => {
@@ -53,7 +55,7 @@ describe("agentActivityWidget", () => {
     );
 
     expect(result.props.activeCount).toBe(1);
-    expect(result.props.text?.active["1"]).toBe("1 active");
+    expect(result.props.activities[0]?.deepLink).toBe("/threads/env-1/thread-1");
     expect(result.expiries).toEqual([now + AGENT_ACTIVITY_WIDGET_STALE_AFTER_MS]);
   });
 

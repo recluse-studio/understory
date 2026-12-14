@@ -44,20 +44,6 @@ final class AppDelegate: NitroUIAppDelegate {
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
-  func application(
-    _ application: UIApplication,
-    didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
-  ) {
-    UndrstryAppEvents.shared.didRegisterForRemoteNotifications(deviceToken: deviceToken)
-  }
-
-  func application(
-    _ application: UIApplication,
-    didFailToRegisterForRemoteNotificationsWithError error: Error
-  ) {
-    UndrstryAppEvents.shared.didFailToRegisterForRemoteNotifications(error: error)
-  }
-
   override var keyCommands: [UIKeyCommand]? {
     UndrstryHardwareKeyboardManager.shared.keyCommands()
   }

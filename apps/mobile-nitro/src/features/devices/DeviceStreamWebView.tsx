@@ -1,11 +1,10 @@
 import type { DeviceStreamStatus } from "@undrstrytools/client-runtime/device/stream";
-import { isMarked, type Marked } from "@undrstrytools/client-runtime/errors";
 import { msg } from "@undrstrytools/shared/en";
 import { useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { Platform } from "nitro-ui-core";
 import { Text, View } from "nitro-ui-renderer";
 
-import { m, type MessageResolver, useMessages } from "../../i18n/messages.ts";
+import { m, useMessages } from "../../i18n/messages.ts";
 import { ActivityIndicator } from "../../ui/ActivityIndicator.tsx";
 import { Button } from "../../ui/Button.tsx";
 import { useTheme } from "../../ui/theme.ts";
@@ -17,20 +16,6 @@ import {
   deviceStreamMessage,
   type DeviceStreamConfiguration,
 } from "./deviceStreamDocument.ts";
-
-/** Resolves a status detail the WebView left marked, including marked values inside it. */
-function streamDetailText(detail: Marked, resolve: MessageResolver): string {
-  if (typeof detail === "string") return detail;
-  return resolve({
-    ...detail,
-    values: Object.fromEntries(
-      Object.entries(detail.values).map(([name, value]) => [
-        name,
-        typeof value === "object" && isMarked(value) ? streamDetailText(value, resolve) : value,
-      ]),
-    ),
-  });
-}
 
 export interface DeviceStreamRef {
   readonly home: () => void;
@@ -218,9 +203,7 @@ function DeviceStreamDocumentView(
             clearBootstrapTimer();
             if (message.status === "error") {
               fail(
-                message.detail === undefined
-                  ? m(msg("Device stream failed."))
-                  : streamDetailText(message.detail, m),
+                message.detail === undefined ? m(msg("Device stream failed.")) : m(message.detail),
               );
             } else {
               setStatus(message.status);

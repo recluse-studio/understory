@@ -25,13 +25,12 @@ import {
 import { AddEnvironmentScreen } from "./AddEnvironmentScreen.tsx";
 import { AppearanceScreen } from "./AppearanceScreen.tsx";
 import { ArchiveScreen } from "./ArchiveScreen.tsx";
-import { ConnectOnboardingScreen } from "./ConnectOnboardingScreen.tsx";
 import { EnvironmentScreen } from "./EnvironmentScreen.tsx";
 import { EnvironmentsScreen } from "./EnvironmentsScreen.tsx";
 import { LabsScreen } from "./LabsScreen.tsx";
 import { NavigationTabsScreen } from "./NavigationTabsScreen.tsx";
 import { NotificationsScreen } from "./NotificationsScreen.tsx";
-import { ChatScreen, GeneralScreen, KeyboardScreen, LanguageScreen } from "./PreferencePages.tsx";
+import { ChatScreen, GeneralScreen, KeyboardScreen } from "./PreferencePages.tsx";
 import { ProjectScreen, ProjectsScreen } from "./ProjectsScreen.tsx";
 import { ProvidersScreen } from "./ProvidersScreen.tsx";
 import { ScheduledTaskBranchScreen, ScheduledTaskThreadScreen } from "./ScheduledTaskPickers.tsx";
@@ -61,7 +60,6 @@ function standardSettings<P extends object>(Component: ComponentType<P>): Compon
 const StandardEnvironmentScreen = standardSettings(EnvironmentScreen);
 const StandardNotificationsScreen = standardSettings(NotificationsScreen);
 const StandardGeneralScreen = standardSettings(GeneralScreen);
-const StandardLanguageScreen = standardSettings(LanguageScreen);
 const StandardAppearanceScreen = standardSettings(AppearanceScreen);
 const StandardThreadRowsScreen = standardSettings(ThreadRowsScreen);
 const StandardNavigationTabsScreen = standardSettings(NavigationTabsScreen);
@@ -126,11 +124,6 @@ export function SettingsTab() {
         component={StandardGeneralScreen}
         getId={() => "General"}
         options={{ title: m(msg("General")) }}
-      />
-      <SettingsStack.Screen
-        name="Language"
-        component={StandardLanguageScreen}
-        options={{ title: m(msg("Language")) }}
       />
       <SettingsStack.Screen
         name="Appearance"
@@ -269,11 +262,6 @@ export function SettingsTab() {
         name="Legal"
         component={LegalScreen}
         options={{ title: m(msg({ context: "legal documents page title" })`Legal`) }}
-      />
-      <SettingsStack.Screen
-        name="ConnectOnboarding"
-        component={ConnectOnboardingScreen}
-        options={{ title: m(msg`Set up ${{ product: "Undrstry Connect" }}`) }}
       />
       <SettingsStack.Screen
         name="Labs"

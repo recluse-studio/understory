@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthEnvironmentMaintainScope, sessionGrantsScope } from "@undrstrytools/contracts";
+import { hasRelayRoute, hasSavedBearerRoute } from "@undrstrytools/client-runtime/connection";
+import { AuthProvidersManageScope, sessionGrantsScope } from "@undrstrytools/contracts";
 import { sessionPermissionsUnavailableMessage } from "@undrstrytools/shared/authScopeOptions";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "@undrstrytools/shared/en";
@@ -12,13 +13,13 @@ import { useMessages } from "../../i18n/messages.ts";
 import type { SettingsRoutes } from "../../routes.ts";
 import { environmentPresentations } from "../../state/environments.ts";
 import { environmentSession } from "../../state/server.ts";
-import { GroupedSection } from "../../ui/Grouped.tsx";
+import { GroupedRow, GroupedSection } from "../../ui/Grouped.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { Note, SettingsPage, ToggleRow } from "./controls.tsx";
-import { ProvidersSection, RoutesSection, ServerUpdateSection } from "./EnvironmentSections.tsx";
+import { ProvidersSection, RoutesSection } from "./EnvironmentSections.tsx";
 import { ConnectionEnvironmentRow, setEnvironmentPinned } from "./EnvironmentRows.tsx";
 
-/** apps/mobile's environment detail page: connection, routes, Understory updates and providers. */
+/** apps/mobile's environment detail page: connection, routes, installed version and providers. */
 export function EnvironmentScreen() {
   const theme = useTheme();
   const m = useMessages();
@@ -40,29 +41,33 @@ export function EnvironmentScreen() {
   const entry = presentation.entry;
   const connected = entry.enabled && presentation.connection.phase === "connected";
   const outdated = entry.serverUpdateRequired === true;
+  const version = presentation.serverConfig?.environment.serverVersion;
   const failed = AsyncResult.isFailure(sessionResult);
   const session = AsyncResult.getOrElse(sessionResult, () => null);
   const allowed =
     !failed &&
     connected &&
     session?.authenticated === true &&
-    sessionGrantsScope(session, AuthEnvironmentMaintainScope);
-  const permissionNotice = outdated
-    ? null
-    : !connected
-      ? m(msg("Connect this environment to manage it."))
-      : allowed
-        ? null
-        : failed || session === null || !session.authenticated
-          ? sessionPermissionsUnavailableMessage(
-              {
-                connected,
-                failed,
-                rejected: !failed && session?.authenticated === false,
-              },
-              m,
-            )
-          : m(msg("This connection does not have permission to manage the environment."));
+    sessionGrantsScope(session, AuthProvidersManageScope);
+  const permissionNotice =
+    hasRelayRoute(entry) && !hasSavedBearerRoute(entry)
+      ? null
+      : outdated
+        ? m(msg("Update Understory on this computer, then reconnect."))
+        : !connected
+          ? m(msg("Connect this environment to manage it."))
+          : allowed
+            ? null
+            : failed || session === null || !session.authenticated
+              ? sessionPermissionsUnavailableMessage(
+                  {
+                    connected,
+                    failed,
+                    rejected: !failed && session?.authenticated === false,
+                  },
+                  m,
+                )
+              : m(msg("This connection does not have permission to update providers."));
 
   return (
     <SettingsPage>
@@ -81,15 +86,14 @@ export function EnvironmentScreen() {
         />
       </GroupedSection>
       <RoutesSection environmentId={environmentId} />
-      {outdated ? (
-        <ServerUpdateSection environmentId={environmentId} connected={connected} outdated />
-      ) : null}
       {permissionNotice === null ? null : <Note>{permissionNotice}</Note>}
-      {presentation.serverConfig !== null && !outdated ? (
-        <ServerUpdateSection environmentId={environmentId} connected={connected} outdated={false} />
+      {version ? (
+        <GroupedSection title="Understory">
+          <GroupedRow title={m(msg("Version"))} detail={version} />
+        </GroupedSection>
       ) : null}
       {presentation.serverConfig !== null && !outdated ? (
-        <ProvidersSection environmentId={environmentId} />
+        <ProvidersSection environmentId={environmentId} connected={connected} />
       ) : null}
     </SettingsPage>
   );

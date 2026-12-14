@@ -237,8 +237,6 @@ const NavigationTabSchema = Schema.Literals(NAVIGATION_TAB_ORDER);
 const ThreadRowLayoutSchema = Schema.Record(Schema.String, Schema.Array(Schema.String));
 
 const Preferences = Schema.Struct({
-  /** The client `language` setting: a locale code or "system", as apps/mobile saves it. */
-  language: Schema.String,
   theme: ThemePreference,
   lightThemeId: ThemeId,
   darkThemeId: ThemeId,
@@ -271,13 +269,10 @@ const Preferences = Schema.Struct({
   navigationTabOrder: Schema.Array(NavigationTabSchema),
   hiddenNavigationTabs: Schema.Array(NavigationTabSchema),
   threadRowLayout: ThreadRowLayoutSchema,
-  connectionTracesEnabled: Schema.Boolean,
   threadListWorkingShelfExpanded: Schema.Boolean,
   threadListCollapsedProjectFolders: Schema.Array(Schema.String),
   threadListSnoozedShelfExpanded: Schema.Boolean,
   threadListSettledShelfExpanded: Schema.Boolean,
-  /** Accounts that chose "Don't show this again" on the post-sign-in Undrstry Connect sheet. */
-  connectOnboardingOptOutAccounts: Schema.Array(Schema.String),
   /** The chosen question kind filter on the Workflows Needs-you tab. */
   workflowQuestionKind: Schema.NullOr(Schema.String),
   /** Dismissed host pressure notices, per environment and pressure kind. */
@@ -286,14 +281,13 @@ const Preferences = Schema.Struct({
   connectDevicesSeenThrough: Schema.Record(Schema.String, Schema.Number),
   /** apps/mobile's preferred microphone priority list. */
   microphones: Schema.Array(MicrophoneEntrySchema),
-  /** Whether iOS Live Activities / Android ongoing agent activity updates are enabled. */
-  liveActivitiesEnabled: Schema.Boolean,
+  agentNotificationsEnabled: Schema.Boolean,
+  agentActivityEnabled: Schema.Boolean,
 });
 export type Preferences = typeof Preferences.Type;
 
 /** The RN app's defaults, so both clients start out alike. */
 export const DEFAULT_PREFERENCES: Preferences = {
-  language: "en",
   theme: "auto",
   lightThemeId: "undrstry-code",
   darkThemeId: "undrstry-code",
@@ -321,17 +315,16 @@ export const DEFAULT_PREFERENCES: Preferences = {
   navigationTabOrder: [],
   hiddenNavigationTabs: [],
   threadRowLayout: {},
-  connectionTracesEnabled: true,
   threadListWorkingShelfExpanded: false,
   threadListCollapsedProjectFolders: [],
   threadListSnoozedShelfExpanded: false,
   threadListSettledShelfExpanded: false,
-  connectOnboardingOptOutAccounts: [],
   workflowQuestionKind: null,
   hostPressureDismissals: [],
   connectDevicesSeenThrough: {},
   microphones: [],
-  liveActivitiesEnabled: true,
+  agentNotificationsEnabled: false,
+  agentActivityEnabled: false,
 };
 
 const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
@@ -372,7 +365,6 @@ export function decodePreferences(raw: string | undefined): Preferences {
       ? normalizeCodeFontSize(rawCodeSize)
       : null;
   return {
-    language: fieldOr(Schema.String, record.language, DEFAULT_PREFERENCES.language),
     theme: fieldOr(ThemePreference, record.theme, DEFAULT_PREFERENCES.theme),
     lightThemeId: fieldOr(ThemeId, record.lightThemeId, DEFAULT_PREFERENCES.lightThemeId),
     darkThemeId: fieldOr(ThemeId, record.darkThemeId, DEFAULT_PREFERENCES.darkThemeId),
@@ -455,11 +447,6 @@ export function decodePreferences(raw: string | undefined): Preferences {
     navigationTabOrder: decodeNavigationTabs(record.navigationTabOrder),
     hiddenNavigationTabs: decodeNavigationTabs(record.hiddenNavigationTabs),
     threadRowLayout: decodeThreadRowLayout(record.threadRowLayout),
-    connectionTracesEnabled: fieldOr(
-      Schema.Boolean,
-      record.connectionTracesEnabled,
-      DEFAULT_PREFERENCES.connectionTracesEnabled,
-    ),
     threadListWorkingShelfExpanded: fieldOr(
       Schema.Boolean,
       record.threadListWorkingShelfExpanded,
@@ -484,11 +471,6 @@ export function decodePreferences(raw: string | undefined): Preferences {
       record.threadListSettledShelfExpanded,
       DEFAULT_PREFERENCES.threadListSettledShelfExpanded,
     ),
-    connectOnboardingOptOutAccounts: fieldOr(
-      Schema.Array(Schema.String),
-      record.connectOnboardingOptOutAccounts,
-      DEFAULT_PREFERENCES.connectOnboardingOptOutAccounts,
-    ),
     workflowQuestionKind: fieldOr(
       Schema.NullOr(Schema.String),
       record.workflowQuestionKind,
@@ -505,11 +487,9 @@ export function decodePreferences(raw: string | undefined): Preferences {
     microphones: Array.isArray(record.microphones)
       ? record.microphones.filter(Schema.is(MicrophoneEntrySchema))
       : DEFAULT_PREFERENCES.microphones,
-    liveActivitiesEnabled: fieldOr(
-      Schema.Boolean,
-      record.liveActivitiesEnabled,
-      DEFAULT_PREFERENCES.liveActivitiesEnabled,
-    ),
+    // The retired account setting defaulted to true, so it cannot opt this device in.
+    agentNotificationsEnabled: record.agentNotificationsEnabled === true,
+    agentActivityEnabled: record.agentActivityEnabled === true,
   };
 }
 

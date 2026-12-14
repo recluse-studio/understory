@@ -7,7 +7,6 @@ import { Atom } from "effect/reactivity";
 import { useEffect, useRef } from "react";
 import { Platform } from "nitro-ui-core";
 
-import { useLocale, useMessages, type MessageResolver } from "../i18n/messages.ts";
 import { currentAppState, onAppStateChange } from "../platform/deviceSignals.ts";
 import { undrstryPlatform } from "../platform/native.ts";
 import {
@@ -19,8 +18,7 @@ import { preferencesAtom, preferencesLoadedAtom } from "../state/preferences.ts"
 import { appAtomRegistry } from "../state/registry.ts";
 import { serverEnvironment } from "../state/server.ts";
 import { themeFor } from "../ui/theme.ts";
-import { republishAppShortcuts } from "../features/shortcuts/appShortcutsRuntime.ts";
-import { republishAgentActivityWidget } from "./agentActivityWidget.ts";
+import { installLocalAgentActivity } from "./agentActivityWidget.ts";
 import {
   buildSubscriptionUsageSnapshot,
   createWidgetRefresher,
@@ -33,27 +31,13 @@ import { createWidgetTheme } from "./widgetTheme.ts";
 const INITIAL_WIDGET_PUBLISH_DELAY_MS = 750;
 const WIDGET_PUBLISH_DEBOUNCE_MS = 300;
 
-const snapshotAtoms = new Map<string, ReturnType<typeof makeSnapshotAtom>>();
-
-function makeSnapshotAtom(resolve: MessageResolver) {
-  return Atom.make((get) =>
-    buildSubscriptionUsageSnapshot(
-      get(environmentPresentations.presentationsWithProvidersAtom),
-      "undrstrynitro://settings/usage?tab=limits",
-      Platform.OS === "android" ? Infinity : 6,
-      resolve,
-    ),
-  ).pipe(Atom.withEquality((a, b) => JSON.stringify(a) === JSON.stringify(b)));
-}
-
-function snapshotAtom(locale: string, resolve: MessageResolver) {
-  let atom = snapshotAtoms.get(locale);
-  if (atom === undefined) {
-    atom = makeSnapshotAtom(resolve);
-    snapshotAtoms.set(locale, atom);
-  }
-  return atom;
-}
+const snapshotAtom = Atom.make((get) =>
+  buildSubscriptionUsageSnapshot(
+    get(environmentPresentations.presentationsWithProvidersAtom),
+    "undrstrynitro://settings/usage?tab=limits",
+    Platform.OS === "android" ? Infinity : 6,
+  ),
+).pipe(Atom.withEquality((a, b) => JSON.stringify(a) === JSON.stringify(b)));
 
 const shellSettledAtom = Atom.family((environmentId: EnvironmentId) =>
   Atom.make((get) => {
@@ -118,13 +102,12 @@ export function WidgetSyncCoordinator() {
   const catalog = useAtomValue(environmentCatalog.catalogValueAtom);
   const preferencesLoaded = useAtomValue(preferencesLoadedAtom);
   const preferences = useAtomValue(preferencesAtom);
-  const resolve = useMessages();
-  const locale = useLocale();
-  const snapshot = useAtomValue(snapshotAtom(locale, resolve));
+  const snapshot = useAtomValue(snapshotAtom);
   const hasPublishedOnceRef = useRef(false);
 
   // Periodic background quota refresher (only after thread shells settle).
   useEffect(() => installSubscriptionUsageRefresh(), []);
+  useEffect(() => installLocalAgentActivity(), []);
 
   useEffect(() => {
     if (!catalog.isReady || !preferencesLoaded) return;
@@ -159,11 +142,6 @@ export function WidgetSyncCoordinator() {
     preferences.lightThemeId,
     preferences.darkThemeId,
   ]);
-
-  useEffect(() => {
-    republishAgentActivityWidget(resolve);
-    republishAppShortcuts();
-  }, [resolve]);
 
   return null;
 }

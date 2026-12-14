@@ -1,9 +1,14 @@
+import {
+  agentWidgetSnapshot,
+  createLocalAgentActivity,
+  localAgentActivity,
+  type LocalAgentActivitySource,
+} from "@undrstrytools/client-runtime/state/local-agent-activity";
 import type { EnvironmentThreadShell } from "@undrstrytools/client-runtime/state/models";
 import { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { makeRawThreadShell, makeThreadShellFixture } from "../../test-fixtures";
-import { agentWidgetSnapshot, localAgentActivity } from "./localAgentActivity";
 
 function thread(
   status: EnvironmentThreadShell["source"]["status"],
@@ -74,6 +79,37 @@ describe("local agent activity", () => {
       expect(result.alerts).toEqual([]);
       expect(agentWidgetSnapshot(result.active)).toBeNull();
     }
+  });
+
+  it("clears names after an in-flight update and skips any snapshots queued before opting out", async () => {
+    const started = Promise.withResolvers<void>();
+    const finish = Promise.withResolvers<void>();
+    const writes: LocalAgentActivitySource[] = [];
+    const activity = createLocalAgentActivity({
+      projectTitle,
+      notify: () => Promise.resolve(),
+      onError: (_operation, error) => {
+        throw error;
+      },
+      publish: async (source) => {
+        writes.push(source);
+        started.resolve();
+        await finish.promise;
+      },
+    });
+    const input = { alerts: false, live: true, foreground: 0, threads: [thread("running")] };
+    const initial = activity.update(input);
+    await started.promise;
+    const queued = activity.update({ ...input, foreground: 1 });
+    const disabled = activity.update({ ...input, live: false });
+    expect(writes).toHaveLength(1);
+    finish.resolve();
+    await Promise.all([initial, queued, disabled]);
+    expect(writes).toMatchObject([
+      { kind: "snapshot", aggregate: { activities: [{ projectTitle: "Project" }] } },
+      { kind: "disabled" },
+    ]);
+    activity.dispose();
   });
 
   it("puts requests first and bounds the widget payload even with many active threads", () => {

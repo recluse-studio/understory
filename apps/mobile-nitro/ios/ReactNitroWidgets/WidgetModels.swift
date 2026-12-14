@@ -2,7 +2,6 @@ import ActivityKit
 import Foundation
 import SwiftUI
 
-/// Matches the relay APNs `content-state: { name, props }` schema used by Undrstry Connect.
 public struct LiveActivityAttributes: ActivityAttributes {
   public var url: String?
 

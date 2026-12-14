@@ -2,13 +2,11 @@
 public import ActivityKit
 #endif
 internal import Foundation
-internal import NitroModules
 internal import UIKit
 #if canImport(WidgetKit)
 internal import WidgetKit
 #endif
 
-/// Wire-compatible with Undrstry Connect's relay APNs Live Activity pushes (`content-state: { name, props }`).
 #if canImport(ActivityKit)
 @available(iOS 16.2, *)
 public struct LiveActivityAttributes: ActivityAttributes {
@@ -126,15 +124,10 @@ enum UndrstryAppGroupStore {
 }
 
 /// Manages iOS ActivityKit Live Activities for `AgentActivity`.
-final class UndrstryLiveActivityManager: @unchecked Sendable {
-  static let shared = UndrstryLiveActivityManager()
+enum UndrstryLiveActivityManager {
   private static let activityName = "AgentActivity"
 
-  private let lock = NSLock()
-  private var pushTokenListener: (any Callback<(String, String), Void>)?
-  private var observerTasks: [String: Task<Void, Never>] = [:]
-
-  func areLiveActivitiesEnabled() -> Bool {
+  static func areLiveActivitiesEnabled() -> Bool {
     #if canImport(ActivityKit)
     if #available(iOS 16.2, *) {
       return ActivityAuthorizationInfo().areActivitiesEnabled
@@ -143,131 +136,34 @@ final class UndrstryLiveActivityManager: @unchecked Sendable {
     return false
   }
 
-  func setPushTokenListener(_ listener: (any Callback<(String, String), Void>)?) {
-    lock.withLock { pushTokenListener = listener }
-  }
-
-  func dismissEnded() {
+  @MainActor
+  static func sync(propsJson: String?, staleDateMs: Double) async throws {
     #if canImport(ActivityKit)
     if #available(iOS 16.2, *) {
+      let enabled = propsJson != nil && areLiveActivitiesEnabled()
+      var current: Activity<LiveActivityAttributes>?
       for activity in Activity<LiveActivityAttributes>.activities
-      where activity.content.state.name == Self.activityName && activity.activityState == .ended {
-        Task { await activity.end(nil, dismissalPolicy: .immediate) }
+      where activity.content.state.name == activityName {
+        if enabled && current == nil
+          && (activity.activityState == .active || activity.activityState == .stale)
+        {
+          current = activity
+        } else {
+          await activity.end(nil, dismissalPolicy: .immediate)
+        }
+      }
+      guard enabled, let propsJson else { return }
+      let content = ActivityContent(
+        state: LiveActivityAttributes.ContentState(name: activityName, props: propsJson),
+        staleDate: Date(timeIntervalSince1970: staleDateMs / 1000))
+      if let current {
+        await current.update(content)
+      } else if UIApplication.shared.applicationState == .active {
+        _ = try Activity.request(
+          attributes: LiveActivityAttributes(url: nil), content: content, pushType: nil)
       }
     }
     #endif
-  }
-
-  func activeIds() -> [String] {
-    #if canImport(ActivityKit)
-    if #available(iOS 16.2, *) {
-      let activities = Activity<LiveActivityAttributes>.activities.filter {
-        $0.content.state.name == Self.activityName
-          && ($0.activityState == .active || $0.activityState == .stale)
-      }
-      for activity in activities {
-        observePushTokens(for: activity)
-      }
-      return activities.map(\.id)
-    }
-    #endif
-    return []
-  }
-
-  func pushToken(for activityId: String) -> String? {
-    #if canImport(ActivityKit)
-    if #available(iOS 16.2, *) {
-      guard
-        let activity = Activity<LiveActivityAttributes>.activities.first(where: {
-          $0.id == activityId
-        }),
-        let tokenData = activity.pushToken
-      else { return nil }
-      return Self.hex(tokenData)
-    }
-    #endif
-    return nil
-  }
-
-  func start(propsJson: String, staleDateMs: Double) async -> String? {
-    #if canImport(ActivityKit)
-    if #available(iOS 16.2, *) {
-      guard ActivityAuthorizationInfo().areActivitiesEnabled else { return nil }
-      dismissEnded()
-      let state = LiveActivityAttributes.ContentState(name: Self.activityName, props: propsJson)
-      let staleDate: Date? = staleDateMs > 0 ? Date(timeIntervalSince1970: staleDateMs / 1000.0) : nil
-      do {
-        let activity = try Activity.request(
-          attributes: LiveActivityAttributes(url: nil),
-          content: ActivityContent(state: state, staleDate: staleDate),
-          pushType: .token
-        )
-        observePushTokens(for: activity)
-        return activity.id
-      } catch {
-        return nil
-      }
-    }
-    #endif
-    return nil
-  }
-
-  func update(activityId: String, propsJson: String, staleDateMs: Double) async {
-    #if canImport(ActivityKit)
-    if #available(iOS 16.2, *) {
-      guard
-        let activity = Activity<LiveActivityAttributes>.activities.first(where: {
-          $0.id == activityId
-        })
-      else { return }
-      let state = LiveActivityAttributes.ContentState(name: Self.activityName, props: propsJson)
-      let staleDate: Date? = staleDateMs > 0 ? Date(timeIntervalSince1970: staleDateMs / 1000.0) : nil
-      await activity.update(ActivityContent(state: state, staleDate: staleDate))
-    }
-    #endif
-  }
-
-  func endAll() async {
-    #if canImport(ActivityKit)
-    if #available(iOS 16.2, *) {
-      let activities = Activity<LiveActivityAttributes>.activities.filter {
-        $0.content.state.name == Self.activityName
-      }
-      for activity in activities {
-        cancelObserver(for: activity.id)
-        await activity.end(nil, dismissalPolicy: .immediate)
-      }
-    }
-    #endif
-  }
-
-  #if canImport(ActivityKit)
-  @available(iOS 16.2, *)
-  private func observePushTokens(for activity: Activity<LiveActivityAttributes>) {
-    let activityId = activity.id
-    let alreadyObserving = lock.withLock { observerTasks[activityId] != nil }
-    guard !alreadyObserving else { return }
-
-    let task = Task { [weak self] in
-      for await tokenData in activity.pushTokenUpdates {
-        guard let self else { return }
-        let token = Self.hex(tokenData)
-        let listener = self.lock.withLock { self.pushTokenListener }
-        listener?.callAndForget(activityId, token)
-      }
-      self?.cancelObserver(for: activityId)
-    }
-    lock.withLock { observerTasks[activityId] = task }
-  }
-  #endif
-
-  private func cancelObserver(for activityId: String) {
-    let task = lock.withLock { observerTasks.removeValue(forKey: activityId) }
-    task?.cancel()
-  }
-
-  private static func hex(_ data: Data) -> String {
-    data.map { String(format: "%02x", $0) }.joined()
   }
 }
 

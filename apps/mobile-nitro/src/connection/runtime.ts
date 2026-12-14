@@ -10,7 +10,6 @@ import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";
 import { Platform } from "nitro-ui-core";
 
-import { RELAY_URL } from "../cloud/config.ts";
 import * as Crypto from "../platform/crypto.ts";
 import { platformFetch } from "../platform/globals.ts";
 import { undrstryPlatform } from "../platform/native.ts";
@@ -29,8 +28,6 @@ const tracedConnectionRequests = new Map([
   ["/api/orchestration/shell", "HTTP shell snapshot"],
 ]);
 
-const relayOrigin = new URL(RELAY_URL).origin;
-const relayConnectPath = /^\/v1\/environments\/[^/]+\/connect$/;
 let tracedRequestCount = 0;
 
 function makePrefetchedResponse(
@@ -81,15 +78,7 @@ const traceStartupFetch: typeof platformFetch = (input, init) => {
   const url = typeof input === "string" || input instanceof URL ? input : input.url;
   const endpoint = URL.parse(url);
   if (endpoint === null) return platformFetch(input, init);
-  const path = endpoint.pathname;
-  const request =
-    endpoint.origin === relayOrigin
-      ? path === "/v1/client/dpop-token"
-        ? "Undrstry Connect DPoP token"
-        : relayConnectPath.test(path)
-          ? "Undrstry Connect environment route"
-          : undefined
-      : tracedConnectionRequests.get(path);
+  const request = tracedConnectionRequests.get(endpoint.pathname);
   if (request === undefined) return platformFetch(input, init);
   const requestId = ++tracedRequestCount;
   markStartupPhase(`${request} requested #${requestId}`);
@@ -179,6 +168,3 @@ const layerConnection = Layer.mergeAll(
 );
 
 export const connectionAtomRuntime = Atom.runtime(layerConnection);
-
-/** The relay client alone, for account queries (Undrstry Connect's registered servers). */
-export const relayAtomRuntime = Atom.runtime(layerHostWithRelay.pipe(Layer.orDie));

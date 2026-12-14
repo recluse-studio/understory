@@ -1,36 +1,20 @@
 # Understory on Nitro UI (trial)
 
-A trial port of the mobile client to [Nitro UI](https://github.com/margelo/nitro-ui) `0.3.0`, Margelo's
-Hermes renderer with UIKit/AndroidX hosts. React Native is not involved. The app reuses
-`@undrstrytools/client-runtime` unchanged. Only the host layers in `src/platform`, `src/connection` and
-`src/cloud` are Nitro-specific.
+This trial uses [Nitro UI](https://github.com/margelo/nitro-ui) `0.3.0` with Hermes, UIKit and AndroidX. It shares the connection runtime and agent status logic in `@undrstrytools/client-runtime` with the React Native app.
 
-Scope: pair by link or sign in to Undrstry Connect; a cross-environment thread list; a thread view with
-markdown, collapsed work and a keyboard-following, growing composer with dictation and a model picker;
-send a message; pull requests and issues across environments, with merge, approve, state actions and
-comments; usage (cost, tokens and limits); agent notifications through Undrstry Connect; `undrstrynitro://` links
-(`undrstrynitro-dev://` for Debug) to the RN app's paths that have a screen here; and the RN app's Settings
-list, minus pages that need native work (keyboard, language). Layout follows `apps/mobile`, and the
-colors come from its generated theme. App preferences (theme, follow-up, project grouping) live in `preferences.json` in the
-cache directory, since the RN app keeps them outside client-runtime too.
+Pair a computer with a direct link, QR code or address and code. Saved computers stay on the device. If a computer only has a retired relay route, pair it again with a direct link or remove it. The computer keeps its own provider credentials.
 
-Native modules in `Modules/`:
+The app includes chats across computers, a composer with dictation and model selection, pull requests, issues, usage and settings. It supports `undrstrynitro://` links (`undrstrynitro-dev://` for Debug). The interface is in English. App preferences live in `preferences.json` in the cache directory.
 
-- `UndrstryPlatform`: random bytes, digests, P-256 DPoP keys, Keychain storage, cache files, and the app
-  delegate's opened URLs, APNs token and notification taps (`ios/UndrstryAppEvents.swift`, held until
-  JavaScript listens so a cold-start link or tap still lands). The relay uses the bundle id this app
-  registers as the APNs topic, so pushes need the Push Notifications capability on the
-  `com.undrstrytools.nitrotrial` App IDs and a relay APNs key from the same team. Universal links are not
-  set up, since they need the `app.undrstry.codes` association file.
-  `src/connection/cache.ts` keeps client-runtime's shell, thread and server-config records as files
-  under `Library/Caches` (the RN app keeps them in SQLite), so a thread opened after a relaunch
-  paints from its cached snapshot during the push. Android stubs the files as empty.
+[Local alerts and activity displays](../../docs/user/mobile-notifications.md) are separate choices on each device. Both start off. They rely on the app's live connections. A suspended or disconnected app cannot receive background push.
+
+## Native modules
+
+- `UndrstryPlatform` provides random bytes, digests, P-256 DPoP keys, secure storage, cache files, local notifications, widget snapshots and ongoing activity displays. It holds opened URLs and notification taps until JavaScript is ready. The connection cache keeps the last known thread, shell and server configuration while the client reconnects.
 - `UndrstryVoice`: the composer's dictation, run by client-runtime's `VoiceInputController` like
   `apps/mobile`: an `AVAudioRecorder` (16 kHz mono AAC) and Apple's on-device `SpeechTranscriber`
   (iOS 26+), copied from `apps/mobile/modules/undrstry-voice-transcription`. There is no server
   transcription fallback yet, and pool simulators cannot record (the host has no microphone).
-- `UndrstryClerk`: clerk-ios 1.8.0, the version `@clerk/expo-native-components` pins, with its native
-  `AuthView`.
 - `UndrstryUIKit`: keyboard avoidance, sheets and scroll edge effects, none of which alpha.17 exposes.
   `presentSheet` wraps a Nitro `ViewController` (a separate `renderRoot`, given the app's atom
   registry) in a navigation controller page sheet with a native search field;
@@ -104,8 +88,7 @@ Release builds compile part of the JavaScript into the binary, so they are not s
 - Swift receives JS callbacks as `any Callback<(Args), Return>` and calls them with
   `callAndForget`, not as closures. Don't name a spec parameter after a C++ keyword such as
   `template`.
-- Clerk needs iOS 17. `patches/nitro-ui-cli@0.3.0.patch` raises the iOS 16 that the
-  CLI writes into its generated app package.
+- `patches/nitro-ui-cli@0.3.0.patch` sets the generated app package’s minimum iOS version to 17.
 - `patches/nitro-ui-renderer@0.3.0.patch` makes `List` re-measure a cell whose
   content changed height (flow layout keeps a cell's first size otherwise) and exports
   `RootLayoutContext`. Its root controller also defers the iPhone Duo's vertical bar decision to
@@ -124,8 +107,6 @@ Release builds compile part of the JavaScript into the binary, so they are not s
     -destination 'generic/platform=iOS Simulator' -derivedDataPath .nitro/build \
     CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO build
   ```
-
-- Android: the modules have Kotlin implementations, but secure storage and Clerk are stubs.
 
 ## Running against a dev server on another machine
 

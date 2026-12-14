@@ -148,8 +148,5 @@ export function createRecentThreadShortcuts(dependencies: RecentThreadShortcutsD
       const kept = recents.filter(isSaved);
       if (kept.length !== recents.length) commit(kept);
     },
-    republish(): void {
-      if (recents !== null) publish(recents);
-    },
   };
 }

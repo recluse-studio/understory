@@ -23,7 +23,6 @@ import {
   useSplitRole,
 } from "../../navigation/splitView.ts";
 import type { SettingsRoutes } from "../../routes.ts";
-import { cloudAccountAtom, cloudAccountLoadedAtom } from "../../state/cloud.ts";
 import { environmentCatalog } from "../../state/environments.ts";
 import { preferencesAtom } from "../../state/preferences.ts";
 import { useIOSChromePosture } from "../../ui/chromePosture.ts";
@@ -36,7 +35,6 @@ import { NOT_AVAILABLE_YET } from "./controls.tsx";
 import { useSettingsEnvironmentMenu } from "./EnvironmentPicker.tsx";
 import { NAVIGATION_TAB_ICONS } from "./NavigationTabsScreen.tsx";
 import { filterSettingsSections } from "./settingsSearch.ts";
-import { openAccount } from "./UndrstryConnectProfilePage.tsx";
 
 type Navigation = StackNavigationProp<SettingsRoutes>;
 
@@ -86,7 +84,6 @@ function selectedSettingsRowId(detail: SelectedSplitDetail | null): string | nul
     case "Notifications":
       return "notifications";
     case "General":
-    case "Language":
       return "general";
     case "Appearance":
       return "appearance";
@@ -152,8 +149,6 @@ const OVERFLOW_ROUTE: Readonly<
 function settingsSections(input: {
   readonly overflowTabs: ReadonlyArray<NavigationTab>;
   readonly environmentCount: number;
-  readonly accountLabel: string;
-  readonly accountLoaded: boolean;
   readonly noServerTargets: boolean;
   readonly m: MessageResolver;
 }): ReadonlyArray<SettingsListSection> {
@@ -178,21 +173,6 @@ function settingsSections(input: {
       title: m(msg("Connections")),
       rows: [
         {
-          id: "account",
-          icon: "person.crop.circle",
-          title: m(msg("Undrstry Account")),
-          detail: input.accountLabel,
-          disabled: !input.accountLoaded,
-          terms: [
-            msg({ context: "settings search keyword" })`sign in`,
-            msg({ context: "settings search keyword" })`sign out`,
-            msg({ context: "settings search keyword" })`login`,
-            "clerk",
-            msg({ context: "settings search keyword" })`connect`,
-          ],
-          open: () => openAccount(),
-        },
-        {
           id: "environments",
           icon: "desktopcomputer",
           title: m(msg("Environments")),
@@ -212,7 +192,7 @@ function settingsSections(input: {
           icon: "bell.badge",
           title: m(msg("Notifications")),
           terms: [
-            msg({ context: "settings search keyword" })`push`,
+            msg({ context: "settings search keyword" })`widget`,
             msg({ context: "settings search keyword" })`alerts`,
             msg({ context: "settings search keyword" })`live activity`,
             msg({ context: "settings search keyword" })`agent activity`,
@@ -228,8 +208,6 @@ function settingsSections(input: {
           icon: "gearshape",
           title: m(msg("General")),
           terms: [
-            msg({ context: "settings search keyword" })`language`,
-            msg({ context: "settings search keyword" })`locale`,
             msg({ context: "settings search keyword" })`project grouping`,
             msg({ context: "settings search keyword" })`group projects`,
             msg({ context: "settings search keyword" })`organization`,
@@ -476,7 +454,6 @@ function settingsSections(input: {
             msg({ context: "settings search keyword" })`cache`,
             msg({ context: "settings search keyword" })`diagnostics`,
             msg({ context: "settings search keyword" })`crash log`,
-            msg({ context: "settings search keyword" })`connection traces`,
             msg({ context: "settings search keyword" })`legal`,
             msg({ context: "settings search keyword" })`privacy`,
             msg({ context: "settings search keyword" })`terms`,
@@ -512,8 +489,6 @@ export function SettingsScreen() {
   const selectedSplitDetail = useSelectedSplitDetail("SettingsTab");
   const selectedRowId = inSidebar ? selectedSettingsRowId(selectedSplitDetail) : null;
   const catalog = useAtomValue(environmentCatalog.catalogValueAtom);
-  const account = useAtomValue(cloudAccountAtom);
-  const accountLoaded = useAtomValue(cloudAccountLoadedAtom);
   const preferences = useAtomValue(preferencesAtom);
   const environmentMenu = useSettingsEnvironmentMenu();
   const m = useMessages();
@@ -526,12 +501,6 @@ export function SettingsScreen() {
     settingsSections({
       overflowTabs,
       environmentCount: catalog.entries.size,
-      accountLabel: !accountLoaded
-        ? m(msg("Checking"))
-        : account === null
-          ? m(msg("Sign in"))
-          : (account.email ?? m(msg("Signed in"))),
-      accountLoaded,
       noServerTargets: environmentMenu.noServerTargets,
       m,
     }),

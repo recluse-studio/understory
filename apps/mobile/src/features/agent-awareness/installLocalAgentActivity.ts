@@ -1,4 +1,4 @@
-import type { AgentAwarenessState } from "@undrstrytools/shared/agentAwareness";
+import { createLocalAgentActivity } from "@undrstrytools/client-runtime/state/local-agent-activity";
 import { AsyncResult, Atom } from "effect/reactivity";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
@@ -9,7 +9,6 @@ import { environmentProjects } from "../../state/projects";
 import { environmentThreadShells, foregroundReturnsAtom } from "../../state/threads";
 import { syncAgentLiveActivity } from "./agentLiveActivity";
 import { supportsAgentLiveActivities } from "./capabilities";
-import { agentWidgetSnapshot, localAgentActivity } from "./localAgentActivity";
 
 const activityInputs = Atom.make((get) => {
   const preferences = get(mobilePreferencesAtom);
@@ -25,51 +24,25 @@ const activityInputs = Atom.make((get) => {
 });
 
 export function installLocalAgentActivity() {
-  let active = new Map<string, AgentAwarenessState>();
-  let lastWidget: string | undefined;
-  let pending = Promise.resolve();
-  let disposed = false;
-
+  const activity = createLocalAgentActivity({
+    onError: (operation, error) => console.warn("Agent activity", operation, error),
+    projectTitle: ({ environmentId, projectId }) =>
+      appAtomRegistry.get(environmentProjects.projectAtom({ environmentId, projectId }))?.title ??
+      "Understory",
+    notify: (alert) =>
+      Notifications.scheduleNotificationAsync({
+        content: { title: alert.headline, data: { deepLink: alert.deepLink } },
+        trigger: Platform.OS === "android" ? { channelId: "agent-alerts" } : null,
+      }),
+    publish: supportsAgentLiveActivities() ? syncAgentLiveActivity : undefined,
+  });
   const unsubscribe = appAtomRegistry.subscribe(
     activityInputs,
-    (input) => {
-      if (!input) return;
-      const next = localAgentActivity(input.threads, active, ({ environmentId, projectId }) =>
-        input.live
-          ? (appAtomRegistry.get(environmentProjects.projectAtom({ environmentId, projectId }))
-              ?.title ?? "Understory")
-          : "Understory",
-      );
-      active = next.active;
-      if (input.alerts) {
-        for (const alert of next.alerts) {
-          void Notifications.scheduleNotificationAsync({
-            content: { title: alert.headline, data: { deepLink: alert.deepLink } },
-            trigger: Platform.OS === "android" ? { channelId: "agent-alerts" } : null,
-          }).catch((error: unknown) => console.warn("Could not show agent alert", error));
-        }
-      }
-      if (!supportsAgentLiveActivities()) return;
-      const source = input.live
-        ? { kind: "snapshot" as const, aggregate: agentWidgetSnapshot(active) }
-        : { kind: "disabled" as const };
-      const key = JSON.stringify([input.foreground, source]);
-      if (key === lastWidget) return;
-      lastWidget = key;
-      // Finish the current native write, then apply only the latest snapshot.
-      pending = pending
-        .then(() => {
-          if (!disposed && key === lastWidget) return syncAgentLiveActivity(source);
-        })
-        .catch((error: unknown) => {
-          if (key === lastWidget) lastWidget = undefined;
-          console.warn("Could not update agent activity", error);
-        });
-    },
+    (input) => void activity.update(input),
     { immediate: true },
   );
   return () => {
-    disposed = true;
     unsubscribe();
+    activity.dispose();
   };
 }

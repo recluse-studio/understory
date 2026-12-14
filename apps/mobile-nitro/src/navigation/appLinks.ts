@@ -121,7 +121,6 @@ const SETTINGS_PAGES: Readonly<Record<string, SettingsLinkScreen>> = {
   appearance: { name: "Appearance" },
   "thread-rows": { name: "ThreadRows" },
   navigation: { name: "NavigationTabs" },
-  language: { name: "Language" },
   "project-grouping": { name: "General" },
   "follow-ups": { name: "Chat" },
   keyboard: { name: "Keyboard" },
@@ -297,10 +296,6 @@ export function parseAppLink(href: string): AppLink | null {
         host,
       );
     }
-    case "connect-onboarding":
-      return segments.length === 1
-        ? { kind: "settings", screen: { name: "ConnectOnboarding" } }
-        : null;
     case "connections":
     case "settings": {
       if (segments[0] === "connections") {
@@ -327,7 +322,10 @@ export function parseAppLink(href: string): AppLink | null {
         };
       }
       const page = segments[0] === "connections" ? "environment-new" : (segments[1] ?? "");
-      const screen = segments.length <= 2 ? SETTINGS_PAGES[page] : undefined;
+      const screen =
+        segments.length <= 2 && Object.hasOwn(SETTINGS_PAGES, page)
+          ? SETTINGS_PAGES[page]
+          : undefined;
       if (!screen) return null;
       if (screen.name !== "AddEnvironment") return { kind: "settings", screen };
       // The form is only filled in; the user still reads the address and taps Add.

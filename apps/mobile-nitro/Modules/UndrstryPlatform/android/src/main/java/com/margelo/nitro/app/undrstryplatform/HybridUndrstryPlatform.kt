@@ -31,8 +31,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.google.firebase.FirebaseApp
-import com.google.firebase.messaging.FirebaseMessaging
 import com.margelo.nitro.core.ArrayBuffer
 import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.Promise
@@ -66,7 +64,6 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -315,7 +312,6 @@ class HybridUndrstryPlatform : HybridUndrstryPlatformSpec() {
       version = version,
       systemVersion = Build.VERSION.SDK_INT.toString(),
       deviceName = Build.MODEL ?: "Android device",
-      apsEnvironment = "",
     )
   }
 
@@ -357,35 +353,10 @@ class HybridUndrstryPlatform : HybridUndrstryPlatformSpec() {
       }
     }
 
-  override fun registerForPushNotifications(): Promise<String> =
+  override fun showAgentNotification(title: String, deepLink: String): Promise<Unit> =
     Promise.async {
-      cachedPushToken?.takeIf { it.isNotEmpty() }?.let { return@async it }
-      val context = AndroidHost.context.applicationContext
-      val hasFirebase = runCatching {
-        FirebaseApp.getApps(context).isNotEmpty() || FirebaseApp.initializeApp(context) != null
-      }.getOrDefault(false)
-      if (!hasFirebase) {
-        throw IllegalStateException(
-          "Firebase Messaging is not configured in this build (missing google-services.json)",
-        )
-      }
-      suspendCancellableCoroutine { cont ->
-        try {
-          FirebaseMessaging.getInstance().token
-            .addOnSuccessListener { token ->
-              if (!token.isNullOrEmpty()) {
-                cachedPushToken = token
-                if (cont.isActive) cont.resume(token)
-              } else if (cont.isActive) {
-                cont.resumeWithException(IllegalStateException("FCM returned an empty token"))
-              }
-            }
-            .addOnFailureListener { error ->
-              if (cont.isActive) cont.resumeWithException(error)
-            }
-        } catch (error: Throwable) {
-          if (cont.isActive) cont.resumeWithException(error)
-        }
+      if (!isDeepLinkForegroundSuppressed(deepLink)) {
+        UndrstryAgentNotifications.showAlert(AndroidHost.context, title, deepLink)
       }
     }
 
@@ -395,7 +366,6 @@ class HybridUndrstryPlatform : HybridUndrstryPlatformSpec() {
 
   override fun setForegroundSuppressedDeepLink(deepLink: String?) {
     AndroidAppEvents.setForegroundSuppressedDeepLink(deepLink)
-    UndrstryAgentNotifications.setThreadOnScreen(deepLink)
   }
 
   private fun currentNotificationPermission(): String {
@@ -494,39 +464,10 @@ class HybridUndrstryPlatform : HybridUndrstryPlatformSpec() {
   override fun areLiveActivitiesEnabled(): Boolean =
     NotificationManagerCompat.from(AndroidHost.context).areNotificationsEnabled()
 
-  override fun startAgentLiveActivity(propsJson: String, staleDateMs: Double): Promise<String?> =
-    Promise.resolved(null)
-
-  override fun updateAgentLiveActivity(
-    activityId: String,
-    propsJson: String,
-    staleDateMs: Double,
-  ): Promise<Unit> = Promise.resolved(Unit)
-
-  override fun endAllAgentLiveActivities(): Promise<Unit> = Promise.resolved(Unit)
-
-  override fun dismissEndedAgentLiveActivities() {}
-
-  override fun getActiveAgentLiveActivityIds(): Array<String> = emptyArray()
-
-  override fun getAgentLiveActivityPushToken(activityId: String): String? = null
-
-  override fun setLiveActivityPushTokenListener(
-    listener: Callback<(activityId: String, pushToken: String) -> Unit>?,
-  ) {}
-
-  override fun configureAndroidAgentNotifications(
-    deviceId: String,
-    userId: String,
-    scheme: String,
-    ongoingEnabled: Boolean,
-  ) {
-    UndrstryAgentNotifications.configure(AndroidHost.context, deviceId, userId, scheme, ongoingEnabled)
-  }
-
-  override fun clearAndroidAgentNotifications() {
-    UndrstryAgentNotifications.clear(AndroidHost.context)
-  }
+  override fun syncAgentLiveActivity(propsJson: String?, staleDateMs: Double): Promise<Unit> =
+    Promise.async {
+      UndrstryAgentNotifications.sync(AndroidHost.context, propsJson, staleDateMs.toLong())
+    }
 
   override fun openAndroidLiveUpdateSettings(): Boolean =
     UndrstryAgentNotifications.openLiveUpdateSettings(AndroidHost.context)
@@ -569,7 +510,6 @@ class HybridUndrstryPlatform : HybridUndrstryPlatformSpec() {
     private val uploadClient = OkHttpClient()
     private val activeUploads = ConcurrentHashMap<String, Call>()
     private val requestSeq = AtomicInteger(0)
-    @Volatile private var cachedPushToken: String? = null
 
     private val P256: ECParameterSpec =
       AlgorithmParameters.getInstance("EC").run {
@@ -594,10 +534,6 @@ class HybridUndrstryPlatform : HybridUndrstryPlatformSpec() {
 
     fun handleAppShortcut(href: String) {
       UndrstryAndroidAppShortcutsStore.emitShortcut(href)
-    }
-
-    fun handlePushToken(token: String) {
-      if (token.isNotEmpty()) cachedPushToken = token
     }
 
     fun isDeepLinkForegroundSuppressed(deepLink: String?): Boolean {

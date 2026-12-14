@@ -19,7 +19,6 @@ import { Atom } from "effect/reactivity";
 import { msg } from "@undrstrytools/shared/en";
 
 import { buildModelOptions, findModelOption } from "../features/modelPicker/modelOptions.ts";
-import { armLiveActivityForLocalWork } from "../features/notifications/pushRegistration.ts";
 import { m as mNow } from "../i18n/messages.ts";
 import { randomUUID } from "../platform/native.ts";
 import type { DraftAttachment } from "./composerAttachments.ts";
@@ -269,11 +268,6 @@ export async function startNewChat(input: {
     chips.restore();
     return { failure: outcome.message };
   }
-  armLiveActivityForLocalWork({
-    environmentId,
-    threadTitle: title,
-    projectTitle: project.title,
-  });
   if (!isScratchProject(project, config?.scratchWorkspaceRoot)) {
     const last = readPreferences().lastThreadProject;
     if (last?.environmentId !== environmentId || last?.projectId !== project.id) {

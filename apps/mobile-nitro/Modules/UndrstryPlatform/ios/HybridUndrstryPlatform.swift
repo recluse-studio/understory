@@ -236,18 +236,12 @@ final class HybridUndrstryPlatform: HybridUndrstryPlatformSpec {
 
   func getAppBuild() throws -> AppBuild {
     let info = Bundle.main.infoDictionary ?? [:]
-    #if DEBUG
-    let apsEnvironment = "sandbox"
-    #else
-    let apsEnvironment = "production"
-    #endif
     return MainActor.assumeIsolated {
       AppBuild(
         bundleId: Bundle.main.bundleIdentifier ?? "",
         version: info["CFBundleShortVersionString"] as? String ?? "",
         systemVersion: UIDevice.current.systemVersion,
-        deviceName: UIDevice.current.name,
-        apsEnvironment: apsEnvironment)
+        deviceName: UIDevice.current.name)
     }
   }
 
@@ -271,8 +265,15 @@ final class HybridUndrstryPlatform: HybridUndrstryPlatformSpec {
     }
   }
 
-  func registerForPushNotifications() throws -> any Promise<String> {
-    return .async { try await UndrstryAppEvents.shared.registerForPushNotifications() }
+  func showAgentNotification(title: String, deepLink: String) throws -> any Promise<Void> {
+    return .async {
+      let content = UNMutableNotificationContent()
+      content.title = title
+      content.sound = .default
+      content.userInfo = ["body": ["deepLink": deepLink]]
+      let request = UNNotificationRequest(identifier: deepLink, content: content, trigger: nil)
+      try await UNUserNotificationCenter.current().add(request)
+    }
   }
 
   func setNotificationResponseListener(listener: (any Callback<(String), Void>)?) throws {
@@ -330,55 +331,14 @@ final class HybridUndrstryPlatform: HybridUndrstryPlatformSpec {
   }
 
   func areLiveActivitiesEnabled() throws -> Bool {
-    UndrstryLiveActivityManager.shared.areLiveActivitiesEnabled()
+    UndrstryLiveActivityManager.areLiveActivitiesEnabled()
   }
 
-  func startAgentLiveActivity(propsJson: String, staleDateMs: Double) throws
-    -> any Promise<String?>
-  {
-    return .async {
-      await UndrstryLiveActivityManager.shared.start(propsJson: propsJson, staleDateMs: staleDateMs)
+  func syncAgentLiveActivity(propsJson: String?, staleDateMs: Double) throws -> any Promise<Void> {
+    return .async { @MainActor in
+      try await UndrstryLiveActivityManager.sync(propsJson: propsJson, staleDateMs: staleDateMs)
     }
   }
-
-  func updateAgentLiveActivity(activityId: String, propsJson: String, staleDateMs: Double) throws
-    -> any Promise<Void>
-  {
-    return .async {
-      await UndrstryLiveActivityManager.shared.update(
-        activityId: activityId, propsJson: propsJson, staleDateMs: staleDateMs)
-    }
-  }
-
-  func endAllAgentLiveActivities() throws -> any Promise<Void> {
-    return .async {
-      await UndrstryLiveActivityManager.shared.endAll()
-    }
-  }
-
-  func dismissEndedAgentLiveActivities() throws {
-    UndrstryLiveActivityManager.shared.dismissEnded()
-  }
-
-  func getActiveAgentLiveActivityIds() throws -> [String] {
-    UndrstryLiveActivityManager.shared.activeIds()
-  }
-
-  func getAgentLiveActivityPushToken(activityId: String) throws -> String? {
-    UndrstryLiveActivityManager.shared.pushToken(for: activityId)
-  }
-
-  func setLiveActivityPushTokenListener(
-    listener: (any Callback<(String, String), Void>)?
-  ) throws {
-    UndrstryLiveActivityManager.shared.setPushTokenListener(listener)
-  }
-
-  func configureAndroidAgentNotifications(
-    deviceId: String, userId: String, scheme: String, ongoingEnabled: Bool
-  ) throws {}
-
-  func clearAndroidAgentNotifications() throws {}
 
   func openAndroidLiveUpdateSettings() throws -> Bool { false }
 

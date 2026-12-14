@@ -881,7 +881,7 @@ function MaintenanceSections(props: {
               key={target.environmentId}
               icon="server.rack"
               title={target.label}
-              detail={m(msg("Server and provider updates"))}
+              detail={m(msg("Server version and provider updates"))}
               chevron
               onPress={() => props.onOpenEnvironment(target.environmentId)}
             />

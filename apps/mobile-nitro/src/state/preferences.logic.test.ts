@@ -41,9 +41,21 @@ describe("decodePreferences", () => {
     });
   });
 
+  it("does not treat the old default or invalid settings as permission to show activity", () => {
+    const saved = decodePreferences(
+      JSON.stringify({
+        theme: "dark",
+        liveActivitiesEnabled: true,
+        agentNotificationsEnabled: "yes",
+      }),
+    );
+    expect(saved.theme).toBe("dark");
+    expect(saved.agentNotificationsEnabled).toBe(false);
+    expect(saved.agentActivityEnabled).toBe(false);
+  });
+
   it("round-trips what it writes", () => {
     const preferences = {
-      language: "de",
       theme: "light",
       lightThemeId: "grove",
       darkThemeId: "material-you",
@@ -99,12 +111,10 @@ describe("decodePreferences", () => {
         hidden: ["projectName", "environment:wide", "pullRequest", "issues", "subagents"],
         keep: [],
       },
-      connectionTracesEnabled: false,
       threadListWorkingShelfExpanded: true,
       threadListCollapsedProjectFolders: ["repo:github.com/undrstry/code"],
       threadListSnoozedShelfExpanded: true,
       threadListSettledShelfExpanded: false,
-      connectOnboardingOptOutAccounts: ["user_1"],
       workflowQuestionKind: "approval",
       hostPressureDismissals: [
         {
@@ -116,7 +126,8 @@ describe("decodePreferences", () => {
       ],
       connectDevicesSeenThrough: { "env-1": 1_750_000_000_000 },
       microphones: [{ kind: "bluetooth", uid: "bt-1", name: "AirPods Pro" }, { kind: "builtIn" }],
-      liveActivitiesEnabled: false,
+      agentNotificationsEnabled: true,
+      agentActivityEnabled: true,
     } as const;
     expect(decodePreferences(encodePreferences(preferences))).toEqual(preferences);
   });

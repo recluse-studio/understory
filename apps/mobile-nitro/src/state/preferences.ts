@@ -1,12 +1,9 @@
-import { UndrstryVoice } from "app-undrstryvoice";
 import { Atom } from "effect/reactivity";
 import { Platform } from "nitro-ui-core";
 import { Appearance } from "nitro-ui-renderer";
 
-import { applyLanguage } from "../i18n/messages.ts";
 import { undrstryPlatform } from "../platform/native.ts";
 import { setAndroidNavigationStyle } from "../ui/uikit.ts";
-import { applyLoadedConnectionTraces, setConnectionTracesEnabled } from "./connectionTraces.ts";
 import {
   decodePreferences,
   DEFAULT_PREFERENCES,
@@ -32,19 +29,6 @@ export const preferencesLoadedAtom = Atom.make(false).pipe(
   Atom.withLabel("nitro:preferences-loaded"),
 );
 
-/** The device's languages in preference order, for the "system" language setting. */
-function systemLocales(): ReadonlyArray<string> {
-  const locales: string[] = [];
-  try {
-    locales.push(...new UndrstryVoice().preferredLocales());
-  } catch {}
-  // Android's UndrstryVoice lists none; Hermes reports the device locale.
-  try {
-    locales.push(Intl.DateTimeFormat().resolvedOptions().locale);
-  } catch {}
-  return locales;
-}
-
 let loaded: Promise<void> | undefined;
 let writes: Promise<void> = Promise.resolve();
 let changedBeforeLoad = false;
@@ -69,9 +53,7 @@ export function loadPreferences(): Promise<void> {
         const preferences = raw === undefined ? DEFAULT_PREFERENCES : decodePreferences(raw);
         if (preferences !== DEFAULT_PREFERENCES) appAtomRegistry.set(preferencesAtom, preferences);
         Appearance.setColorScheme(preferences.theme);
-        applyLoadedConnectionTraces(preferences.connectionTracesEnabled);
         applyAndroidNav(preferences.androidNavigationStyle);
-        void applyLanguage(preferences.language, systemLocales());
       }
       appAtomRegistry.set(preferencesLoadedAtom, true);
     });
@@ -88,10 +70,6 @@ export function savePreferences(patch: Partial<Preferences>): Promise<void> {
   const next = { ...readPreferences(), ...patch };
   appAtomRegistry.set(preferencesAtom, next);
   if (patch.theme !== undefined) Appearance.setColorScheme(patch.theme);
-  if (patch.language !== undefined) void applyLanguage(patch.language, systemLocales());
-  if (patch.connectionTracesEnabled !== undefined) {
-    setConnectionTracesEnabled(patch.connectionTracesEnabled);
-  }
   if (patch.androidNavigationStyle !== undefined) {
     applyAndroidNav(patch.androidNavigationStyle);
   }

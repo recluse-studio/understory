@@ -44,13 +44,6 @@ async function saveRecentThreadShortcuts(
   await undrstryPlatform().writeCacheFile(SHORTCUTS_FILE, encodeFile({ version: 1, recents }));
 }
 
-let installedRecents: ReturnType<typeof createRecentThreadShortcuts> | null = null;
-
-/** Republishes current quick actions so localized titles follow the UI language. */
-export function republishAppShortcuts(): void {
-  installedRecents?.republish();
-}
-
 const activeThreadShortcutAtom = Atom.make((get): RecentThreadShortcut | null => {
   const activeRoute = get(activeNavigationRouteAtom);
   if (activeRoute.name !== "Thread" || activeRoute.threadRef === null) return null;
@@ -86,11 +79,10 @@ export function installAppShortcuts(): () => void {
 
   let unsubscribeThread: (() => void) | null = null;
   let unsubscribeCatalog: (() => void) | null = null;
-  let recents: ReturnType<typeof createRecentThreadShortcuts> | null = null;
 
   // Defer reading persisted recents & publishing shortcuts past cold launch.
   const initTimer = setTimeout(() => {
-    recents = createRecentThreadShortcuts({
+    const recents = createRecentThreadShortcuts({
       load: loadRecentThreadShortcuts,
       save: saveRecentThreadShortcuts,
       publish: (list) => {
@@ -99,16 +91,15 @@ export function installAppShortcuts(): () => void {
         } catch {}
       },
     });
-    installedRecents = recents;
     unsubscribeThread = appAtomRegistry.subscribe(
       activeThreadShortcutAtom,
-      (active) => recents?.recordActiveThread(active),
+      (active) => recents.recordActiveThread(active),
       { immediate: true },
     );
     unsubscribeCatalog = appAtomRegistry.subscribe(
       environmentCatalog.catalogValueAtom,
       (catalog) => {
-        if (catalog.isReady) recents?.retainEnvironments(new Set(catalog.entries.keys()));
+        if (catalog.isReady) recents.retainEnvironments(new Set(catalog.entries.keys()));
       },
       { immediate: true },
     );
@@ -116,7 +107,6 @@ export function installAppShortcuts(): () => void {
 
   return () => {
     clearTimeout(initTimer);
-    if (installedRecents === recents) installedRecents = null;
     unsubscribeThread?.();
     unsubscribeCatalog?.();
     try {

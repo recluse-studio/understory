@@ -3,7 +3,7 @@ internal import NitroModules
 public import UIKit
 public import UserNotifications
 
-/// App and scene delegate events for JavaScript: opened URLs, APNs registration and notification
+/// App and scene delegate events for JavaScript: opened URLs and notification
 /// taps. The app's delegates forward them here; each is held until JavaScript sets its listener,
 /// so a cold-start link or tap is not lost.
 public final class UndrstryAppEvents: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
@@ -18,7 +18,6 @@ public final class UndrstryAppEvents: NSObject, UNUserNotificationCenterDelegate
   private var shortcutListener: (any Callback<(String), Void>)?
   private var hasPendingIncomingShare = false
   private var incomingShareListener: (any Callback<(), Void>)?
-  private var tokenWaiters: [CheckedContinuation<String, Error>] = []
   private var suppressedDeepLink: String?
 
   /// Call from `application(_:didFinishLaunchingWithOptions:)`: a tap that launched the app is
@@ -66,15 +65,6 @@ public final class UndrstryAppEvents: NSObject, UNUserNotificationCenterDelegate
     listener?.callAndForget()
   }
 
-  public func didRegisterForRemoteNotifications(deviceToken: Data) {
-    let token = deviceToken.map { String(format: "%02x", $0) }.joined()
-    for waiter in takeTokenWaiters() { waiter.resume(returning: token) }
-  }
-
-  public func didFailToRegisterForRemoteNotifications(error: Error) {
-    for waiter in takeTokenWaiters() { waiter.resume(throwing: error) }
-  }
-
   func setOpenURLListener(_ listener: (any Callback<(String), Void>)?) {
     let pending: [String] = lock.withLock {
       urlListener = listener
@@ -119,21 +109,6 @@ public final class UndrstryAppEvents: NSObject, UNUserNotificationCenterDelegate
     if shouldNotify { listener?.callAndForget() }
   }
 
-  func registerForPushNotifications() async throws -> String {
-    try await withCheckedThrowingContinuation { continuation in
-      lock.withLock { tokenWaiters.append(continuation) }
-      DispatchQueue.main.async { UIApplication.shared.registerForRemoteNotifications() }
-    }
-  }
-
-  private func takeTokenWaiters() -> [CheckedContinuation<String, Error>] {
-    lock.withLock {
-      defer { tokenWaiters = [] }
-      return tokenWaiters
-    }
-  }
-
-  /// The relay puts `{ environmentId, threadId, deepLink }` under `body`.
   private static func body(of notification: UNNotification) -> String? {
     guard
       let body = notification.request.content.userInfo["body"] as? [String: Any],

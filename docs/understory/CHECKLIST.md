@@ -2,27 +2,13 @@
 
 [6.3 hand-off](../../HANDOFF.md) · 13 December 2026 · Local `main` · Original baseline `6fbdfdf564`
 
-**H01–H04 complete.** The server, web and React Native typechecks and the [pairing and reconnection test](#verification) passed. The last [Nitro](#nitro) check recorded 35 errors in six files.
+**H01–H05 complete.** The server, web, React Native and Nitro [typechecks](#typechecks) passed, along with the [pairing and reconnection test](#verification). Of 90 items, 61 are complete, 20 are open and 9 are optional or deferred. The separate error inventory covers 73 files.
 
 [Open work](#open-work) · [Completed work](#completed-work) · [Optional and deferred](#optional-and-deferred) · [Type errors by file](#type-errors-by-file)
 
 Checked items have code, a commit or a recorded test result behind them. An empty box means work or verification remains. In the separate [feature selection form](DEPRECATION-CHECKLIST.md), a check means a feature was selected for removal. Features kept on purpose do not count as unfinished work here.
 
 ## Open work
-
-### Typechecks
-
-The table counts remaining errors. The [file breakdown](#type-errors-by-file) tracks all 73 original files. H01 cleared four server files. H02 cleared four web files and H03 cleared the remaining twelve. H04 cleared all 47 React Native files. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check the result.
-
-| App                           | Errors | Files | Start here                                                 |
-| ----------------------------- | -----: | ----: | ---------------------------------------------------------- |
-| [Server](#server)             |      0 |     0 | H01 passed the server typecheck                            |
-| [Web](#web)                   |      0 |     0 | H03 passed the web typecheck                               |
-| [React Native](#react-native) |      0 |     0 | H04 passed the React Native typecheck                      |
-| [Nitro](#nitro)               |     35 |     6 | Live activities, account state and outdated server actions |
-| **Total**                     | **35** | **6** |                                                            |
-
-- [ ] Get Nitro to zero errors and rerun the affected settings, notification and device tests.
 
 ### Build, release and contributor instructions
 
@@ -120,6 +106,18 @@ All 11 [planned stages](DEPRECATION-PLAN.md) have commits and passing [retiremen
 - [x] Refine sidebar contrast, input focus, composer surfaces and waiting cards.
 - [x] Make the browser test for the sidebar brand follow the configured prose font (`df09b2d695`).
 
+### Typechecks
+
+All 73 files in the [original error inventory](#type-errors-by-file) are clear. H01 cleared four server files. H02 cleared four web files and H03 cleared the remaining twelve. H04 cleared 47 React Native files. H05 cleared six Nitro files. Run `vp exec effect-tsgo tsrs --noEmit --pretty false` from the relevant package to check its current result.
+
+| App                           | Errors remaining | Files with errors | Passed in |
+| ----------------------------- | ---------------: | ----------------: | --------- |
+| [Server](#server)             |                0 |                 0 | H01       |
+| [Web](#web)                   |                0 |                 0 | H03       |
+| [React Native](#react-native) |                0 |                 0 | H04       |
+| [Nitro](#nitro)               |                0 |                 0 | H05       |
+| **Total**                     |            **0** |             **0** |           |
+
 ### Verification
 
 The original 13 December run covered 22 test files. H02 rebuilt the web, server and desktop bundles. Separately from the single H02 test, 102 focused tests and 44 Chrome tests passed.
@@ -127,6 +125,10 @@ The original 13 December run covered 22 test files. H02 rebuilt the web, server 
 H03 used the web typecheck as its single stage test. The web build also passed, along with 115 focused tests, 82 browser tests, 1,421 React Compiler checks and four checks for retired services and translations. In Chromium, the sidebar, chat menu, command palette and keyboard shortcut all copied the same sample thread and it pasted back into the composer. In Electron, setup stayed complete after reload, the command palette reopened setup through Settings and the project picker opened and closed.
 
 H04 used the React Native typecheck as its single stage test. The final focused run passed 321 tests in 71 files. The iOS and Android JavaScript bundles built successfully, and the screen tests ran with both platform settings. All 1,118 React Compiler checks and 22 checks for shared agent status and retired services passed. The [notification tests](../../apps/mobile/src/features/settings/SettingsNotificationsRouteScreen.test.tsx) used stand-ins for device controls. No simulator or Xcode was used. Appearance and notification delivery on a physical device remain unverified.
+
+H05 used the Nitro typecheck as its single stage test. The same command went from 35 errors in six files to zero. All 205 Nitro tests in 52 files passed with `vp test run --maxWorkers=2`. Limiting parallel work kept the native fingerprint check within its existing five-second timeout on the MacBook Air. Both platforms produced JavaScript and Hermes release bundles. The React Native and shared client typechecks passed, along with 1,117 React Compiler checks. The [shared activity logic](../../packages/client-runtime/src/state/localAgentActivity.ts) now handles both clients. Its [tests](../../apps/mobile/src/features/agent-awareness/localAgentActivity.test.ts) cover reconnection, matching thread IDs on different computers and disabling activity during an update.
+
+Another 25 temporary checks exercised pairing, saved computers, provider permissions, device messages, local alerts and password-protected ZIP previews. The screens used stand-ins for device controls. The Android platform module compiled against generated Nitro interfaces with a stand-in for the running app. The Swift sources passed syntax checks. No simulator or Xcode was used. Full native builds, appearance and actual delivery on a phone remain unverified.
 
 - [x] Install dependencies with the lockfile frozen.
 - [x] Build the web production bundle.
@@ -140,6 +142,7 @@ H04 used the React Native typecheck as its single stage test. The final focused 
 - [x] **H02** Start Electron and two isolated servers. Check direct HTTP and HTTPS links, one-time use in Chrome and removal of the credential from history. Keep the same session, project and thread through local, LAN, Tailscale HTTPS and SSH test routes. Recover an offline edit, confirm live updates, read from a linked peer and deny another read after unlinking. No managed relay, updater or Cloud sign-in requests were observed.
 - [x] **H03** Pass the web typecheck. It failed with 47 errors in 12 files before the changes and passed with zero afterward. The built app in Chromium handled direct pairing in new and open tabs, rejected a spent link, accepted a replacement token and opened project import for the selected computer.
 - [x] **H04** Pass the React Native typecheck. It failed with 207 errors in 47 files before the changes and passed with zero afterward.
+- [x] **H05** Pass the Nitro typecheck and rerun the affected settings, notification and device tests. All six original files are [accounted for below](#nitro).
 - [x] Pass the desktop package typecheck.
 - [x] Pass the shared package typecheck.
 - [x] Pass the client runtime package typecheck.
@@ -163,7 +166,7 @@ The original design deliberately kept labeled right-panel tabs, monospace code c
 
 ## Type errors by file
 
-The number in parentheses counts the original errors in each file on 13 December. Open entries link to the first reported error. Check a box when that file no longer reports errors, including when another fix clears them.
+The number in parentheses counts the original errors in each file on 13 December. A check means the file no longer reports errors. Entries for retired files link to the code that now handles the remaining work.
 
 ### Server
 
@@ -270,9 +273,9 @@ H04 restored the shared [server settings](../../apps/mobile/src/state/server.ts)
 
 ### Nitro
 
-- [ ] [server.ts](../../apps/mobile-nitro/src/state/server.ts#L26) (3) — Remove the obsolete updater command, restore atom reads and type the result.
-- [ ] [EnvironmentSections.tsx](../../apps/mobile-nitro/src/features/settings/EnvironmentSections.tsx#L36) (5) — Remove unavailable server update actions and handle missing environment details.
-- [ ] [cloud.ts](../../apps/mobile-nitro/src/state/cloud.ts#L133) (5) — Remove calls to retired account methods for configuration, session access and sign-out.
-- [ ] [liveActivityPreferences.ts](../../apps/mobile-nitro/src/features/notifications/liveActivityPreferences.ts#L136) (18) — Remove calls to retired Connect endpoints from live activity preferences.
-- [ ] [messages.ts](../../apps/mobile-nitro/src/i18n/messages.ts#L5) (2) — Remove the dependency on the deleted mobile language configuration.
-- [ ] [DeviceStreamWebView.tsx](../../apps/mobile-nitro/src/features/devices/DeviceStreamWebView.tsx#L26) (2) — Resolve nested device status messages with the current English helper.
+- [x] [server.ts](../../apps/mobile-nitro/src/state/server.ts) (3) — Restore server settings and session permission reads and remove the retired updater command.
+- [x] [EnvironmentSections.tsx](../../apps/mobile-nitro/src/features/settings/EnvironmentSections.tsx) (5) — Keep provider refresh and updates permission-aware. Show the installed server version and direct outdated servers to a manual update.
+- [x] `cloud.ts` (5) — Remove the obsolete account state. [Saved connections](../../apps/mobile-nitro/src/features/settings/EnvironmentsScreen.tsx) and [direct pairing](../../apps/mobile-nitro/src/features/settings/AddEnvironmentScreen.tsx) work without signing in.
+- [x] `liveActivityPreferences.ts` (18) — Replace hosted registration with [device preferences](../../apps/mobile-nitro/src/features/settings/NotificationsScreen.tsx) and [connected activity updates](../../apps/mobile-nitro/src/widgets/agentActivityWidget.ts).
+- [x] [messages.ts](../../apps/mobile-nitro/src/i18n/messages.ts) (2) — Use the shared English helpers and the device’s regional formatting.
+- [x] [DeviceStreamWebView.tsx](../../apps/mobile-nitro/src/features/devices/DeviceStreamWebView.tsx) (2) — Display device messages with the current English helper and provide a fallback when details are missing.

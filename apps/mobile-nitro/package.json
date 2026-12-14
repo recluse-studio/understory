@@ -40,7 +40,8 @@
     "nitro-ui-navigation": "0.3.0",
     "nitro-ui-renderer": "0.3.0",
     "nitro-ui-runtime": "0.3.0",
-    "react": "catalog:"
+    "react": "catalog:",
+    "web-streams-polyfill": "4.2.0"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",

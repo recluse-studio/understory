@@ -9,27 +9,26 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import androidx.core.app.NotificationCompat
+import org.json.JSONObject
 
-internal data class ActivityRow(val status: String, val title: String, val project: String)
+private data class ActivityRow(val phase: ActivityPhase, val title: String, val project: String)
 
-internal enum class ActivityPhase(
+private enum class ActivityPhase(
   val status: String,
-  val heading: String,
   val chip: String,
   val action: String,
   val lightColorHex: String,
   val darkColorHex: String,
 ) {
-  STARTING("Connecting", "Starting", "Working", "Open", "#0284C7", "#7DD3FC"),
-  RUNNING("Working", "Working", "Working", "Open", "#0284C7", "#7DD3FC"),
-  APPROVAL("Approval", "Approval needed", "Approve", "Approve", "#D97706", "#FCD34D"),
-  INPUT("Input", "Question for you", "Answer", "Answer", "#4F46E5", "#A5B4FC"),
-  STALE("Waiting", "Waiting for an update", "Waiting", "Open", "#64748B", "#94A3B8"),
-  COMPLETED("Done", "Finished", "Done", "Open", "#059669", "#6EE7B7"),
-  FAILED("Failed", "Failed", "Failed", "Open", "#DC2626", "#FCA5A5");
+  STARTING("Connecting", "Working", "Open", "#0284C7", "#7DD3FC"),
+  RUNNING("Working", "Working", "Open", "#0284C7", "#7DD3FC"),
+  APPROVAL("Approval", "Approve", "Approve", "#D97706", "#FCD34D"),
+  INPUT("Input", "Answer", "Answer", "#4F46E5", "#A5B4FC"),
+  STALE("Waiting", "Waiting", "Open", "#64748B", "#94A3B8"),
+  COMPLETED("Done", "Done", "Open", "#059669", "#6EE7B7"),
+  FAILED("Failed", "Failed", "Open", "#DC2626", "#FCA5A5");
 
   val needsUser get() = this == APPROVAL || this == INPUT
-  val finished get() = this == COMPLETED || this == FAILED
 
   fun colorFor(context: Context): Int {
     val night = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
@@ -38,81 +37,56 @@ internal enum class ActivityPhase(
   }
 
   companion object {
-    fun forStatus(status: String) = entries.firstOrNull { it.status == status }
+    fun fromPhase(phase: String) = when (phase) {
+      "starting" -> STARTING
+      "running" -> RUNNING
+      "waiting_for_approval" -> APPROVAL
+      "waiting_for_input" -> INPUT
+      "completed" -> COMPLETED
+      "failed" -> FAILED
+      else -> STALE
+    }
   }
 }
 
-/** The relay orders rows and their deep link together; never reorder them in the client. */
-internal fun activityRows(data: Map<String, String>) = (0..4).mapNotNull {
-  val parts = data["activity_line_$it"]?.split('\t', limit = 3) ?: return@mapNotNull null
-  if (parts.size != 3 || parts[1].isBlank()) {
-    null
-  } else {
-    ActivityRow(parts[0].take(40), parts[1].take(120), parts[2].take(120))
+internal class ActivityPresentation(snapshot: JSONObject) {
+  private val activities = snapshot.getJSONArray("activities")
+  private val rows = (0 until activities.length()).map { index ->
+    val row = activities.getJSONObject(index)
+    ActivityRow(
+      ActivityPhase.fromPhase(row.getString("phase")),
+      row.getString("threadTitle").take(120),
+      row.getString("projectTitle").take(120),
+    )
   }
-}
-
-internal fun activityPhase(data: Map<String, String>, rows: List<ActivityRow>): ActivityPhase? =
-  when (data["activity_phase"]?.takeIf { it.isNotBlank() }) {
-    "starting" -> ActivityPhase.STARTING
-    "running" -> ActivityPhase.RUNNING
-    "waiting_for_approval" -> ActivityPhase.APPROVAL
-    "waiting_for_input" -> ActivityPhase.INPUT
-    "stale" -> ActivityPhase.STALE
-    "completed" -> ActivityPhase.COMPLETED
-    "failed" -> ActivityPhase.FAILED
-    else -> rows.firstOrNull()?.let { ActivityPhase.forStatus(it.status) }
-  }
-
-internal class ActivityPresentation(data: Map<String, String>, private val active: Boolean) {
-  private val rows = activityRows(data)
-  private val hero = rows.firstOrNull()
-  val phase = activityPhase(data, rows)
-  private val activeCount = data["activity_active_count"]?.toIntOrNull()?.coerceAtLeast(0)
-    ?: rows.count { ActivityPhase.forStatus(it.status)?.finished != true }
-  private val attentionCount = data["activity_attention_count"]?.toIntOrNull()?.coerceAtLeast(0)
-    ?: rows.count { ActivityPhase.forStatus(it.status)?.needsUser == true }
-  private val failedCount = rows.count { it.status == ActivityPhase.FAILED.status }
-  val threadCount =
-    activeCount + rows.count { ActivityPhase.forStatus(it.status)?.finished == true }
-  private val singleProject = rows.map { it.project }.distinct().size == 1
-  private val legacyBody = (0..4).mapNotNull { data["activity_line_$it"]?.take(300) }
-    .takeIf { it.isNotEmpty() }?.joinToString("\n")
-    ?: data["activity_body"].orEmpty().take(240)
-
-  val summary = when {
-    hero == null -> data["activity_title"]?.takeIf { it.isNotBlank() }?.take(120)
-      ?: "Agent activity"
+  private val hero = rows.first()
+  private val phase = hero.phase
+  private val activeCount = snapshot.optInt("activeCount", rows.size)
+  private val attentionCount = rows.count { it.phase.needsUser }
+  private val singleProject = rows.all { it.project == hero.project }
+  private val summary = when {
     rows.size == 1 -> hero.title
     attentionCount == 1 -> "1 needs you"
     attentionCount > 1 -> "$attentionCount need you"
-    activeCount > 0 && failedCount > 0 -> "$failedCount failed"
-    activeCount > 0 -> "$activeCount working"
-    failedCount > 0 -> "Finished, $failedCount failed"
-    else -> "All finished"
+    else -> "$activeCount working"
   }
 
-  val chip = when {
-    !active -> if (phase == ActivityPhase.FAILED) "Failed" else "Done"
-    phase == null -> data["activity_chip"]?.takeIf { it.isNotBlank() }?.take(7) ?: "Active"
-    phase == ActivityPhase.RUNNING && activeCount > 1 ->
-      "${if (activeCount > 9) "9+" else activeCount} live"
-    else -> phase.chip
-  }
-
-  val action = if (active) phase?.action ?: "Open" else null
+  val deepLink = activities.getJSONObject(0).getString("deepLink")
+  val chip = if (phase == ActivityPhase.RUNNING && activeCount > 1) {
+    "${if (activeCount > 9) "9+" else activeCount} live"
+  } else phase.chip
+  val action = phase.action
 
   fun applyTo(builder: NotificationCompat.Builder, context: Context) {
-    val tint = phase?.colorFor(context)
-    if (tint != null) builder.setColor(tint)
-    val tintedSummary = tint != null && rows.size > 1 && phase != ActivityPhase.RUNNING &&
-      phase != ActivityPhase.STARTING
-    builder.setContentTitle(if (tintedSummary) tinted(summary, tint!!) else summary)
+    val tint = phase.colorFor(context)
+    builder.setColor(tint)
+    val tintedSummary = rows.size > 1 && phase != ActivityPhase.RUNNING && phase != ActivityPhase.STARTING
+    builder.setContentTitle(if (tintedSummary) tinted(summary, tint) else summary)
     if (rows.size > 1) {
       builder.setSubText(
         listOfNotNull(
-          hero!!.project.takeIf { singleProject && it.isNotBlank() },
-          if (activeCount > 0) "$activeCount active" else "$threadCount threads",
+          hero.project.takeIf { singleProject && it.isNotBlank() },
+          "$activeCount active",
         ).joinToString(" · "),
       )
     }
@@ -124,7 +98,6 @@ internal class ActivityPresentation(data: Map<String, String>, private val activ
   }
 
   private fun body(context: Context): CharSequence = when {
-    hero == null -> legacyBody
     rows.size == 1 -> statusLine(context, hero.copy(title = hero.project), "")
     else -> SpannableStringBuilder().apply {
       rows.forEachIndexed { index, row ->
@@ -136,9 +109,7 @@ internal class ActivityPresentation(data: Map<String, String>, private val activ
 
   private fun statusLine(context: Context, row: ActivityRow, trailing: String): CharSequence =
     SpannableStringBuilder().apply {
-      val status = ActivityPhase.forStatus(row.status)
-      val color = (status ?: ActivityPhase.STALE).colorFor(context)
-      append(tinted(row.status, color, bold = true))
+      append(tinted(row.phase.status, row.phase.colorFor(context), bold = true))
       append(" ").append(row.title)
       if (trailing.isNotBlank()) {
         val start = length

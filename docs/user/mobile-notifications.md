@@ -15,3 +15,9 @@ Turn off **Device Notifications** to stop alerts on this phone.
 Turn on **Live Activity Updates** in **Settings → Notifications**. This can show project and thread names on the Lock Screen. You can also add the **Agent Activity** widget to your Home Screen or Lock Screen.
 
 Understory refreshes these views while connected. The widget marks unfinished work out of date after ten minutes without an update. Turn off **Live Activity Updates** to clear the names and stop updates. This setting is separate from alert permissions.
+
+## See active work in Nitro on Android
+
+Turn on **Agent Activity Updates** in **Settings → Notifications**. Add the **Agent Activity** widget to your Home Screen to see project and thread names. If Android allows notifications, Understory can also show an ongoing notification. You can use the widget even when notifications are blocked.
+
+Turn off **Agent Activity Updates** to clear the names and dismiss the ongoing notification. **Device Notifications** controls completion and attention alerts separately.

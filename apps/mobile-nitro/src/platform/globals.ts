@@ -1,8 +1,12 @@
 // Must load before any module that touches these globals. Nitro UI's runtime has no `crypto`.
 // Installs fetch and the other runtime globals; release builds do it only on this import.
 import "nitro-ui-runtime";
+import { TransformStream, WritableStream } from "web-streams-polyfill";
 import { randomUUID, undrstryPlatform } from "./native.ts";
 import { markStartupPhase, setStartupTraceSink } from "./startupTrace.ts";
+
+// Nitro installs ReadableStream only. The encrypted ZIP reader needs the matching stream classes.
+Object.assign(globalThis, { TransformStream, WritableStream });
 
 setStartupTraceSink(undrstryPlatform());
 markStartupPhase("JavaScript globals installing");

@@ -16,7 +16,7 @@ export interface DeviceStreamConfiguration {
     readonly buttonForeground: string;
     readonly buttonBorder: string;
   };
-  /** Translated in JS: the WebView cannot load the catalogs. */
+  /** The host supplies labels before the WebView starts. */
   readonly labels: {
     readonly screen: string;
     readonly reconnectingControls: string;

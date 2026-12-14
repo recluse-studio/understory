@@ -1,13 +1,9 @@
 import { msg, part, plural, select } from "@undrstrytools/shared/en";
-import { afterEach, describe, expect, it } from "@effect/vitest";
+import { describe, expect, it } from "@effect/vitest";
 
-import { applyLanguage, m } from "./messages.ts";
+import { m } from "./messages.ts";
 
-describe("mobile-nitro i18n (GT v12)", () => {
-  afterEach(async () => {
-    await applyLanguage("en", []);
-  });
-
+describe("Nitro English messages", () => {
   it("renders plain strings, variables, plurals, and selects in English by default", () => {
     expect(m(msg("Cancel"))).toBe("Cancel");
     expect(m(msg`Stop ${{ position: 2 }}`)).toBe("Stop 2");
@@ -26,15 +22,5 @@ describe("mobile-nitro i18n (GT v12)", () => {
         msg`Open ${select({ term: "mr" as "mr" | "cr" | "pr" }, { mr: "merge request", cr: "change request", other: "pull request" })}`,
       ),
     ).toBe("Open merge request");
-  });
-
-  it("switches to a non-English catalog and resolves both plain and templated messages", async () => {
-    await applyLanguage("de", []);
-    expect(m(msg("Cancel"))).toBe("Abbrechen");
-    // Second call exercises the plain-string cache path.
-    expect(m(msg("Cancel"))).toBe("Abbrechen");
-    expect(m(msg`#${{ number: 42 }} changes`)).not.toBe("#42 changes");
-    await applyLanguage("en", []);
-    expect(m(msg("Cancel"))).toBe("Cancel");
   });
 });

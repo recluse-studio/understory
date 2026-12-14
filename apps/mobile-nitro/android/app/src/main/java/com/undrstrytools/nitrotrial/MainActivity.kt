@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.core.view.WindowCompat
-import com.margelo.nitro.app.undrstryclerk.HybridUndrstryClerk
 import com.margelo.nitro.app.undrstryplatform.HybridUndrstryPlatform
 import com.margelo.nitro.app.undrstryuikit.HybridUndrstryUIKit
 import com.margelo.nitro.navigation.AndroidNavigationChrome
@@ -67,13 +66,6 @@ class MainActivity : NitroActivity() {
     var consumed = false
     val url = intent.dataString
     if (url != null) {
-      if (
-        (url.startsWith("undrstrynitro://") || url.startsWith("undrstrynitro-dev://")) &&
-        HybridUndrstryClerk.handleOAuthCallback(url)
-      ) {
-        clearNavigationIntent()
-        return
-      }
       if (
         url.startsWith("undrstrynitro://") ||
         url.startsWith("undrstrynitro-dev://") ||

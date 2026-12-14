@@ -129,10 +129,12 @@ describe("parseAppLink", () => {
     });
   });
 
-  it("parses settings routes including diagnostics, scheduled-tasks/new, and direct language", () => {
-    expect(parseAppLink("undrstrynitro://settings/language")).toEqual({
+  it("opens current settings pages and ignores retired destinations", () => {
+    expect(parseAppLink("undrstrynitro://settings/language")).toBeNull();
+    expect(parseAppLink("undrstrynitro://connect-onboarding")).toBeNull();
+    expect(parseAppLink("https://app.undrstry.codes/settings/notifications")).toEqual({
       kind: "settings",
-      screen: { name: "Language" },
+      screen: { name: "Notifications" },
     });
     expect(parseAppLink("https://app.undrstry.codes/settings/diagnostics")).toEqual({
       kind: "settings",
@@ -171,7 +173,7 @@ describe("parseAppLink", () => {
 });
 
 describe("notificationLinkFromBody", () => {
-  it("opens the relay's thread deep link, falling back to its ids", () => {
+  it("opens a local alert on its computer and accepts IDs from older notifications", () => {
     expect(notificationLinkFromBody('{"deepLink":"/threads/e/t"}')).toEqual({
       kind: "thread",
       environmentId: "e",

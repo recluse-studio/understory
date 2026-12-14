@@ -59,14 +59,6 @@
         android:resource="@xml/file_paths" />
     </provider>
 
-    <service
-      android:name="com.margelo.nitro.app.undrstryplatform.UndrstryFirebaseMessagingService"
-      android:exported="false">
-      <intent-filter>
-        <action android:name="com.google.firebase.MESSAGING_EVENT" />
-      </intent-filter>
-    </service>
-
     <receiver
       android:name=".SubscriptionUsageWidgetProvider"
       android:exported="true"
@@ -101,10 +93,6 @@
 
     <receiver
       android:name="com.margelo.nitro.app.undrstryplatform.UndrstryAgentActivityDismissReceiver"
-      android:exported="false" />
-
-    <receiver
-      android:name="com.margelo.nitro.app.undrstryplatform.UndrstryAgentActivityExpiryReceiver"
       android:exported="false" />
   </application>
 </manifest>
