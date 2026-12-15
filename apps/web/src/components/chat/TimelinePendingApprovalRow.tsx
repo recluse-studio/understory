@@ -61,7 +61,7 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
       role="group"
       aria-label={m(label)}
       data-v2-item-type="approval_request"
-      data-calm-waiting={canRespond ? "card" : undefined}
+      data-calm-waiting={canRespond && canOperateThread ? "card" : undefined}
       wrapLabel
       icon={
         <ToolActivityIconView

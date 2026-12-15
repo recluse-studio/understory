@@ -2,26 +2,13 @@
 
 [6.3 hand-off](../../HANDOFF.md) · 14 December 2026 · Local `main` · Original baseline `6fbdfdf564`
 
-**H01–H06 complete.** The server, web, React Native and Nitro [typechecks](#typechecks) passed, along with the [pairing, reconnection and release checks](#verification). Of 90 items, 65 are complete, 16 are open and 9 are optional or deferred. The separate error inventory covers 73 files.
+**H01–H07 complete.** The server, web, React Native and Nitro [typechecks](#typechecks) passed, along with the [release checks](#verification) and [live app review](#live-app-review). Of 90 items, 73 are complete, 8 are open and 9 are optional or deferred. The separate error inventory covers 73 files.
 
 [Open work](#open-work) · [Completed work](#completed-work) · [Optional and deferred](#optional-and-deferred) · [Type errors by file](#type-errors-by-file)
 
 Checked items have code, a commit or a recorded test result behind them. An empty box means work or verification remains. In the separate [feature selection form](DEPRECATION-CHECKLIST.md), a check means a feature was selected for removal. Features kept on purpose do not count as unfinished work here.
 
 ## Open work
-
-### Live app review
-
-H02 used the built app in Electron and Chrome with two isolated local servers. It exercised real HTTP, HTTPS and WebSocket traffic through test routes. The following live network observations remain unmeasured. The broader visual review is still open.
-
-- [ ] Pair a second device over a physical LAN. Verify the same project and thread after a network interruption.
-- [ ] Verify a live tailnet route and an SSH forward to a separate machine with the managed relay disabled. Record each result separately.
-- [ ] Check the web and desktop sidebars in both row layouts. Compare idle, selected, unread, waiting and offline rows, including long names.
-- [ ] Check new and existing thread composers. Verify focus, dense labels, model tooltips, effort bars and stop controls at narrow widths.
-- [ ] Exercise an approval and an input request. Verify the waiting highlight clears after the response.
-- [ ] Check that waiting motion pauses while typing and resumes after 1.2 seconds of inactivity or on focus loss. Verify reduced motion, the end of the animation and stillness on offline rows.
-- [ ] Check dialogs, dropdowns and input controls for clipping, contrast and readable focus states.
-- [ ] Check Settings, the command palette and shortcuts. Switch between system, dark and light appearance and back, then check custom font overrides.
 
 ### Typography and mobile
 
@@ -45,7 +32,7 @@ H02 used the built app in Electron and Chrome with two isolated local servers. I
 
 ### Original design stages
 
-The [design implementation record](../design-book/IMPLEMENTATION.md) covers these stages. S12 records the earlier whole-app review. The newer Woodland changes have their own review above.
+The [design implementation record](../design-book/IMPLEMENTATION.md) covers these stages. S12 records the earlier whole-app review. The [live app review](#live-app-review) covers the newer Woodland changes.
 
 - [x] Build the [design book](../design-book/index.html) and [54-screen atlas](../design-book/atlas/index.html) (`04c6da79e0`, `5f72dbd1a3`).
 - [x] **S01** Make Understory the default dark palette and retain light mode (`f4acb08922`).
@@ -118,6 +105,33 @@ All 73 files in the [original error inventory](#type-errors-by-file) are clear. 
 - [x] Update the [README](../../README.md), [development guide](../operations/00_development.md) and [release guide](../operations/03_release.md) for English-only builds, self-hosted pairing and native Windows packaging.
 - [x] Replace the retired Replay steps in the [web testing guide](../../.agents/skills/test-undrstry-app/SKILL.md) with [tested Chromium examples](../operations/00_development.md#approvals-and-questions-without-model-credits) for approvals and questions that cost no model credits.
 
+### Live app review
+
+H07 used one automated scenario in Chromium with the built client, a real local server, a copy of the [sample database](../../scripts/fixtures/desktop-launch/statev2.sqlite) and a scripted Codex provider. The test opened a saved thread, sent a message, approved a request and resized the window to 375 and 320 px. It then interrupted the connection with a question open, reconnected and answered it.
+
+On the first run, only the sidebar showed the waiting animation. Stop disappeared, Submit covered the answer hint and the sidebar kept asking for input while disconnected. The same scenario now passes. Each response reached the provider once and both highlights cleared.
+
+- [x] **H07** Pair a second device over a physical LAN. Verify the same project and thread after a network interruption.
+- [x] Verify a live tailnet route and an SSH forward to a separate machine with the managed relay disabled. Record each result separately.
+- [x] Check the web and desktop sidebars in both row layouts. Compare idle, selected, unread, waiting and offline rows, including long names.
+- [x] Check new and existing thread composers. Verify focus, dense labels, model tooltips, effort bars and stop controls at narrow widths.
+- [x] Exercise an approval and an input request. Verify the waiting highlight clears after the response.
+- [x] Check that waiting motion pauses while typing and resumes after 1.2 seconds of inactivity or on focus loss. Verify reduced motion, the end of the animation and stillness on offline rows.
+- [x] Check dialogs, dropdowns and input controls for clipping, contrast and readable focus states.
+- [x] Check Settings, the command palette and shortcuts. Switch between system, dark and light appearance and back, then check custom font overrides.
+
+The MacBook Air hosted an isolated server with the managed relay disabled. A read-only client ran in memory on a separate Mac mini. The one-use pairing credential could not be reused.
+
+| Route        | Observed result                                                                                                                                                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Physical LAN | Paired over HTTPS. After interrupting the connection, sent a message from the host. The Mac mini reconnected with the same session and received the new message and original history in one copy of the same project and thread. |
+| Tailscale    | Connected to the MacBook Air’s tailnet address over HTTPS and WebSocket. The same session returned the matching project, thread and both messages.                                                                               |
+| SSH          | Forwarded a loopback port between the two Macs. The same session returned the matching project, thread and both messages through that port.                                                                                      |
+
+Chromium and Electron on macOS covered cards, both folder row heights and the Settled list. Both kept draft answers across interruptions. The waiting background and row indicator stopped after three four-second cycles. Typing paused them, and leaving the field or waiting 1.2 seconds resumed them. Reduced motion and disconnected rows stayed still.
+
+The narrowest windows were 320 px in Chromium and 400 px in Electron. In the browser, a second question put the model picker over the attachment button. The controls now wrap when needed. Going back retained the first answer and Stop worked on the second question. A separate read-only browser could see both requests but could neither answer nor stop the run. The review also covered keyboard navigation, the model and permissions menus, system appearance changes, saved font choices and restoring defaults. No paid model, phone, simulator or Xcode was used.
+
 ### Verification
 
 The original 13 December run covered 22 test files. H02 rebuilt the web, server and desktop bundles. Separately from the single H02 test, 102 focused tests and 44 Chrome tests passed.
@@ -135,6 +149,10 @@ H06 used `vp run release:smoke` as its single stage test. The initial run stoppe
 The bundled web client started in Chromium. Electron opened an older sample thread in an isolated home. The staged macOS preview preserved all 868 indexed web assets and 51 server source maps. The standalone server build initially selected Node 26.15.0 in place of the pinned 26.13.1. It now uses the same build script as the regular server and reports `0.1.14`. The local verification covered 90 focused tests, 45 browser tests, 51 workflow tests and six preview archive tests.
 
 Both React Native release bundles kept local alerts, startup logs and optional connection tracing. The native module lists excluded the old sign-in and crash reporting packages. All 1,116 mobile React Compiler checks passed. Android notification and activity code compiled against Android libraries using stand-ins for generated resource IDs. No paid model, simulator, Xcode, signed installer, store upload, public release or physical device was used.
+
+H07’s [live app review](#live-app-review) passed on the rebuilt web client. The web typecheck passed along with 171 focused tests, 153 browser tests and 1,421 React Compiler checks. The [typing pause test](../../apps/web/src/lib/typingPause.browser.test.ts) now checks the animation the card actually displays. The old test added an animation itself, so it passed even when the card had none.
+
+One early Electron capture showed a stray “e” in the composer. It did not recur in the final walkthrough. Twelve more passes through the command palette, appearance settings and model picker preserved the editor contents, six with an empty editor and six with a draft. No unexpected typing events were recorded.
 
 - [x] Install dependencies with the lockfile frozen.
 - [x] Build the web production bundle.
@@ -156,7 +174,7 @@ Both React Native release bundles kept local alerts, startup logs and optional c
 
 ## Optional and deferred
 
-These are separate from the typecheck fixes and the current visual review.
+These remain separate from the [typography and mobile work](#typography-and-mobile).
 
 - [ ] Decide whether to bring the design book’s two-click `stop?` interaction to the sidebar and thread header. Check cancellation on pointer exit if adopted.
 - [ ] Add subtle drawer scroll fades where existing lists lack them.

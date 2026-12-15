@@ -1425,7 +1425,7 @@ html.dark[data-theme-id="understory"] {
   --wash-20: rgb(236 235 230 / 20%);
   --understory-drawer-surface: rgb(11 11 14 / 76%);
   --understory-box-surface: rgb(24 24 30 / 90%);
-  --understory-waiting-halo: 0 0 28px rgb(236 235 230 / 14%);
+  --understory-waiting-halo: inset 0 0 28px var(--wash-07);
   --placeholder: var(--app-theme-text-muted);
   --muted-foreground: var(--app-theme-text-muted);
   /* No colour for state (design book): bone waits on you, ink works or failed, mid is done. */
@@ -1498,7 +1498,7 @@ html.dark[data-theme-id="understory"] {
   & [data-slot="radio-indicator"]::before {
     background-color: var(--app-theme-canvas);
   }
-  & [data-slot="input-control"] {
+  & [data-slot="input-control"]:not([data-unstyled]) {
     border-color: transparent;
     border-radius: 10px;
     background-color: var(--wash-06);
@@ -1531,18 +1531,23 @@ html.dark[data-theme-id="understory"] {
 
   /* Woodland Box & Dropdown grammar: 28 px frosted boxes with zero border rules, and borderless
      dialog footers separated by space rather than hairline dividers. */
-  & .dialog-glass {
-    border-radius: 1.75rem;
+  & :is(.dialog-glass, .dropdown-glass) {
     border-color: transparent;
     background: var(--understory-box-surface);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
-  & .dropdown-glass {
-    border-color: transparent;
-    background: var(--understory-box-surface);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+  & .dialog-glass {
+    border-radius: 1.75rem;
+  }
+  /* Tooltips and toasts also use dropdown-glass and keep their compact corners. */
+  & .dropdown-glass[role="menu"],
+  & .dropdown-glass[data-slot="popover-popup"][data-chat-composer-floating-layer],
+  & [data-slot="select-popup"] > .dropdown-glass,
+  & [data-slot="combobox-positioner"] > .dropdown-glass {
+    --radius-lg: 1.75rem;
+    border-radius: var(--radius-lg);
+    overflow: clip;
   }
   & :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) {
     border-top-color: transparent;
@@ -1552,12 +1557,31 @@ html.dark[data-theme-id="understory"] {
   /* Calm computing: waiting cards carry a subtle bone wash and halo; out-of-reach environments
      recede uniformly to 0.35 grayscale and stay still. */
   & [data-calm-waiting="card"] {
+    position: relative;
+    isolation: isolate;
     border-radius: 14px;
     color: var(--app-theme-text);
-    --muted-foreground: var(--app-theme-secondary-foreground);
-    --secondary-label: var(--app-theme-secondary-foreground);
-    background-color: var(--wash-14);
+    --contrast-muted-foreground: var(--contrast-secondary-foreground);
+    --contrast-secondary-label: color-mix(
+      in srgb,
+      var(--contrast-secondary-foreground) 85%,
+      var(--background)
+    );
     box-shadow: var(--understory-waiting-halo);
+    /* Timeline rows clip outer shadows. Breathe the wash without fading text or controls. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      background-color: var(--wash-14);
+      @media (prefers-reduced-motion: no-preference) {
+        animation: var(--animate-breathe);
+        animation-play-state: inherit;
+      }
+    }
   }
   & [data-calm-waiting="card"][data-v2-item-type="approval_request"] {
     padding: 0.625rem 0.875rem;

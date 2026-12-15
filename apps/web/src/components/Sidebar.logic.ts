@@ -1021,6 +1021,12 @@ export function resolveWorkingStartedAt(
   return resolveThreadWorkingStartedAt(thread);
 }
 
+export function isThreadEnvironmentReachable(
+  thread: Pick<SidebarThreadSummary, "connectionPhase">,
+) {
+  return thread.connectionPhase === undefined || thread.connectionPhase === "connected";
+}
+
 export function resolveThreadStatusPill(input: {
   thread: ThreadStatusInput;
 }): ThreadStatusPill | null {
@@ -1031,7 +1037,7 @@ export function resolveThreadStatusPill(input: {
       label: msg("Pending Approval"),
       colorClass: "text-tone-caution",
       dotClass: "bg-tone-caution",
-      breathe: true,
+      breathe: isThreadEnvironmentReachable(thread),
     };
   }
 
@@ -1040,7 +1046,7 @@ export function resolveThreadStatusPill(input: {
       label: msg("Awaiting Input"),
       colorClass: "text-tone-request",
       dotClass: "bg-tone-request",
-      breathe: true,
+      breathe: isThreadEnvironmentReachable(thread),
     };
   }
 

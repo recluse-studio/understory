@@ -2,17 +2,17 @@
 
 Updated 14 December 2026 · `/Users/drewwiberg/dev/understory` · local `main`
 
-Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. H01 cleared the server type errors. H02 passed the [direct pairing and reconnection check](docs/understory/CHECKLIST.md#verification). H03 cleared the [web type errors](docs/understory/CHECKLIST.md#web). H04 cleared the [React Native type errors](docs/understory/CHECKLIST.md#react-native). H05 cleared the [Nitro type errors](docs/understory/CHECKLIST.md#nitro). H06 completed [build and release cleanup](docs/understory/CHECKLIST.md#build-release-and-contributor-instructions).
+Understory now focuses on self-hosted, English-language use. The original design stages, all 11 deprecation stages and the first performance pass are committed. H01 cleared the server type errors. H02 passed the [direct pairing and reconnection check](docs/understory/CHECKLIST.md#verification). H03 cleared the [web type errors](docs/understory/CHECKLIST.md#web). H04 cleared the [React Native type errors](docs/understory/CHECKLIST.md#react-native). H05 cleared the [Nitro type errors](docs/understory/CHECKLIST.md#nitro). H06 completed [build and release cleanup](docs/understory/CHECKLIST.md#build-release-and-contributor-instructions). H07 completed the [live app and connectivity review](docs/understory/CHECKLIST.md#live-app-review).
 
 ## [Full checklist](docs/understory/CHECKLIST.md)
 
-| Status on 14 December                                                       | Items | Scope                                                                                 |
-| --------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------- |
-| [Open](docs/understory/CHECKLIST.md#open-work)                              |    16 | Live visual and connectivity review, typography and mobile styling                    |
-| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    65 | Repository cleanup, design, feature removals, performance, packaging and verification |
-| [Optional and deferred](docs/understory/CHECKLIST.md#optional-and-deferred) |     9 | Interaction ideas, further optimization and platform checks                           |
+| Status on 14 December                                                       | Items | Scope                                                                           |
+| --------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------- |
+| [Open](docs/understory/CHECKLIST.md#open-work)                              |     8 | Typography and mobile styling                                                   |
+| [Completed](docs/understory/CHECKLIST.md#completed-work)                    |    73 | Cleanup, design, feature removals, performance, packaging and live verification |
+| [Optional and deferred](docs/understory/CHECKLIST.md#optional-and-deferred) |     9 | Interaction ideas, further optimization and platform checks                     |
 
-In H02, Electron issued a one-use link that Chrome redeemed directly. The desktop session kept one copy of the original project and thread across route changes and recovered an edit made while offline. A second server read the thread and lost access on unlink. Both servers ran locally. LAN, Tailscale HTTPS and SSH used isolated test routes. [Live network checks](docs/understory/CHECKLIST.md#live-app-review) remain open.
+In H02, Electron issued a one-use link that Chrome redeemed directly. The desktop session kept one copy of the original project and thread across route changes and recovered an edit made while offline. A second server read the thread and lost access on unlink. Both servers ran locally. LAN, Tailscale HTTPS and SSH used isolated test routes.
 
 In H03 the web typecheck went from 47 errors in 12 files to zero. The command palette opens again. First launch, provider setup and project imports use the [self-hosted setup page](apps/web/src/routes/setup.tsx). A browser can redeem a fresh pairing link even when the pairing page is already open.
 
@@ -24,7 +24,11 @@ H06 used `vp run release:smoke` as the single stage test. It failed on the remov
 
 Both React Native release bundles retained local alerts, startup crash logs and optional connection tracing. They no longer include the hosted crash uploader or require cloud messaging credentials. [Verification details](docs/understory/CHECKLIST.md#verification) cover the limits of these checks.
 
-All four [typechecks](docs/understory/CHECKLIST.md#typechecks) in the cleanup are clear. H07 is next for the [live app and connectivity review](docs/understory/CHECKLIST.md#live-app-review). The H06 browser fixtures covered approval and question behavior. The full live waiting-state review and physical network checks remain open.
+H07’s single test initially failed. Stop disappeared in narrow windows, Submit covered the answer hint and the sidebar kept asking for input during a connection outage. The same test now passes. In the web and desktop apps, Stop and Submit fit below the answer field. During an outage, both apps disable responses and keep draft answers through reconnection. Only the background of a waiting card pulses, and it stops after three cycles.
+
+A separate Mac mini paired over the physical LAN. After a forced interruption it recovered the same project and thread, including a new message. Direct Tailscale and an SSH forward also passed with the managed relay disabled. The [review record](docs/understory/CHECKLIST.md#live-app-review) separates the three routes and distinguishes the read-only client on the Mac mini from the Chromium and Electron checks on the MacBook Air.
+
+All four [typechecks](docs/understory/CHECKLIST.md#typechecks) in the cleanup are clear. [Typography and mobile styling](docs/understory/CHECKLIST.md#typography-and-mobile) remain open, starting with the differences between the design book, the web defaults and mobile prose. Phone appearance and native notification delivery still need physical-device verification.
 
 At the previous hand-off, all 1,503 focused checks passed. Desktop, shared, client runtime and scripts passed their typechecks. The web and server bundles built successfully.
 
@@ -101,7 +105,7 @@ Implemented the core Woodland-standard adjustments scoped cleanly to `html.dark[
   - `packages/shared/src/understoryMobile.ts`: Exported `UNDERSTORY_WASH` (`slot`, `resting`, `input`, `hover`, `focus`, `active`, `selected`, `waiting`, `open`, `working`).
   - `apps/web/src/index.css`: Added `--wash-03` through `--wash-20`, `--understory-drawer-surface`, `--understory-box-surface`, and `--understory-waiting-halo`.
 - **Woodland `28px` frosted Box & Dropdown grammar**
-  - `apps/web/src/index.css`: Upgraded `.dialog-glass` and `.dropdown-glass` under `understory` theme to `1.75rem` (`28px`) radius, frosted `rgba(24, 24, 30, 0.90)` + `14px` blur, transparent borders, and borderless `[data-slot="dialog-footer"]` / `[data-slot="alert-dialog-footer"]`.
+  - Understory’s glass dialogs, menus and composer pickers use a `1.75rem` (`28px`) radius, a frosted `rgba(24, 24, 30, 0.90)` surface with `14px` blur and transparent borders. Dialog footers are borderless. Compact tooltips and toasts keep their smaller corners.
 - **Calm Computing & Typing-Pause rule**
   - `apps/web/src/lib/typingPause.ts`: Added `trackTypingPause()` (`1200ms` idle debounce on editable `input` / `keydown` events, clears on `focusout`, ignores non-editable targets and modifier shortcuts).
   - `apps/web/src/main.tsx`: Mounted `trackTypingPause()` alongside `trackKeyboardLayout()` with HMR disposal.

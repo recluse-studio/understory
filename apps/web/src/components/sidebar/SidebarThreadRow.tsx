@@ -106,6 +106,7 @@ import {
 } from "@undrstrytools/client-runtime/state/thread-status";
 import {
   animateSidebarLayoutChanges,
+  isThreadEnvironmentReachable,
   resolveSidebarRowAccessibility,
   type SidebarDropVerb,
   resolveThreadLastVisitedAt,
@@ -881,9 +882,10 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
 
   const isUnread = hasUnseenCompletion({ ...thread, lastVisitedAt });
   const status = resolveThreadListRowStatus({ ...thread, lastVisitedAt });
-  const awaitingResponse = status === "approval" || status === "input";
+  const unreachable = !isThreadEnvironmentReachable(thread);
+  const awaitingResponse = !unreachable && (status === "approval" || status === "input");
   const rowState = {
-    "data-environment-reachable": status === "offline" ? "false" : undefined,
+    "data-environment-reachable": unreachable ? "false" : undefined,
     "data-calm-waiting": awaitingResponse ? "row" : undefined,
   };
   const lastVisitedDate = lastVisitedAt === undefined ? null : parseTimestampDate(lastVisitedAt);
@@ -961,12 +963,12 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                         }
                       : null;
   const topStatus =
-    status === "connecting" || status === "reconnecting" || status === "offline"
+    unreachable && (runStatus === null || status === "approval" || status === "input")
       ? {
           label:
-            status === "connecting"
+            thread.connectionPhase === "connecting"
               ? gt`Connecting`
-              : status === "reconnecting"
+              : thread.connectionPhase === "reconnecting"
                 ? gt`Reconnecting`
                 : gt`Offline`,
           icon: "connection" as const,
@@ -1863,12 +1865,13 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                         </>
                       }
                     />
-                  ) : inFolder && topStatus ? (
+                  ) : (inFolder || unreachable || awaitingResponse) && topStatus ? (
                     // Folder rows have no status line, so the status takes the time slot.
                     <span
                       className={cn(
                         "inline-flex items-center gap-1 text-xs font-medium",
                         topStatus.className,
+                        awaitingResponse && "motion-safe:animate-breathe",
                       )}
                     >
                       <TopStatusIcon icon={topStatus.icon} className="size-3" />

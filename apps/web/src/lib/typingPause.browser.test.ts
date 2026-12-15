@@ -71,7 +71,6 @@ describe("Understory Woodland theme rules", () => {
     const dialog = document.createElement("div");
     dialog.className = "dialog-glass";
     const waiting = document.createElement("div");
-    waiting.className = "animate-breathe";
     waiting.dataset.calmWaiting = "card";
     const offline = document.createElement("div");
     offline.dataset.environmentReachable = "false";
@@ -101,8 +100,14 @@ describe("Understory Woodland theme rules", () => {
     const waitingStyle = getComputedStyle(waiting);
     expect(waitingStyle.boxShadow).not.toBe("none");
 
-    document.documentElement.dataset.userTyping = "true";
-    expect(getComputedStyle(waiting).animationPlayState).toBe("paused");
+    const highlight = () => waiting.getAnimations({ subtree: true })[0];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      expect(highlight()).toBeUndefined();
+    } else {
+      expect(highlight()?.playState).toBe("running");
+      document.documentElement.dataset.userTyping = "true";
+      expect(highlight()?.playState).toBe("paused");
+    }
 
     const offlineStyle = getComputedStyle(offline);
     expect(offlineStyle.opacity).toBe("0.35");
