@@ -1,3 +1,8 @@
+import {
+  onThreadRequestsResolved,
+  requestOutcomeText,
+} from "@undrstrytools/client-runtime/state/thread-requests";
+import { scopedThreadKey } from "../../lib/scopedEntities";
 import { useIsFocused } from "@react-navigation/native";
 import {
   nextThreadAnnouncement,
@@ -43,6 +48,19 @@ export function useThreadStatusAnnouncements({
     activity: ThreadActivityMemory;
     announcement: ThreadAnnouncementMemory;
   } | null>(null);
+  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- queue the confirmed decision without moving VoiceOver focus
+  useEffect(() => {
+    if (activeKey === null) return;
+    return onThreadRequestsResolved((event) => {
+      if (!event.outcomes || scopedThreadKey(event.environmentId, event.threadId) !== activeKey)
+        return;
+      const text = event.outcomes.map((outcome) => requestOutcomeText(outcome, m)).join(" ");
+      AccessibilityInfo.announceForAccessibilityWithOptions(
+        subject ? `${subject}. ${text}` : text,
+        { queue: true },
+      );
+    });
+  }, [activeKey, subject]);
   const runId = run?.runId ?? null;
   const runStatus = run?.status ?? null;
 

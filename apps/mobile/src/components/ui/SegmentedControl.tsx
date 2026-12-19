@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { requireNativeView } from "expo";
 import { View, type NativeSyntheticEvent, type ViewProps } from "react-native";
 
@@ -24,7 +25,7 @@ const NativeSegmentedControl = requireNativeView<
 export function SegmentedControl<Value extends string | number>(
   props: SegmentedControlProps<Value>,
 ) {
-  const { colors, colorScheme, themeId } = useControlTheme();
+  const { colors, colorScheme } = useControlTheme();
   // UIKit adds a gray fill over the sunken card track.
   if (props.variant === "card") return <FlatSegmentedControl {...props} />;
   const { trackColor, selectedColor, selectedTextColor, mutedColor } = segmentedControlColors(
@@ -32,7 +33,6 @@ export function SegmentedControl<Value extends string | number>(
     colorScheme,
     props.variant,
     "ios",
-    themeId,
   );
   return (
     <View className={props.className}>
@@ -48,7 +48,7 @@ export function SegmentedControl<Value extends string | number>(
           const option = props.options[nativeEvent.index];
           if (option) props.onSelect(option.value);
         }}
-        style={{ height: props.size === "compact" ? 32 : 36 }}
+        style={{ height: WORKSPACE.touch }}
       />
     </View>
   );

@@ -6,7 +6,7 @@ import { CheckIcon, ChevronDownIcon, MonitorIcon, XIcon } from "lucide-react";
 import { Button, InlineButton } from "../ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import { Input } from "../ui/input";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import {
   Dialog,
   DialogPopup,
@@ -239,7 +239,7 @@ function DeviceHostEditorForm({
                 if (Option.isSome(input)) void testConnection(input.value);
               }}
             >
-              {checking ? <Spinner size="xs" /> : null} <T>Test connection</T>
+              {checking ? <BusyMark size="xs" /> : null} <T>Test connection</T>
             </Button>
           </div>
           {results ? (
@@ -258,7 +258,7 @@ function DeviceHostEditorForm({
                       >
                         {result.status === "pending" ? (
                           <>
-                            <Spinner size="xs" /> <T>Checking…</T>
+                            <BusyMark size="xs" /> <T>Checking…</T>
                           </>
                         ) : result.status === "local" ? (
                           <>
@@ -303,7 +303,7 @@ function DeviceHostEditorForm({
           <T>Cancel</T>
         </Button>
         <Button type="submit" disabled={busy || checking || !valid || !draft.label.trim()}>
-          {busy ? <Spinner size="xs" /> : null} <T>Save host</T>
+          {busy ? <BusyMark size="xs" /> : null} <T>Save host</T>
         </Button>
       </DialogFooter>
     </form>

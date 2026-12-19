@@ -511,7 +511,7 @@ describe("isSidebarToggleShortcut", () => {
   });
 });
 
-describe("composer and pull request shortcuts", () => {
+describe("composer shortcuts", () => {
   it.each(["MacIntel"])(
     "reserves the alternate send chord for the focused composer on %s",
     (platform) => {

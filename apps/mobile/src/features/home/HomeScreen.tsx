@@ -88,8 +88,6 @@ import {
   ThreadListV2WorkingShelfHeader,
 } from "../threads/thread-list-v2-items";
 import { useThreadRowProviderInstanceResolver } from "../threads/thread-provider-instance";
-import { useOpenThreadPullRequests } from "../threads/use-open-thread-pull-requests";
-import type { ThreadPrPresentation } from "../../state/thread-pr-presentation";
 import {
   isThreadListV2ListItem,
   threadListV2ListItemsAreEqual,
@@ -116,7 +114,7 @@ import {
 import { createSwipeRowActivation } from "./swipe-row-activation";
 import { SwipeableScrollGateProvider, useSwipeableScrollGate } from "./thread-swipe-actions";
 import { FabTopContext, useFabScroll } from "./FabScrollContext";
-import { useAndroidFloatingTabs } from "../settings/appearance/AppearancePreferencesProvider";
+import { hasFloatingAndroidTabs } from "../settings/appearance/AppearancePreferencesProvider";
 import { holdLaunchSplashForHomeRows, settleLaunchSplashHomeRows } from "./home-launch-splash";
 import {
   useWorkspaceTabControls,
@@ -243,7 +241,6 @@ export function HomeScreen(props: HomeScreenProps) {
   const contentTopInset = useContentTopInset();
   const emptyTopInset = useWorkspaceListEmptyTopInset();
   const fabTop = use(FabTopContext);
-  const floatingTabsEnabled = useAndroidFloatingTabs();
   const screenMetrics = useNativeLayoutMetrics();
   const contentSideInsets = usesNativeWorkspaceColumns
     ? (columnMetrics ?? screenMetrics)?.safeArea
@@ -290,14 +287,6 @@ export function HomeScreen(props: HomeScreenProps) {
 
   const handleScrollBeginDrag = () => {
     openSwipeableRef.current?.close();
-  };
-  const openThreadPullRequests = useOpenThreadPullRequests();
-  const handleOpenThreadPullRequests = (
-    thread: EnvironmentThreadShell,
-    pr: ThreadPrPresentation,
-  ) => {
-    openSwipeableRef.current?.close();
-    openThreadPullRequests(thread, pr);
   };
   const onFabScroll = useFabScroll();
   const listRef = useRef<LegendListRef>(null);
@@ -535,7 +524,7 @@ export function HomeScreen(props: HomeScreenProps) {
     props.noticeClearance,
     Platform.OS === "ios"
       ? iosBottomClearance
-      : floatingTabsEnabled && workspace
+      : hasFloatingAndroidTabs && workspace
         ? workspace.bottomClearance
         : Math.max(insets.bottom, 16, (fabTop ?? 0) + 12),
   );
@@ -711,7 +700,6 @@ export function HomeScreen(props: HomeScreenProps) {
         }
         searchQuery={threadSearch.query}
         onSelectThread={selectThread}
-        onOpenThreadPullRequests={handleOpenThreadPullRequests}
         onDeleteThread={handleDeleteThread}
         onArchiveThread={props.onArchiveThread}
         onRenameThread={handleRenameThread}

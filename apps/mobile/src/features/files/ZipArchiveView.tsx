@@ -531,7 +531,7 @@ function ZipArchiveList(props: {
                 )}`}
                 placeholderTextColorClassName="accent-placeholder"
                 cursorColorClassName="accent-focus"
-                className="min-w-0 flex-1 font-sans text-[15px] text-foreground"
+                className="min-w-0 flex-1 font-mono text-base text-foreground"
                 value={query}
                 onChangeText={setQuery}
               />

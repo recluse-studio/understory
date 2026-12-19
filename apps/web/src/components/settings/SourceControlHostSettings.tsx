@@ -61,7 +61,7 @@ export function SourceControlHostSettings({
         }}
       />
       {hasSaved ? (
-        <div className="flex justify-end pt-2">
+        <div className="text-(--poise-ink) selection:bg-(--poise-bone)/15 flex justify-end pt-2">
           <Button
             size="xs"
             variant="outline"

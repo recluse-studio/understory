@@ -9,8 +9,6 @@ import {
 } from "nitro-ui-renderer";
 
 import { type MessageResolver, useMessages } from "../../i18n/messages.ts";
-import { appAtomRegistry } from "../../state/registry.ts";
-import { appearanceTypographyAtom, useAppearanceTypography } from "../../ui/fonts.ts";
 import { type Theme, useTheme } from "../../ui/theme.ts";
 import {
   joinLinksJson,
@@ -77,8 +75,7 @@ export function prewarmMarkdown(
 ): void {
   if (text.trim().length === 0) return;
   prewarmHost ??= new UndrstryMarkdownView();
-  const typography = appAtomRegistry.get(appearanceTypographyAtom);
-  const styleJson = markdownStyleJson(theme, m, typography);
+  const styleJson = markdownStyleJson(theme, m);
   const fileColor = fileLinkColor(theme);
   const width = options?.width ?? 0;
   if (options?.splitImages) {
@@ -194,10 +191,9 @@ const MarkdownText = memo(function MarkdownText(props: {
   readonly onBlockSlotsLayout?: ((layoutJson: string) => void) | undefined;
 }) {
   const theme = useTheme();
-  const typography = useAppearanceTypography();
   const requestLayout = useContext(RootLayoutContext);
   const m = useMessages();
-  const styleJson = markdownStyleJson(theme, m, typography, props.variant);
+  const styleJson = markdownStyleJson(theme, m, props.variant);
   const preparedText = markdownWithMultilineFileLinks(props.text);
   const linksJson = joinLinksJson(
     props.linksJson ?? "",

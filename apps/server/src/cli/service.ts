@@ -179,7 +179,7 @@ function formatProtection(
 function formatServiceStatus(
   status: BootService.BootServiceStatus,
   cliVersion: string,
-  commands: { readonly install: string; readonly restart: string; readonly update: string },
+  commands: { readonly install: string; readonly restart: string },
   protection?: ServiceProtection.ServiceProtectionState,
 ): string {
   if (!status.supported) {
@@ -212,7 +212,7 @@ function formatServiceStatus(
       `  Logs: ${status.logPath}`,
       ...formatProtection(protection),
       ...problems,
-      `  Next: Run \`${commands.update}\` to match it, or pass \`--allow-downgrade\` to \`${commands.install}\` explicitly.`,
+      `  Use the matching undrstry@${installedVersion} command to manage this service.`,
     ].join("\n");
   }
   return [
@@ -269,14 +269,14 @@ const serviceInstallCommand = Command.make("install", serviceReconcileFlags).pip
 );
 
 const serviceUpdateCommand = Command.make("update", serviceReconcileFlags).pipe(
-  Command.withDescription("Deprecated. Run `undrstry update` to move to a newer release."),
+  Command.withDescription("Repair the background service with the current command."),
   Command.unlisted,
   Command.withHandler((flags) =>
     runServiceCommand(
       flags,
       Effect.gen(function* () {
         yield* Console.log(
-          "`undrstry service update` is deprecated: run `undrstry update` to move to a newer release, or `undrstry service install` to repair the service. Repairing now.",
+          "Use `undrstry service install` to repair the background service. Repairing now.",
         );
         const result = yield* reconcileService({ allowDowngrade: flags.allowDowngrade });
         if (!result.changed) {
@@ -292,9 +292,7 @@ const serviceUpdateCommand = Command.make("update", serviceReconcileFlags).pipe(
 );
 
 const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe(
-  Command.withDescription(
-    "Restart the background service. Picks up a version installed by `undrstry update` that was not restarted at the time.",
-  ),
+  Command.withDescription("Restart the background service and apply changes to its configuration."),
   Command.withHandler((flags) =>
     runServiceCommand(
       flags,
@@ -365,9 +363,6 @@ const serviceStatusCommand = Command.make("status", projectLocationFlags).pipe(
         const commands = {
           install: yield* resolveHostCliHint("service install", flags.baseDir),
           restart: yield* resolveHostCliHint("service restart", flags.baseDir),
-          update: yield* resolveHostCliHint("update", flags.baseDir, [
-            status.installedVersion ?? packageJson.version,
-          ]),
         };
         yield* Console.log(formatServiceStatus(status, packageJson.version, commands, protection));
       }),

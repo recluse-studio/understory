@@ -141,11 +141,10 @@ function scrollAndFocusSettingsTarget(target: HTMLElement, highlight = true): vo
     target.addEventListener("blur", () => controller.abort(), { once: true, signal });
   }
   target.focus({ preventScroll: true });
-  target.classList.remove("settings-search-target-pulse");
-  if (!highlight || prefersReducedMotion) return;
-  void target.offsetWidth;
-  target.classList.add("settings-search-target-pulse");
-  target.addEventListener("blur", () => target.classList.remove("settings-search-target-pulse"), {
+  target.classList.remove("settings-search-target");
+  if (!highlight) return;
+  target.classList.add("settings-search-target");
+  target.addEventListener("blur", () => target.classList.remove("settings-search-target"), {
     once: true,
   });
 }
@@ -242,7 +241,7 @@ export function SettingsSection({
       ) : (
         <div
           data-settings-scroll-target
-          className="flex min-h-7 flex-wrap items-start justify-between gap-x-4 gap-y-1 px-3 sm:px-4"
+          className="flex min-h-7 flex-wrap items-start justify-between gap-x-4 gap-y-1 px-(--workspace-gutter)"
         >
           <div className="flex min-w-0 items-center gap-1">
             <h2 className="flex min-h-7 items-center gap-2 text-base font-semibold text-foreground">
@@ -277,7 +276,7 @@ export function SettingsUnavailableGroup({
 
   return (
     <div className="border-border/60 bg-muted/20 py-1.5">
-      <div className="flex items-start gap-2 px-3 py-2 text-xs leading-relaxed text-muted-foreground sm:px-4">
+      <div className="flex items-start gap-2 px-(--workspace-gutter) py-2 text-xs leading-relaxed text-muted-foreground">
         <InfoIcon className="mt-0.5 size-3.5 shrink-0 text-warning" />
         <p>{message}</p>
       </div>
@@ -513,7 +512,7 @@ export function SettingsRow({
       tabIndex={rowProps.tabIndex ?? -1}
       data-slot="settings-row"
       className={cn(
-        "group/settings-row @container/settings-row rounded-xl px-3 sm:px-4 aria-disabled:opacity-64 aria-disabled:[&_*]:text-muted-foreground",
+        "group/settings-row @container/settings-row rounded-xl px-(--workspace-gutter) aria-disabled:opacity-64 aria-disabled:[&_*]:text-muted-foreground",
         children ? "pt-3 pb-1" : "py-3",
         className,
       )}
@@ -523,14 +522,14 @@ export function SettingsRow({
           <div className="flex min-h-5 items-center gap-1.5">
             <h3 className="text-sm font-medium text-foreground">{title}</h3>
             {renderedReset ? (
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">
+              <span className="inline-flex size-control shrink-0 items-center justify-center">
                 {renderedReset}
               </span>
             ) : null}
             {renderedInheritance ? (
               <span
                 className={cn(
-                  "inline-flex h-5 w-5 shrink-0 items-center justify-center",
+                  "inline-flex size-control shrink-0 items-center justify-center",
                   // Values set right here explain nothing new, so their marker waits for hover or focus.
                   (inheritance.state === "default" || inheritance.state === "environment") &&
                     overridingProjects.length === 0 &&

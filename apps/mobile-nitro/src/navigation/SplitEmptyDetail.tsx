@@ -72,17 +72,7 @@ function ForgeEmptyDetail() {
       />
     );
   }
-  if (list === "issues") {
-    return <SimpleEmptyDetail kind="issues" />;
-  }
-  return (
-    <EmptyDetailFrame
-      headerTitle={m(msg("Pull requests"))}
-      icon="sidebar.left"
-      title={m(msg("Select a pull request"))}
-      detail={m(msg("Choose a pull request from the sidebar to review it."))}
-    />
-  );
+  return <SimpleEmptyDetail kind="issues" />;
 }
 
 function SimpleEmptyDetail(props: { readonly kind: "issues" | "settings" }) {
@@ -143,6 +133,7 @@ function EmptyDetailFrame(props: {
       <View layout={{ maxWidth: 360, alignItems: "center", gap: 12 }}>
         <Icon name={props.icon} size={34} color={theme.iconMuted} />
         <Text
+          font="serif"
           fontSize={20}
           fontWeight="bold"
           color={theme.foreground}

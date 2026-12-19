@@ -17,7 +17,6 @@ import {
   ThreadId,
   NativeAppIconReference,
   TurnItemId,
-  EnvironmentThemeId,
 } from "@undrstrytools/contracts";
 import {
   hostPreviewMimeTypeFromExtension,
@@ -187,12 +186,6 @@ const AssetClaimsSchema = Schema.Union([
     version: Schema.Literal(1),
     kind: Schema.Literal("native-app-icon"),
     app: NativeAppIconReference,
-    expiresAt: Schema.Number,
-  }),
-  Schema.Struct({
-    version: Schema.Literal(1),
-    kind: Schema.Literal("environment-theme-background"),
-    themeId: EnvironmentThemeId,
     expiresAt: Schema.Number,
   }),
   Schema.Struct({
@@ -946,17 +939,6 @@ export const issueAssetUrl = Effect.fn("AssetAccess.issueAssetUrl")(function* (i
       imageDimensions = readImageDimensions(image.bytes);
       break;
     }
-    case "environment-theme-background": {
-      // Published themes go to every client, so any client may read their backgrounds.
-      claims = {
-        version: 1,
-        kind: "environment-theme-background",
-        themeId: input.resource.themeId,
-        expiresAt,
-      };
-      fileName = `${input.resource.themeId}-background`;
-      break;
-    }
     case "native-app-icon": {
       claims = {
         version: 1,
@@ -1129,10 +1111,6 @@ export const resolveAsset = Effect.fn("AssetAccess.resolveAsset")(function* (
       Effect.orElseSucceed(() => null),
     );
     return image ? ({ kind: "bytes", ...image } satisfies ResolvedAsset) : null;
-  }
-
-  if (claims.kind === "environment-theme-background") {
-    return null;
   }
 
   if (claims.kind === "native-app-icon") {

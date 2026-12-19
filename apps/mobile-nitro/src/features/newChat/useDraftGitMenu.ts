@@ -9,11 +9,9 @@ import {
 import { AuthSourceControlWriteScope, type VcsStatusResult } from "@undrstrytools/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "@undrstrytools/shared/en";
-import type { StackNavigationProp } from "nitro-ui-navigation";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import { randomUUID } from "../../platform/native.ts";
-import type { DetailRoutes } from "../../routes.ts";
 import { commandError } from "../../state/forge.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { useEnvironmentScope } from "../../state/server.ts";
@@ -37,10 +35,7 @@ const NO_STATUS = Atom.make(AsyncResult.initial<VcsStatusResult | null>()).pipe(
  * apps/mobile's DraftThreadHeader git menu: the project checkout's branch and status with its
  * quick action. Review and More need a saved thread, so they wait for the first message.
  */
-export function useDraftGitMenu(
-  project: EnvironmentProject | null,
-  navigation: StackNavigationProp<DetailRoutes>,
-): HeaderMenu | null {
+export function useDraftGitMenu(project: EnvironmentProject | null): HeaderMenu | null {
   const m = useMessages();
   const cwd = project === null || project.workspaceRoot === "" ? null : project.workspaceRoot;
   const environmentId = project?.environmentId ?? null;
@@ -90,7 +85,7 @@ export function useDraftGitMenu(
   const runQuickAction = async () => {
     if (quickAction.disabled) return;
     if (quickAction.kind === "open_pr") {
-      openExistingPullRequest(navigation, { environmentId, projectId: project.id }, status);
+      openExistingPullRequest(status);
       return;
     }
     if (quickAction.kind === "run_pull") {

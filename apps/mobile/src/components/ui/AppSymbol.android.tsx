@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import type { Icon } from "@tabler/icons-react-native/types";
 /* Package-root imports eagerly register the entire Tabler icon set in Metro. */
 import IconAdjustmentsHorizontal from "@tabler/icons-react-native/IconAdjustmentsHorizontal";
@@ -395,7 +396,7 @@ function AppSymbolView(props: AppSymbolViewProps) {
       accessibilityLabel={props.accessibilityLabel}
       color={props.tintColor}
       size={props.size}
-      strokeWidth={2}
+      strokeWidth={WORKSPACE.stroke}
       style={transformed ? undefined : props.style}
       testID={props.testID}
     />

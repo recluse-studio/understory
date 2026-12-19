@@ -103,22 +103,11 @@ function resolveAppVariant(value: string | undefined): AppVariant {
 }
 
 const variant = VARIANT_CONFIG[APP_VARIANT];
-// Copied thread links open the app. app.undrstry.codes/.well-known lists every variant's identifiers.
+// Keep existing HTTPS thread references readable inside the app.
 const HOSTED_APP_HOST = "app.undrstry.codes";
 const iosBundleIdentifier = isIosPersonalTeamBuild
   ? personalTeamBundleIdentifier!
   : variant.iosBundleIdentifier;
-
-const dmSansFonts = {
-  regular: "@expo-google-fonts/dm-sans/400Regular/DMSans_400Regular.ttf",
-  medium: "@expo-google-fonts/dm-sans/500Medium/DMSans_500Medium.ttf",
-  bold: "@expo-google-fonts/dm-sans/700Bold/DMSans_700Bold.ttf",
-} as const;
-
-const mesloFonts = {
-  regular: "./assets/fonts/MesloLGS-NF-Regular.ttf",
-  bold: "./assets/fonts/MesloLGS-NF-Bold.ttf",
-} as const;
 
 const widgetsPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
   "expo-widgets",
@@ -222,8 +211,6 @@ const sharingPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
   },
 ];
 
-// Match iOS PostScript names on Android so RN and the native composer share fonts before runtime loading.
-
 const config: ExpoConfig = {
   name: variant.appName,
   slug: "undrstry-code",
@@ -236,7 +223,6 @@ const config: ExpoConfig = {
   },
   orientation: "portrait",
   icon: variant.assets.appIcon,
-  userInterfaceStyle: "automatic",
   updates: {
     enabled: repoEnv.UNDRSTRYCODE_MOBILE_UPDATES_ENABLED !== "0",
     url: "https://u.expo.dev/d763fcb8-d37c-41ea-a773-b54a0ab4a454",
@@ -244,9 +230,10 @@ const config: ExpoConfig = {
     fallbackToCacheTimeout: 0,
   },
   ios: {
+    userInterfaceStyle: "automatic",
     icon: variant.assets.iosIcon,
     supportsTablet: true,
-    requireFullScreen: process.env.UNDRSTRY_SHOWCASE_CAPTURE_BUILD === "1",
+    requireFullScreen: false,
     bundleIdentifier: iosBundleIdentifier,
     // Avoid Personal Team fallback: it cannot sign App Groups or push entitlements.
     appleTeamId: "ARK85ZXQ4Z",
@@ -272,17 +259,6 @@ const config: ExpoConfig = {
       // System picture in picture needs background audio to start and survive outside the app.
       UIBackgroundModes: ["audio"],
       ITSAppUsesNonExemptEncryption: false,
-      // Capture builds disable multitasking because iPadOS otherwise ignores orientation requests.
-      ...(process.env.UNDRSTRY_SHOWCASE_CAPTURE_BUILD === "1"
-        ? {
-            "UISupportedInterfaceOrientations~ipad": [
-              "UIInterfaceOrientationPortrait",
-              "UIInterfaceOrientationPortraitUpsideDown",
-              "UIInterfaceOrientationLandscapeLeft",
-              "UIInterfaceOrientationLandscapeRight",
-            ],
-          }
-        : {}),
     },
   },
   android: {
@@ -314,49 +290,6 @@ const config: ExpoConfig = {
   },
   plugins: [
     "expo-asset",
-    [
-      "expo-font",
-      {
-        ios: {
-          fonts: [
-            dmSansFonts.regular,
-            dmSansFonts.medium,
-            dmSansFonts.bold,
-            mesloFonts.regular,
-            mesloFonts.bold,
-          ],
-        },
-        android: {
-          fonts: [
-            {
-              fontFamily: "DMSans-Regular",
-              fontDefinitions: [{ path: dmSansFonts.regular, weight: 400 }],
-            },
-            {
-              fontFamily: "DMSans-Medium",
-              fontDefinitions: [{ path: dmSansFonts.medium, weight: 500 }],
-            },
-            {
-              fontFamily: "DMSans-Bold",
-              // Android picks fallback glyphs (such as Vietnamese) at the requested weight, so bold text
-              // asks for 700; the 400 entry lets a relative bold step (Typeface.BOLD) land on 700 too.
-              fontDefinitions: [
-                { path: dmSansFonts.bold, weight: 400 },
-                { path: dmSansFonts.bold, weight: 700 },
-              ],
-            },
-            {
-              // One family for both weights, as on iOS, so fontWeight picks the bold file.
-              fontFamily: "MesloLGS-NF-Regular",
-              fontDefinitions: [
-                { path: mesloFonts.regular, weight: 400 },
-                { path: mesloFonts.bold, weight: 700 },
-              ],
-            },
-          ],
-        },
-      },
-    ],
     "expo-secure-store",
     "expo-sqlite",
     ...(isIosPersonalTeamBuild
@@ -412,12 +345,13 @@ const config: ExpoConfig = {
         microphonePermission: "Allow Understory to use your microphone for voice input.",
       },
     ],
+    "./plugins/withIosLaunchAppearance.cjs",
     [
       "expo-splash-screen",
       {
-        backgroundColor: "#ffffff",
+        backgroundColor: "#ecebe6",
         dark: {
-          backgroundColor: "#0a0a0a",
+          backgroundColor: "#0b0b0e",
         },
       },
     ],
@@ -452,6 +386,7 @@ const config: ExpoConfig = {
     "./plugins/withAndroidWindowDisplayMetrics.cjs",
     "./plugins/withAndroidTabletOrientation.cjs",
     "./plugins/withAndroidFreshLaunchIntent.cjs",
+    "./plugins/withAndroidLaunchAppearance.cjs",
     ...(isIosPersonalTeamBuild ? ["./plugins/withoutIosPersonalTeamCapabilities.cjs"] : []),
   ],
   extra: {

@@ -13,10 +13,12 @@ import { remarkKeepWindowsPaths } from "./markdownWindowsPaths.ts";
 export const THREAD_LINK_PROTOCOL = "undrstry-thread";
 const V1_PREFIX = `${THREAD_LINK_PROTOCOL}://v1/`;
 const V2_PREFIX = `${THREAD_LINK_PROTOCOL}://v2/`;
+const V3_PREFIX = `${THREAD_LINK_PROTOCOL}://v3/`;
 const HOSTED_PREFIX = `${DEFAULT_HOSTED_APP_URL}/threads/`;
-const HOSTED_SEGMENT = "[A-Za-z0-9_%-]+(?:\\.+[A-Za-z0-9_%-]+)*";
-const HOSTED_LINK = `${HOSTED_PREFIX.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}${HOSTED_SEGMENT}/${HOSTED_SEGMENT}`;
-const THREAD_HREF = String.raw`undrstry-thread:\/\/v[12]\/`;
+const ENCODED_SEGMENT = "[A-Za-z0-9_%-]+(?:\\.+[A-Za-z0-9_%-]+)*";
+const HOSTED_LINK = `${HOSTED_PREFIX.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}${ENCODED_SEGMENT}/${ENCODED_SEGMENT}`;
+const THREAD_HREF = String.raw`undrstry-thread:\/\/v[123]\/`;
+const LOCAL_LINK = `undrstry-thread://v[23]/${ENCODED_SEGMENT}/${ENCODED_SEGMENT}`;
 // Unescaped brackets end a label, so consecutive unclosed brackets cannot restart a long scan.
 const LABEL = String.raw`(?:\\[^\n]|[^\\[\]\n])*`;
 const FLAT_LABEL = new RegExp(`^${LABEL}$`);
@@ -69,8 +71,8 @@ const LINK_PATTERNS = [
   // A bare destination is read by readDestination, which balances nested parentheses and escapes.
   String.raw`\[${LABEL}\]\((?:${DESTINATION_PADDING}(?:<[^<>\r\n]*>(?:${TITLE_SEPARATOR}${LINK_TITLE})?${DESTINATION_END}|${LINK_TITLE}${DESTINATION_END}|(?<siteHref>(?=[^\s)])))|${DESTINATION_END})`,
   String.raw`<(?<autolink>${THREAD_HREF}[^\s<>]+|${HOSTED_LINK})>`,
-  // After a URL character the hosted link is part of a longer URL, such as a redirect target.
-  String.raw`(?<![A-Za-z0-9%/?#=&@+-])(?<bare>${HOSTED_LINK})(?!\.*[\w%/?#-])`,
+  // Don't match a thread inside a redirect URL or a longer path.
+  String.raw`(?<![A-Za-z0-9%/?#=&@+-])(?<bare>${HOSTED_LINK}|${LOCAL_LINK})(?!\.*[\w%/?#-])`,
 ].join("|");
 const THREAD_LINK = new RegExp(`${ESCAPED_CHARACTER}|${LINK_PATTERNS}`, "gm");
 const THREAD_LINK_OUTSIDE_CODE = new RegExp(
@@ -175,44 +177,37 @@ const decodeEnvironmentId = Schema.decodeUnknownOption(EnvironmentId);
 export interface ThreadLink {
   readonly environmentId: EnvironmentId | null;
   readonly threadId: ThreadId;
-  readonly hosted?: boolean;
+  readonly encoded?: true;
 }
 
 // Escapes even URL-safe punctuation, so a sentence's closing period never reads as part of an id.
-const hostedSegment = (id: string) =>
+const encodedSegment = (id: string) =>
   encodeURIComponent(id).replace(
     /[.!~*'()]/g,
     (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
   );
 
-/** Opens the thread from anywhere: the hosted app offers the desktop app, the mobile app, or itself. */
-export function hostedThreadLink(ref: ScopedThreadRef, origin = DEFAULT_HOSTED_APP_URL): string {
-  const path = `/threads/${hostedSegment(ref.environmentId)}/${hostedSegment(ref.threadId)}`;
-  return new URL(path, origin).toString();
-}
+const ENCODED_PATH = new RegExp(`^(${ENCODED_SEGMENT})/(${ENCODED_SEGMENT})$`);
 
-const HOSTED_PATH = new RegExp(`^(${HOSTED_SEGMENT})/(${HOSTED_SEGMENT})$`);
-
-function parseHostedThreadLink(href: string): ThreadLink | null {
-  const match = HOSTED_PATH.exec(href.slice(HOSTED_PREFIX.length));
+function parseEncodedThreadLink(path: string): ThreadLink | null {
+  const match = ENCODED_PATH.exec(path);
   if (!match) return null;
   try {
     const environmentId = Option.getOrNull(decodeEnvironmentId(decodeURIComponent(match[1]!)));
     const threadId = Option.getOrNull(decodeThreadId(decodeURIComponent(match[2]!)));
     return environmentId === null || threadId === null
       ? null
-      : { environmentId, threadId, hosted: true };
+      : { environmentId, threadId, encoded: true };
   } catch {
     return null;
   }
 }
 
-/**
- * The ids as written. Thread ids can hold percent escapes of their own, so they are not decoded,
- * except in a hosted link, which escapes them itself.
- */
+// v1 and v2 may contain literal percent escapes. Only v3 and legacy hosted links encode both ids.
 export function parseThreadLinkHref(href: string): ThreadLink | null {
-  if (href.startsWith(HOSTED_PREFIX)) return parseHostedThreadLink(href);
+  if (href.startsWith(V3_PREFIX)) return parseEncodedThreadLink(href.slice(V3_PREFIX.length));
+  if (href.startsWith(HOSTED_PREFIX))
+    return parseEncodedThreadLink(href.slice(HOSTED_PREFIX.length));
   if (href.startsWith(V1_PREFIX)) {
     const threadId = Option.getOrNull(decodeThreadId(href.slice(V1_PREFIX.length)));
     return threadId === null ? null : { environmentId: null, threadId };
@@ -242,12 +237,12 @@ export function threadLinkCandidates(
 ): ReadonlyArray<ScopedThreadRef> {
   const environmentId = link.environmentId ?? messageEnvironmentId;
   const written = { environmentId, threadId: link.threadId };
-  if (link.hosted) return [written];
+  if (link.encoded) return [written];
   const decodedId = percentDecodedThreadLinkId(link.threadId);
   return decodedId === null ? [written] : [written, { environmentId, threadId: decodedId }];
 }
 
-/** A v1 link its message's environment lacks opens a unique match elsewhere; a v2 link never does. */
+/** Only a v1 link can fall back to a unique match on another computer. */
 export function guessThreadLinkRef(
   link: ThreadLink,
   refs: ReadonlyArray<ScopedThreadRef>,
@@ -266,18 +261,17 @@ export function guessThreadLinkRef(
   return null;
 }
 
-// A Markdown destination cannot hold these verbatim. v2 ids are written unescaped, so those links
-// become hosted links, which escape; v1 ids may be escaped because their readers also try decoding.
+const PLAIN_ID = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/;
 const UNSAFE_HREF = /[\s<>\\\p{Cc}]/u;
 
-function threadLinkHref({ environmentId, threadId }: ThreadLink): string {
+export function threadLinkHref({ environmentId, threadId }: ThreadLink): string {
   if (environmentId === null) {
     return V1_PREFIX + (UNSAFE_HREF.test(threadId) ? encodeURIComponent(threadId) : threadId);
   }
-  // A v2 link splits at its first slash, so an environment id holding one cannot be written there.
-  return environmentId.includes("/") || UNSAFE_HREF.test(environmentId + threadId)
-    ? hostedThreadLink({ environmentId, threadId })
-    : `${V2_PREFIX}${environmentId}/${threadId}`;
+  if (PLAIN_ID.test(environmentId) && PLAIN_ID.test(threadId)) {
+    return `${V2_PREFIX}${environmentId}/${threadId}`;
+  }
+  return `${V3_PREFIX}${encodedSegment(environmentId)}/${encodedSegment(threadId)}`;
 }
 
 // A label is plain text, such as a thread's title: escaped, its brackets, backslashes and inline
@@ -325,17 +319,6 @@ export function formatThreadLink(ref: ThreadLink, label?: string): string {
   return cleaned ? `[${cleaned}](${destination})` : `<${href}>`;
 }
 
-/** What a person copies out of Understory: a Markdown link that opens the thread anywhere. */
-export function formatHostedThreadLink(
-  ref: ScopedThreadRef,
-  label: string,
-  origin?: string,
-): string {
-  const href = hostedThreadLink(ref, origin);
-  const cleaned = linkLabel(label);
-  return cleaned ? `[${cleaned}](${href})` : href;
-}
-
 export function hasThreadLinks(markdown: string): boolean {
   return markdown.includes(`${THREAD_LINK_PROTOCOL}://v`) || markdown.includes(HOSTED_PREFIX);
 }
@@ -348,7 +331,7 @@ export function threadLinkRefs(
   const refs = new Map<string, ScopedThreadRef>();
   replaceThreadLinks(markdown, (link) => {
     for (const ref of threadLinkCandidates(link, messageEnvironmentId)) {
-      refs.set(`${ref.environmentId}/${ref.threadId}`, ref);
+      refs.set(threadLinkHref(ref), ref);
     }
     return undefined;
   });

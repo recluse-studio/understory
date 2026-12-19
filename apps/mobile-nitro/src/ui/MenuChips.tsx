@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import type { NavigationFilter } from "app-undrstryuikit";
 import {
   Children,
@@ -18,15 +19,19 @@ import type { FilterGroup } from "./NavigationBar.tsx";
 import { Pressable } from "./Pressable.tsx";
 import { type Theme, useTheme } from "./theme.ts";
 
-// apps/mobile's Chip: a 32 pt pill, footnote medium in the muted foreground.
-const CHIP_HEIGHT = 32;
+const CHIP_TARGET = {
+  height: WORKSPACE.touch,
+  minWidth: WORKSPACE.touch,
+  justifyContent: "center" as const,
+};
 const CHIP_LAYOUT = {
   flexDirection: "row" as const,
   alignItems: "center" as const,
-  gap: 6,
-  height: CHIP_HEIGHT,
-  paddingLeft: 12,
-  paddingRight: 12,
+  gap: WORKSPACE.grid,
+  justifyContent: "center" as const,
+  height: WORKSPACE.control,
+  paddingLeft: WORKSPACE.gutter,
+  paddingRight: WORKSPACE.gutter,
   borderWidth: 1,
 };
 
@@ -42,12 +47,12 @@ function buildChipStyles(theme: Theme) {
     active: {
       background: theme.primary,
       borderColor: theme.primary,
-      cornerRadius: CHIP_HEIGHT / 2,
+      cornerRadius: WORKSPACE.control / 2,
     },
     idle: {
       background: theme.glassFallback,
       borderColor: theme.inputBorder,
-      cornerRadius: CHIP_HEIGHT / 2,
+      cornerRadius: WORKSPACE.control / 2,
     },
   };
 }
@@ -78,19 +83,23 @@ export function FilterMenuChip(props: {
   const tint = active ? theme.primaryForeground : theme.iconMuted;
   const { onSelect } = props;
   return (
-    <View layout={CHIP_LAYOUT} style={chipStyle(theme, active)}>
-      {props.icon === true ? (
-        <Icon name="line.3.horizontal.decrease" size={15} color={tint} />
-      ) : null}
-      <Text
-        fontSize={13}
-        fontWeight="medium"
-        color={active ? theme.primaryForeground : theme.muted}
-        numberOfLines={1}
-      >
-        {props.label}
-      </Text>
-      {props.icon === true ? null : <Icon name="chevron.down" size={11} color={tint} />}
+    <View layout={CHIP_TARGET}>
+      <View layout={CHIP_LAYOUT} style={chipStyle(theme, active)}>
+        {props.icon === true ? (
+          <Icon name="line.3.horizontal.decrease" size={WORKSPACE.icon} color={tint} />
+        ) : null}
+        <Text
+          fontSize={13}
+          fontWeight="medium"
+          color={active ? theme.primaryForeground : theme.muted}
+          numberOfLines={1}
+        >
+          {props.label}
+        </Text>
+        {props.icon === true ? null : (
+          <Icon name="chevron.down" size={WORKSPACE.icon} color={tint} />
+        )}
+      </View>
       <MenuOverlay
         items={props.items}
         accessibilityTitle={props.accessibilityTitle}
@@ -131,20 +140,22 @@ export function ButtonChip(props: { readonly chip: ChipButton }) {
   const theme = useTheme();
   const active = props.chip.active === true;
   return (
-    <Pressable onPress={props.chip.onPress} layout={CHIP_LAYOUT} style={chipStyle(theme, active)}>
-      <Text
-        fontSize={13}
-        fontWeight="medium"
-        color={active ? theme.primaryForeground : theme.muted}
-        numberOfLines={1}
-      >
-        {props.chip.label}
-      </Text>
-      <Icon
-        name={props.chip.dismisses === true ? "xmark" : "chevron.down"}
-        size={11}
-        color={active ? theme.primaryForeground : theme.iconMuted}
-      />
+    <Pressable onPress={props.chip.onPress} layout={CHIP_TARGET}>
+      <View layout={CHIP_LAYOUT} style={chipStyle(theme, active)}>
+        <Text
+          fontSize={13}
+          fontWeight="medium"
+          color={active ? theme.primaryForeground : theme.muted}
+          numberOfLines={1}
+        >
+          {props.chip.label}
+        </Text>
+        <Icon
+          name={props.chip.dismisses === true ? "xmark" : "chevron.down"}
+          size={WORKSPACE.icon}
+          color={active ? theme.primaryForeground : theme.iconMuted}
+        />
+      </View>
     </Pressable>
   );
 }
@@ -181,7 +192,7 @@ function flattenChipChildren(children: ReactNode, prefix = ""): ReactNode[] {
  * because Starlight alpha.17 constrains ScrollViewContent to the viewport width.
  */
 export function ChipRow(props: { readonly children: ReactNode; readonly inset?: number }) {
-  const inset = props.inset ?? 16;
+  const inset = props.inset ?? WORKSPACE.wideGutter;
   const items = flattenChipChildren(props.children);
   const entries = items.map((node, index) => ({
     key: isValidElement(node) && node.key !== null ? String(node.key) : String(index),
@@ -221,7 +232,7 @@ export function ChipRow(props: { readonly children: ReactNode; readonly inset?: 
         renderers={chipRenderers}
         estimatedItemSize={96}
         contentPadding={{ left: inset, right: inset }}
-        layout={{ flex: undefined, height: CHIP_HEIGHT, marginTop: 2, marginBottom: 10 }}
+        layout={{ flex: undefined, height: WORKSPACE.touch, marginBottom: WORKSPACE.grid }}
       />
     </ChipNodesContext.Provider>
   );
@@ -234,7 +245,15 @@ export function MenuChips(props: {
   readonly inset?: boolean | number;
 }) {
   return (
-    <ChipRow inset={props.inset === false ? 0 : typeof props.inset === "number" ? props.inset : 16}>
+    <ChipRow
+      inset={
+        props.inset === false
+          ? 0
+          : typeof props.inset === "number"
+            ? props.inset
+            : WORKSPACE.wideGutter
+      }
+    >
       {props.groups.map((group) =>
         "onPress" in group ? (
           <ButtonChip key={group.id} chip={group} />

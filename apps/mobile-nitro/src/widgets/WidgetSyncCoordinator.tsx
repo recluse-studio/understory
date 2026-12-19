@@ -17,7 +17,6 @@ import {
 import { preferencesAtom, preferencesLoadedAtom } from "../state/preferences.ts";
 import { appAtomRegistry } from "../state/registry.ts";
 import { serverEnvironment } from "../state/server.ts";
-import { themeFor } from "../ui/theme.ts";
 import { installLocalAgentActivity } from "./agentActivityWidget.ts";
 import {
   buildSubscriptionUsageSnapshot,
@@ -25,7 +24,7 @@ import {
   subscriptionUsageDeadlines,
   WIDGET_REFRESH_INTERVAL,
 } from "./subscriptionUsageSnapshot.ts";
-import { createWidgetTheme } from "./widgetTheme.ts";
+import { createWidgetTheme } from "@undrstrytools/shared/mobileTheme";
 
 // Defer initial widget IPC/disk work past cold launch (<500ms) and coalesce bursts during hydration.
 const INITIAL_WIDGET_PUBLISH_DELAY_MS = 750;
@@ -117,11 +116,9 @@ export function WidgetSyncCoordinator() {
     const timer = setTimeout(() => {
       hasPublishedOnceRef.current = true;
       try {
-        const light = themeFor(preferences.lightThemeId, "light").variables;
-        const dark = themeFor(preferences.darkThemeId, "dark").variables;
         const payload = {
           ...snapshot,
-          theme: createWidgetTheme(preferences.theme, { light, dark }),
+          theme: createWidgetTheme(preferences.theme),
         };
         const deadlines = subscriptionUsageDeadlines(snapshot, Date.now());
         undrstryPlatform().setWidgetSnapshot(
@@ -134,14 +131,7 @@ export function WidgetSyncCoordinator() {
       }
     }, delay);
     return () => clearTimeout(timer);
-  }, [
-    catalog.isReady,
-    preferencesLoaded,
-    snapshot,
-    preferences.theme,
-    preferences.lightThemeId,
-    preferences.darkThemeId,
-  ]);
+  }, [catalog.isReady, preferencesLoaded, snapshot, preferences.theme]);
 
   return null;
 }

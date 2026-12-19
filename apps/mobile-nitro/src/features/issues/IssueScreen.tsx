@@ -1,5 +1,4 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import { createIssueCommentPager } from "@undrstrytools/client-runtime/state/issues";
 import { executeAtomQuery, runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import type {
@@ -47,7 +46,7 @@ import { ForgeMarkdown } from "../forge/ForgeMarkdown.tsx";
 import { CommentComposer, LabelPills, ListMessage, TextButton } from "../forge/ForgeUI.tsx";
 import { ReactionPills } from "../forge/ReactionPills.tsx";
 import { relativeTime } from "../home/threadRowStatus.ts";
-import { pullRequestStatus, toneColor } from "../forge/pullRequestPresentation.ts";
+import { toneColor } from "../forge/pullRequestPresentation.ts";
 import {
   type IssueParams,
   issueIdentity,
@@ -72,7 +71,6 @@ type Rows = {
   error: { readonly message: string };
   loading: Record<string, never>;
   description: { readonly detail: IssueDetail; readonly canReact: boolean };
-  linkedPullRequests: { readonly detail: IssueDetail };
   linkedThreads: { readonly detail: IssueDetail };
   workflowRuns: { readonly detail: IssueDetail };
   heading: { readonly title: string };
@@ -107,7 +105,7 @@ function Avatar(props: { readonly actor: IssueActor | null; readonly size: numbe
 function SectionHeading(props: { readonly title: string }) {
   const theme = useTheme();
   return (
-    <Text fontSize={16} fontWeight="semibold" color={theme.foreground}>
+    <Text font="serif" fontSize={16} fontWeight="semibold" color={theme.foreground}>
       {props.title}
     </Text>
   );
@@ -195,6 +193,7 @@ function Identity(props: Rows["identity"]) {
     <View layout={{ gap: 12, paddingBottom: 20 }}>
       <StateControl state={detail.state} states={access?.states ?? []} busy={props.busy} />
       <Text
+        font="serif"
         fontSize={20}
         fontWeight="bold"
         color={theme.foreground}
@@ -214,7 +213,7 @@ function Identity(props: Rows["identity"]) {
         >
           {detail.author?.login ?? m(msg("Unknown author"))}
         </Text>
-        <Text fontSize={11} color={theme.secondary} numberOfLines={1}>
+        <Text fontSize={12} color={theme.secondary} numberOfLines={1}>
           {detail.closedAt
             ? m(msg`Closed ${{ time: relativeTime(detail.closedAt, nowMs) }} ago`)
             : m(msg`Opened ${{ time: relativeTime(detail.createdAt, nowMs) }} ago`)}
@@ -404,11 +403,11 @@ function LinkCard(props: {
     >
       <Icon name={props.icon} size={15} color={props.iconColor} />
       <View layout={{ flex: 1, gap: 2 }}>
-        <Text fontSize={14} color={theme.foreground} numberOfLines={2}>
+        <Text font="serif" fontSize={16} color={theme.foreground} numberOfLines={2}>
           {props.title}
         </Text>
         {props.subtitle === null ? null : (
-          <Text fontSize={11} color={theme.secondary} numberOfLines={1}>
+          <Text fontSize={12} color={theme.secondary} numberOfLines={1}>
             {props.subtitle}
           </Text>
         )}
@@ -418,45 +417,6 @@ function LinkCard(props: {
   );
 }
 
-function LinkedPullRequests(props: Rows["linkedPullRequests"]) {
-  const m = useMessages();
-  const theme = useTheme();
-  const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
-  const { params } = useIssueContext();
-  // Only a git host's tracker shares its host with the change request it links.
-  const sameHost = sourceControlClients.find(params.tracker) !== undefined;
-  return (
-    <View layout={{ gap: 8, paddingBottom: 20 }}>
-      <SectionHeading title={m(msg("Linked pull requests"))} />
-      {props.detail.linkedPullRequests.map((link) => {
-        const status = pullRequestStatus(link);
-        return (
-          <LinkCard
-            key={`${link.repository}#${link.number}`}
-            icon={status.icon}
-            iconColor={toneColor(theme, status.tone)}
-            title={link.title}
-            subtitle={`${link.repository}#${link.number}${link.closesIssue ? ` · ${m(msg({ context: "the pull request closes this issue" })`closes`)}` : ""}`}
-            onPress={() =>
-              sameHost
-                ? navigation.push("PullRequest", {
-                    environmentId: params.environmentId,
-                    projectId: params.projectId,
-                    ...(params.host ? { host: params.host } : {}),
-                    repository: link.repository,
-                    number: link.number,
-                    title: `#${link.number}`,
-                  })
-                : openUrl(link.url)
-            }
-          />
-        );
-      })}
-    </View>
-  );
-}
-
-/** The threads this issue is linked to, most recently active first; hidden while there are none. */
 function LinkedThreads(props: Rows["linkedThreads"]) {
   const m = useMessages();
   const theme = useTheme();
@@ -589,11 +549,13 @@ function CommentRow(props: Rows["comment"]) {
           >
             {comment.author?.login ?? m(msg("Unknown author"))}
           </Text>
-          <Text fontSize={11} color={theme.tertiary}>
+          <Text fontSize={12} color={theme.tertiary}>
             {relativeTime(comment.createdAt, props.nowMs)}
           </Text>
         </View>
-        {comment.body.trim() === "" ? null : <ForgeMarkdown text={comment.body} />}
+        {comment.body.trim() === "" ? null : (
+          <ForgeMarkdown text={comment.body} variant="comment" />
+        )}
         {comment.reactions !== undefined ? (
           <Reactions
             reactions={comment.reactions}
@@ -613,8 +575,6 @@ function EventRow(props: Rows["event"]) {
   const { params } = useIssueContext();
   const { event } = props;
   const source = event.reference;
-  // Only a git host's tracker shares its host with the change request it links.
-  const sameHost = sourceControlClients.find(params.tracker) !== undefined;
   const openSource = (target: IssueEventReference) => {
     const host = params.host ? { host: params.host } : {};
     if (target.kind === "issue")
@@ -625,15 +585,6 @@ function EventRow(props: Rows["event"]) {
         ...host,
         scope: target.repository,
         issueKey: String(target.number),
-        title: `#${target.number}`,
-      });
-    else if (sameHost)
-      navigation.push("PullRequest", {
-        environmentId: params.environmentId,
-        projectId: params.projectId,
-        ...host,
-        repository: target.repository,
-        number: target.number,
         title: `#${target.number}`,
       });
     else openUrl(target.url);
@@ -654,7 +605,7 @@ function EventRow(props: Rows["event"]) {
         {`${event.actor?.login ?? m(msg({ context: "an unknown person" })`Someone`)} ${props.sentence}`}
       </Text>
       {source === undefined ? null : <Icon name="arrow.up.right" size={10} color={theme.primary} />}
-      <Text fontSize={11} color={theme.tertiary}>
+      <Text fontSize={12} color={theme.tertiary}>
         {relativeTime(event.createdAt, props.nowMs)}
       </Text>
     </View>
@@ -680,7 +631,6 @@ const renderers: ListRenderers<Rows> = {
   description: ({ item }) => (
     <Description detail={item.data.detail} canReact={item.data.canReact} />
   ),
-  linkedPullRequests: ({ item }) => <LinkedPullRequests detail={item.data.detail} />,
   linkedThreads: ({ item }) => <LinkedThreadsRow detail={item.data.detail} />,
   workflowRuns: ({ item }) => <WorkflowRunsRow detail={item.data.detail} />,
   heading: ({ item }) => <Heading title={item.data.title} />,
@@ -726,7 +676,6 @@ function IssueDetailsInspectorPane(props: {
         />
         <ScrollPage gap={16} paddingTop={12} paddingBottom={24} paddingHorizontal={16}>
           <Identity detail={detail} access={props.access} busy={props.busy} nowMs={props.nowMs} />
-          {detail.linkedPullRequests.length > 0 ? <LinkedPullRequests detail={detail} /> : null}
           <LinkedThreads detail={detail} />
         </ScrollPage>
       </View>
@@ -827,9 +776,6 @@ function IssueRoute(props: { readonly params: IssueParams }) {
         ? []
         : [{ type: "error" as const, key: "error", data: { message: shownError } }]),
       { type: "description", key: "description", data: { detail, canReact } },
-      ...(detail.linkedPullRequests.length > 0
-        ? [{ type: "linkedPullRequests" as const, key: "linked-prs", data: { detail } }]
-        : []),
       { type: "linkedThreads", key: "linked-threads", data: { detail } },
       { type: "workflowRuns", key: "workflow-runs", data: { detail } },
       {
@@ -964,7 +910,7 @@ function IssueRoute(props: { readonly params: IssueParams }) {
       ? null
       : {
           active: "details",
-          revision: `${detail.displayKey}:${detail.state.name}:${detail.labels.length}:${detail.assignees.length}:${detail.linkedPullRequests.length}:${busy === "state" ? 1 : 0}`,
+          revision: `${detail.displayKey}:${detail.state.name}:${detail.labels.length}:${detail.assignees.length}:${busy === "state" ? 1 : 0}`,
           panes: [
             {
               key: "details",

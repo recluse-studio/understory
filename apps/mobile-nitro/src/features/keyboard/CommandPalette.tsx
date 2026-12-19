@@ -490,8 +490,8 @@ function CommandPaletteContent() {
       const threadActions = [
         ["files", m(msg("Go to file")), ["open", "files", "browse", "search"]],
         ["terminal", m(msg("Open terminal")), ["shell", "console"]],
-        ["review", m(msg("Review changes")), ["diff", "git", "pull request"]],
-        ["copyThreadReference", m(msg("Copy PR link or thread")), ["reference", "clipboard"]],
+        ["review", m(msg("Review changes")), ["diff", "git"]],
+        ["copyThreadReference", m(msg("Copy thread")), ["reference", "clipboard"]],
       ] as const;
       actions.push(
         ...threadActions.map(([command, title, searchTerms]) => ({

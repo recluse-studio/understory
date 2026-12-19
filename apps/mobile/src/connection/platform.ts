@@ -7,17 +7,12 @@ import {
   ConnectionTransientError,
   Wakeups,
 } from "@undrstrytools/client-runtime/connection";
-import {
-  managedRelayAccountChanges,
-  managedRelaySessionAtom,
-} from "@undrstrytools/client-runtime/relay";
 import * as Clock from "effect/Clock";
 import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import Constants from "expo-constants";
@@ -27,7 +22,6 @@ import { AppState } from "react-native";
 import { authClientMetadata } from "../lib/authClientMetadata";
 import * as Runtime from "../lib/runtime";
 import * as MobileStorage from "../persistence/mobile-storage";
-import { appAtomRegistry } from "../state/atom-registry";
 import { mobileApplicationActiveWakeup } from "./app-state-wakeups";
 import * as EnvironmentOwnedDataCleanup from "./environment-owned-data-cleanup";
 import { createMobileNetworkState } from "./network-state";
@@ -65,9 +59,6 @@ const layerWakeups = Wakeups.layer({
           (subscription) => Effect.sync(() => subscription.remove()),
         ).pipe(Effect.asVoid),
       ),
-      managedRelayAccountChanges(appAtomRegistry).pipe(
-        Stream.map(() => "credentials-changed" as const),
-      ),
       networkPathChanges,
     ],
     { concurrency: "unbounded" },
@@ -80,36 +71,13 @@ const layerCapabilities = Layer.effectContext(
     return Context.make(
       ClientCapabilities.CloudSession,
       ClientCapabilities.CloudSession.of({
-        identity: Effect.sync(() =>
-          Option.fromNullishOr(appAtomRegistry.get(managedRelaySessionAtom)),
+        identity: Effect.succeedNone,
+        clerkToken: Effect.fail(
+          new ConnectionBlockedError({
+            reason: "unsupported",
+            detail: m(msg("Pair this computer again with a direct link.")),
+          }),
         ),
-        clerkToken: Effect.gen(function* () {
-          const session = appAtomRegistry.get(managedRelaySessionAtom);
-          if (session === null) {
-            return yield* new ConnectionBlockedError({
-              reason: "authentication",
-              detail: m(
-                msg`Sign in to ${{ product: "Undrstry Connect" }} to connect this environment.`,
-              ),
-            });
-          }
-          const token = yield* session.readClerkToken().pipe(
-            Effect.mapError(
-              (error) =>
-                new ConnectionTransientError({
-                  reason: "network",
-                  detail: error.message,
-                }),
-            ),
-          );
-          if (token === null) {
-            return yield* new ConnectionBlockedError({
-              reason: "authentication",
-              detail: m(msg`The ${{ product: "Undrstry Connect" }} session is unavailable.`),
-            });
-          }
-          return token;
-        }),
       }),
     ).pipe(
       Context.add(

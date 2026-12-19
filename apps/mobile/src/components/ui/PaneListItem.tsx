@@ -1,5 +1,6 @@
 import { Pressable } from "react-native";
 
+import { cn } from "../../lib/cn";
 import type { PaneListItemProps } from "./PaneListItem.types";
 export type { PaneListItemProps } from "./PaneListItem.types";
 
@@ -9,11 +10,10 @@ export function PaneListItem(props: PaneListItemProps) {
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: props.selected }}
-      className={
-        props.selected
-          ? "mt-1 min-h-12 justify-center rounded-xl bg-subtle-strong px-3 py-2"
-          : "mt-1 min-h-12 justify-center rounded-xl px-3 py-2 active:bg-subtle"
-      }
+      className={cn(
+        "mt-1 min-h-touch justify-center rounded-md px-3 py-2 active:bg-wash-press",
+        props.selected && "border-l-4 border-focus bg-thread-selected pl-2",
+      )}
       onPress={props.onPress}
     >
       {props.children}

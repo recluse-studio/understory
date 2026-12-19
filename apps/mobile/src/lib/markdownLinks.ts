@@ -40,6 +40,7 @@ export function normalizeNativeMarkdownUrl(value: string): string {
 
 export function resolveMarkdownLinkPresentation(href: string): MarkdownLinkPresentation {
   const normalized = normalizeMarkdownLinkDestination(href);
+  if (parseThreadLinkHref(normalized)) return { kind: "link", href: normalized };
   try {
     const parsed = new URL(normalizeNativeMarkdownUrl(normalized));
     if (parsed.protocol === "http:" || parsed.protocol === "https:") {
@@ -66,10 +67,7 @@ export function resolveMarkdownLinkPresentation(href: string): MarkdownLinkPrese
 
   return {
     kind: "link",
-    href:
-      /^(?:mailto|tel):/i.test(normalized) || parseThreadLinkHref(normalized) !== null
-        ? normalized
-        : null,
+    href: /^(?:mailto|tel):/i.test(normalized) ? normalized : null,
   };
 }
 

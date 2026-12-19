@@ -27,7 +27,7 @@ export function RefreshIcon({
       aria-hidden
       className={cn(
         refreshIconVariants({ size }),
-        refreshing && "motion-safe:animate-turn-once",
+        refreshing && "text-muted-foreground",
         className,
       )}
       {...props}

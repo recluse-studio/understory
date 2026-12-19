@@ -158,7 +158,7 @@ function EdgeDictationPill(props: {
             style={[{ width: expandedWidth }, expandedStyle]}
           >
             <Pressable
-              accessibilityLabel={isError ? gt`Dismiss voice input error` : gt`Cancel dictation`}
+              accessibilityLabel={isError ? gt`Dismiss voice input error` : gt`Discard voice input`}
               accessibilityRole="button"
               className="size-[30px] items-center justify-center active:opacity-70"
               onPress={voice.cancel}
@@ -195,7 +195,7 @@ function EdgeDictationPill(props: {
                   seconds={voice.elapsedSeconds}
                 />
                 <Pressable
-                  accessibilityLabel={gt`Finish dictation`}
+                  accessibilityLabel={gt`Stop and transcribe`}
                   accessibilityRole="button"
                   className="size-[30px] items-center justify-center active:opacity-70"
                   onPress={voice.stop}

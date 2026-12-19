@@ -4,10 +4,8 @@ import {
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
 } from "@undrstrytools/client-runtime/connection";
-import { Discovery } from "@undrstrytools/client-runtime/relay";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import * as Option from "effect/Option";
-import { useState } from "react";
 
 import { environmentCatalog } from "../connection/catalog";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -17,7 +15,6 @@ import {
   useEnvironmentPresentation,
 } from "./presentation";
 import { primaryEnvironmentIdAtom } from "./primaryEnvironment";
-import { relayEnvironmentDiscovery } from "./relay";
 import { usePreparedConnection } from "./session";
 
 export interface EnvironmentPresentation extends BaseEnvironmentPresentation {
@@ -104,28 +101,8 @@ export function useEnvironmentHttpBaseUrl(environmentId: EnvironmentId | null): 
   return Option.isSome(prepared) ? prepared.value.httpBaseUrl : null;
 }
 
-export function useRelayEnvironmentDiscovery(): Discovery.RelayEnvironmentDiscoveryState {
-  return useAtomValue(relayEnvironmentDiscovery.stateValueAtom);
-}
-
-/**
- * The account's Undrstry Connect machines for a view that keeps one in front of the user. A refresh
- * empties the list until it answers; the machines last seen stay meanwhile.
- */
-export function useRetainedRelayEnvironments() {
-  const discovery = useRelayEnvironmentDiscovery();
-  const [seen, setSeen] = useState(discovery.environments);
-  const emptied = discovery.refreshing && discovery.environments.size === 0;
-  if (!emptied && seen !== discovery.environments) setSeen(discovery.environments);
-  return emptied ? seen : discovery.environments;
-}
-
 export function useEnvironmentIdentities() {
   return useAtomValue(environmentSummaries.identitiesAtom);
-}
-
-export function usePullRequestsSupported() {
-  return useAtomValue(environmentSummaries.pullRequestsSupportedAtom);
 }
 
 export function useIssuesSupported() {

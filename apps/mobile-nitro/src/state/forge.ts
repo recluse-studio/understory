@@ -5,196 +5,18 @@ import {
   createMergedIssueListAtoms,
 } from "@undrstrytools/client-runtime/state/issues";
 import {
-  createPullRequestEnvironmentAtoms,
-  createPullRequestStackAtomFamily,
-} from "@undrstrytools/client-runtime/state/pull-requests";
-import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
-import type {
-  EnvironmentId,
-  ProjectId,
-  PullRequestListEntry,
-  PullRequestListInput,
-  PullRequestSummary,
-} from "@undrstrytools/contracts";
-import { SourceControlProviderKind } from "@undrstrytools/contracts";
+import type { EnvironmentId } from "@undrstrytools/contracts";
 import * as Cause from "effect/Cause";
-import * as Effect from "effect/Effect";
-import * as Option from "effect/Option";
-import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
+import { Atom } from "effect/reactivity";
 import { msg } from "@undrstrytools/shared/en";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";
-import {
-  EMPTY_PULL_REQUEST_STATS_CACHE,
-  type PullRequestListPages,
-  type PullRequestStatsCache,
-  pullRequestListHead,
-  readPullRequestStat,
-  withAnsweredPullRequestStats,
-  withListedPullRequests,
-} from "../features/forge/pullRequestList.ts";
 import { type MessageResolver, m as mNow } from "../i18n/messages.ts";
-import { environmentPresentations, environmentShell } from "./environments.ts";
-import { observePullRequestSummary } from "./pullRequestObservations.ts";
-
-export const pullRequestListPagesKey = (target: {
-  readonly environmentId: EnvironmentId;
-  readonly input: PullRequestListInput;
-}) => JSON.stringify([target.environmentId, target.input]);
-
-// Tracks which listing each pages atom holds so action replies and edits patch pages past the head.
-const pullRequestListPagesTargets = new WeakMap<
-  object,
-  readonly [EnvironmentId, PullRequestListInput]
->();
-
-/** Pages loaded past each listing's head, kept alive across tab switches for 5 minutes. */
-export const pullRequestListPagesFamily = Atom.family((key: string) => {
-  const atom = Atom.make<PullRequestListPages | null>(null).pipe(Atom.setIdleTTL(5 * 60_000));
-  pullRequestListPagesTargets.set(atom, JSON.parse(key));
-  return atom;
-});
-
-/** Diff stats each environment has answered so far, so rows keep them when scrolling or switching tabs. */
-export const pullRequestListStatsFamily = Atom.family((_environmentId: string) =>
-  Atom.make<PullRequestStatsCache>(EMPTY_PULL_REQUEST_STATS_CACHE).pipe(
-    Atom.setIdleTTL(5 * 60_000),
-  ),
-);
-
-/** Pull request reads and commands, wired to keep list pages, stats, and viewed-files synced. */
-export const pullRequests = createPullRequestEnvironmentAtoms(connectionAtomRuntime, {
-  detail: (target, value, registry) =>
-    Effect.sync(() => {
-      observePullRequestSummary(registry, target.environmentId, value);
-      const previous = AsyncResult.value(registry.get(pullRequests.detail(target)));
-      if (Option.isSome(previous) && previous.value.headSha !== value.headSha) {
-        registry.refresh(pullRequests.filesViewed(target));
-      }
-    }),
-  list: (target, value, registry) =>
-    Effect.sync(() => {
-      const statsAtom = pullRequestListStatsFamily(target.environmentId);
-      const { cache, refresh } = withListedPullRequests(registry.get(statsAtom), value.entries);
-      registry.set(statsAtom, cache);
-      for (const input of refresh) {
-        registry.refresh(pullRequests.listStats({ environmentId: target.environmentId, input }));
-      }
-      if (target.input.cursors === undefined) {
-        registry.update(pullRequestListPagesFamily(pullRequestListPagesKey(target)), (previous) =>
-          pullRequestListHead(previous, value),
-        );
-      }
-    }),
-  listStats: (target, value, registry) =>
-    Effect.sync(() =>
-      registry.update(pullRequestListStatsFamily(target.environmentId), (previous) =>
-        withAnsweredPullRequestStats(previous, target.input, value.stats),
-      ),
-    ),
-});
-
-/** A pull request's stack as its host reports it; `answered` says this session has that answer. */
-export const pullRequestStackAtom = createPullRequestStackAtomFamily(
-  connectionAtomRuntime,
-  pullRequests.refreshes,
-);
-
-function inferProviderKind(host: string): SourceControlProviderKind {
-  const lower = host.toLowerCase();
-  const matched = sourceControlClients.definitions.find(
-    (definition) =>
-      definition.publicHost !== null &&
-      (lower === definition.publicHost || lower.endsWith(`.${definition.publicHost}`)),
-  );
-  return SourceControlProviderKind.make(matched?.kind ?? "github");
-}
-
-/**
- * Finds an already-loaded PR summary from list pages or thread shell links so PR detail renders
- * known fields immediately while the full detail query fetches in the background.
- */
-export function findCachedPullRequestSummary(
-  registry: AtomRegistry.AtomRegistry,
-  target: {
-    readonly environmentId: EnvironmentId;
-    readonly projectId: ProjectId;
-    readonly repository: string;
-    readonly number: number;
-    readonly host?: string;
-  },
-): PullRequestListEntry | PullRequestSummary | null {
-  const host = target.host?.toLowerCase();
-  const stats = registry.get(pullRequestListStatsFamily(target.environmentId)).stats;
-  for (const atom of registry.getNodes().keys()) {
-    const listing = typeof atom === "string" ? undefined : pullRequestListPagesTargets.get(atom);
-    if (listing === undefined || listing[0] !== target.environmentId) continue;
-    const pages = registry.get(atom as Atom.Atom<PullRequestListPages | null>);
-    if (pages === null) continue;
-    const match = pages.entries.find(
-      (entry) =>
-        entry.number === target.number &&
-        entry.repository === target.repository &&
-        entry.projectId === target.projectId &&
-        (host === undefined || entry.host.toLowerCase() === host),
-    );
-    if (match !== undefined) {
-      const stat = readPullRequestStat(stats, match);
-      return stat && match.additions + match.deletions === 0
-        ? { ...match, additions: stat.additions, deletions: stat.deletions }
-        : match;
-    }
-  }
-  const shell = AsyncResult.getOrElse(
-    registry.get(environmentShell.stateAtom(target.environmentId)),
-    () => null,
-  );
-  const snapshot = shell !== null ? Option.getOrNull(shell.snapshot) : null;
-  if (snapshot !== null) {
-    for (const thread of snapshot.threads) {
-      if (thread.projectId !== target.projectId || thread.pullRequests === undefined) continue;
-      const link = thread.pullRequests.find(
-        (candidate) =>
-          candidate.number === target.number &&
-          candidate.repository === target.repository &&
-          (host === undefined || candidate.host.toLowerCase() === host),
-      );
-      if (link?.snapshot != null) {
-        const snap = link.snapshot;
-        return {
-          provider: inferProviderKind(link.host),
-          projectId: target.projectId,
-          repository: link.repository,
-          number: link.number,
-          title: snap.title,
-          url: link.url,
-          state: snap.state,
-          isDraft: snap.isDraft,
-          headBranch: snap.headBranch,
-          baseBranch: snap.baseBranch,
-          updatedAt: snap.updatedAt ?? snap.syncedAt,
-          ...(snap.closedAt !== undefined ? { closedAt: snap.closedAt } : {}),
-          ...(snap.mergedAt !== undefined ? { mergedAt: snap.mergedAt } : {}),
-          ...(snap.author !== undefined ? { author: snap.author } : {}),
-          ...(snap.additions !== undefined ? { additions: snap.additions } : {}),
-          ...(snap.deletions !== undefined ? { deletions: snap.deletions } : {}),
-          ...(snap.changedFiles !== undefined ? { changedFiles: snap.changedFiles } : {}),
-          ...(snap.reviewDecision !== undefined ? { reviewDecision: snap.reviewDecision } : {}),
-          ...(snap.checksState !== undefined ? { checksState: snap.checksState } : {}),
-          ...(snap.mergeability !== undefined ? { mergeability: snap.mergeability } : {}),
-          ...(snap.rebaseRequired !== undefined ? { rebaseRequired: snap.rebaseRequired } : {}),
-        };
-      }
-    }
-  }
-  return null;
-}
-
+import { environmentPresentations } from "./environments.ts";
 export const issues = createIssueEnvironmentAtoms(connectionAtomRuntime);
 
 /** Components resolving this during render pass their `useMessages()` m. */
@@ -239,8 +61,6 @@ export interface ForgeEnvironment {
   readonly environmentId: EnvironmentId;
   readonly label: string;
   readonly connected: boolean;
-  readonly pullRequests: boolean;
-  readonly pullRequestChecks: boolean;
   readonly issues: boolean;
   readonly issueLinkedThreads: boolean;
 }
@@ -259,8 +79,6 @@ function sameForgeEnvironments(
       left.environmentId !== right.environmentId ||
       left.label !== right.label ||
       left.connected !== right.connected ||
-      left.pullRequests !== right.pullRequests ||
-      left.pullRequestChecks !== right.pullRequestChecks ||
       left.issues !== right.issues ||
       left.issueLinkedThreads !== right.issueLinkedThreads
     ) {
@@ -270,10 +88,6 @@ function sameForgeEnvironments(
   return true;
 }
 
-/**
- * Each saved environment, with whether its server lists pull requests and issues. Reads persisted
- * server configs too so cached PR queries open immediately before the live handshake finishes.
- */
 export const forgeEnvironmentsAtom = Atom.make((get): ReadonlyArray<ForgeEnvironment> => {
   const configs = get(environmentPresentations.serverConfigsAtom);
   const next = [...get(environmentPresentations.presentationsAtom).values()]
@@ -284,8 +98,6 @@ export const forgeEnvironmentsAtom = Atom.make((get): ReadonlyArray<ForgeEnviron
         environmentId,
         label: presentation.entry.target.label,
         connected: presentation.connection.phase === "connected",
-        pullRequests: capabilities?.pullRequests === true,
-        pullRequestChecks: capabilities?.pullRequestChecks === true,
         issues: capabilities?.issues === true,
         issueLinkedThreads: capabilities?.issueLinkedThreads === true,
       };
@@ -295,8 +107,3 @@ export const forgeEnvironmentsAtom = Atom.make((get): ReadonlyArray<ForgeEnviron
   lastForgeEnvironments = next;
   return next;
 });
-
-export type PullRequestListTarget = {
-  readonly environmentId: EnvironmentId;
-  readonly input: PullRequestListInput;
-};

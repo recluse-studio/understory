@@ -9,18 +9,13 @@ import {
   themeAccentWithContrast,
   themeColorWithContrast,
 } from "@undrstrytools/shared/mobileTheme";
-import { proseFontFamily } from "@undrstrytools/shared/understoryMobile";
 import { msg } from "@undrstrytools/shared/en";
-import { Platform } from "nitro-ui-core";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
-import { DEFAULT_BASE_FONT_SIZE, resolveMarkdownFontSizes } from "../../state/preferences.logic.ts";
-import type { AppearanceTypography } from "../../ui/fonts.ts";
+import { readingFontFamily, monoFontFamily } from "../../ui/fonts.ts";
 import type { Theme } from "../../ui/theme.ts";
 
-const SYSTEM = "System";
-// FontUtils maps this to the system monospaced face.
-const MONOSPACE = "ui-monospace";
+const headingSizes = [21, 19, 17, 16, 16, 16] as const;
 const TRANSPARENT = "#00000000";
 // StyleSheet.hairlineWidth on the 3x screens the app ships to.
 const HAIRLINE = 1 / 3;
@@ -82,20 +77,18 @@ function hostLinkVariants(linkColor: string) {
 }
 
 /** `userBubble` is apps/mobile's user message style: every text role in the bubble's foreground. */
-export type MarkdownStyleVariant = "userBubble";
+export type MarkdownStyleVariant = "userBubble" | "comment";
 
-// Keyed by theme, resolver, and typography key so mounting a row costs no serialization.
 const styleJsons = new WeakMap<Theme, WeakMap<MessageResolver, Map<string, string>>>();
 
 /**
  * The renderer's StyleConfig as flat keys, mirroring apps/mobile's `enrichedStyle()` for an
  * assistant message. Every color the renderer reads is set: the native side has no defaults.
- * Built once per (theme, resolver, typography), so mounting a row costs no serialization.
+ * Built once per (theme, resolver, variant), so mounting a row costs no serialization.
  */
 export function markdownStyleJson(
   theme: Theme,
   resolve: MessageResolver,
-  typography?: AppearanceTypography,
   variant?: MarkdownStyleVariant,
 ): string {
   let byResolver = styleJsons.get(theme);
@@ -103,17 +96,16 @@ export function markdownStyleJson(
     byResolver = new WeakMap();
     styleJsons.set(theme, byResolver);
   }
-  let byTypography = byResolver.get(resolve);
-  if (byTypography === undefined) {
-    byTypography = new Map();
-    byResolver.set(resolve, byTypography);
+  let byVariant = byResolver.get(resolve);
+  if (byVariant === undefined) {
+    byVariant = new Map();
+    byResolver.set(resolve, byVariant);
   }
-  const cacheKey = `${variant ?? ""}:${typography?.key ?? "default"}`;
-  let json = byTypography.get(cacheKey);
+  const cacheKey = variant ?? "";
+  let json = byVariant.get(cacheKey);
   if (json === undefined) {
-    if (byTypography.size >= 8) byTypography.clear();
-    json = buildStyleJson(theme, resolve, typography, variant);
-    byTypography.set(cacheKey, json);
+    json = buildStyleJson(theme, resolve, variant);
+    byVariant.set(cacheKey, json);
   }
   return json;
 }
@@ -121,20 +113,11 @@ export function markdownStyleJson(
 function buildStyleJson(
   theme: Theme,
   resolve: MessageResolver,
-  typography?: AppearanceTypography,
   variant?: MarkdownStyleVariant,
 ): string {
-  const sizes = resolveMarkdownFontSizes(
-    typography?.appearance.baseFontSize ?? DEFAULT_BASE_FONT_SIZE,
-    typography?.appearance.isCodeFontSizeCustom ? typography.appearance.codeFontSize : null,
-  );
-  const monoFamily = typography?.nativeMonoFont ?? MONOSPACE;
   const v = theme.variables;
   const bubble = variant === "userBubble";
-  // Agent prose is set in the serif; the user's own bubble keeps the interface font.
-  const prose = bubble ? null : proseFontFamily(Platform.OS);
-  const uiFamily = prose ?? typography?.nativeUiFonts.regular ?? SYSTEM;
-  const uiBoldFamily = prose ?? typography?.nativeUiFonts.bold ?? "";
+  const bodyFont = variant === "comment" ? monoFontFamily : readingFontFamily;
   const surface = hex(theme, v[bubble ? "--color-user-bubble" : "--color-screen"]);
   const on = (color: string) => flattenThemeColor(color, surface);
   const bodyColor = on(v[bubble ? "--color-user-bubble-foreground" : "--color-md-body"]);
@@ -147,13 +130,13 @@ function buildStyleJson(
   const mutedColor = bodyColor;
   const body = {
     // The bubble's plain text is 16/22 at every base size, so its markdown matches it.
-    FontSize: bubble ? 16 : sizes.body,
-    FontFamily: uiFamily,
+    FontSize: 16,
+    FontFamily: bodyFont,
     FontWeight: "",
     Color: bodyColor,
     MarginTop: 0,
     MarginBottom: 8,
-    LineHeight: bubble ? 22 : sizes.bodyLineHeight,
+    LineHeight: 23,
   };
   const block = {
     MarginTop: 4,
@@ -163,10 +146,10 @@ function buildStyleJson(
     BorderColor: dividerColor,
   };
   const heading = (level: number) => {
-    const fontSize = sizes.headingSizes[level - 1]!;
+    const fontSize = headingSizes[level - 1]!;
     return {
       ...body,
-      FontFamily: uiBoldFamily || uiFamily,
+      FontFamily: readingFontFamily,
       Color: strongColor,
       FontWeight: "bold",
       FontSize: fontSize,
@@ -183,13 +166,13 @@ function buildStyleJson(
     h5: heading(5),
     h6: heading(6),
     link: { FontFamily: "", Color: linkColor, Underline: false },
-    strong: { FontFamily: uiBoldFamily, FontWeight: "bold", Color: strongColor },
+    strong: { FontFamily: bodyFont, FontWeight: "bold", Color: strongColor },
     emphasis: { FontFamily: "", FontStyle: "italic" },
     strikethrough: { Color: theme.tertiary },
     underline: { Color: bodyColor },
     code: {
-      FontFamily: monoFamily,
-      FontSize: sizes.inlineCode,
+      FontFamily: monoFontFamily,
+      FontSize: 14,
       Color: on(
         v[bubble ? "--color-user-bubble-foreground-muted" : "--color-foreground-secondary"],
       ),
@@ -199,9 +182,9 @@ function buildStyleJson(
     codeBlock: {
       ...body,
       ...block,
-      FontFamily: monoFamily,
-      FontSize: sizes.codeBlock,
-      LineHeight: sizes.codeBlockLineHeight,
+      FontFamily: monoFontFamily,
+      FontSize: 14,
+      LineHeight: 20,
       Color: on(v[bubble ? "--color-md-user-code-text" : "--color-md-code-text"]),
       BackgroundColor: codeBackground,
       Padding: 12,
@@ -270,7 +253,7 @@ function buildStyleJson(
       BackgroundColor: codeBackground,
     },
     math: {
-      FontSize: Math.round(sizes.body * 1.15),
+      FontSize: 18,
       Color: bodyColor,
       BackgroundColor: codeBackground,
       Padding: 12,

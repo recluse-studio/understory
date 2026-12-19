@@ -1,3 +1,6 @@
+import { DELAYED_MS } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { useDelayedStatus } from "../../hooks/useDelayedStatus";
+import { createWaitingChoiceRef } from "../../lib/waitingChoice";
 import { type RuntimeRequestId, type ScopedThreadRef } from "@undrstrytools/contracts";
 import { markdownProseDirection, textDirection } from "~/textDirection";
 import { useGT } from "@undrstrytools/client-runtime/en";
@@ -89,7 +92,9 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
   const gt = useGT();
   // Message-mode requests remain answerable after their provider turn ends.
   const canRespond = prompt.responseCapability !== "not_resumable";
+  const delayed = useDelayedStatus(prompt.requestId, isResponding ? true : null, DELAYED_MS);
   const responseDisabled = disabled || isResponding || !canRespond;
+  const waitingChoiceRef = createWaitingChoiceRef(prompt.requestId, prompt.createdAt);
   const autoAdvanceTimerRef = useRef<number | null>(null);
   const advance = useStableCallback(onAdvance);
   const [optimisticSingleSelect, setOptimisticSingleSelect] = useState<{
@@ -198,6 +203,7 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
   return (
     <Collapsible
       dir={promptDirection}
+      ref={responseDisabled ? undefined : waitingChoiceRef}
       data-calm-waiting={canRespond && !disabled ? "card" : undefined}
       open={!isCollapsed}
       onOpenChange={(open) => {
@@ -237,6 +243,13 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
           ) : null}
         </ComposerBanner.Content>
         <ComposerBanner.Actions className="gap-0">
+          {isResponding ? (
+            <span role="status">
+              {delayed
+                ? gt`Still checking the answer. Check your connection.`
+                : gt`Confirming answer…`}
+            </span>
+          ) : null}
           {prompt.questions.length > 1 ? (
             <ComposerBanner.Count>
               {questionIndex + 1}/{prompt.questions.length}
@@ -286,7 +299,7 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
                   isOptimisticallySelected || draftSelectedOptions?.[index] === true;
                 const className = cn(
                   questionTextAlign,
-                  "group flex w-full items-start gap-2.5 rounded-md bg-transparent py-1.5 ps-2 sm:ps-1.5 outline-none transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/25",
+                  "group flex w-full items-start gap-2.5 rounded-md bg-transparent py-1.5 ps-2 sm:ps-1.5 outline-none transition-colors focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/25",
                   isSelected ? "text-foreground" : "text-foreground/70 hover:bg-muted/30",
                   responseDisabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
                 );

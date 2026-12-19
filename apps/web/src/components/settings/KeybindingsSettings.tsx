@@ -634,7 +634,7 @@ function WhenExpressionBuilder({
     <div className="w-[min(34rem,calc(100vw-2rem))] space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-sm font-medium text-foreground">
+          <div className="text-sm font-medium text-(--poise-ink) selection:bg-(--poise-bone)/15">
             {gt({ context: "heading for keybinding conditions" })`When`}
           </div>
         </div>

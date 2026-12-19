@@ -66,10 +66,9 @@ const PAGE_PROJECT_KEYS: Record<ServerSettingsPage, readonly ProjectScopedServer
     "defaultRuntimeMode",
     "responseStreamingMode",
     "enableAgentBrowserAccess",
-    "sidebarAutoSettleOnMerge",
     "sidebarAutoSettleAfterDays",
   ],
-  "source-control": ["defaultAutoPull", "removeAgentCreditsOnMerge"],
+  "source-control": ["defaultAutoPull"],
   worktrees: [
     "newWorktreesStartFromOrigin",
     "worktreeSubmodules",
@@ -717,12 +716,6 @@ export function ServerSettingsScreen() {
             {autoSettleRef !== null ? (
               <GroupedSection title={m(msg("Auto-settle"))}>
                 <ToggleRow
-                  title={m(msg("Auto-settle merged threads"))}
-                  value={autoSettleRef.settings.sidebarAutoSettleOnMerge}
-                  disabled={disabledFor("sidebarAutoSettleOnMerge")}
-                  onChange={(value) => write({ sidebarAutoSettleOnMerge: value })}
-                />
-                <ToggleRow
                   title={m(msg("Auto-settle inactive threads"))}
                   value={afterDays !== null}
                   disabled={disabledFor("sidebarAutoSettleAfterDays")}
@@ -767,10 +760,7 @@ export function ServerSettingsScreen() {
                   <Button
                     label={m(msg("Apply auto-settle defaults"))}
                     tone="secondary"
-                    disabled={
-                      disabledFor("sidebarAutoSettleOnMerge") ||
-                      disabledFor("sidebarAutoSettleAfterDays")
-                    }
+                    disabled={disabledFor("sidebarAutoSettleAfterDays")}
                     onPress={() => write(autoSettleSync.patch)}
                   />
                 </View>
@@ -784,17 +774,6 @@ export function ServerSettingsScreen() {
             {!projectSelected && firstTarget !== null ? (
               <SourceControlSections target={firstTarget} canWrite={canWrite} />
             ) : null}
-            <GroupedSection title={m(msg("Pull requests"))}>
-              {toggle(
-                "removeAgentCreditsOnMerge",
-                m(msg("Remove agent credits when merging")),
-                m(
-                  msg(
-                    "Remove recognized agent credits from merge and squash messages on hosts that support it, keeping human co-authors. Includes auto-merge. Excludes merge queues, stack merges, and existing commits.",
-                  ),
-                ),
-              )}
-            </GroupedSection>
             <GroupedSection title={m(msg("Default branch"))}>
               {toggle(
                 "defaultAutoPull",

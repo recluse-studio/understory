@@ -1,20 +1,24 @@
 import { useGT } from "@undrstrytools/client-runtime/en";
-import { Platform } from "react-native";
-import { AndroidNavigationAppearanceSection } from "./appearance/sections/AndroidNavigationAppearanceSection";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SettingsRow } from "./components/SettingsRow";
 import { SettingsScreen } from "./components/SettingsScreen";
 import { SettingsSection } from "./components/SettingsSection";
-import { CodeAppearanceSection } from "./appearance/sections/CodeAppearanceSection";
-import { TerminalAppearanceSection } from "./appearance/sections/TerminalAppearanceSection";
-import { TextAppearanceSection } from "./appearance/sections/TextAppearanceSection";
+import { SettingsSwitchRow } from "./components/SettingsSwitchRow";
+import { useAppearancePreferences } from "./appearance/AppearancePreferencesProvider";
 import { ThemeAppearanceSection } from "./appearance/sections/ThemeAppearanceSection";
 import { ToolCallsAppearanceSection } from "./appearance/sections/ToolCallsAppearanceSection";
 
 export function SettingsAppearanceRouteScreen() {
   const gt = useGT();
+  const {
+    isReady,
+    mathRenderingEnabled,
+    setMathRenderingEnabled,
+    codeWordBreak,
+    setCodeWordBreak,
+  } = useAppearancePreferences();
   const insets = useSafeAreaInsets();
 
   return (
@@ -29,10 +33,22 @@ export function SettingsAppearanceRouteScreen() {
         }}
       >
         <ThemeAppearanceSection />
-        {Platform.OS === "android" ? <AndroidNavigationAppearanceSection /> : null}
-        <TextAppearanceSection />
-        <TerminalAppearanceSection />
-        <CodeAppearanceSection />
+        <SettingsSection>
+          <SettingsSwitchRow
+            disabled={!isReady}
+            icon="plusminus"
+            label={gt`Render math`}
+            value={mathRenderingEnabled}
+            onValueChange={setMathRenderingEnabled}
+          />
+          <SettingsSwitchRow
+            disabled={!isReady}
+            icon="text.word.spacing"
+            label={gt`Word break`}
+            value={codeWordBreak}
+            onValueChange={setCodeWordBreak}
+          />
+        </SettingsSection>
         <ToolCallsAppearanceSection />
         <SettingsSection>
           <SettingsRow icon="text.alignleft" label={gt`Thread rows`} target="SettingsThreadRows" />

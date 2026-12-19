@@ -49,7 +49,7 @@ export function SecretsSettingsPanel() {
       environment.serverConfig !== null &&
       environment.serverConfig.secretProviderSettings !== true ? (
         <SettingsSection {...setting("secret-providers")}>
-          <p className="px-4 py-3 text-sm text-muted-foreground">
+          <p className="px-4 py-3 text-sm text-(--poise-mid) selection:bg-(--poise-bone)/15">
             <T>
               Update Understory on <Var>{environment.label}</Var> to manage its secret providers.
             </T>

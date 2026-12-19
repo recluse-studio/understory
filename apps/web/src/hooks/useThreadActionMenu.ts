@@ -29,7 +29,7 @@ import { titleRegenerationToast } from "../components/threadTitleRegenerationToa
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { copyThreadReference } from "../lib/copyThreadReference";
 import { m } from "../i18n/messages";
-import { threadChipCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
+import { resolveThreadReferenceCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
 import { threadCanStartHandoff } from "@undrstrytools/client-runtime/state/peerLinks";
 import { openThreadWorkspaceDialog, readCanMoveThreadWorkspace } from "../state/threadWorkspace";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
@@ -319,7 +319,9 @@ export function useThreadActionMenu(input: {
           }
           return;
         case "copy-thread":
-          void copyThreadReference(threadChipCopyTarget(threadRef, thread.title, undefined, m));
+          void copyThreadReference(
+            resolveThreadReferenceCopyTarget({ threadRef, title: thread.title }, m),
+          );
           return;
         case "copy-thread-id":
           copyThreadIdToClipboard(thread.id, { threadId: thread.id });

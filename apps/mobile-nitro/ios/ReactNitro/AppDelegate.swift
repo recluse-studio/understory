@@ -31,9 +31,7 @@ final class AppDelegate: NitroUIAppDelegate {
       barAppearance.configureWithDefaultBackground()
     }
     barAppearance.shadowColor = .clear
-    barAppearance.titleTextAttributes = [
-      .font: UIFont.systemFont(ofSize: 18, weight: .heavy)
-    ]
+    barAppearance.applyUnderstoryTypography()
     let navigationBar = UINavigationBar.appearance()
     navigationBar.titleTextAttributes = barAppearance.titleTextAttributes
     navigationBar.standardAppearance = barAppearance

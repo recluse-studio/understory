@@ -25,6 +25,7 @@ export function NotificationSettings() {
   return (
     <SettingsRow
       {...searchableSetting("thread-notifications")}
+      className="text-(--poise-ink) selection:bg-(--poise-bone)/15"
       description={
         permissionMessage ??
         gt`System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Understory is open.`

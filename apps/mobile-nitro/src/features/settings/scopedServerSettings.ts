@@ -35,10 +35,7 @@ export interface ScopedMobileSettingsTarget<
   readonly sources: ReturnType<typeof resolveProjectSettings>["sources"];
 }
 
-export type AutoSettleSettings = Pick<
-  ServerSettings,
-  "sidebarAutoSettleAfterDays" | "sidebarAutoSettleOnMerge"
->;
+export type AutoSettleSettings = Pick<ServerSettings, "sidebarAutoSettleAfterDays">;
 
 export interface AutoSettleSyncTarget {
   readonly environmentId: EnvironmentId;
@@ -48,7 +45,6 @@ export interface AutoSettleSyncTarget {
 }
 
 const AUTO_SETTLE_SETTING_KEYS: ReadonlySet<string> = new Set([
-  "sidebarAutoSettleOnMerge",
   "sidebarAutoSettleAfterDays",
   "autoResumeLimitedThreads",
   "snoozeLimitedThreads",
@@ -207,15 +203,13 @@ export function planAutoSettleSettingsSync(
 ) {
   const patch: AutoSettleSettings = {
     sidebarAutoSettleAfterDays: reference.settings.sidebarAutoSettleAfterDays,
-    sidebarAutoSettleOnMerge: reference.settings.sidebarAutoSettleOnMerge,
   };
   const mismatches = targets.filter(
     (target) =>
       (target.environmentId !== reference.environmentId ||
         target.projectId !== reference.projectId) &&
       target.settings !== null &&
-      (target.settings.sidebarAutoSettleAfterDays !== patch.sidebarAutoSettleAfterDays ||
-        target.settings.sidebarAutoSettleOnMerge !== patch.sidebarAutoSettleOnMerge),
+      target.settings.sidebarAutoSettleAfterDays !== patch.sidebarAutoSettleAfterDays,
   );
   return { patch, mismatches };
 }

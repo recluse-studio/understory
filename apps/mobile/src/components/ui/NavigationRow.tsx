@@ -37,7 +37,7 @@ export function NavigationRow({
       {...props}
       className={cn(
         "flex-row items-center gap-4 overflow-hidden bg-card px-4 py-3",
-        subtitle ? "min-h-18" : "min-h-14",
+        subtitle ? "min-h-18" : "min-h-touch",
         props.disabled && "opacity-45",
         className,
       )}

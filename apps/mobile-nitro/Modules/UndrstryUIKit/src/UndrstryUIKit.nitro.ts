@@ -69,6 +69,8 @@ export declare class UndrstryUIKit extends HybridObject {
   /** Ends editing in the key window, which hides the keyboard. */
   dismiss(): void;
 
+  announce(message: string): void;
+
   /**
    * Presents `content` (its React root already rendered) as a page sheet with medium and large
    * detents. An empty title leaves the bar and its close button out; an empty placeholder leaves

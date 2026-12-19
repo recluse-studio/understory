@@ -2,7 +2,7 @@ import type { ServerSettingsPage, SettingsRoutes } from "../routes.ts";
 
 /**
  * Where a link opens. apps/mobile's paths (Stack.tsx), mapped onto Nitro's tabs: threads and
- * workflow runs in Chats, pull requests and issues in PRs, settings pages in Settings.
+ * issues and workflow runs in Issues, settings pages in Settings.
  */
 export type AppLink =
   | { readonly kind: "chats" }
@@ -62,14 +62,6 @@ export type AppLink =
       readonly title?: string;
     }
   | {
-      readonly kind: "pull-request";
-      readonly environmentId: string;
-      readonly projectId: string;
-      readonly repository: string;
-      readonly number: number;
-      readonly host?: string;
-    }
-  | {
       readonly kind: "issue";
       readonly environmentId: string;
       readonly projectId: string;
@@ -84,7 +76,7 @@ export type SettingsLinkScreen =
   | { readonly name: "Settings" }
   | { readonly name: "Environments" }
   | { readonly name: "Environment"; readonly environmentId: string }
-  | { readonly name: "AddEnvironment"; readonly pairingUrl?: string }
+  | ({ readonly name: "AddEnvironment" } & NonNullable<SettingsRoutes["AddEnvironment"]>)
   | { readonly name: "ServerSettings"; readonly page: ServerSettingsPage }
   | { readonly name: "ScheduledTaskNew"; readonly environmentId?: string }
   | {
@@ -101,15 +93,14 @@ export type SettingsLinkScreen =
         | "Project"
         | "LicenseDetail"
         | "OverflowChats"
-        | "OverflowPullRequests"
         | "OverflowIssues"
         | "OverflowUsage"
       >;
     };
 
-/** Custom schemes (`undrstrynitro`, `undrstrynitro-dev`, `undrstrycode`, `undrstrycode-dev`, `undrstrycode-preview`) and hosted universal links. */
+/** Custom schemes (`undrstrynitro`, `undrstrynitro-dev`, `undrstrycode`, `undrstrycode-dev`, `undrstrycode-preview`) and legacy thread links. */
 const APP_SCHEME = /^(?:undrstrynitro(?:-dev)?|undrstrycode(?:-dev|-preview)?):\/*/i;
-const HOSTED_UNIVERSAL_LINK = /^https:\/\/app\.undrstry\.codes(?:\/|$|\?|#)/i;
+const HOSTED_UNIVERSAL_LINK = /^https:\/\/app\.undrstry\.codes\/threads\//i;
 const IGNORED_LIFECYCLE_LINK =
   /:\/\/(?:expo-development-client|expo-sharing|incoming-share)(?:\/|$|\?|#)/i;
 
@@ -138,7 +129,7 @@ const SETTINGS_PAGES: Readonly<Record<string, SettingsLinkScreen>> = {
   "client-storage": { name: "ClientStorage" },
   diagnostics: { name: "Diagnostics" },
   "open-source-licenses": { name: "Licenses" },
-  legal: { name: "Legal" },
+  legal: { name: "Licenses" },
   labs: { name: "Labs" },
   archive: { name: "Archive" },
 };
@@ -277,16 +268,6 @@ export function parseAppLink(href: string): AppLink | null {
       }
       // Thread sub-pages without a dedicated screen still open the thread.
       return { kind: "thread", environmentId, threadId };
-    }
-    case "pull-requests": {
-      const [environmentId, projectId, repository] = segments.slice(1, 4).map(decode);
-      const number = Number(segments[4]);
-      if (!environmentId || !projectId || !repository || !Number.isInteger(number) || number <= 0)
-        return null;
-      return withHost(
-        { kind: "pull-request" as const, environmentId, projectId, repository, number },
-        host,
-      );
     }
     case "issues": {
       const [environmentId, projectId, tracker, scope, issueKey] = segments.slice(1, 6).map(decode);

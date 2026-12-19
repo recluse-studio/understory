@@ -15,7 +15,7 @@ import * as Path from "effect/Path";
 import * as Random from "effect/Random";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { Argument, Command, Flag } from "effect/cli";
+import { Argument, Command, Flag, Prompt } from "effect/cli";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
@@ -970,6 +970,41 @@ export const nativeBuildMode = Effect.fn("nativeClient.buildMode")(function* (ho
 });
 
 const buildWorkflow = "mobile-dev-client.yml";
+
+/** Set by CI systems, GitHub Actions, and EAS Build/TestFlight builds; none of them may start a workflow. */
+const automatedBuildVariables = ["CI", "GITHUB_ACTIONS", "EAS_BUILD"] as const;
+
+/**
+ * A GitHub Actions run may only start after a person says yes at a terminal. False whenever no
+ * person can answer: no terminal on stdin or stdout, a dumb terminal, or an automated build (CI,
+ * GitHub Actions, EAS Build and TestFlight builds, which set CI).
+ */
+export const canConfirmGitHubWorkflow = (
+  environment: NodeJS.ProcessEnv,
+  terminal: { readonly stdin: boolean; readonly stdout: boolean } = {
+    stdin: process.stdin.isTTY === true,
+    stdout: process.stdout.isTTY === true,
+  },
+) =>
+  terminal.stdin &&
+  terminal.stdout &&
+  environment.TERM !== "dumb" &&
+  !automatedBuildVariables.some((name) => {
+    const value = environment[name]?.trim().toLowerCase();
+    return value !== undefined && value !== "" && value !== "0" && value !== "false";
+  });
+
+/**
+ * Asks at the terminal before starting a GitHub Actions workflow; No is the default. Only call it
+ * when canConfirmGitHubWorkflow is true. Quitting the prompt, or no answer, counts as No.
+ */
+export const confirmGitHubWorkflow = (workflow: string, repository: string) =>
+  Prompt.run(
+    Prompt.Confirm({
+      message: `Start the GitHub Actions workflow ${workflow} on ${repository}? This runs on GitHub.`,
+      initial: false,
+    }),
+  ).pipe(Effect.catchTags({ QuitError: () => Effect.succeed(false) }));
 const WorkflowRun = Schema.Struct({
   displayTitle: Schema.String,
   status: Schema.String,
@@ -1014,9 +1049,9 @@ const remoteBuildJoinMs = 30 * 60_000;
  * Build the client for HEAD in the `mobile-dev-client.yml` workflow (Blacksmith runners with warm
  * Gradle and ccache state) and download it from the shared cache. False means no client: no `gh`,
  * no permission to dispatch, HEAD not on GitHub, native edits that HEAD does not have (the
- * workflow rejects a fingerprint it does not compute), or a failed run.
+ * workflow rejects a fingerprint it does not compute), a failed run, or no confirmation.
  */
-const buildOnBlacksmith = Effect.fn("nativeClient.buildOnBlacksmith")(
+export const buildOnBlacksmith = Effect.fn("nativeClient.buildOnBlacksmith")(
   function* (
     remote: RemoteCache,
     platform: NativePlatform,
@@ -1029,6 +1064,14 @@ const buildOnBlacksmith = Effect.fn("nativeClient.buildOnBlacksmith")(
     const environment = yield* HostProcess.Environment;
     // The workflow itself runs this script: it must build, never dispatch.
     if (environment.GITHUB_ACTIONS === "true" || mode === "local") return false;
+    // Nobody can confirm a GitHub Actions run here (tests, CI, EAS/TestFlight builds, agents), so
+    // never take the remote path: build here instead.
+    if (!canConfirmGitHubWorkflow(environment)) {
+      yield* Console.error(
+        `Not using the ${buildWorkflow} workflow on GitHub: starting it needs a person to confirm at a terminal.`,
+      );
+      return false;
+    }
     if (!(yield* isCommandAvailable("gh"))) {
       yield* Console.error("gh is not installed, so Blacksmith cannot build this client.");
       return false;
@@ -1081,6 +1124,12 @@ const buildOnBlacksmith = Effect.fn("nativeClient.buildOnBlacksmith")(
     const started = yield* Clock.currentTimeMillis;
     const joined = (yield* state(started - remoteBuildJoinMs)) === "running";
     if (!joined) {
+      if (!(yield* confirmGitHubWorkflow(buildWorkflow, repository))) {
+        yield* Console.error(
+          `Not starting ${buildWorkflow} on ${repository}: it was not confirmed.`,
+        );
+        return false;
+      }
       const dispatched = yield* command(
         "gh",
         [

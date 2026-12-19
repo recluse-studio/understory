@@ -6,7 +6,7 @@ import { ListRow } from "../../../components/ui/ListRow";
 import { ListRowLayout } from "../../../components/ui/ListRowLayout";
 import { RowPressable } from "../../../components/ui/RowPressable";
 import { cn } from "../../../lib/cn";
-import type { SettingsLegalDocumentTarget, SettingsPageTarget } from "./settings-page-targets";
+import type { SettingsPageTarget } from "./settings-page-targets";
 import { SettingsSidebarContext } from "./SettingsSection";
 import { openSettings } from "../settings-navigation";
 
@@ -17,7 +17,6 @@ export function SettingsRow(props: {
   readonly value?: string;
   readonly valuePosition?: "below" | "trailing";
   readonly target?: SettingsPageTarget;
-  readonly fullScreenTarget?: SettingsLegalDocumentTarget;
   readonly onPress?: () => void;
 }) {
   const navigation = useNavigation();
@@ -38,8 +37,6 @@ export function SettingsRow(props: {
     if (props.target) {
       if (inList) openSettings(navigation, props.target);
       else navigation.navigate(props.target);
-    } else if (props.fullScreenTarget) {
-      navigation.navigate(props.fullScreenTarget);
     } else {
       props.onPress?.();
     }
@@ -53,7 +50,7 @@ export function SettingsRow(props: {
         accessibilityState={{ disabled: Boolean(props.disabled), selected }}
         disabled={props.disabled}
         onPress={onPress}
-        className={cn("rounded-2xl", selected && "bg-thread-selected")}
+        className={cn("rounded-md", selected && "border-s-4 border-foreground bg-thread-selected")}
       >
         <ListRowLayout {...content} />
       </RowPressable>

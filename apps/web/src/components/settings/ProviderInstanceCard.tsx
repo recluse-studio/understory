@@ -1,4 +1,4 @@
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 
 import {
   AlertTriangleIcon,
@@ -245,7 +245,7 @@ function ProviderVersionUpdateAction(props: {
         disabled={isUpdating}
         onClick={onRun}
       >
-        {isUpdating ? <Spinner /> : <DownloadIcon />}
+        {isUpdating ? <BusyMark /> : <DownloadIcon />}
         {isUpdating
           ? gt`Updating`
           : advisory.targetVersion
@@ -1087,7 +1087,7 @@ export function ProviderInstanceCard({
                 aria-label={gt`${{ status: updateProgress ? gt`Updating` : versionAdvisory.title }}, view details`}
               >
                 {updateProgress ? (
-                  <Spinner tone="muted" {...(mode === "list" ? { size: "sm" as const } : {})} />
+                  <BusyMark tone="muted" {...(mode === "list" ? { size: "sm" as const } : {})} />
                 ) : (
                   <VersionAdvisoryIcon
                     className={cn(

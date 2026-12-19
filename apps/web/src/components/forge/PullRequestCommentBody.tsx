@@ -26,7 +26,7 @@ export function PullRequestCommentBody({
   const id = useId();
 
   return (
-    <div className={cn("min-w-0", className)}>
+    <div className={cn("markdown-comment min-w-0", className)}>
       <div
         ref={clip}
         id={id}

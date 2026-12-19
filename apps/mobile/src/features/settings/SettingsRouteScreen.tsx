@@ -18,7 +18,6 @@ import { useNavigationState } from "@react-navigation/native";
 import { use, type ComponentProps } from "react";
 import { Platform, View } from "react-native";
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";
-import { deriveProjectGroupLabel } from "@undrstrytools/client-runtime/state/project-grouping";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace-context";
@@ -180,23 +179,8 @@ function SettingsListContent() {
 
 function useSettingsIndexSections(): SettingsListSection[] {
   const gt = useGT();
-  const { selectedTargets, projectGroups, selectedProjectKey } = useSettingsEnvironmentFilter();
+  const { selectedTargets } = useSettingsEnvironmentFilter();
   const noServerTargets = selectedTargets.length === 0;
-  const selectedProject = projectGroups.find((group) => group.key === selectedProjectKey);
-  const scopedProjectMembers =
-    selectedProject?.members
-      .map((member) => member.project)
-      .filter((project) =>
-        selectedTargets.some((target) => target.environmentId === project.environmentId),
-      ) ?? [];
-  const projectLabel =
-    selectedProject && scopedProjectMembers.length > 0
-      ? deriveProjectGroupLabel({
-          groupKey: selectedProject.key,
-          representative: scopedProjectMembers[0]!,
-          members: scopedProjectMembers,
-        })
-      : (selectedProject?.label ?? gt`Unavailable project`);
   const page = (
     target: SettingsPageTarget,
     icon: SettingsListRow["icon"],
@@ -205,50 +189,18 @@ function useSettingsIndexSections(): SettingsListSection[] {
   ): SettingsListRow => ({ id: target, icon, label, target, ...extra });
   const serverPage = (target: SettingsPageTarget, icon: SettingsListRow["icon"], label: string) =>
     page(target, icon, label, { disabled: noServerTargets });
-  // The same pages and groups as Settings on web, minus what mobile has no setting for.
+  // Streamlined Woodland-style essentials: appearance, coding tools, GitHub & commits, and about.
   return [
     {
       rows: [
-        page("SettingsOrganization", "gearshape", gt`General`),
         page("SettingsAppearance", "paintbrush", gt`Appearance`),
-        page("SettingsThreadRows", "text.alignleft", gt`Thread rows`),
-        page("SettingsFollowUp", "bubble.left.and.bubble.right", gt`Chat`),
-        page("SettingsNavigation", "line.3.horizontal", gt`Navigation tabs`),
-        page("SettingsKeyboard", "keyboard", gt`Keyboard`),
-        page("SettingsVoice", "mic", gt`Voice`),
-      ],
-    },
-    {
-      title: gt`Agents`,
-      rows: [
-        serverPage("SettingsProviderAccounts", "person.crop.circle", gt`Providers`),
-        serverPage("SettingsThreads", "text.bubble", gt`Threads`),
-        page("SettingsScheduledTasks", "clock", gt`Scheduled tasks`),
-      ],
-    },
-    {
-      title: gt`Code`,
-      rows: [
-        page(
-          "SettingsProjectOverview",
-          "folder",
-          gt`Projects`,
-          selectedProjectKey !== null ? { value: projectLabel } : undefined,
-        ),
+        serverPage("SettingsProviderAccounts", "person.crop.circle", gt`Coding tools`),
         serverPage(
           "SettingsEnvironmentSourceControl",
           "arrow.triangle.branch",
-          gt`Source control & issues`,
+          gt`GitHub & commits`,
         ),
-        serverPage("SettingsWorktrees", "square.on.square", gt`Worktrees`),
-      ],
-    },
-    {
-      rows: [
-        serverPage("SettingsEnvironmentMaintenance", "arrow.clockwise", gt`Maintenance`),
-        page("SettingsLabs", "flask", gt`Labs`),
         page("SettingsAbout", "info.circle", gt`About`),
-        page("SettingsArchive", "archivebox", gt`Archive`),
       ],
     },
   ];

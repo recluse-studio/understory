@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
@@ -188,7 +189,7 @@ export function AddClaudeAccount(props: { readonly environment: SettingsTarget }
         flexDirection: "row",
         alignItems: "center",
         gap: 14,
-        minHeight: 56,
+        minHeight: WORKSPACE.touch,
         paddingLeft: 18,
         paddingRight: 18,
         paddingTop: 10,

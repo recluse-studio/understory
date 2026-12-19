@@ -3,6 +3,7 @@
   "apple": {
     "modules": ["UndrstryNativeControlsModule", "UndrstryKeyboardCommandsModule"],
     "appDelegateSubscribers": [
+      "UndrstryLaunchAppearanceSubscriber",
       "UndrstryWorkspaceOrientationSubscriber",
       "UndrstryMenuDismissTouchGateSubscriber",
       "UndrstryBackgroundGraceSubscriber"

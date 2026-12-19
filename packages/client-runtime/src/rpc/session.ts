@@ -46,7 +46,6 @@ import { makeWsRpcProtocolClient, PING_TIMEOUT, type WsRpcProtocolClient } from 
 import { NETWORK_BLOCKING_HINT, UNRESPONSIVE_HOST_HINT } from "../errors/network.ts";
 import type {
   ConnectionAttemptError,
-  ConnectionTarget,
   ConnectionTransientError,
   PreparedConnection,
 } from "../connection/model.ts";
@@ -58,7 +57,7 @@ import {
   applyServerConfigProjection,
   expandServerConfigStreamEvent,
   type ServerConfigProjection,
-  withoutEnvironmentThemes,
+  withoutLiveServerData,
 } from "../state/serverConfigProjection.ts";
 import { environmentMismatchError } from "../connection/errors.ts";
 import { recordServerClock } from "../clock.ts";
@@ -182,7 +181,6 @@ export interface RpcSessionOptions {
   readonly omitKeybindings?: boolean;
   readonly keybindingsOverridesOnly?: boolean;
   readonly sparseSettings?: boolean;
-  readonly environmentThemes?: boolean | ((target: ConnectionTarget) => boolean);
   readonly usageLimitSources?: boolean;
   readonly hostPressure?: boolean;
   readonly usageLimitsCommand?: boolean;
@@ -217,10 +215,6 @@ type ServerConfigSubscription = Stream.Stream<
 type ServerConfigSubscriptionInput = Parameters<
   WsRpcProtocolClient[typeof WS_METHODS.subscribeServerConfig]
 >[0];
-type EnvironmentThemesUpdatedEvent = Extract<
-  ServerConfigStreamEvent,
-  { readonly type: "environmentThemesUpdated" }
->;
 type UsageLimitSourcesUpdatedEvent = Extract<
   ServerConfigStreamEvent,
   { readonly type: "usageLimitSourcesUpdated" }
@@ -233,7 +227,6 @@ type HostPressureUpdatedEvent = Extract<
 interface ServerConfigReplayState {
   readonly projection: ServerConfigProjection;
   readonly revision: number;
-  readonly themesEvent: EnvironmentThemesUpdatedEvent | undefined;
   readonly sourcesEvent: UsageLimitSourcesUpdatedEvent | undefined;
   readonly pressureEvent: HostPressureUpdatedEvent | undefined;
 }
@@ -250,11 +243,10 @@ function serverConfigReplayEvents(
   const snapshot = {
     version: 1 as const,
     type: "snapshot" as const,
-    config: withoutEnvironmentThemes(state.projection.config),
+    config: withoutLiveServerData(state.projection.config),
   };
   return [
     snapshot,
-    ...(state.themesEvent === undefined ? [] : [state.themesEvent]),
     ...(state.sourcesEvent === undefined ? [] : [state.sourcesEvent]),
     ...(state.pressureEvent === undefined ? [] : [state.pressureEvent]),
   ];
@@ -311,24 +303,17 @@ export const make = Effect.fn("RpcSessionFactory.make")(function* (
   const webSocketConstructor = yield* Socket.WebSocketConstructor;
   const keybindingsOverridesOnly =
     options.omitKeybindings !== true && options.keybindingsOverridesOnly === true;
-  const serverConfigInputFor = (target: ConnectionTarget): ServerConfigSubscriptionInput => {
-    const environmentThemes =
-      typeof options.environmentThemes === "function"
-        ? options.environmentThemes(target)
-        : options.environmentThemes === true;
-    return {
-      ...(options.omitKeybindings === true ? { omitKeybindings: true } : {}),
-      ...(keybindingsOverridesOnly ? { keybindingsOverridesOnly: true } : {}),
-      ...(options.sparseSettings === true ? { sparseSettings: true } : {}),
-      ...(environmentThemes ? { environmentThemes: true } : {}),
-      ...(options.usageLimitSources === true ? { usageLimitSources: true } : {}),
-      ...(options.hostPressure === true ? { hostPressure: true } : {}),
-      ...(options.usageLimitsCommand === true ? { usageLimitsCommand: true } : {}),
-      ...(options.providerCatalogsOnDemand === true ? { providerCatalogsOnDemand: true } : {}),
-      ...(options.providerCatalogDigests === true ? { providerCatalogDigests: true } : {}),
-      ...(options.providerStatusDeltas === true ? { providerStatusDeltas: true } : {}),
-      ...(options.modelCapabilityProfiles === true ? { modelCapabilityProfiles: true } : {}),
-    };
+  const serverConfigInput: ServerConfigSubscriptionInput = {
+    ...(options.omitKeybindings === true ? { omitKeybindings: true } : {}),
+    ...(keybindingsOverridesOnly ? { keybindingsOverridesOnly: true } : {}),
+    ...(options.sparseSettings === true ? { sparseSettings: true } : {}),
+    ...(options.usageLimitSources === true ? { usageLimitSources: true } : {}),
+    ...(options.hostPressure === true ? { hostPressure: true } : {}),
+    ...(options.usageLimitsCommand === true ? { usageLimitsCommand: true } : {}),
+    ...(options.providerCatalogsOnDemand === true ? { providerCatalogsOnDemand: true } : {}),
+    ...(options.providerCatalogDigests === true ? { providerCatalogDigests: true } : {}),
+    ...(options.providerStatusDeltas === true ? { providerStatusDeltas: true } : {}),
+    ...(options.modelCapabilityProfiles === true ? { modelCapabilityProfiles: true } : {}),
   };
   // Config state merges fetched snapshots, discovery deltas, and check-stamp deltas back in,
   // so no subscriber needs them broadcast. An explicit `false` opts a subscriber out.
@@ -365,7 +350,6 @@ export const make = Effect.fn("RpcSessionFactory.make")(function* (
   };
 
   const connect = Effect.fnUntraced(function* (connection: PreparedConnection) {
-    const serverConfigInput = serverConfigInputFor(connection.target);
     const sessionWireSubscriptionInput = normalizedSubscriptionInput(serverConfigInput);
     const via = connection.target._tag === "RelayConnectionTarget" ? "relay" : "direct";
     yield* Effect.annotateCurrentSpan({
@@ -706,8 +690,6 @@ export const make = Effect.fn("RpcSessionFactory.make")(function* (
                 onNone: () => 1,
                 onSome: (state) => state.revision + 1,
               }),
-              themesEvent:
-                event.type === "environmentThemesUpdated" ? event : previous?.themesEvent,
               sourcesEvent:
                 event.type === "usageLimitSourcesUpdated"
                   ? event

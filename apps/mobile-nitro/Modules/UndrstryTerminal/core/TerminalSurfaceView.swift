@@ -208,8 +208,8 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
   private var sentInput = ""
   private var surfaceCreationFailed = false
   private var appearance = TerminalAppearanceScheme.dark
-  private var backgroundColorValue = UIColor(terminalHex: "#24292e")
-  private var foregroundColorHex = "#d1d5da"
+  private var backgroundColorValue = UIColor(terminalHex: "#0b0b0e")
+  private var foregroundColorHex = "#c9c7c1"
 
   public var onInput: ((String) -> Void)?
   public var onResize: ((Int, Int) -> Void)?
@@ -258,11 +258,10 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
     }
   }
 
-  public var fontSize: CGFloat = 10 {
+  public var fontSize: CGFloat = 14 {
     didSet {
       guard oldValue != fontSize else { return }
-      inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 13))
-      applyConfigInPlace()
+      applyTypography()
     }
   }
 
@@ -270,8 +269,7 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
   public var fontFamily: String = "ui-monospace" {
     didSet {
       guard oldValue != fontFamily else { return }
-      inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 13))
-      applyConfigInPlace()
+      applyTypography()
     }
   }
 
@@ -308,6 +306,8 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
       guard oldValue != appearanceScheme else { return }
       appearance = TerminalAppearanceScheme(value: appearanceScheme)
       accessoryBar.overrideUserInterfaceStyle = appearance.interfaceStyle
+      foregroundColorHex = appearance == .light ? "#26262d" : "#c9c7c1"
+      updateVTTheme()
     }
   }
 
@@ -318,7 +318,7 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
     }
   }
 
-  public var backgroundColorHex: String = "#24292e" {
+  public var backgroundColorHex: String = "#0b0b0e" {
     didSet {
       backgroundColorValue = UIColor(terminalHex: backgroundColorHex)
       applyTheme()
@@ -340,6 +340,11 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
 
   public init() {
     super.init(frame: .zero)
+    if #available(iOS 17.0, *) {
+      registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (view: TerminalSurfaceView, _: UITraitCollection) in
+        view.applyTypography()
+      }
+    }
     terminalViewport.onReply = { [weak self] reply in
       self?.emitInput(reply, fromUser: false)
     }
@@ -359,7 +364,7 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
     inputField.backgroundColor = UIColor.clear
     inputField.textColor = UIColor.clear
     inputField.tintColor = UIColor.clear
-    inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 13))
+    inputField.font = scaledFont(minimum: 16)
     inputField.placeholder = ""
     inputField.autocorrectionType = .no
     inputField.autocapitalizationType = .none
@@ -585,7 +590,7 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
 
     inputField.resignFirstResponder()
     let controller = TerminalTextSelectionViewController(
-      text: text, font: terminalMonoFont(family: fontFamily, size: max(fontSize, 14)))
+      text: text, font: scaledFont(minimum: 14))
     let navigation = UINavigationController(rootViewController: controller)
     navigation.modalPresentationStyle = .pageSheet
     presenter.present(navigation, animated: !UIAccessibility.isReduceMotionEnabled)
@@ -662,6 +667,16 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
     setNeedsLayout()
   }
 
+  private func scaledFont(minimum: CGFloat) -> UIFont {
+    let base = terminalMonoFont(family: fontFamily, size: max(fontSize, minimum))
+    return UIFontMetrics.default.scaledFont(for: base, compatibleWith: traitCollection)
+  }
+
+  private func applyTypography() {
+    inputField.font = scaledFont(minimum: 16)
+    resizeSurface()
+  }
+
   private func applyConfigInPlace() {
     updateVTTheme()
     resizeSurface()
@@ -696,7 +711,7 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
 
   private func resizeSurface() {
     guard hasSurface else { return }
-    let font = terminalMonoFont(family: fontFamily, size: max(fontSize, 1))
+    let font = scaledFont(minimum: 12)
     let fitted = terminalViewport.resize(
       font: font, scale: max(contentScaleFactor, 1), sharedGrid: sharedGrid)
     emitResize(cols: fitted.cols, rows: fitted.rows)

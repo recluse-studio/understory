@@ -17,7 +17,8 @@ import { NativeScrollView } from "../../native/NativeScrollViewMarker";
 import { RefreshControl } from "../../components/ui/RefreshControl";
 
 import { tryOpenWebLink } from "../../lib/openExternalUrl";
-import { resolveNativeMarkdownTypography } from "../../lib/appearancePreferences";
+import { nativeMarkdownTypography } from "../../lib/typography";
+import { monoFontFamily, readingFontFamily } from "../../lib/fontFamilies";
 import { useUniwindTheme } from "../../lib/useUniwindTheme";
 import {
   ThreadMarkdownImage,
@@ -34,7 +35,6 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { VideoPreviewModal, type VideoPreviewSource } from "../../components/ui/VideoPreviewModal";
 import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/FilePreviewModal";
 import { useMarkdownImageSource } from "../../native/useMarkdownImageSource";
-import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import {
   SelectableMarkdownText,
   type MarkdownImageRenderer,
@@ -51,9 +51,8 @@ interface MarkdownPreviewStyles {
   readonly nativeTextStyle: NativeMarkdownTextStyle;
 }
 
-export function useMarkdownPreviewStyles(): MarkdownPreviewStyles {
-  const { appearance, fontFamilies, monoFontFamily } = useAppearancePreferences();
-  const nativeMarkdownTypography = resolveNativeMarkdownTypography(appearance.baseFontSize);
+export function useMarkdownPreviewStyles(variant?: "comment"): MarkdownPreviewStyles {
+  const bodyFont = variant === "comment" ? monoFontFamily : readingFontFamily;
   const theme = useUniwindTheme();
   const body = theme["--color-md-body"];
   const strong = theme["--color-md-strong"];
@@ -62,8 +61,6 @@ export function useMarkdownPreviewStyles(): MarkdownPreviewStyles {
   const codeBackground = theme["--color-md-code-bg"];
   const codeText = theme["--color-md-code-text"];
   const horizontalRule = theme["--color-md-hr"];
-  const regularFontFamily = fontFamilies.regular;
-  const boldFontFamily = fontFamilies.bold;
 
   return {
     nativeTextStyle: {
@@ -81,9 +78,9 @@ export function useMarkdownPreviewStyles(): MarkdownPreviewStyles {
       fontSize: nativeMarkdownTypography.fontSize,
       lineHeight: nativeMarkdownTypography.lineHeight,
       headingFontSizes: nativeMarkdownTypography.headingFontSizes,
-      fontFamily: regularFontFamily,
-      headingFontFamily: boldFontFamily,
-      boldFontFamily,
+      fontFamily: bodyFont,
+      headingFontFamily: readingFontFamily,
+      boldFontFamily: bodyFont,
       monoFontFamily,
     },
   };

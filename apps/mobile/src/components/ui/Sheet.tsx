@@ -4,6 +4,7 @@ import { Platform, View } from "react-native";
 import { FormSheet, ScreenStack } from "react-native-screens";
 import { useResolveClassNames } from "uniwind";
 
+import { readingFontFamily } from "../../lib/fontFamilies";
 import { nativeHeaderScrollEdgeEffects } from "../../native/StackHeader";
 import { formSheetDetents, SHEET_CORNER_RADIUS } from "../../native/sheet-surface";
 import { NativeHeader, NativeScreen } from "../../native/ThemedScreenStack";
@@ -55,6 +56,7 @@ export function Sheet(props: SheetProps) {
               hideShadow={false}
               title={props.title}
               titleColorClassName="accent-foreground"
+              titleFontFamily={readingFontFamily}
               titleFontSize={18}
               titleFontWeight="800"
               translucent

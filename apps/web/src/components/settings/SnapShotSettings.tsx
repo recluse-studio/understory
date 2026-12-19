@@ -499,7 +499,10 @@ export function SnapShotSettings() {
                         gt({ context: "snapshot sound turned off" })`Off`
                       ) : soundSelection === "soft-pop" ? (
                         <T>
-                          Whoosh <span className="text-muted-foreground">(Default)</span>
+                          Whoosh{" "}
+                          <span className="text-(--poise-mid) selection:bg-(--poise-bone)/15">
+                            (Default)
+                          </span>
                         </T>
                       ) : (
                         gt({ context: "name of a camera-shutter sound" })`Click`

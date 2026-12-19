@@ -1,11 +1,21 @@
 diff --git a/Sources/NitroUIRenderer/Components/HybridLabel.swift b/Sources/NitroUIRenderer/Components/HybridLabel.swift
-index 017556ae92a66ec03a7ccdfa97b0748b9d5c0559..9b7163ed75d7549cac2ac3cf0e65001a19ee0281 100644
+index 017556ae92a66ec03a7ccdfa97b0748b9d5c0559..12b09ffd40107a38f566e2f6e4d1df4583dde427 100644
 --- a/Sources/NitroUIRenderer/Components/HybridLabel.swift
 +++ b/Sources/NitroUIRenderer/Components/HybridLabel.swift
-@@ -2,6 +2,116 @@ internal import NitroModules
+@@ -2,6 +2,126 @@ internal import NitroModules
  internal import UIKit
  internal import NitroLayout
  
++extension UIFont {
++  static func readingFont(size: CGFloat, weight: UIFont.Weight = .regular) -> UIFont {
++    let bold = weight.rawValue >= UIFont.Weight.semibold.rawValue
++    return UIFont(name: bold ? "IowanOldStyle-Bold" : "IowanOldStyle-Roman", size: size)
++      ?? UIFont(name: bold ? "Palatino-Bold" : "Palatino-Roman", size: size)
++      ?? UIFont(name: bold ? "Georgia-Bold" : "Georgia", size: size)
++      ?? .systemFont(ofSize: size, weight: weight)
++  }
++}
++
 +private struct LabelStyleKey: Hashable {
 +  var fontSize: Double = 17
 +  var fontWeight: CGFloat = UIFont.Weight.regular.rawValue
@@ -119,7 +129,7 @@ index 017556ae92a66ec03a7ccdfa97b0748b9d5c0559..9b7163ed75d7549cac2ac3cf0e65001a
  final class HybridLabel: HybridLabelSpec {
    typealias AllowedChildrenType = Never
  
-@@ -9,20 +119,21 @@ final class HybridLabel: HybridLabelSpec {
+@@ -9,20 +129,21 @@ final class HybridLabel: HybridLabelSpec {
    let layoutNode: LayoutNode
    var parentReference: (any HybridViewSpec)?
    var gestureRecognizers: [any HybridGestureRecognizerSpec] = []
@@ -149,8 +159,20 @@ index 017556ae92a66ec03a7ccdfa97b0748b9d5c0559..9b7163ed75d7549cac2ac3cf0e65001a
        var measuredWidth = Float(measuredSize.width)
        var measuredHeight = Float(measuredSize.height)
  
-@@ -46,82 +157,170 @@ final class HybridLabel: HybridLabelSpec {
-   func setFrame(frame: Frame) throws {
+@@ -42,3 +163,12 @@ final class HybridLabel: HybridLabelSpec {
+     })
+     try super.init()
++    if #available(iOS 17.0, *) {
++      MainActor.assumeIsolated {
++        label.registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { [weak self] (_: LabelView, _: UITraitCollection) in
++          guard let self else { return }
++          self.needsStyleUpdate = true
++          do { try self.afterUpdate() } catch { assertionFailure("Invalid label style: \(error)") }
++        }
++      }
++    }
+   }
+@@ -47,80 +177,170 @@ final class HybridLabel: HybridLabelSpec {
      // setFrame gets called when we are done calculating the layout
      // For the text content we have to consider any insets, which we are applying here
 -    view.contentInsets = layoutNode.contentInsets
@@ -273,7 +295,7 @@ index 017556ae92a66ec03a7ccdfa97b0748b9d5c0559..9b7163ed75d7549cac2ac3cf0e65001a
 +    if needsStyleUpdate {
 +      guard fontSize.isFinite && fontSize > 0 else {
 +        throw RuntimeError("fontSize must be a positive, finite number.")
-+      }
+       }
 +      guard let lines = Int(exactly: numberOfLines), lines >= 0 else {
 +        throw RuntimeError("numberOfLines must be a nonnegative integer.")
 +      }
@@ -284,15 +306,17 @@ index 017556ae92a66ec03a7ccdfa97b0748b9d5c0559..9b7163ed75d7549cac2ac3cf0e65001a
 +        guard lineHeight.isFinite && lineHeight > 0 else {
 +          throw RuntimeError("lineHeight must be a positive, finite number.")
 +        }
-       }
-+
-+      let resolvedFont: UIFont
-+      if let font {
-+        resolvedFont = try AssetFonts.load(name: font, size: fontSize)
-+      } else {
-+        let weight = fontWeight.toUIFontWeight()
-+        resolvedFont = UIFont.systemFont(ofSize: fontSize, weight: weight)
 +      }
++
++      let weight = fontWeight.toUIFontWeight()
++      let baseFont: UIFont
++      switch font {
++      case "serif": baseFont = .readingFont(size: fontSize, weight: weight)
++      case let asset?: baseFont = try AssetFonts.load(name: asset, size: fontSize)
++      case nil: baseFont = .monospacedSystemFont(ofSize: fontSize, weight: weight)
++      }
++      let resolvedFont = UIFontMetrics.default.scaledFont(for: baseFont, compatibleWith: view.traitCollection)
++      let scaledLineHeight = lineHeight.map { max(resolvedFont.lineHeight, $0 * resolvedFont.pointSize / fontSize) }
 +      let textColor = UIColor(rgba: rgba)
 +      let alignment = view.resolvedParagraphAlignment
 +      let lineBreakMode: NSLineBreakMode = ellipsizeMode == .tail ? .byTruncatingTail : .byClipping
@@ -304,15 +328,15 @@ index 017556ae92a66ec03a7ccdfa97b0748b9d5c0559..9b7163ed75d7549cac2ac3cf0e65001a
 +      if view.textAlignment != alignment { view.textAlignment = alignment }
 +
 +      measureCache.styleKey = LabelStyleKey(
-+        fontSize: fontSize,
-+        fontWeight: fontWeight.toUIFontWeight().rawValue,
++        fontSize: resolvedFont.pointSize,
++        fontWeight: weight.rawValue,
 +        font: font,
-+        lineHeight: lineHeight,
++        lineHeight: scaledLineHeight,
 +        lines: lines,
 +        ellipsizeTail: ellipsizeMode == .tail
 +      )
 +
-+      if let lineHeight {
++      if let lineHeight = scaledLineHeight {
 +        let paragraph = NSMutableParagraphStyle()
 +        paragraph.alignment = alignment
 +        paragraph.lineBreakMode = lineBreakMode
@@ -373,7 +397,6 @@ index 017556ae92a66ec03a7ccdfa97b0748b9d5c0559..9b7163ed75d7549cac2ac3cf0e65001a
 +    measureCache.invalidate()
      NLMarkDirty(layoutNode.ref)
      needsTextUpdate = false
-   }
 diff --git a/Sources/NitroUIRenderer/Components/Image/CustomImageView.swift b/Sources/NitroUIRenderer/Components/Image/CustomImageView.swift
 index 31757fdd13a07189fb643fe0cad32a6bceb69b75..4e8c459a51b134cd64914799e39310c3ec905ff4 100644
 --- a/Sources/NitroUIRenderer/Components/Image/CustomImageView.swift
@@ -1333,10 +1356,18 @@ index a48e0c60f771618bb1aa32484a32289e46fd1cab..31bdbf0121181ad6906ac4e1021b82b1
    }
  }
 diff --git a/Sources/NitroUIRenderer/Components/TextInput/HybridTextInput.swift b/Sources/NitroUIRenderer/Components/TextInput/HybridTextInput.swift
-index edebe69..a115108 100644
+index edebe69e2cb526c9875b52378b84704e6a03b10b..109018be52820ae48c71b2986cf8b3ec9049faf6 100644
 --- a/Sources/NitroUIRenderer/Components/TextInput/HybridTextInput.swift
 +++ b/Sources/NitroUIRenderer/Components/TextInput/HybridTextInput.swift
-@@ -33,6 +33,7 @@ final class HybridTextInput<InputView: UIView & NativeTextInput>: HybridTextInpu
+@@ -27,12 +27,14 @@ final class HybridTextInput<InputView: UIView & NativeTextInput>: HybridTextInpu
+     layoutNode = view.makeMeasuredLayoutNode()
+     lastChange = Self.getChange(for: view)
+     try super.init()
+-    view.font = .systemFont(ofSize: 17)
++    view.font = UIFontMetrics.default.scaledFont(for: .readingFont(size: 17))
++    (view as? UIContentSizeCategoryAdjusting)?.adjustsFontForContentSizeCategory = true
+     view.backgroundColor = .clear
+     view.onBeforeTextChange = { [weak self] range, replacement in
        return self?.shouldChangeText(in: range, replacement: replacement) ?? true
      }
      view.observeChanges { [weak self] in self?.didChange() }
@@ -1460,10 +1491,23 @@ index a33af5723376a633dfe3ec16b48227fc13ef1091..bd7020ff6763c4039ad6a4fc31e969a2
  
    func afterUpdate() {}
 diff --git a/Sources/NitroUIRenderer/CustomViewController.swift b/Sources/NitroUIRenderer/CustomViewController.swift
-index d8a4378..1b78780 100644
+index d8a4378..33d2db0 100644
 --- a/Sources/NitroUIRenderer/CustomViewController.swift
 +++ b/Sources/NitroUIRenderer/CustomViewController.swift
-@@ -56,6 +56,17 @@ final class CustomViewController: UIViewController {
+@@ -17,1 +17,12 @@ final class CustomViewController: UIViewController {
++  override func viewDidLoad() {
++    super.viewDidLoad()
++    if #available(iOS 17.0, *) {
++      registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (controller: CustomViewController, _: UITraitCollection) in
++        // Schedule the root and its list cells after their labels update, even at the same window size.
++        controller.previousSize = nil
++        controller.view.setNeedsLayout()
++      }
++    }
++  }
++
+   private var previousSize: CGSize?
+@@ -56,6 +67,17 @@ final class CustomViewController: UIViewController {
      })
    }
  
@@ -1711,7 +1755,7 @@ index 0893ec187eb029a354988ef627f38031374ca5ef..587edbb87248206f1a32e901c7f6763b
      imageView.onSizeChange = null
      imageView.onVisibility = null
 diff --git a/android/src/main/java/com/margelo/nitro/renderer/HybridLabel.kt b/android/src/main/java/com/margelo/nitro/renderer/HybridLabel.kt
-index 2181987c7366a0d9e158eaee701b8e7018860920..e87470c4d2cd4cebcfbb6ddb3ff35b41d54b7861 100644
+index 2181987c7366a0d9e158eaee701b8e7018860920..ade7e7557940875fa824684c4eec141854cb0ed6 100644
 --- a/android/src/main/java/com/margelo/nitro/renderer/HybridLabel.kt
 +++ b/android/src/main/java/com/margelo/nitro/renderer/HybridLabel.kt
 @@ -3,6 +3,7 @@ package com.margelo.nitro.renderer
@@ -1817,7 +1861,7 @@ index 2181987c7366a0d9e158eaee701b8e7018860920..e87470c4d2cd4cebcfbb6ddb3ff35b41
        nativeState.layoutNode.markDirty()
      }
  
-@@ -97,10 +115,23 @@ private constructor(private val label: ParagraphTextView, override val nativeSta
+@@ -97,33 +115,37 @@ private constructor(private val label: ParagraphTextView, override val nativeSta
      if (needsFontUpdate) {
        applyFont()
        needsFontUpdate = false
@@ -1839,24 +1883,33 @@ index 2181987c7366a0d9e158eaee701b8e7018860920..e87470c4d2cd4cebcfbb6ddb3ff35b41
 +  }
 +
    private fun applyFont() {
-     val asset = font
-     if (asset != null) {
-@@ -111,19 +142,14 @@ private constructor(private val label: ParagraphTextView, override val nativeSta
-       label.typeface = Typeface.DEFAULT
-       return
-     }
+-    val asset = font
+-    if (asset != null) {
+-      label.typeface = AssetFonts.load(asset)
+-      return
+-    }
+-    if (fontWeight == FontWeight.REGULAR) {
+-      label.typeface = Typeface.DEFAULT
+-      return
+-    }
 -    check(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
-+    check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-       "Non-regular system font weights require Android 9 or later."
-     }
+-      "Non-regular system font weights require Android 9 or later."
+-    }
 -    val weight = when (fontWeight) {
 -      FontWeight.REGULAR -> 400
 -      FontWeight.MEDIUM -> 500
 -      FontWeight.SEMIBOLD -> 600
 -      FontWeight.BOLD -> 700
--    }
++    val family = when (val asset = font) {
++      null -> Typeface.MONOSPACE
++      "serif" -> Typeface.SERIF
++      else -> {
++        label.typeface = AssetFonts.load(asset)
++        return
++      }
+     }
 -    label.typeface = Typeface.create(Typeface.DEFAULT, weight, false)
-+    label.typeface = cachedWeightTypeface(fontWeight)
++    label.typeface = cachedWeightTypeface(family, fontWeight)
    }
  
    private var heightSpan: TextLineHeightSpan? = null
@@ -1864,7 +1917,7 @@ index 2181987c7366a0d9e158eaee701b8e7018860920..e87470c4d2cd4cebcfbb6ddb3ff35b41
  
    private fun updateLineHeight() {
      val height = lineHeight
-@@ -134,7 +160,8 @@ private constructor(private val label: ParagraphTextView, override val nativeSta
+@@ -134,7 +156,8 @@ private constructor(private val label: ParagraphTextView, override val nativeSta
      }
      if (heightSpan?.pixels == pixels) return
      heightSpan = pixels?.let(::TextLineHeightSpan)
@@ -1874,7 +1927,7 @@ index 2181987c7366a0d9e158eaee701b8e7018860920..e87470c4d2cd4cebcfbb6ddb3ff35b41
      nativeState.layoutNode.markDirty()
    }
  
-@@ -150,23 +177,55 @@ private constructor(private val label: ParagraphTextView, override val nativeSta
+@@ -150,23 +173,58 @@ private constructor(private val label: ParagraphTextView, override val nativeSta
    }
  
    override var text: String?
@@ -1893,9 +1946,11 @@ index 2181987c7366a0d9e158eaee701b8e7018860920..e87470c4d2cd4cebcfbb6ddb3ff35b41
      }
  
    companion object : HybridLabelSpec.Companion {
-+    private val weightTypefaces = arrayOfNulls<Typeface>(4)
++    private val monoTypefaces = arrayOfNulls<Typeface>(4)
++    private val serifTypefaces = arrayOfNulls<Typeface>(4)
 +
-+    private fun cachedWeightTypeface(weight: FontWeight): Typeface {
++    private fun cachedWeightTypeface(family: Typeface, weight: FontWeight): Typeface {
++      val weightTypefaces = if (family === Typeface.SERIF) serifTypefaces else monoTypefaces
 +      val idx = when (weight) {
 +        FontWeight.REGULAR -> 0
 +        FontWeight.MEDIUM -> 1
@@ -1911,9 +1966,9 @@ index 2181987c7366a0d9e158eaee701b8e7018860920..e87470c4d2cd4cebcfbb6ddb3ff35b41
 +        FontWeight.BOLD -> 700
 +      }
 +      val created = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-+        Typeface.create(Typeface.DEFAULT, numeric, false)
++        Typeface.create(family, numeric, false)
 +      } else {
-+        Typeface.DEFAULT
++        Typeface.create(family, if (numeric >= 600) Typeface.BOLD else Typeface.NORMAL)
 +      }
 +      weightTypefaces[idx] = created
 +      return created
@@ -1923,6 +1978,7 @@ index 2181987c7366a0d9e158eaee701b8e7018860920..e87470c4d2cd4cebcfbb6ddb3ff35b41
        val label = ParagraphTextView(AndroidHost.context)
        label.setTextColor(Color.BLACK)
        label.textSize = 17f
++      label.typeface = Typeface.MONOSPACE
        label.includeFontPadding = false
        label.ellipsize = TextUtils.TruncateAt.END
 -      val measure = textMeasure(label)
@@ -2421,7 +2477,7 @@ index af9c2606c0fcecf35d4631ece96585a928b5faf7..47626001c40d9ba8781a287f669b7d5c
      if (view is ViewGroup) {
        for (index in 0 until view.childCount) {
 diff --git a/android/src/main/java/com/margelo/nitro/renderer/HybridTextInput.kt b/android/src/main/java/com/margelo/nitro/renderer/HybridTextInput.kt
-index 2fce484c7c009b127135e2fa33ce62a3fbb423a4..1d261377aee7ab73278fbccfdac331ea4dfd254f 100644
+index 2fce484c7c009b127135e2fa33ce62a3fbb423a4..85ef52f4ca2f87ac563303d0029fb9c76d2cc028 100644
 --- a/android/src/main/java/com/margelo/nitro/renderer/HybridTextInput.kt
 +++ b/android/src/main/java/com/margelo/nitro/renderer/HybridTextInput.kt
 @@ -1,6 +1,5 @@
@@ -2431,15 +2487,17 @@ index 2fce484c7c009b127135e2fa33ce62a3fbb423a4..1d261377aee7ab73278fbccfdac331ea
  import android.text.InputType
  import android.view.Gravity
  import android.view.inputmethod.InputMethodManager
-@@ -162,8 +161,6 @@ private constructor(
+@@ -162,9 +161,8 @@ private constructor(
    companion object : HybridTextInputSpec.Companion {
      fun create(multiline: Boolean): HybridTextInput {
        val editor = NativeTextInputView(AndroidHost.context)
 -      editor.setTextColor(Color.BLACK)
 -      editor.setHintTextColor(Color.GRAY)
        editor.textSize = 17f
++      editor.typeface = android.graphics.Typeface.SERIF
        editor.includeFontPadding = false
        editor.minWidth = 0
+       editor.minHeight = 0
 diff --git a/android/src/main/java/com/margelo/nitro/renderer/NativeTextInputView.kt b/android/src/main/java/com/margelo/nitro/renderer/NativeTextInputView.kt
 index dddd9caf2c9c9981fb8ea73f9e1edef44eea9aa6..d8c38197b2acc30fcdbbdb1052c40fe97846a4f4 100644
 --- a/android/src/main/java/com/margelo/nitro/renderer/NativeTextInputView.kt
@@ -3347,94 +3405,29 @@ index 9bc7e81f45086005f5f9b4debdb17df793918b17..43b97637dcf026fd66ec8d152fe85ca1
  
    return (
 diff --git a/src/components/Text.tsx b/src/components/Text.tsx
-index 804ed48e348a8f1a6ecf36c00bce35de7413a949..21c7aa44e823e0062d24899cb76007402b1bcffd 100644
+index 804ed48e348a8f1a6ecf36c00bce35de7413a949..1806ca010fbffaf1a19184ccb39bf5e147a02288 100644
 --- a/src/components/Text.tsx
 +++ b/src/components/Text.tsx
-@@ -18,9 +18,65 @@ export type TextProps = Omit<SharedViewProps, "children"> &
-     font?: FontAsset;
+@@ -14,8 +14,8 @@ export type TextProps = Omit<SharedViewProps, "children"> &
+     /** Text color. Defaults to opaque black. */
+     color?: ColorValue;
+     children?: string | string[];
+-    /** Font face imported from a .ttf or .otf file. Omit to use the system font. */
+-    font?: FontAsset;
++    /** Reading serif or an imported font. Omit for the platform monospace face. */
++    font?: FontAsset | "serif";
    };
  
-+/** The faces a {@linkcode Text} without a `font` uses, by weight. Empty slots use the system font. */
-+export type DefaultTextFonts = {
-+  readonly regular?: FontAsset | undefined;
-+  readonly medium?: FontAsset | undefined;
-+  readonly bold?: FontAsset | undefined;
-+};
-+
-+let defaultFonts: DefaultTextFonts = {};
-+// Labels on the default face, so a changed default reaches text that is already on screen.
-+let defaultLabels: WeakRef<Label>[] = [];
-+let defaultLabelsPruneAt = 256;
-+const explicitFonts = new WeakSet<Label>();
-+
-+function defaultFontFor(weight: Label["fontWeight"]): FontAsset | undefined {
-+  if (weight === "bold") return defaultFonts.bold;
-+  return weight === "regular" ? defaultFonts.regular : defaultFonts.medium;
-+}
-+
-+function liveDefaultLabels(): Label[] {
-+  const live: Label[] = [];
-+  const refs: WeakRef<Label>[] = [];
-+  for (const ref of defaultLabels) {
-+    const label = ref.deref();
-+    if (label === undefined) continue;
-+    refs.push(ref);
-+    live.push(label);
-+  }
-+  defaultLabels = refs;
-+  defaultLabelsPruneAt = Math.max(256, refs.length * 2);
-+  return live;
-+}
-+
-+/** Sets the app-wide faces for {@linkcode Text} without a `font`, including text already shown. */
-+export function setDefaultTextFonts(fonts: DefaultTextFonts): void {
-+  if (
-+    fonts.regular === defaultFonts.regular &&
-+    fonts.medium === defaultFonts.medium &&
-+    fonts.bold === defaultFonts.bold
-+  ) {
-+    return;
-+  }
-+  defaultFonts = fonts;
-+  for (const label of liveDefaultLabels()) {
-+    if (explicitFonts.has(label)) continue;
-+    label.font = defaultFontFor(label.fontWeight);
-+    // Outside a React commit nothing else applies the new face; the next commit lays it out.
-+    label.afterUpdate();
-+  }
-+}
-+
  export const Text = registerView(
-   "Text",
--  () => new Label(),
-+  () => {
-+    const label = new Label();
-+    if (defaultFonts.regular !== undefined) label.font = defaultFonts.regular;
-+    defaultLabels.push(new WeakRef(label));
-+    if (defaultLabels.length > defaultLabelsPruneAt) liveDefaultLabels();
-+    return label;
-+  },
-   {
-     ...viewPropsSetters,
-     text: (view, newText) => {
-@@ -35,8 +91,15 @@ export const Text = registerView(
+@@ -34,7 +34,7 @@ export const Text = registerView(
+       view.text = text;
      },
      color(view, value) { view.color = value === undefined ? 0x000000ff : processColor(value); },
-     fontSize(view, value) { view.fontSize = value ?? 17; },
--    fontWeight(view, value) { view.fontWeight = value ?? "regular"; },
--    font(view, value) { view.font = value; },
-+    fontWeight(view, value) {
-+      view.fontWeight = value ?? "regular";
-+      if (!explicitFonts.has(view)) view.font = defaultFontFor(view.fontWeight);
-+    },
-+    font(view, value) {
-+      if (value === undefined) explicitFonts.delete(view);
-+      else explicitFonts.add(view);
-+      view.font = value ?? defaultFontFor(view.fontWeight);
-+    },
+-    fontSize(view, value) { view.fontSize = value ?? 17; },
++    fontSize(view, value) { view.fontSize = Math.max(12, value ?? 17); },
+     fontWeight(view, value) { view.fontWeight = value ?? "regular"; },
+     font(view, value) { view.font = value; },
      textAlign(view, value) { view.textAlign = value; },
-     lineHeight(view, value) { view.lineHeight = value; },
-     numberOfLines(view, value) { view.numberOfLines = value ?? 0; },
 diff --git a/src/index.ts b/src/index.ts
 index a1df5fbf1dc6e8eb646bf99688fe3f9867627632..ec0907611f66cf77e29f5971c9b5270f321c47d9 100644
 --- a/src/index.ts

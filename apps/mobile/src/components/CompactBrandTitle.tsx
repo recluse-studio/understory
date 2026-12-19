@@ -31,6 +31,7 @@ export function CompactBrandTitle(
   const stageLabel = resolveMobileStageLabel(Constants.expoConfig?.extra?.appVariant);
   const titleOffset = brandTitleOffset();
   const { scale } = useAndroidControlSizing();
+  const titleScale = props.allowFontScaling === false ? scale : 1;
   const [availableWidth, setAvailableWidth] = useState<number | null>(null);
   // Measured only while the badge shows, so hiding it does not make it look like it fits.
   const [fullWidth, setFullWidth] = useState<number | null>(null);
@@ -60,7 +61,7 @@ export function CompactBrandTitle(
         allowFontScaling={props.allowFontScaling}
         maxFontSizeMultiplier={BRAND_MAX_FONT_SCALE}
         className="text-foreground-muted"
-        style={{ fontFamily: proseFontFamily(Platform.OS), fontSize: 21 * scale }}
+        style={{ fontFamily: proseFontFamily(Platform.OS), fontSize: 21 * titleScale }}
       >
         {WORDMARK_SUFFIX}
       </Text>
@@ -77,7 +78,7 @@ export function CompactBrandTitle(
             allowFontScaling={props.allowFontScaling}
             maxFontSizeMultiplier={BRAND_MAX_FONT_SCALE}
             className="font-undrstry-bold text-foreground-muted uppercase"
-            style={{ fontSize: 9 * scale, letterSpacing: 0.9 * scale }}
+            style={{ fontSize: 12 * titleScale, letterSpacing: 0.9 * titleScale }}
           >
             {stageLabel}
           </Text>

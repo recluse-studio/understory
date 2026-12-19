@@ -2,7 +2,7 @@
 import * as NodeFS from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 
-import { DEFAULT_CODE_FONT_STACK, DEFAULT_SANS_FONT_STACK } from "./appearanceFonts";
+import { MONO_FONT_STACK, READING_FONT_STACK } from "@undrstrytools/shared/typography";
 
 // Understory's look, checked against the design book (docs/design-book).
 // Read from disk: the test build turns CSS ?raw imports into empty strings.
@@ -20,10 +20,9 @@ const rule = (selector: string): string =>
 
 describe("Understory look", () => {
   it("type: monospace for the interface, serif for prose", () => {
-    expect(declaration("--font-sans")).toBe(DEFAULT_CODE_FONT_STACK);
-    expect(DEFAULT_SANS_FONT_STACK).toBe(DEFAULT_CODE_FONT_STACK);
-    expect(declaration("--font-mono")).toBe('"IBM Plex Mono", monospace');
-    expect(declaration("--font-prose")).toMatch(/^"Bodoni 72", /);
+    expect(declaration("--font-sans")).toBe("var(--font-mono)");
+    expect(declaration("--font-mono")).toBe(MONO_FONT_STACK);
+    expect(declaration("--font-prose")).toBe(READING_FONT_STACK);
     expect(declaration("--text-min")).toBe("12px");
     for (const size of ["5xs", "4xs", "3xs", "2xs", "xs", "sm"]) {
       expect(declaration(`--text-${size}`)).toContain("max(var(--text-min),");

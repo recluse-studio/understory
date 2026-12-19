@@ -9,7 +9,7 @@ import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attach
 
 import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { Button } from "~/components/ui/button";
 import { Toggle } from "~/components/ui/toggle";
 import { DIFF_SURFACE_THEME_UNSAFE_CSS } from "~/lib/diffRendering";
@@ -136,7 +136,7 @@ export function FileSurfaceLoading(props: { readonly className?: string }) {
         props.className,
       )}
     >
-      <Spinner size="lg" />
+      <BusyMark size="lg" />
     </div>
   );
 }

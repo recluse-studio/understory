@@ -13,6 +13,8 @@ For a command-line host, run `undrstry up --lan` for the background service or `
 
 Create a fresh link for each device. If you shared an unused link by mistake, revoke it in **Sharing & access**. If someone already used it, revoke the resulting client session there. Sessions expire after 30 days of inactivity.
 
+If a saved computer asks you to **Pair directly**, create a new link on that same computer. Pairing adds the new route to the saved computer. To forget a computer instead, open its menu in **Settings → Environments** and choose **Remove**.
+
 ### Name your environments
 
 Environments use their machine’s name. To rename one on every device, choose **Rename…** from its menu in **Settings → Environments** or run `undrstry environment name "Big Box"` on the host.
@@ -25,7 +27,7 @@ Open **Settings → Environments** and choose **Add route** on the existing mach
 
 Join both devices to a tailnet with [MagicDNS and HTTPS certificates](https://tailscale.com/docs/how-to/set-up-https-certificates) enabled (on Linux, grant [operator permission](https://tailscale.com/docs/reference/troubleshooting/linux/linux-operator-permission)).
 
-- **Desktop**: Enable **Settings → Sharing & access → Tailscale HTTPS**. In WSL-only mode, sign in to Tailscale on Windows and keep WSL localhost forwarding enabled.
+- **Desktop**: Enable **Settings → Sharing & access → Tailscale HTTPS**.
 - **CLI**: Run `undrstry serve --tailscale-serve` or `undrstry pair --tailscale` (use `--tailscale-serve-port` if 443 is taken; remove with `tailscale serve --https=443 --set-path=/ off`).
 
 ### Balance new threads across machines
@@ -38,7 +40,9 @@ Understory learns which machines stay online. A machine that is online less than
 
 ## Desktop-managed SSH
 
-In the desktop app, open **Settings → Environments → Add environment → SSH** and enter a host or SSH alias (e.g. `user@example.com`). Understory downloads its runtime to `~/.undrstry/runtime` on the Linux or Apple Silicon macOS host, starts or reuses a server, and manages port forwarding automatically.
+In the desktop app, open **Settings → Environments → Add environment → SSH** and enter a host or SSH alias (e.g. `user@example.com`). Understory starts or reuses a server on the Linux or Apple Silicon macOS host and manages port forwarding. A matching `undrstry` command on the remote `PATH` takes precedence over downloading an archive.
+
+If the host cannot reach the archive, put the matching Understory build on its `PATH` or set `UNDRSTRYCODE_RELEASE_BASE_URL` to a reachable mirror before starting the desktop app.
 
 - Provider CLIs must be on a non-interactive login shell's `PATH` (check with `ssh user@example.com 'sh -lc "command -v claude codex"'`).
 - For 2FA/Duo hosts on macOS/Linux, enable SSH `ControlMaster` in `~/.ssh/config` and open a terminal SSH session first.
@@ -51,7 +55,7 @@ Browser tabs belong to the host environment so you and your agents share them fr
 - **Streaming & local loading**: Web and mobile stream tabs from the host. In the desktop app, tabs you open for a remote environment load locally while routing `localhost` requests to the host over the **preview tunnel** (so element picker and annotations work locally).
 - **Port forwarding (desktop)**: Forward any remote host port to your local `localhost` via the thread's **Servers** list or **Forwarded ports** in the command palette (`Cmd/Ctrl-click` forwards and opens in your browser).
 - **Open on this device (mobile)**: Tap **Open on this device** on a streamed `localhost` tab or long-press a `localhost` link in chat for native touch scrolling.
-- **Disable preview tunnel**: Turn off **Settings → Sharing & access → Preview tunnel** on the host (or via [managed policy](./managed-policy.md#other-capabilities)) to disable port forwarding and **Open on this device** (streamed tabs continue working).
+- **Disable preview tunnel**: Turn off **Settings → Sharing & access → Preview tunnel** on the host to disable port forwarding and **Open on this device** (streamed tabs continue working).
 - **Take control**: Click **Take control** before typing into an agent's tab, and release control when done.
 - **Local servers**: Understory lists listening ports from your terminals and agents as `http://localhost:<port>` (set a script's **Preview URL** for HTTPS or subpaths). Disable discovery with `UNDRSTRYCODE_PORT_DISCOVERY=0`.
 
@@ -103,7 +107,7 @@ Manage pairing links and active client sessions in **Settings → Sharing & acce
 
 ## Desktop app as a remote only
 
-Switch off **Settings → Environments → Local environment** in the desktop app to run with no local server, WSL backend, or incoming connections while continuing to drive remote hosts (if a local background service uses the same Undrstry home, **Open in** still works locally).
+Switch off **Settings → Environments → Local environment** in the desktop app to run with no local server or incoming connections while continuing to drive remote hosts (if a local background service uses the same Undrstry home, **Open in** still works locally).
 
 ## Troubleshooting
 

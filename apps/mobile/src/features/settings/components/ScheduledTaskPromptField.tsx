@@ -54,7 +54,7 @@ export function ScheduledTaskPromptField(props: {
           textAlignVertical="top"
           placeholder={gt`What should the agent do each time?`}
           placeholderTextColorClassName="accent-foreground-muted"
-          className="max-h-40 min-h-24 min-w-0 flex-1 font-sans text-base text-foreground"
+          className="max-h-40 min-h-24 min-w-0 flex-1 font-prose text-base text-foreground"
         />
         {showsIdleTrigger ? (
           <ComposerDictationStartAction

@@ -35,19 +35,28 @@ export type MenuItem = NavigationFilter;
  * A native menu over its parent's frame: lay it last inside a view drawn in JS. It opens on tap,
  * or with `onPress` set, on long press while a tap calls `onPress`.
  */
-export function MenuOverlay(props: {
-  readonly items: ReadonlyArray<MenuItem>;
-  readonly onSelect: (id: string) => void;
-  readonly onPress?: () => void;
-  readonly accessibilityTitle?: string;
-}) {
+export function MenuOverlay(
+  props:
+    | {
+        readonly items: ReadonlyArray<MenuItem>;
+        readonly onSelect: (id: string) => void;
+        readonly onPress?: () => void;
+        readonly accessibilityTitle?: string;
+      }
+    | {
+        readonly items?: never;
+        readonly onSelect?: never;
+        readonly onPress: () => void;
+        readonly accessibilityTitle: string;
+      },
+) {
   const handlers = useRef({ onSelect: props.onSelect, onPress: props.onPress });
   useLayoutEffect(() => {
     handlers.current = { onSelect: props.onSelect, onPress: props.onPress };
   });
   const ref = useCallback((view: MenuButton | null) => {
     if (view === null) return;
-    view.setOnSelect((id) => handlers.current.onSelect(id));
+    view.setOnSelect((id) => handlers.current.onSelect?.(id));
     view.setOnPress(() => handlers.current.onPress?.());
     return () => {
       view.setOnSelect(undefined);

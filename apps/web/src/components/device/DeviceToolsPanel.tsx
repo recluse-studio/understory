@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { Switch } from "~/components/ui/switch";
 import { Toggle, ToggleGroup } from "~/components/ui/toggle-group";
 import { cn } from "~/lib/utils";
@@ -105,7 +105,7 @@ export function DeviceToolsPanel(props: {
         <span className="font-medium">
           <T>Tools</T>
         </span>
-        {pending ? <Spinner size="sm" /> : null}
+        {pending ? <BusyMark size="sm" /> : null}
         <Button
           size="icon-xs"
           variant="ghost-muted"
@@ -122,7 +122,7 @@ export function DeviceToolsPanel(props: {
         ) : null}
         {detail === null && !error ? (
           <div className="flex items-center gap-2 px-3 py-3 text-xs text-muted-foreground">
-            <Spinner size="sm" /> <T>Reading device settings…</T>
+            <BusyMark size="sm" /> <T>Reading device settings…</T>
           </div>
         ) : null}
 

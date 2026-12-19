@@ -121,12 +121,12 @@ class UndrstryTerminalView(context: Context) : LinearLayout(context) {
       }
     }
 
-  var fontSize: Float = 10f
+  var fontSize: Float = 14f
     set(value) {
       if (field == value || value <= 0f) return
       field = value
       terminalCanvas.fontSizeSp = value
-      inputView.textSize = max(value, 13f)
+      inputView.textSize = max(value, 16f)
       emitResize()
     }
 
@@ -304,7 +304,7 @@ class UndrstryTerminalView(context: Context) : LinearLayout(context) {
       accessoryTrailing,
       LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT),
     )
-    addView(accessoryBar, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (42 * density).toInt()))
+    addView(accessoryBar, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (68 * density).toInt()))
 
     ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
       applyBottomInsets(insets)
@@ -404,7 +404,7 @@ class UndrstryTerminalView(context: Context) : LinearLayout(context) {
     inputView.setHintTextColor(Color.TRANSPARENT)
     inputView.setBackgroundColor(Color.TRANSPARENT)
     inputView.typeface = Typeface.MONOSPACE
-    inputView.textSize = max(fontSize, 13f)
+    inputView.textSize = max(fontSize, 16f)
     inputView.alpha = 0.01f
     inputView.isFocusableInTouchMode = true
     inputView.imeOptions = EditorInfo.IME_ACTION_SEND or
@@ -490,15 +490,15 @@ class UndrstryTerminalView(context: Context) : LinearLayout(context) {
       return
     }
     val dark = appearanceScheme != "light"
-    val barBg = if (dark) 0xFF18181B.toInt() else 0xFFF4F4F5.toInt()
-    val keyBg = if (dark) 0xFF27272A.toInt() else 0xFFFFFFFF.toInt()
-    val activeBg = if (dark) 0xFF346BF1.toInt() else 0xFF1B4ED8.toInt()
-    val keyText = if (dark) 0xFFF4F4F5.toInt() else 0xFF18181B.toInt()
-    val activeText = 0xFFFFFFFF.toInt()
-    val dividerColor = if (dark) 0xFF3F3F46.toInt() else 0xFFD4D4D8.toInt()
+    val barBg = if (dark) 0xFF0B0B0E.toInt() else 0xFFECEBE6.toInt()
+    val keyBg = if (dark) 0xFF1F1F21.toInt() else 0xFFD8D7D3.toInt()
+    val activeBg = if (dark) 0xFFECEBE6.toInt() else 0xFF0B0B0E.toInt()
+    val keyText = if (dark) 0xFFC9C7C1.toInt() else 0xFF26262D.toInt()
+    val activeText = barBg
+    val dividerColor = if (dark) 0xFF343335.toInt() else 0xFFC4C3BF.toInt()
     accessoryBar.setBackgroundColor(barBg)
     accessoryDivider.setBackgroundColor(dividerColor)
-    val padH = (6 * density).toInt()
+    val padH = (12 * density).toInt()
     val padV = (4 * density).toInt()
     accessoryBar.setPadding(padH, padV, padH, padV)
 
@@ -519,13 +519,13 @@ class UndrstryTerminalView(context: Context) : LinearLayout(context) {
         setTextColor(if (active) activeText else keyText)
         typeface = Typeface.MONOSPACE
         gravity = Gravity.CENTER
-        val hPad = (10 * density).toInt()
-        val vPad = (5 * density).toInt()
+        val hPad = (12 * density).toInt()
+        val vPad = (4 * density).toInt()
         setPadding(hPad, vPad, hPad, vPad)
-        minWidth = (34 * density).toInt()
+        minWidth = (60 * density).toInt()
         background = GradientDrawable().apply {
           setColor(if (active) activeBg else keyBg)
-          cornerRadius = 6f * density
+          cornerRadius = 30f * density
         }
         setOnClickListener {
           performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
@@ -536,8 +536,8 @@ class UndrstryTerminalView(context: Context) : LinearLayout(context) {
         ViewGroup.LayoutParams.WRAP_CONTENT,
         ViewGroup.LayoutParams.MATCH_PARENT,
       ).apply {
-        marginStart = (3 * density).toInt()
-        marginEnd = (3 * density).toInt()
+        marginStart = (2 * density).toInt()
+        marginEnd = (2 * density).toInt()
       }
       if (trailing) accessoryTrailing.addView(button, lp) else accessoryLeading.addView(button, lp)
     }

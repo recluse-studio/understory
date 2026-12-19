@@ -135,8 +135,6 @@ interface AddProviderInstanceDialogProps {
   readonly environmentLabel: string;
   readonly onOpenChange: (open: boolean) => void;
   readonly onCreated?: (instanceId: ProviderInstanceId, driver: ProviderDriverKind) => void;
-  /** Opens with "Show more" expanded, so the ACP Registry search is in view. */
-  readonly showMoreProviders?: boolean;
   /** False leaves out the link to connect a ChatGPT account, as the Welcome page does. */
   readonly offerChatGptAccount?: boolean;
 }
@@ -147,7 +145,6 @@ export function AddProviderInstanceDialog({
   environmentLabel,
   onOpenChange,
   onCreated,
-  showMoreProviders: initialShowMoreProviders = false,
   offerChatGptAccount = true,
 }: AddProviderInstanceDialogProps) {
   const gt = useGT();
@@ -166,7 +163,7 @@ export function AddProviderInstanceDialog({
   const [identityByDriver, setIdentityByDriver] = useState<Record<string, ProviderIdentityDraft>>(
     {},
   );
-  const [showMoreProviders, setShowMoreProviders] = useState(initialShowMoreProviders);
+  const [showMoreProviders, setShowMoreProviders] = useState(false);
   const [configByDriver, setConfigByDriver] = useState<Record<string, Record<string, unknown>>>({});
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
   const [isSaving, setIsSaving] = useState(false);

@@ -20,7 +20,7 @@ export type MessageLinkTarget =
   | { readonly kind: "thread"; readonly link: ThreadLink }
   /** One of the environment's own localhost pages, which this device reaches through the tunnel. */
   | { readonly kind: "loopback"; readonly url: string }
-  /** A web page: a change request opens its PR screen, anything else the browser. */
+  /** An ordinary web link opens in the browser. */
   | { readonly kind: "web"; readonly url: string }
   | { readonly kind: "external"; readonly url: string }
   | { readonly kind: "file"; readonly path: string; readonly line?: number }
@@ -46,7 +46,7 @@ export function messageLinkTarget(href: string, tunnelOff = false): MessageLinkT
 }
 
 /**
- * The thread a link names. A v2 link names its environment; a v1 link names none, so it is the
+ * The thread a link names. A scoped link names its environment; a v1 link names none, so it is the
  * message's own thread of that id, else the only thread of that id anywhere, else assumed to be
  * the message's.
  */

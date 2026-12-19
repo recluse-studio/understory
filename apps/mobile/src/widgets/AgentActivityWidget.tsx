@@ -22,7 +22,7 @@ import type {
 // Activity layouts under different keys, so each needs its own registration.
 export function AgentActivityWidget(
   publishedProps: Partial<AgentActivityProps> | undefined,
-  environment: WidgetEnvironment,
+  environment: WidgetEnvironment & { showsContainerBackground?: boolean },
 ) {
   "widget";
   // The extension evaluates this function without the app's module scope.
@@ -36,29 +36,27 @@ export function AgentActivityWidget(
     environment.widgetRenderingMode === "accented" ||
     environment.widgetRenderingMode === "vibrant" ||
     environment.isLuminanceReduced === true;
-  const isLightScheme = environment.colorScheme === "light";
+  const usesHostColors = accessory || monochrome || environment.showsContainerBackground === false;
+  const isLightScheme = (usesHostColors ? environment.colorScheme : props.appearance) === "light";
 
   type Foreground = Parameters<typeof foregroundStyle>[0];
-  const primaryForeground = { type: "hierarchical", style: "primary" } as const;
-  const secondaryForeground = { type: "hierarchical", style: "secondary" } as const;
+  const primaryForeground = usesHostColors
+    ? ({ type: "hierarchical", style: "primary" } as const)
+    : isLightScheme
+      ? "#26262d"
+      : "#c9c7c1";
+  const secondaryForeground = usesHostColors
+    ? ({ type: "hierarchical", style: "secondary" } as const)
+    : isLightScheme
+      ? "#444449"
+      : "#acaba6";
   const phaseTint = (phase: AgentActivityPhase): Foreground => {
-    if (monochrome) return primaryForeground;
-    switch (phase) {
-      case "waiting_for_approval":
-        return isLightScheme ? "#d97706" : "#fcd34d";
-      case "waiting_for_input":
-        return isLightScheme ? "#4f46e5" : "#a5b4fc";
-      case "failed":
-        return isLightScheme ? "#dc2626" : "#fca5a5";
-      case "completed":
-        return isLightScheme ? "#059669" : "#6ee7b7";
-      case "stale":
-        return secondaryForeground;
-      case "starting":
-      case "running":
-      default:
-        return isLightScheme ? "#0284c7" : "#7dd3fc";
+    if (usesHostColors) return primaryForeground;
+    if (phase === "stale") return secondaryForeground;
+    if (phase === "waiting_for_approval" || phase === "waiting_for_input" || phase === "failed") {
+      return isLightScheme ? "#0b0b0e" : "#ecebe6";
     }
+    return primaryForeground;
   };
   const phasePriority = (phase: AgentActivityPhase): number => {
     if (phase === "waiting_for_approval" || phase === "waiting_for_input") return 0;
@@ -105,7 +103,7 @@ export function AgentActivityWidget(
       ? `undrstrycode://${linkRow.deepLink.slice(1)}`
       : null;
 
-  const background = accessory ? "clear" : isLightScheme ? "#ffffff" : "#1c1c1e";
+  const background = usesHostColors ? "clear" : isLightScheme ? "#e2e1dc" : "#151518";
   const rootModifiers = [
     containerBackground(background, "widget"),
     ...(deepLink ? [widgetURL(deepLink)] : []),
@@ -126,7 +124,7 @@ export function AgentActivityWidget(
       <VStack key={key} alignment="leading" spacing={1}>
         <Text
           modifiers={[
-            font({ weight: "semibold", size: accessory ? 13 : 12 }),
+            font({ family: "IowanOldStyle-Bold", size: 16, textStyle: "body" }),
             foregroundStyle(primaryForeground),
             lineLimit(1),
           ]}
@@ -135,7 +133,7 @@ export function AgentActivityWidget(
         </Text>
         <Text
           modifiers={[
-            font({ weight: "medium", size: 11 }),
+            font({ design: "monospaced", weight: "medium", textStyle: "caption" }),
             foregroundStyle(phaseTint(row.phase)),
             lineLimit(1),
           ]}
@@ -144,23 +142,29 @@ export function AgentActivityWidget(
         </Text>
       </VStack>
     ) : (
-      <HStack key={key} spacing={7} alignment="center">
+      <HStack key={key} spacing={8} alignment="center">
         <Text
           modifiers={[
-            font({ weight: "semibold", size: 13 }),
+            font({ family: "IowanOldStyle-Bold", size: 16, textStyle: "body" }),
             foregroundStyle(primaryForeground),
             lineLimit(1),
           ]}
         >
           {row.threadTitle}
         </Text>
-        <Text modifiers={[font({ size: 11 }), foregroundStyle(secondaryForeground), lineLimit(1)]}>
+        <Text
+          modifiers={[
+            font({ design: "monospaced", textStyle: "caption" }),
+            foregroundStyle(secondaryForeground),
+            lineLimit(1),
+          ]}
+        >
           {row.projectTitle}
         </Text>
         <Spacer minLength={8} />
         <Text
           modifiers={[
-            font({ weight: "semibold", size: 11 }),
+            font({ design: "monospaced", weight: "semibold", textStyle: "caption" }),
             foregroundStyle(phaseTint(row.phase)),
             layoutPriority(1),
           ]}
@@ -172,11 +176,11 @@ export function AgentActivityWidget(
 
   return (
     <VStack alignment="leading" spacing={accessory ? 2 : 8} modifiers={rootModifiers}>
-      <HStack spacing={6} alignment="center">
+      <HStack spacing={8} alignment="center">
         {accessory ? null : renderLogo(13)}
         <Text
           modifiers={[
-            font({ weight: "semibold", size: 12 }),
+            font({ design: "monospaced", weight: "semibold", textStyle: "caption" }),
             foregroundStyle(accessory ? primaryForeground : summaryTint),
             lineLimit(1),
           ]}
@@ -186,11 +190,17 @@ export function AgentActivityWidget(
         <Spacer minLength={0} />
       </HStack>
       {shown.length > 0 ? (
-        <VStack alignment="leading" spacing={accessory ? 1 : small ? 6 : 5}>
+        <VStack alignment="leading" spacing={accessory ? 1 : 4}>
           {shown.map((row, index) => renderRow(row, `${row.threadId}:${index}`))}
         </VStack>
       ) : (
-        <Text modifiers={[font({ size: 12 }), foregroundStyle(secondaryForeground), lineLimit(2)]}>
+        <Text
+          modifiers={[
+            font({ design: "monospaced", textStyle: "caption" }),
+            foregroundStyle(secondaryForeground),
+            lineLimit(2),
+          ]}
+        >
           {emptyMessage}
         </Text>
       )}

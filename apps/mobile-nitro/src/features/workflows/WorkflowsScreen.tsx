@@ -133,7 +133,13 @@ function RunRow(props: {
             {state.word}
           </Text>
         </View>
-        <Text fontSize={15} fontWeight="medium" color={theme.foreground} numberOfLines={1}>
+        <Text
+          font="serif"
+          fontSize={16}
+          fontWeight="medium"
+          color={theme.foreground}
+          numberOfLines={1}
+        >
           {run.title}
         </Text>
         {run.subject === undefined ? null : props.onOpenSubject === null ? (
@@ -173,7 +179,7 @@ function EnvironmentRuns(props: {
 }) {
   const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
   const splitRole = useSplitRole();
-  const selectedSplitDetail = useSelectedSplitDetail("PullRequests");
+  const selectedSplitDetail = useSelectedSplitDetail("IssuesTab");
   const selectedRunKey =
     splitRole === "sidebar" &&
     selectedSplitDetail?.name === "WorkflowRun" &&

@@ -401,7 +401,7 @@ export function HtmlRenderDocument(props: {
     };
     if (
       props.threadRef !== undefined &&
-      (openChangeRequestLink(event, url, undefined, props.threadRef.environmentId) ||
+      (openChangeRequestLink(event, url) ||
         openIssueLink(event, url, props.threadRef.environmentId))
     ) {
       return;

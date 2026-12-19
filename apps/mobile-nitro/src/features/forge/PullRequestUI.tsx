@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import type { PullRequestActor } from "@undrstrytools/contracts";
 import { Children, Fragment, isValidElement, memo, type ReactNode } from "react";
 import { type ColorValue, Text, View } from "nitro-ui-renderer";
@@ -23,7 +24,7 @@ export function PrimaryButton(props: {
         if (props.enabled) props.onPress();
       }}
       layout={{
-        height: 50,
+        minHeight: WORKSPACE.touch,
         flexDirection: "row",
         gap: 8,
         justifyContent: "center",
@@ -31,7 +32,7 @@ export function PrimaryButton(props: {
       }}
       style={{
         background: props.enabled ? (props.color ?? theme.primary) : theme.groupedCard,
-        cornerRadius: 25,
+        cornerRadius: WORKSPACE.radius.button,
       }}
     >
       {props.icon === undefined ? null : <Icon name={props.icon} size={17} color={foreground} />}
@@ -47,7 +48,7 @@ export function CardGroup(props: { readonly children: ReactNode }) {
   const theme = useTheme();
   const rows = Children.toArray(props.children);
   return (
-    <View style={{ background: theme.groupedCard, cornerRadius: 22 }}>
+    <View style={{ background: theme.groupedCard, cornerRadius: WORKSPACE.radius.panel }}>
       {rows.map((row, index) => (
         <Fragment key={isValidElement(row) ? row.key : null}>
           {index === 0 ? null : (
@@ -96,7 +97,8 @@ export function CardRow(props: {
       />
       <View layout={{ flex: 1, gap: 2 }}>
         <Text
-          fontSize={14}
+          font="serif"
+          fontSize={16}
           fontWeight="medium"
           color={props.destructive === true ? theme.danger : theme.foreground}
           numberOfLines={0}
@@ -146,7 +148,7 @@ export function CardRow(props: {
 export function SectionHeading(props: { readonly title: string }) {
   const theme = useTheme();
   return (
-    <Text fontSize={17} fontWeight="semibold" color={theme.foreground}>
+    <Text font="serif" fontSize={17} fontWeight="semibold" color={theme.foreground}>
       {props.title}
     </Text>
   );

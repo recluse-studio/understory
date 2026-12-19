@@ -39,7 +39,7 @@ import { previewEnvironment } from "../../state/preview";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { openDiscoveredPort } from "../preview/openDiscoveredPort";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -282,7 +282,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                       side="left"
                     >
                       {forwardingPort === server.port ? (
-                        <Spinner aria-hidden size="xs" />
+                        <BusyMark aria-hidden size="xs" />
                       ) : (
                         <CableIcon
                           aria-hidden
@@ -312,7 +312,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                       side="left"
                     >
                       {stoppingKey === key ? (
-                        <Spinner aria-hidden size="xs" />
+                        <BusyMark aria-hidden size="xs" />
                       ) : (
                         <SquareIcon aria-hidden className="size-3 fill-current" />
                       )}

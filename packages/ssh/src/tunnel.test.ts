@@ -158,6 +158,8 @@ describe("ssh tunnel scripts", () => {
       assert.notEqual(result.status, 0);
       assert.include(result.stderr, "mirror.example/undrstry");
       assert.notInclude(result.stderr, "mirror-secret");
+      assert.include(result.stderr, "remote PATH");
+      assert.notInclude(result.stderr, "undrstry.codes/install");
     } finally {
       NodeFS.rmSync(root, { recursive: true, force: true });
     }

@@ -4,6 +4,7 @@ export {
   type AttachmentPickResult,
   type PickedAttachment,
 } from "./UndrstryUIKit.nitro";
+export { WaitingChoiceView } from "./WaitingChoiceView.nitro";
 export { ActivityIndicatorView } from "./ActivityIndicatorView.nitro";
 export {
   ComposerEditorView,

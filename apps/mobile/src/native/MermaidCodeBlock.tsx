@@ -46,9 +46,6 @@ function loadDiagram(source: string): Promise<Diagram> {
   return load;
 }
 
-// Pele measures labels with metrics close to Helvetica when no canvas is available.
-const DIAGRAM_FONT = Platform.OS === "ios" ? "Helvetica" : "sans-serif";
-
 async function renderDiagram(source: string): Promise<Diagram> {
   peleLoad ??= import("pele/lazy").catch(() => null);
   const pele = await peleLoad;
@@ -159,7 +156,7 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
           "--pele-surface-alt": themeColorWithAlpha(textStyle.color, 0.12),
           "--pele-border": themeColorWithAlpha(textStyle.color, 0.28),
           "--pele-accent": textStyle.linkColor,
-          "--pele-font": DIAGRAM_FONT,
+          "--pele-font": textStyle.monoFontFamily,
           "--pele-font-mono": textStyle.monoFontFamily,
         })
       : null;
@@ -229,7 +226,16 @@ function MermaidBlock(props: MermaidCodeBlockProps & { readonly diagram: Diagram
     >
       <View style={styles.content}>
         {diagram?.status === "error" ? (
-          <Text style={[styles.error, { color: secondaryColor, fontSize: codeFontSize * 0.85 }]}>
+          <Text
+            style={[
+              styles.error,
+              {
+                color: secondaryColor,
+                fontFamily: textStyle.monoFontFamily,
+                fontSize: codeFontSize * 0.85,
+              },
+            ]}
+          >
             <T>
               Unable to render diagram: <Var>{diagramError}</Var>
             </T>

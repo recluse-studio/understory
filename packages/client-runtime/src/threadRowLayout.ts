@@ -11,7 +11,6 @@ export const SIDEBAR_ROW_ITEMS = [
   { id: "environment", label: msg("Environment") },
   { id: "branch", label: msg("Branch and worktree") },
   { id: "terminals", label: msg("Running terminals") },
-  { id: "pullRequest", label: msg("Pull request") },
   { id: "issues", label: msg("Linked issues") },
   // Stored as "agents" from before it was named; it is the provider running the thread.
   {
@@ -79,15 +78,7 @@ type DefaultStoredLayout = Readonly<Record<SidebarRowLine, ReadonlyArray<string>
 const DEFAULT_STORED_LAYOUT: DefaultStoredLayout = {
   top: ["projectIcon", "projectName", "spacer", "time"],
   middle: ["title"],
-  bottom: [
-    "environment:wide",
-    "spacer",
-    "terminals",
-    "subagents",
-    "pullRequest",
-    "issues",
-    "agents",
-  ],
+  bottom: ["environment:wide", "spacer", "terminals", "subagents", "issues", "agents"],
   hidden: ["branch:wide"],
 };
 
@@ -107,7 +98,7 @@ function parseToken(stored: string): Omit<SidebarRowToken, "key"> | null {
 export const MOBILE_DEFAULT_STORED_LAYOUT: DefaultStoredLayout = {
   top: ["projectIcon", "title:wrap", "time"],
   middle: [],
-  bottom: ["environment:wide", "spacer", "pullRequest", "agents"],
+  bottom: ["environment:wide", "spacer", "agents"],
   hidden: ["projectName", "branch:wide", "terminals", "subagents", "issues"],
   keep: ["middle", "bottom"],
 };
@@ -301,7 +292,7 @@ export function resolveSidebarRowLines(input: {
   readonly lines: Readonly<Record<SidebarRowVisibleLine, ReadonlyArray<SidebarRowToken>>>;
   readonly titleLine: SidebarRowVisibleLine;
   readonly keepLines: ReadonlyArray<SidebarRowCollapsibleLine>;
-  /** False when this thread has nothing to show for the item, such as no pull request. */
+  /** False when this thread has nothing to show for the item, such as no linked issues. */
   readonly hasContent: (token: SidebarRowToken) => boolean;
 }): Record<SidebarRowVisibleLine, ReadonlyArray<SidebarRowToken> | null> {
   const folds = (line: SidebarRowVisibleLine) => {

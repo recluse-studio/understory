@@ -435,7 +435,10 @@ function LayoutChip(props: {
         style={{ maxWidth: token.id === "title" ? 170 : 150 }}
       >
         {token.id === "title" ? (
-          <Text className="shrink font-undrstry-medium text-foreground" numberOfLines={1}>
+          <Text
+            className="font-prose text-base shrink font-undrstry-medium text-foreground"
+            numberOfLines={1}
+          >
             {content.title}
           </Text>
         ) : (

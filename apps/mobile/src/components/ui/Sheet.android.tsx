@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useState } from "react";
 import { View } from "react-native";
 import { FormSheet } from "react-native-screens";
@@ -14,6 +15,7 @@ export function Sheet(props: SheetProps) {
   const [isOpen, setIsOpen] = useState(true);
   return (
     <FormSheet
+      preferredCornerRadius={WORKSPACE.radius.sheet}
       isOpen={isOpen}
       detents={[0.5, 0.9]}
       prefersGrabberVisible={false}

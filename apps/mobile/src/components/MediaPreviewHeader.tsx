@@ -6,7 +6,6 @@ import { AppText } from "./ui/AppText";
 import { MediaActionsMenu } from "./MediaActionsMenu";
 import { MediaSourceCaption } from "./MediaSourceCaption";
 
-/** The bar over a full-screen image or video: always dark, whatever the app theme. */
 export function MediaPreviewHeader(props: {
   readonly title: string;
   readonly media: ReturnType<typeof useMediaActions>;
@@ -15,8 +14,11 @@ export function MediaPreviewHeader(props: {
 }) {
   return (
     <>
-      <View className="min-h-14 flex-row items-center gap-3 pl-4 pr-2">
-        <AppText className="flex-1 font-undrstry-medium text-base text-white" numberOfLines={2}>
+      <View className="min-h-touch flex-row items-center gap-2 bg-header pl-3 pr-1">
+        <AppText
+          className="min-w-0 flex-1 font-prose text-base text-header-foreground"
+          numberOfLines={2}
+        >
           {props.title}
         </AppText>
         <MediaActionsMenu media={props.media} inModal />
@@ -24,9 +26,14 @@ export function MediaPreviewHeader(props: {
           accessibilityRole="button"
           accessibilityLabel={props.closeAccessibilityLabel}
           onPress={props.onClose}
-          className="size-12 items-center justify-center"
+          className="size-touch items-center justify-center rounded-full active:bg-wash-press"
         >
-          <SymbolView name="xmark" size={20} tintColor="#ffffff" type="monochrome" />
+          <SymbolView
+            name="xmark"
+            size={24}
+            tintColorClassName="accent-header-foreground"
+            type="monochrome"
+          />
         </Pressable>
       </View>
       <MediaSourceCaption source={props.media.title} />

@@ -17,6 +17,7 @@ export function NativeSwitch(props: ThemedSwitchProps) {
       accessibilityHint={props.accessibilityHint}
       accessibilityRole="switch"
       accessibilityState={{ checked: Boolean(props.value), disabled: Boolean(props.disabled) }}
+      className="min-h-touch min-w-touch items-center justify-center"
       style={props.style}
       testID={props.testID}
     >

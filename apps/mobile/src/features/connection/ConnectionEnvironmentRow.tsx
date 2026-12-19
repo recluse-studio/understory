@@ -53,6 +53,7 @@ export function ConnectionEnvironmentRow(props: {
   readonly expanded: boolean;
   readonly opensDetails?: boolean;
   readonly onToggle: () => void;
+  readonly onPairDirectly: (environmentId: EnvironmentId) => void;
   readonly onReconnect: (environmentId: EnvironmentId) => void;
   readonly onRemove: (environmentId: EnvironmentId) => void;
   readonly onSetEnabled: (environmentId: EnvironmentId, enabled: boolean) => void;
@@ -217,13 +218,21 @@ export function ConnectionEnvironmentRow(props: {
           </Pressable>
         ) : null}
 
-        <ThemedSwitch
-          accessibilityLabel={gt`Enable ${{ environment: props.environment.environmentLabel }}`}
-          style={{ alignSelf: "center" }}
-          disabled={unsupported && !canRetry}
-          onValueChange={(next) => props.onSetEnabled(props.environment.environmentId, next)}
-          value={enabled}
-        />
+        {props.environment.isRelayManaged ? (
+          <Button
+            label={gt`Pair directly`}
+            tone="primary"
+            onPress={() => props.onPairDirectly(props.environment.environmentId)}
+          />
+        ) : (
+          <ThemedSwitch
+            accessibilityLabel={gt`Enable ${{ environment: props.environment.environmentLabel }}`}
+            style={{ alignSelf: "center" }}
+            disabled={unsupported && !canRetry}
+            onValueChange={(next) => props.onSetEnabled(props.environment.environmentId, next)}
+            value={enabled}
+          />
+        )}
         <Pressable
           accessible={false}
           accessibilityElementsHidden
@@ -258,7 +267,9 @@ export function ConnectionEnvironmentRow(props: {
           ) : null}
           {props.environment.isRelayManaged ? (
             <Text className="text-sm text-foreground-muted">
-              <T>Undrstry Connect is unavailable. Add a direct route in environment settings.</T>
+              <T>
+                Pair again with a direct link from this computer, or remove it from this device.
+              </T>
             </Text>
           ) : (
             <ConnectionFormField
@@ -286,13 +297,15 @@ export function ConnectionEnvironmentRow(props: {
                   />
                 </View>
               )}
-              <IconButton
-                accessibilityLabel={gt`Reconnect environment`}
-                icon="arrow.clockwise"
-                variant="tonal"
-                disabled={!enabled}
-                onPress={() => props.onReconnect(props.environment.environmentId)}
-              />
+              {!props.environment.isRelayManaged ? (
+                <IconButton
+                  accessibilityLabel={gt`Reconnect environment`}
+                  icon="arrow.clockwise"
+                  variant="tonal"
+                  disabled={!enabled}
+                  onPress={() => props.onReconnect(props.environment.environmentId)}
+                />
+              ) : null}
               <IconButton
                 accessibilityLabel={gt`Remove environment`}
                 icon="trash"
@@ -319,21 +332,23 @@ export function ConnectionEnvironmentRow(props: {
                 </Pressable>
               )}
 
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={gt`Reconnect environment`}
-                accessibilityState={{ disabled: !enabled }}
-                className="h-[42px] w-[42px] items-center justify-center rounded-[14px] border border-input-border bg-input active:opacity-70 disabled:opacity-40"
-                disabled={!enabled}
-                onPress={() => props.onReconnect(props.environment.environmentId)}
-              >
-                <SymbolView
-                  name="arrow.clockwise"
-                  size={14}
-                  tintColorClassName="accent-icon-subtle"
-                  type="monochrome"
-                />
-              </Pressable>
+              {!props.environment.isRelayManaged ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={gt`Reconnect environment`}
+                  accessibilityState={{ disabled: !enabled }}
+                  className="h-[42px] w-[42px] items-center justify-center rounded-[14px] border border-input-border bg-input active:opacity-70 disabled:opacity-40"
+                  disabled={!enabled}
+                  onPress={() => props.onReconnect(props.environment.environmentId)}
+                >
+                  <SymbolView
+                    name="arrow.clockwise"
+                    size={14}
+                    tintColorClassName="accent-icon-subtle"
+                    type="monochrome"
+                  />
+                </Pressable>
+              ) : null}
 
               <Pressable
                 accessibilityRole="button"

@@ -1,8 +1,6 @@
-export const MOBILE_SHAPE = {
-  group: { ios: 24, android: 28 },
-  toast: 26,
-  glass: 32,
-} as const;
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
+
+export const MOBILE_SHAPE = WORKSPACE.radius;
 
 export const MOBILE_MOTION = {
   adjust: 120,

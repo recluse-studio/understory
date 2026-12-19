@@ -397,7 +397,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
         >
           {scratchOption !== null && listScopes.length > 0 ? (
             Platform.OS === "android" ? (
-              <View collapsable={false} className="overflow-hidden rounded-[28px] bg-grouped-card">
+              <View collapsable={false} className="overflow-hidden rounded-xl bg-grouped-card">
                 <NavigationRow
                   className="bg-grouped-card"
                   title={gt`No project`}
@@ -415,7 +415,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                 />
               </View>
             ) : (
-              <View collapsable={false} className="overflow-hidden rounded-[24px] bg-grouped-card">
+              <View collapsable={false} className="overflow-hidden rounded-xl bg-grouped-card">
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={gt`No project`}
@@ -457,13 +457,13 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
               collapsable={false}
               className={cn(
                 "items-center gap-3 px-6 py-8",
-                Platform.OS !== "android" && "rounded-[24px] bg-grouped-card",
+                Platform.OS !== "android" && "rounded-xl bg-grouped-card",
               )}
             >
               {projectEmptyState.loading ? (
                 <AppActivityIndicator colorClassName="accent-icon-muted" />
               ) : null}
-              <Text className="text-center text-lg font-undrstry-bold text-foreground">
+              <Text className="font-prose text-center text-lg font-undrstry-bold text-foreground">
                 {projectEmptyState.title}
               </Text>
               <Text className="text-center text-sm leading-normal text-foreground-muted">
@@ -533,14 +533,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
               </Text>
             </View>
           ) : (
-            <View
-              collapsable={false}
-              className={
-                Platform.OS === "android"
-                  ? "overflow-hidden rounded-[28px] bg-grouped-card"
-                  : "overflow-hidden rounded-[24px] bg-grouped-card"
-              }
-            >
+            <View collapsable={false} className={"overflow-hidden rounded-xl bg-grouped-card"}>
               {visibleScopes.map((scope, scopeIndex) => {
                 const hasMultipleProjects = scope.projects.length > 1;
                 const selectionTarget = getProjectScopeSelectionTarget(
@@ -612,7 +605,9 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
                         />
                       </View>
                       <View className="min-w-0 flex-1">
-                        <Text className={cn("text-base leading-snug", "font-undrstry-bold")}>
+                        <Text
+                          className={cn("font-prose text-base leading-snug", "font-undrstry-bold")}
+                        >
                           {scope.title}
                         </Text>
                         <Text

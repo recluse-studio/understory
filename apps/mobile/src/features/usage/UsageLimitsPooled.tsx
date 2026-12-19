@@ -73,7 +73,7 @@ function AccountChip({ email }: { readonly email: string }) {
       className="size-5 items-center justify-center rounded-full"
       style={{ backgroundColor: `hsl(${hue}, 45%, 82%)` }}
     >
-      <Text className="text-[9px] font-undrstry-bold" style={{ color: `hsl(${hue}, 45%, 28%)` }}>
+      <Text className="text-2xs font-undrstry-bold" style={{ color: `hsl(${hue}, 45%, 28%)` }}>
         {emailInitials(email)}
       </Text>
     </View>
@@ -426,7 +426,7 @@ function PoolWindowCard({
   );
   if (wide) {
     return (
-      <View className="flex-row items-center gap-6 rounded-[24px] border-continuous bg-grouped-card p-4">
+      <View className="flex-row items-center gap-6 rounded-xl border-continuous bg-grouped-card p-4">
         <View className="w-44 gap-1">{summary}</View>
         <View className="min-w-0 flex-1 gap-1">
           {bar}
@@ -436,7 +436,7 @@ function PoolWindowCard({
     );
   }
   return (
-    <View className="gap-3 rounded-[24px] border-continuous bg-grouped-card p-4">
+    <View className="gap-3 rounded-xl border-continuous bg-grouped-card p-4">
       {summary}
       {bar}
       {legend}
@@ -484,7 +484,7 @@ export function UsageLimitsSection({
         </Text>
       ) : null}
       {quotaSources.map((source) => (
-        <View key={source.key} className="gap-3 rounded-[24px] bg-grouped-card p-4">
+        <View key={source.key} className="gap-3 rounded-xl bg-grouped-card p-4">
           <Text className="text-base font-undrstry-medium text-foreground">{source.label}</Text>
           {source.quotaAccounts?.map((account) => (
             <View key={account.id} className="gap-1">
@@ -635,7 +635,7 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
             <View className="gap-2">
               <View className="flex-row items-center gap-2">
                 <ProviderIcon provider={account.driver} size={24} />
-                <Text className="flex-1 text-xl font-undrstry-bold text-foreground">
+                <Text className="font-prose flex-1 text-xl font-undrstry-bold text-foreground">
                   {account.displayName ??
                     providerClients.get(account.driver)?.label ??
                     account.driver}
@@ -659,7 +659,7 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
                 </Text>
               ) : null}
             </View>
-            <View className="gap-3 rounded-[24px] border-continuous bg-grouped-card p-4">
+            <View className="gap-3 rounded-xl border-continuous bg-grouped-card p-4">
               <Text className="text-sm font-undrstry-medium text-foreground">{window.label}</Text>
               <Text className="text-3xl font-undrstry-bold tabular-nums text-foreground">
                 <T>
@@ -694,7 +694,7 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
                 </Text>
               ) : null}
             </View>
-            <View className="gap-2 rounded-[24px] border-continuous bg-grouped-card p-4">
+            <View className="gap-2 rounded-xl border-continuous bg-grouped-card p-4">
               <Text className="text-sm font-undrstry-medium text-foreground">
                 {account.environments.length
                   ? gt({ context: "heading for environments signed in to the account" })`Signed in`
@@ -711,7 +711,7 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
               )}
             </View>
             {account.redeem && account.limits.resetCredits ? (
-              <View className="gap-3 rounded-[24px] border-continuous bg-grouped-card p-4">
+              <View className="gap-3 rounded-xl border-continuous bg-grouped-card p-4">
                 <Text className="text-sm font-undrstry-medium text-foreground">
                   <T>Reset credits</T>
                 </Text>

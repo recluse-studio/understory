@@ -30,7 +30,7 @@ function entry(
 function config(cwd = "/workspace"): ServerConfig {
   return {
     cwd,
-    environment: { capabilities: {}, platform: { machine: "desktop" } },
+    environment: { capabilities: { issues: true }, platform: { machine: "desktop" } },
   } as ServerConfig;
 }
 function harness() {
@@ -56,20 +56,20 @@ function harness() {
 }
 
 describe("environment summary subscriptions", () => {
-  it("tracks loaded configs across environments, config loss and removal", () => {
+  it("tracks Issues across environments, config loss and removal", () => {
     const h = harness();
-    const stop = h.registry.subscribe(h.pullRequestsSupportedAtom, () => {});
+    const stop = h.registry.subscribe(h.issuesSupportedAtom, () => {});
     try {
       h.registry.set(h.configs(FIRST), null);
       h.registry.set(h.configs(SECOND), null);
-      expect(h.registry.get(h.pullRequestsSupportedAtom)).toBe(false);
+      expect(h.registry.get(h.issuesSupportedAtom)).toBe(false);
       h.registry.set(h.configs(FIRST), config());
-      expect(h.registry.get(h.pullRequestsSupportedAtom)).toBe(true);
+      expect(h.registry.get(h.issuesSupportedAtom)).toBe(true);
       h.registry.set(h.configs(SECOND), config());
       h.registry.set(h.configs(FIRST), null);
-      expect(h.registry.get(h.pullRequestsSupportedAtom)).toBe(true);
+      expect(h.registry.get(h.issuesSupportedAtom)).toBe(true);
       h.registry.set(h.catalog, { isReady: true, entries: new Map([[FIRST, entry(FIRST)]]) });
-      expect(h.registry.get(h.pullRequestsSupportedAtom)).toBe(false);
+      expect(h.registry.get(h.issuesSupportedAtom)).toBe(false);
       expect(h.registry.get(h.environmentIdsAtom)).toEqual([FIRST]);
       expect(h.registry.get(h.identitiesAtom)).toEqual([{ environmentId: FIRST, label: "first" }]);
       h.registry.set(h.catalog, {
@@ -80,9 +80,9 @@ describe("environment summary subscriptions", () => {
         ]),
       });
       expect(h.registry.get(h.environmentIdsAtom)).toEqual([SECOND, FIRST]);
-      expect(h.registry.get(h.pullRequestsSupportedAtom)).toBe(true);
+      expect(h.registry.get(h.issuesSupportedAtom)).toBe(true);
       h.registry.set(h.configs(SECOND), null);
-      expect(h.registry.get(h.pullRequestsSupportedAtom)).toBe(false);
+      expect(h.registry.get(h.issuesSupportedAtom)).toBe(false);
       h.registry.set(h.catalog, { isReady: true, entries: new Map() });
       expect(h.registry.get(h.environmentIdsAtom)).toEqual([]);
       expect(h.registry.get(h.identitiesAtom)).toEqual([]);

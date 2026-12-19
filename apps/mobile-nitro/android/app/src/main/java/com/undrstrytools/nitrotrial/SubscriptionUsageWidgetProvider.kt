@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.content.res.Configuration
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -39,21 +38,13 @@ class SubscriptionUsageWidgetProvider : AppWidgetProvider() {
     val snapshot = raw?.let { runCatching { JSONObject(it) }.getOrNull() }
     val now = System.currentTimeMillis()
 
-    val night = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-      Configuration.UI_MODE_NIGHT_YES
     val theme = snapshot?.optJSONObject("theme")
-    val mode = theme?.optString("mode", "auto") ?: "auto"
-    val appearance = when (mode) {
-      "light" -> "light"
-      "dark" -> "dark"
-      else -> if (night) "dark" else "light"
-    }
-    val palette = theme?.optJSONObject(appearance)
-    val isDark = appearance == "dark"
-    val surfaceColor = parseColorOr(palette?.optString("background"), if (isDark) "#1C1C1E" else "#FFFFFF")
-    val foregroundColor = parseColorOr(palette?.optString("foreground"), if (isDark) "#FFFFFF" else "#111827")
-    val secondaryColor = parseColorOr(palette?.optString("secondary"), if (isDark) "#AEAEB2" else "#6B7280")
-    val dangerColor = parseColorOr(palette?.optString("danger"), if (isDark) "#FCA5A5" else "#DC2626")
+    val isDark = theme?.optString("mode") != "light"
+    val palette = theme?.optJSONObject("palette")
+    val surfaceColor = parseColorOr(palette?.optString("background"), if (isDark) "#151518" else "#E2E1DC")
+    val foregroundColor = parseColorOr(palette?.optString("foreground"), if (isDark) "#C9C7C1" else "#26262D")
+    val secondaryColor = parseColorOr(palette?.optString("secondary"), if (isDark) "#ACABA6" else "#444449")
+    val dangerColor = parseColorOr(palette?.optString("danger"), if (isDark) "#ECEBE6" else "#0B0B0E")
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       views.setColorStateList(R.id.widget_root, "setBackgroundTintList", ColorStateList.valueOf(surfaceColor))
@@ -100,10 +91,6 @@ class SubscriptionUsageWidgetProvider : AppWidgetProvider() {
             WidgetLine.Window(
               label = "$name ${w.optString("label", "")}".trim(),
               remaining = w.optInt("remaining", 0).coerceIn(0, 100),
-              tintColor = parseColorOr(
-                provider.optJSONObject("colors")?.optString(appearance),
-                if (name == "Claude") "#D97757" else if (isDark) "#E6E6E6" else "#3C3C43",
-              ),
             ),
           )
         }
@@ -136,7 +123,7 @@ class SubscriptionUsageWidgetProvider : AppWidgetProvider() {
             rowView.setColorStateList(
               R.id.row_progress,
               "setProgressTintList",
-              ColorStateList.valueOf(line.tintColor),
+              ColorStateList.valueOf(foregroundColor),
             )
           }
         }
@@ -185,7 +172,7 @@ class SubscriptionUsageWidgetProvider : AppWidgetProvider() {
 
   private sealed class WidgetLine {
     data class Note(val provider: String, val message: String) : WidgetLine()
-    data class Window(val label: String, val remaining: Int, val tintColor: Int) : WidgetLine()
+    data class Window(val label: String, val remaining: Int) : WidgetLine()
   }
 
   private fun defaultProviders(): JSONArray = JSONArray().apply {

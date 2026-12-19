@@ -452,9 +452,7 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
       return normalizeHostname(host) === "localhost" ? "127.0.0.1" : host;
     }),
   );
-  // Private networks only, so clients learn a LAN address and prefer it over
-  // Undrstry Connect. `undrstry service install` writes UNDRSTRYCODE_LAN=false for a new
-  // service; one installed before UNDRSTRYCODE_LAN existed keeps listening.
+  // Older services without a LAN setting keep listening. New service installs default to local-only.
   const lan = resolveOptionPrecedence(normalizedFlags.lan, Option.fromUndefinedOr(env.lan));
   const privateNetworkOnly =
     Option.isNone(explicitHost) && mode === "web" && Option.getOrElse(lan, () => false);

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useMemo, useSyncExternalStore } from "react";
 import { Platform } from "nitro-ui-core";
 import { useRootContext } from "nitro-ui-renderer";
@@ -7,7 +8,7 @@ import { useSafeArea } from "../../ui/safeArea.ts";
 import { computeThreadContentInsets } from "./embedWidth.logic.ts";
 
 /** The timeline's side padding for full-width rows. */
-export const TIMELINE_GUTTER = 16;
+export const TIMELINE_GUTTER = WORKSPACE.gutter;
 
 /** The screen's content size, following rotation and split view (nitro-ui-navigation's hook). */
 export function useScreenSize(): { readonly width: number; readonly height: number } {
@@ -37,17 +38,19 @@ export function useThreadContentInsets(): {
   readonly left: number;
   readonly right: number;
   readonly contentWidth: number;
+  readonly viewportHeight: number;
 } {
-  const { width } = useScreenSize();
+  const { width, height } = useScreenSize();
   const insets = useSafeArea("left", "right");
   const splitExpanded = useIsSplitExpanded();
-  return computeThreadContentInsets({
+  const sides = computeThreadContentInsets({
     width,
     safeLeft: insets.left,
     safeRight: insets.right,
     splitExpanded,
     isAndroid: Platform.OS === "android",
   });
+  return { ...sides, viewportHeight: height };
 }
 
 /**

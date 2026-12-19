@@ -1,4 +1,4 @@
-import { useAndroidFloatingTabs } from "../../settings/appearance/AppearancePreferencesProvider";
+import { hasFloatingAndroidTabs } from "../../settings/appearance/AppearancePreferencesProvider";
 import { WorkspaceNoTabs } from "./WorkspaceNoTabs";
 import { useEnabledNavigationTabs } from "./navigation-tabs";
 import { NAVIGATION_TAB_ORDER } from "./navigation-tab-order";
@@ -26,7 +26,6 @@ import { WorkspaceAppBarScope } from "../../../components/ui/WorkspaceAppBar.and
 
 /** The Home route in the sidebar column: the selected tab's list. */
 export function AndroidWorkspaceSidebar() {
-  const floatingTabsEnabled = useAndroidFloatingTabs();
   const controls = useWorkspaceTabControls()!;
   const selectedTab = useWorkspaceTabsSelector((state) => state.selectedTab)!;
   const enabled = useEnabledNavigationTabs();
@@ -38,7 +37,7 @@ export function AndroidWorkspaceSidebar() {
   // Settings and the one-page tabs cover the sidebar.
   const coveredByPage =
     (useAndroidWorkspaceRoot()?.settingsOpen ?? false) || !workspaceUsesColumns(selectedTab);
-  const bottomClearance = floatingTabsEnabled
+  const bottomClearance = hasFloatingAndroidTabs
     ? insets.bottom + FLOATING_TABS.bottom + FLOATING_TABS.edge + fabSize
     : 16;
   const context = { ...controls, bottomClearance };

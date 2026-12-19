@@ -57,6 +57,7 @@ import {
   type InspectorVisibilityState,
   type MountedInspectorState,
   openInspectorVisibility,
+  collapseSplit,
   reconcileInspectorVisibility,
   reconcileMountedInspectorPanes,
   registerTabSplitController,
@@ -173,7 +174,7 @@ function createInspectorStore() {
  */
 function SheetSplitNavigator({
   tabName,
-  collapsed = false,
+  collapsed: forceCollapsed = false,
   displayMode = "sidebarBesideDetail",
   onDisplayModeChange,
   splitBehavior = "tile",
@@ -198,6 +199,7 @@ function SheetSplitNavigator({
   const posture = useIOSChromePosture();
   const [split] = useState(() => new NavigationSplit());
   const [inspectorStore] = useState(createInspectorStore);
+  const collapsed = forceCollapsed || collapseSplit(parentSize.width);
   const splitLayout = useSplitLayout(split, collapsed);
   const inspectorColumnSupported = supportsInspectorColumn({
     isCollapsed: splitLayout.isCollapsed,
@@ -665,7 +667,11 @@ function SheetSplitNavigator({
             minimumSidebarWidth={minimumSidebarWidth}
             maximumSidebarWidth={maximumSidebarWidth}
             inspectorVisible={isInspectorColumnVisible}
-            inspectorWidth={inspectorWidth}
+            inspectorWidth={
+              inspectorColumnSupported && parentSize.width > 0
+                ? Math.min(inspectorWidth, Math.max(260, parentSize.width - sidebarWidth - 320))
+                : inspectorWidth
+            }
             minimumDetailWidth={minimumDetailWidth}
             layout={{ flex: 1 }}
           >

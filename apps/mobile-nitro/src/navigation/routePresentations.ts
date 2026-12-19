@@ -12,13 +12,6 @@ const modal: Options = { presentation: "fullScreenModal" };
 
 /** The routes apps/mobile presents (Stack.tsx); every other route is pushed. */
 const presentations: Partial<Record<keyof TabStackRoutes | keyof SettingsRoutes, Options>> = {
-  PullRequestFiles: sheet(0.6),
-  PullRequestReviewers: sheet(0.75),
-  PullRequestLabels: sheet(0.75),
-  PullRequestFilterSearch: sheet(0.75),
-  PullRequestInlineComment: sheet(0.75),
-  PullRequestReview: sheet(0.75),
-  PullRequestEdit: sheet(0.75),
   IssueEdit: sheet(0.75),
   IssueLabels: sheet(0.75),
   IssueAssignees: sheet(0.75),
@@ -35,7 +28,6 @@ const presentations: Partial<Record<keyof TabStackRoutes | keyof SettingsRoutes,
   ThreadArrangement: modal,
   LinkedThread: sheet(0.9),
   GitOverview: sheet(0.55),
-  ThreadPullRequests: sheet(0.55),
   GitCommit: sheet(0.8),
   GitBranches: sheet(0.55),
   // apps/mobile caps this sheet at 0.7 instead of full height.
@@ -49,7 +41,6 @@ const presentations: Partial<Record<keyof TabStackRoutes | keyof SettingsRoutes,
   ImagePreview: modal,
   VoiceModels: sheet(0.75),
   CloudVoice: sheet(0.75),
-  Legal: modal,
 };
 
 const PUSHED: Options = {};

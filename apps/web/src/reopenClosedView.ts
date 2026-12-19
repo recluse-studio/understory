@@ -52,23 +52,6 @@ export function planNextReopen(
   return { drop, restore: null };
 }
 
-export function pullRequestsSearchForRestore<S extends object>(
-  preferences: S,
-  selected: RightPanelSurface | null,
-) {
-  if (selected?.kind !== "pull-request") return preferences;
-  return {
-    ...preferences,
-    repository: selected.repository,
-    number: selected.number,
-    selectedProjectId: selected.projectId as ProjectId,
-    ...(selected.host === undefined ? {} : { selectedHost: selected.host }),
-    ...(selected.environmentId === undefined
-      ? {}
-      : { selectedEnvironmentId: selected.environmentId as EnvironmentId }),
-  };
-}
-
 export function issuesSearchForRestore<S extends object>(
   preferences: S,
   selected: RightPanelSurface | null,
@@ -150,9 +133,6 @@ export async function reopenClosedView(
         panels.openDevice(ref, surface.target);
         if (surface.title) panels.renameDevice(ref, surface.id, surface.title);
       } else panels.open(ref, "device");
-      break;
-    case "pull-request":
-      panels.openPullRequest(ref, surface);
       break;
     case "issue":
       panels.openIssue(ref, surface);

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { type EnvironmentId, resolveEnvironmentMachineKind } from "@undrstrytools/contracts";
 import { msg } from "@undrstrytools/shared/en";
@@ -79,7 +80,13 @@ function EnvironmentRow(props: {
             color={theme.iconMuted}
           />
           <View layout={{ flex: 1, gap: 4 }}>
-            <Text fontSize={16} fontWeight="medium" color={theme.foreground} numberOfLines={1}>
+            <Text
+              font="serif"
+              fontSize={16}
+              fontWeight="medium"
+              color={theme.foreground}
+              numberOfLines={1}
+            >
               {props.title}
             </Text>
             <View layout={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
@@ -99,7 +106,12 @@ function EnvironmentRow(props: {
         </Pressable>
         <Pressable
           onPress={() => setEnvironmentPinned(props.environmentId, !props.pinned)}
-          layout={{ width: 40, minHeight: 44, alignItems: "center", justifyContent: "center" }}
+          layout={{
+            width: WORKSPACE.touch,
+            minHeight: WORKSPACE.touch,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
           <Icon
             name="pin"
@@ -110,7 +122,12 @@ function EnvironmentRow(props: {
         </Pressable>
         <Pressable
           onPress={() => setExpanded(!expanded)}
-          layout={{ width: 44, minHeight: 44, alignItems: "center", justifyContent: "center" }}
+          layout={{
+            width: WORKSPACE.touch,
+            minHeight: WORKSPACE.touch,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
           <Icon name={expanded ? "chevron.up" : "chevron.down"} size={13} color={theme.iconMuted} />
         </Pressable>

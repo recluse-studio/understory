@@ -1,3 +1,5 @@
+import { DELAYED_MS } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { useDelayedStatus } from "../../hooks/useDelayedStatus";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   ArrowLeft,
@@ -6,6 +8,7 @@ import {
   ExternalLink,
   MousePointerClick,
   PictureInPicture2,
+  SquareIcon,
 } from "lucide-react";
 import {
   type FormEvent,
@@ -81,6 +84,7 @@ export function PreviewChromeRow({
   leadingActions,
 }: Props) {
   const gt = useGT();
+  const delayed = useDelayedStatus(url, loading ? true : null, DELAYED_MS);
   const [draft, setDraft] = useState(url);
   const [inputFocused, setInputFocused] = useState(false);
 
@@ -151,7 +155,7 @@ export function PreviewChromeRow({
             }
             label={loading ? gt({ context: "stop loading the page" })`Stop` : gt`Refresh`}
           >
-            <RefreshIcon refreshing={loading} />
+            {loading ? <SquareIcon aria-hidden /> : <RefreshIcon />}
           </SharedTooltipTrigger>
         </div>
 
@@ -291,12 +295,17 @@ export function PreviewChromeRow({
         ) : null}
         {trailingActions}
       </form>
-      <div
-        aria-hidden
-        data-loading={loading}
-        className="preview-loading-progress pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 w-full origin-left rounded-r-full bg-primary"
-        style={{ boxShadow: "0 0 6px 1px var(--color-ring)" }}
-      />
+      {loading ? (
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-primary/40 motion-safe:animate-settle"
+          aria-hidden
+        />
+      ) : null}
+      {loading && delayed ? (
+        <p role="status" className="px-3 text-sm text-muted-foreground">
+          <T>Page still loading. Use Stop to cancel.</T>
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -15,12 +15,18 @@ final class TerminalAccessoryBar: UIView {
     let trailing: Bool?
   }
 
-  // apps/mobile: a 44pt (48 on Android) row, 4pt of vertical padding and a hairline border.
-  private static let rowHeight: CGFloat = 44
+  private static let rowHeight: CGFloat = 60
   private static let verticalPadding: CGFloat = 4
   static let height = rowHeight + verticalPadding * 2 + 1
 
   var onAction: ((String) -> Void)?
+
+  private static let ink = UIColor { traits in
+    UIColor(terminalHex: traits.userInterfaceStyle == .dark ? "#ecebe6" : "#0b0b0e")
+  }
+  private static let paper = UIColor { traits in
+    UIColor(terminalHex: traits.userInterfaceStyle == .dark ? "#0b0b0e" : "#ecebe6")
+  }
 
   private let border = UIView()
   private let scrollView = UIScrollView()
@@ -37,7 +43,7 @@ final class TerminalAccessoryBar: UIView {
     super.init(frame: CGRect(x: 0, y: 0, width: 0, height: Self.height))
     autoresizingMask = .flexibleWidth
 
-    border.backgroundColor = .separator
+    border.backgroundColor = Self.ink.withAlphaComponent(0.18)
     border.translatesAutoresizingMaskIntoConstraints = false
     addSubview(border)
 
@@ -48,7 +54,7 @@ final class TerminalAccessoryBar: UIView {
 
     for stack in [keys, trailingKeys] {
       stack.axis = .horizontal
-      stack.spacing = 6
+      stack.spacing = 4
       stack.alignment = .center
       stack.translatesAutoresizingMaskIntoConstraints = false
     }
@@ -61,18 +67,18 @@ final class TerminalAccessoryBar: UIView {
       border.trailingAnchor.constraint(equalTo: trailingAnchor),
       border.heightAnchor.constraint(equalToConstant: 1 / max(UITraitCollection.current.displayScale, 1)),
 
-      scrollView.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 8),
+      scrollView.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 12),
       scrollView.topAnchor.constraint(equalTo: topAnchor, constant: 1 + Self.verticalPadding),
       scrollView.heightAnchor.constraint(equalToConstant: Self.rowHeight),
-      scrollView.trailingAnchor.constraint(equalTo: trailingKeys.leadingAnchor, constant: -6),
+      scrollView.trailingAnchor.constraint(equalTo: trailingKeys.leadingAnchor, constant: -4),
 
       keys.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
-      keys.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -2),
+      keys.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
       keys.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
       keys.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
       keys.heightAnchor.constraint(equalTo: scrollView.frameLayoutGuide.heightAnchor),
 
-      trailingKeys.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -8),
+      trailingKeys.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -12),
       trailingKeys.centerYAnchor.constraint(equalTo: scrollView.centerYAnchor),
     ])
   }
@@ -99,13 +105,16 @@ final class TerminalAccessoryBar: UIView {
 
   private func makeButton(_ item: Item) -> UIButton {
     let active = item.active == true
-    var configuration: UIButton.Configuration = active ? .tinted() : .gray()
+    var configuration = UIButton.Configuration.filled()
+    configuration.background.backgroundInsets = NSDirectionalEdgeInsets(
+      top: 8, leading: 8, bottom: 8, trailing: 8)
     configuration.cornerStyle = .capsule
-    configuration.baseForegroundColor = active ? tintColor : .label
+    configuration.baseForegroundColor = active ? Self.paper : Self.ink
+    configuration.baseBackgroundColor = active ? Self.ink : Self.ink.withAlphaComponent(0.09)
     if let systemImage = item.systemImage {
-      configuration.image = UIImage(
-        systemName: systemImage,
-        withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .medium))
+      configuration.image = UIImage(systemName: systemImage)
+      configuration.preferredSymbolConfigurationForImage =
+        UIImage.SymbolConfiguration(pointSize: 16, weight: .regular)
     }
     if let label = item.label {
       var title = AttributedString(label)
@@ -119,12 +128,11 @@ final class TerminalAccessoryBar: UIView {
       primaryAction: UIAction { [weak self] _ in self?.onAction?(key) })
     button.accessibilityLabel = item.accessibilityLabel ?? item.label
     button.accessibilityTraits = active ? [.button, .selected] : .button
-    let minimumWidth: CGFloat = (item.label?.count ?? 1) > 1 ? 56 : 44
     // Keys keep their own width; the scrolling stack would otherwise stretch them.
     button.setContentHuggingPriority(.required, for: .horizontal)
     NSLayoutConstraint.activate([
-      button.widthAnchor.constraint(greaterThanOrEqualToConstant: minimumWidth),
-      button.heightAnchor.constraint(equalToConstant: 36),
+      button.widthAnchor.constraint(greaterThanOrEqualToConstant: Self.rowHeight),
+      button.heightAnchor.constraint(equalToConstant: Self.rowHeight),
     ])
     return button
   }

@@ -88,9 +88,10 @@ struct AgentActivityWidget: Widget {
 
 private struct AgentActivityWidgetView: View {
   @Environment(\.widgetFamily) private var family
-  @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.colorScheme) private var hostScheme
   @Environment(\.widgetRenderingMode) private var renderingMode
   @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+  @Environment(\.showsWidgetContainerBackground) private var showsContainerBackground
   let entry: AgentActivityEntry
 
   var body: some View {
@@ -101,6 +102,10 @@ private struct AgentActivityWidgetView: View {
     let monochrome =
       renderingMode == .accented || renderingMode == .vibrant || isLuminanceReduced
 
+    let useHostColors = accessory || monochrome || !showsContainerBackground
+    let colorScheme: ColorScheme = useHostColors ? hostScheme : (props?.appearance == "light" ? .light : .dark)
+    let primary: Color = useHostColors ? .primary : Color(hex: colorScheme == .light ? "#26262d" : "#c9c7c1")
+    let secondary: Color = useHostColors ? .secondary : Color(hex: colorScheme == .light ? "#444449" : "#acaba6")
     let loaded = props?.activities != nil
     let rows = (props?.activities ?? []).sorted {
       AgentPhaseStyle.priority($0.phase) < AgentPhaseStyle.priority($1.phase)
@@ -134,7 +139,7 @@ private struct AgentActivityWidgetView: View {
     }()
 
     let summaryTint: Color = rows.first.map {
-      AgentPhaseStyle.color($0.phase, colorScheme: colorScheme, monochrome: monochrome)
+      AgentPhaseStyle.color($0.phase, colorScheme: colorScheme, monochrome: useHostColors)
     } ?? .secondary
 
     let emptyMessage = loaded
@@ -142,59 +147,59 @@ private struct AgentActivityWidgetView: View {
       : "Open Understory to load agent activity"
 
     let deepLinkURL = WidgetAppGroup.deepLinkURL(from: rows.first?.deepLink)
-    let background: Color = accessory
+    let background: Color = useHostColors
       ? .clear
-      : Color(hex: colorScheme == .light ? "#ffffff" : "#1c1c1e")
+      : Color(hex: colorScheme == .light ? "#e2e1dc" : "#151518")
 
     VStack(alignment: .leading, spacing: accessory ? 2 : 8) {
-      HStack(spacing: 6) {
+      HStack(spacing: 8) {
         if !accessory {
-          UndrstryMarkLogo(height: 13, color: .primary)
+          UndrstryMarkLogo(height: 13, color: primary)
         }
         Text(summary.isEmpty && accessory ? "Understory" : summary)
-          .font(.system(size: 12, weight: .semibold))
+          .font(.system(.caption, design: .monospaced, weight: .semibold))
           .foregroundStyle(accessory ? .primary : summaryTint)
           .lineLimit(1)
         Spacer(minLength: 0)
       }
       if !shown.isEmpty {
-        VStack(alignment: .leading, spacing: accessory ? 1 : small ? 6 : 5) {
+        VStack(alignment: .leading, spacing: accessory ? 1 : 4) {
           ForEach(Array(shown.enumerated()), id: \.offset) { _, row in
             if small || accessory {
               VStack(alignment: .leading, spacing: 1) {
                 Text(row.threadTitle)
-                  .font(.system(size: accessory ? 13 : 12, weight: .semibold))
-                  .foregroundStyle(.primary)
+                  .font(.custom("IowanOldStyle-Bold", size: 16, relativeTo: .body))
+                  .foregroundStyle(primary)
                   .lineLimit(1)
                 Text(row.status)
-                  .font(.system(size: 11, weight: .medium))
+                  .font(.system(.caption, design: .monospaced, weight: .medium))
                   .foregroundStyle(
                     AgentPhaseStyle.color(
                       row.phase,
                       colorScheme: colorScheme,
-                      monochrome: monochrome
+                      monochrome: useHostColors
                     )
                   )
                   .lineLimit(1)
               }
             } else {
-              HStack(spacing: 7) {
+              HStack(spacing: 8) {
                 Text(row.threadTitle)
-                  .font(.system(size: 13, weight: .semibold))
-                  .foregroundStyle(.primary)
+                  .font(.custom("IowanOldStyle-Bold", size: 16, relativeTo: .body))
+                  .foregroundStyle(primary)
                   .lineLimit(1)
                 Text(row.projectTitle)
-                  .font(.system(size: 11))
-                  .foregroundStyle(.secondary)
+                  .font(.system(.caption, design: .monospaced))
+                  .foregroundStyle(secondary)
                   .lineLimit(1)
                 Spacer(minLength: 8)
                 Text(row.status)
-                  .font(.system(size: 11, weight: .semibold))
+                  .font(.system(.caption, design: .monospaced, weight: .semibold))
                   .foregroundStyle(
                     AgentPhaseStyle.color(
                       row.phase,
                       colorScheme: colorScheme,
-                      monochrome: monochrome
+                      monochrome: useHostColors
                     )
                   )
                   .layoutPriority(1)
@@ -204,8 +209,8 @@ private struct AgentActivityWidgetView: View {
         }
       } else {
         Text(emptyMessage)
-          .font(.system(size: 12))
-          .foregroundStyle(.secondary)
+          .font(.system(.caption, design: .monospaced))
+          .foregroundStyle(secondary)
           .lineLimit(2)
       }
       if !accessory {
@@ -213,6 +218,7 @@ private struct AgentActivityWidgetView: View {
       }
     }
     .widgetURL(deepLinkURL)
+    .environment(\.colorScheme, colorScheme)
     .containerBackground(background, for: .widget)
   }
 }

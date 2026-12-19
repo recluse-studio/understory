@@ -33,7 +33,7 @@ import { toServerClock } from "@undrstrytools/client-runtime/clock";
 import type { SnoozePresetSetting } from "@undrstrytools/contracts/settings";
 import { canSnooze, type SnoozePreset } from "@undrstrytools/client-runtime/state/thread-settled";
 import { shouldRecedeThreadListRow } from "@undrstrytools/client-runtime/state/thread-status";
-import { threadChipCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
+import { resolveThreadReferenceCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
 import type { MenuAction } from "@react-native-menu/menu";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import {
@@ -87,12 +87,6 @@ import {
 } from "../../state/pending-new-tasks-model";
 import { useBranches } from "../../state/queries";
 import { useNewTaskProjectDefaults } from "./use-new-task-project-defaults";
-import {
-  presentThreadLinkedPullRequests,
-  resolveThreadPrBadgeAction,
-  type ThreadPrPresentation,
-} from "../../state/thread-pr-presentation";
-import { useThreadPr } from "../../state/use-thread-pr";
 import { useSwipeRowDormant } from "../home/swipe-row-activation";
 import { ThreadSwipeable } from "../home/thread-swipe-actions";
 import { buildThreadTitleRegenerationMenuItems } from "./thread-title-regeneration-menu";
@@ -123,9 +117,7 @@ import {
   showThreadHostPressureNote,
   useThreadHostPressureNote,
 } from "./ThreadHostPressureIcon";
-import { useScaledTextRole } from "../settings/appearance/useScaledTextRole";
-import { PullRequestGlyph } from "../forge/pullRequestGlyphs";
-import { pullRequestStatus } from "../forge/pullRequestStatus";
+import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import {
   resolveSidebarRowLines,
   type SidebarRowLayout,
@@ -214,9 +206,8 @@ const DONE_STATUS_LABEL: StatusLabel = {
   iconTintClassName: "accent-adaptive-emerald-700-300",
 };
 
-// DM Sans has no tabular figures, so a ticking timer in it reflows the row every second.
 const TABULAR_DURATION_STYLE = {
-  fontFamily: Platform.OS === "ios" ? "System" : "sans-serif",
+  fontFamily: Platform.OS === "ios" ? "ui-monospace" : "monospace",
   fontWeight: "700",
   fontVariant: ["tabular-nums"],
 } as const;
@@ -482,7 +473,7 @@ function ThreadListV2ShelfHeader(
         disabled: props.disabled,
         expanded: props.expanded,
       }}
-      className={cn("min-h-8 flex-row items-center gap-2", sidebarPane ? "px-3" : "px-5")}
+      className={cn("min-h-touch flex-row items-center gap-2", sidebarPane ? "px-3" : "px-5")}
       disabled={props.disabled}
       onPress={props.onToggle}
       style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
@@ -565,7 +556,7 @@ const ThreadListV2ProjectFolderHeader = memo(function ThreadListV2ProjectFolderH
         accessibilityLabel={folderLabel}
         accessibilityRole="button"
         accessibilityState={{ disabled: props.disabled, expanded: !props.collapsed }}
-        className="min-h-10 flex-1 flex-row items-center gap-2 pr-2"
+        className="min-h-touch flex-1 flex-row items-center gap-2 pr-2"
         disabled={props.disabled}
         onPress={() => props.onToggle(scope.key)}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
@@ -581,7 +572,7 @@ const ThreadListV2ProjectFolderHeader = memo(function ThreadListV2ProjectFolderH
         />
         <Text
           className={cn(
-            "min-w-0 flex-1 text-base font-undrstry-medium",
+            "min-w-0 flex-1 font-prose text-base font-undrstry-medium",
             sidebarPane ? "text-drawer-foreground" : "text-foreground",
           )}
           numberOfLines={1}
@@ -601,7 +592,7 @@ const ThreadListV2ProjectFolderHeader = memo(function ThreadListV2ProjectFolderH
         <Pressable
           accessibilityLabel={gt`New thread in ${{ project: scope.title }}`}
           accessibilityRole="button"
-          className="h-10 w-8 items-center justify-center"
+          className="size-touch items-center justify-center"
           onPress={() => onNewThreadInProject(targetProject)}
           style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
         >
@@ -611,7 +602,7 @@ const ThreadListV2ProjectFolderHeader = memo(function ThreadListV2ProjectFolderH
       <Pressable
         accessibilityElementsHidden
         importantForAccessibility="no"
-        className="h-10 w-7 items-center justify-center"
+        className="size-touch items-center justify-center"
         disabled={props.disabled}
         onPress={() => props.onToggle(scope.key)}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
@@ -647,7 +638,7 @@ const ThreadListV2ProjectFolderMoreRow = memo(function ThreadListV2ProjectFolder
       accessibilityRole="button"
       onPress={() => props.onPress(props.folderKey)}
       className={cn(
-        "min-h-9 flex-row items-center gap-2",
+        "min-h-touch flex-row items-center gap-2",
         sidebarPane ? "pl-[38px] pr-3" : "pl-[45px] pr-5",
       )}
       style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
@@ -743,7 +734,7 @@ export const ThreadListV2ShowMoreRow = memo(function ThreadListV2ShowMoreRow(pro
       }
       disabled={props.state === "loading"}
       onPress={props.onPress}
-      className={cn("min-h-9 flex-row items-center gap-2.5", sidebarPane ? "px-3" : "px-5")}
+      className={cn("min-h-touch flex-row items-center gap-2.5", sidebarPane ? "px-3" : "px-5")}
       style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
     >
       <SymbolView
@@ -805,8 +796,8 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
 }) {
   const { pendingTask, onSelectPendingTask, onDeletePendingTask } = props;
   const { width: windowWidth, fontScale } = useWindowDimensions();
-  const titleTypography = useScaledTextRole("body");
-  const metadataTypography = useScaledTextRole("label");
+  const titleTypography = MOBILE_TYPOGRAPHY.body;
+  const metadataTypography = MOBILE_TYPOGRAPHY.label;
   const projectIconSize = titleTypography.fontSize * 1.25 * fontScale;
   const machineIconSize = metadataTypography.fontSize * fontScale;
   // Android's nonlinear system text scaling can differ from the fontScale estimate.
@@ -1098,10 +1089,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   readonly selected?: boolean;
   readonly fullSwipeWidth?: number;
   readonly onSelectThread: (thread: EnvironmentThreadShell) => void;
-  readonly onOpenThreadPullRequests: (
-    thread: EnvironmentThreadShell,
-    pr: ThreadPrPresentation,
-  ) => void;
   readonly onDeleteThread: (thread: EnvironmentThreadShell) => void;
   readonly onNewThreadOnBranch: (thread: EnvironmentThreadShell) => void;
   readonly onRenameThread: (thread: EnvironmentThreadShell) => void;
@@ -1148,7 +1135,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     variant,
     rowLayout,
     onSelectThread,
-    onOpenThreadPullRequests,
     onDeleteThread,
     onRenameThread,
     onRegenerateThreadTitle,
@@ -1190,12 +1176,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         showBadge: providerInstance.showBadge,
       })
     : null;
-  const livePr = useThreadPr(props.preview ? null : thread);
-  const pr = props.preview ? presentThreadLinkedPullRequests(thread.pullRequests, m) : livePr;
-  const prBadgeLabel = pr ? resolveThreadPrBadgeAction(pr, m).accessibilityLabel : null;
-  const handleOpenPullRequests = useCallback(() => {
-    if (pr) onOpenThreadPullRequests(thread, pr);
-  }, [onOpenThreadPullRequests, pr, thread]);
 
   const theme = useUniwindTheme();
   const sidebarPane = props.pane === "sidebar";
@@ -1278,9 +1258,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   // VoiceOver cannot focus buttons inside the accessible row.
   const rowAccessibilityActions = useMemo(
     () => [
-      ...(prBadgeLabel && !props.preview
-        ? [{ name: "openPullRequests", label: prBadgeLabel }]
-        : []),
       ...(issueBadgeLabel && !props.preview
         ? [{ name: "openIssues", label: issueBadgeLabel }]
         : []),
@@ -1289,7 +1266,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         : []),
       ...(hostPressure ? [{ name: "hostPressure", label: hostPressure.title }] : []),
     ],
-    [gt, hostPressure, issueBadgeLabel, pendingSync, prBadgeLabel, props.preview, showsWoke],
+    [gt, hostPressure, issueBadgeLabel, pendingSync, props.preview, showsWoke],
   );
 
   const handleDelete = useCallback(() => onDeleteThread(thread), [onDeleteThread, thread]);
@@ -1645,10 +1622,11 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         });
       }
       if (nativeEvent.event === "copy-thread") {
-        const target = threadChipCopyTarget(
-          { environmentId: thread.environmentId, threadId: thread.id },
-          thread.title,
-          undefined,
+        const target = resolveThreadReferenceCopyTarget(
+          {
+            threadRef: { environmentId: thread.environmentId, threadId: thread.id },
+            title: thread.title,
+          },
           m,
         );
         void copyThreadReference(target).then((didCopy) => {
@@ -1793,7 +1771,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     environmentId: thread.environmentId,
     title: thread.title,
     titleClassName: cn(
-      "text-base",
+      "font-prose text-base",
       !recede && "font-undrstry-medium",
       selected ? selectedThreadRowColors.foregroundClassName : rowAppearance.foregroundClassName,
       isRegeneratingTitle && "opacity-55",
@@ -1806,11 +1784,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     issueAction:
       !props.preview && issueBadgeLabel
         ? { label: issueBadgeLabel, onPress: handleOpenIssues }
-        : null,
-    pr,
-    pullRequestAction:
-      !props.preview && prBadgeLabel
-        ? { label: prBadgeLabel, onPress: handleOpenPullRequests }
         : null,
     environmentLabel: props.environmentLabel,
     environmentMachine: props.environmentMachine,
@@ -1966,7 +1939,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
         accessibilityState={{ selected }}
         accessibilityActions={rowAccessibilityActions}
         onAccessibilityAction={(event) => {
-          if (event.nativeEvent.actionName === "openPullRequests") handleOpenPullRequests();
           if (event.nativeEvent.actionName === "openIssues") handleOpenIssues();
           if (event.nativeEvent.actionName === "dismissWoke") handleAcknowledgeWoke();
           if (event.nativeEvent.actionName === "hostPressure" && hostPressure) {
@@ -2019,13 +1991,13 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
             "flex-row items-center gap-2",
             inFolder
               ? cn(
-                  "min-h-[38px] py-1.5",
+                  "min-h-touch py-2",
                   sidebarPane
                     ? THREAD_LIST_V2_SIDEBAR_FOLDER_ROW_CONTENT_CLASS_NAME
                     : THREAD_LIST_V2_FOLDER_ROW_CONTENT_CLASS_NAME,
                 )
               : cn(
-                  "min-h-[44px] py-2",
+                  "min-h-touch py-2",
                   THREAD_LIST_V2_ROW_CONTENT_CLASS_NAME,
                   sidebarPane && "px-3",
                 ),
@@ -2047,7 +2019,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
           <View className="min-w-0 flex-1">
             <Text
               className={cn(
-                "text-base",
+                "font-prose text-base",
                 inFolder && !recede && "font-undrstry-medium",
                 selected
                   ? selectedThreadRowColors.foregroundClassName
@@ -2202,8 +2174,8 @@ export type ThreadRowMetrics = ReturnType<typeof useThreadRowMetrics>;
 
 export function useThreadRowMetrics() {
   const { fontScale } = useWindowDimensions();
-  const titleTypography = useScaledTextRole("body");
-  const metadataTypography = useScaledTextRole("label");
+  const titleTypography = MOBILE_TYPOGRAPHY.body;
+  const metadataTypography = MOBILE_TYPOGRAPHY.label;
   // Android's nonlinear system text scaling can differ from the fontScale estimate.
   const [androidTitleLineHeight, setTitleLineHeight] = useState(
     titleTypography.lineHeight * fontScale,
@@ -2246,9 +2218,6 @@ export interface ThreadRowItemContent {
   readonly issues: ReadonlyArray<{ readonly displayKey: string }> | undefined;
   /** Makes the linked issue badge a button; the settings preview leaves it inert. */
   readonly issueAction?: { readonly label: string; readonly onPress: () => void } | null;
-  readonly pr: ThreadPrPresentation | null;
-  /** Makes the pull request badge a button; the settings preview leaves it inert. */
-  readonly pullRequestAction?: { readonly label: string; readonly onPress: () => void } | null;
   readonly environmentLabel: string | null;
   readonly environmentMachine?: EnvironmentMachineKind | undefined;
   readonly agents: {
@@ -2305,7 +2274,7 @@ export function threadRowItemNode(
   content: ThreadRowItemContent,
   options?: { readonly alignToTitleLine?: boolean },
 ): ReactNode {
-  const { metrics, tone, project, pr, agents } = content;
+  const { metrics, tone, project, agents } = content;
   switch (token.id) {
     case "title":
       return (
@@ -2403,55 +2372,6 @@ export function threadRowItemNode(
           accessibilityRole="button"
           accessibilityLabel={content.issueAction.label}
           onPress={content.issueAction.onPress}
-          onLongPress={() => undefined}
-          style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
-        >
-          {badge}
-        </Pressable>
-      ) : (
-        <View className="flex-row items-center gap-1">{badge}</View>
-      );
-    }
-    case "pullRequest": {
-      if (!pr) return null;
-      const badge = (
-        <>
-          <SymbolView
-            name={
-              pr.kind === "stack"
-                ? PullRequestGlyph.stack
-                : pr.state === null
-                  ? PullRequestGlyph.pullRequest
-                  : pullRequestStatus({ state: pr.state, isDraft: pr.isDraft }).icon
-            }
-            size={12}
-            tintColorClassName={
-              pr.state === null || pr.isDraft
-                ? tone.mutedIcon
-                : pr.state === "open"
-                  ? "accent-adaptive-emerald-600-400"
-                  : pr.state === "closed"
-                    ? "accent-adaptive-rose-600-400"
-                    : "accent-adaptive-violet-600-400"
-            }
-          />
-          <Text
-            accessibilityLabel={pr.accessibilityLabel}
-            className={cn("font-mono text-xs", pr.textClassName)}
-          >
-            {pr.label}
-          </Text>
-        </>
-      );
-      return content.pullRequestAction ? (
-        <Pressable
-          // Padding cancelled by negative margin grows the touch target into
-          // the row padding without moving the badge.
-          className="-m-2.5 flex-row items-center gap-1 p-2.5"
-          accessibilityRole="button"
-          accessibilityLabel={content.pullRequestAction.label}
-          onPress={content.pullRequestAction.onPress}
-          // Handle long-press so opening the iOS row menu cannot also open the PR on release.
           onLongPress={() => undefined}
           style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
         >

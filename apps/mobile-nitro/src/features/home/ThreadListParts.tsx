@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import type { HomeProjectScope } from "@undrstrytools/client-runtime/state/home-project-scopes";
 import { groupIconFallbacks } from "@undrstrytools/client-runtime/state/project-grouping";
 import {
@@ -21,8 +22,7 @@ const SHELF_LABELS = {
   settled: msg({ context: "thread list section" })`Settled`,
 } as const;
 
-// apps/mobile's sidebar pane: an 8 pt list gutter plus 0.75 rem (10.5 pt) of row padding.
-const SIDEBAR_EDGE_INSET = 18.5;
+const SIDEBAR_EDGE_INSET = WORKSPACE.wideGutter;
 
 /** apps/mobile's ThreadListV2ShelfHeader: a label, the shelf's count, and a disclosure chevron. */
 export function ShelfHeader(props: {
@@ -43,7 +43,7 @@ export function ShelfHeader(props: {
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        minHeight: 32,
+        minHeight: WORKSPACE.touch,
         paddingLeft: props.sidebarPane === true ? SIDEBAR_EDGE_INSET : 20,
         paddingRight: props.sidebarPane === true ? SIDEBAR_EDGE_INSET : 20,
       }}
@@ -94,7 +94,7 @@ export function ProjectFolderHeader(props: {
         onPress={props.onToggle}
         layout={{
           flex: 1,
-          minHeight: 40,
+          minHeight: WORKSPACE.touch,
           flexDirection: "row",
           alignItems: "center",
           gap: 8,
@@ -111,6 +111,7 @@ export function ProjectFolderHeader(props: {
           fallbackProjects={groupIconFallbacks(props.scope.projects, project)}
         />
         <Text
+          font="serif"
           fontSize={16}
           fontWeight="medium"
           color={titleColor}
@@ -134,14 +135,24 @@ export function ProjectFolderHeader(props: {
       {props.onNewThread === undefined ? null : (
         <Pressable
           onPress={props.onNewThread}
-          layout={{ width: 32, height: 40, alignItems: "center", justifyContent: "center" }}
+          layout={{
+            width: WORKSPACE.touch,
+            height: WORKSPACE.touch,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
           <Icon name="plus" size={14} color={mutedColor} />
         </Pressable>
       )}
       <Pressable
         onPress={props.onToggle}
-        layout={{ width: 28, height: 40, alignItems: "center", justifyContent: "center" }}
+        layout={{
+          width: WORKSPACE.touch,
+          height: WORKSPACE.touch,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
       >
         <Icon
           name={props.collapsed ? "chevron.right" : "chevron.down"}
@@ -170,7 +181,7 @@ export function ProjectFolderMoreRow(props: {
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        minHeight: 36,
+        minHeight: WORKSPACE.touch,
         paddingLeft: sidebarPane ? SIDEBAR_EDGE_INSET + 28 : 48,
         paddingRight: sidebarPane ? SIDEBAR_EDGE_INSET : 20,
       }}
@@ -204,7 +215,7 @@ export function ShowMoreRow(props: {
         flexDirection: "row",
         alignItems: "center",
         gap: 10,
-        minHeight: 36,
+        minHeight: WORKSPACE.touch,
         paddingLeft: props.sidebarPane === true ? SIDEBAR_EDGE_INSET : 20,
         paddingRight: props.sidebarPane === true ? SIDEBAR_EDGE_INSET : 20,
       }}
@@ -226,9 +237,13 @@ export function ListEmptyCard(props: { readonly title: string; readonly detail: 
     <View layout={{ paddingLeft: 16, paddingRight: 16, paddingTop: 8 }}>
       <View
         layout={{ padding: 20 }}
-        style={{ background: theme.card, borderColor: theme.border, cornerRadius: 22 }}
+        style={{
+          background: theme.card,
+          borderColor: theme.border,
+          cornerRadius: WORKSPACE.radius.button,
+        }}
       >
-        <Text fontSize={18} fontWeight="bold" color={theme.foreground}>
+        <Text font="serif" fontSize={18} fontWeight="bold" color={theme.foreground}>
           {props.title}
         </Text>
         <Text
@@ -271,6 +286,7 @@ export function HomeEmptyState(props: {
     >
       <View layout={{ alignSelf: "stretch", maxWidth: 430, alignItems: "center", padding: 32 }}>
         <Text
+          font="serif"
           fontSize={21}
           lineHeight={28}
           fontWeight="bold"
@@ -298,12 +314,12 @@ export function HomeEmptyState(props: {
             onPress={props.action.onPress}
             layout={{
               marginTop: 20,
-              height: 44,
+              minHeight: WORKSPACE.touch,
               paddingLeft: 20,
               paddingRight: 20,
               justifyContent: "center",
             }}
-            style={{ background: theme.primary, cornerRadius: 22 }}
+            style={{ background: theme.primary, cornerRadius: WORKSPACE.radius.button }}
           >
             <Text fontSize={16} fontWeight="semibold" color={theme.primaryForeground}>
               {props.action.label}

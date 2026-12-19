@@ -617,7 +617,6 @@ export interface ThreadStatusPill {
   label: string;
   colorClass: string;
   dotClass: string;
-  breathe: boolean;
 }
 
 type ThreadStatusInput = Pick<
@@ -1037,7 +1036,6 @@ export function resolveThreadStatusPill(input: {
       label: msg("Pending Approval"),
       colorClass: "text-tone-caution",
       dotClass: "bg-tone-caution",
-      breathe: isThreadEnvironmentReachable(thread),
     };
   }
 
@@ -1046,7 +1044,6 @@ export function resolveThreadStatusPill(input: {
       label: msg("Awaiting Input"),
       colorClass: "text-tone-request",
       dotClass: "bg-tone-request",
-      breathe: isThreadEnvironmentReachable(thread),
     };
   }
 
@@ -1061,7 +1058,6 @@ export function resolveThreadStatusPill(input: {
             : msg("Offline"),
       colorClass: "text-sidebar-muted-foreground",
       dotClass: "bg-sidebar-muted-foreground",
-      breathe: false,
     };
   }
 
@@ -1074,7 +1070,6 @@ export function resolveThreadStatusPill(input: {
       label: msg("Working"),
       colorClass: "text-tone-progress",
       dotClass: "bg-tone-progress",
-      breathe: false,
     };
   }
 
@@ -1087,7 +1082,6 @@ export function resolveThreadStatusPill(input: {
       label: msg("Connecting"),
       colorClass: "text-tone-progress",
       dotClass: "bg-tone-progress",
-      breathe: false,
     };
   }
 
@@ -1095,7 +1089,6 @@ export function resolveThreadStatusPill(input: {
     label: msg("Waiting"),
     colorClass: "text-sidebar-muted-foreground",
     dotClass: "bg-sidebar-muted-foreground",
-    breathe: false,
   };
   if (thread.runtime?.status === "running" && thread.blockedOnThreadWait === true) return waiting;
 
@@ -1105,7 +1098,6 @@ export function resolveThreadStatusPill(input: {
       label: msg("Failed"),
       colorClass: "text-tone-negative",
       dotClass: "bg-tone-negative",
-      breathe: false,
     };
   }
 
@@ -1121,7 +1113,6 @@ export function resolveThreadStatusPill(input: {
       label: msg("Plan Ready"),
       colorClass: "text-tone-plan",
       dotClass: "bg-tone-plan",
-      breathe: false,
     };
   }
 
@@ -1130,7 +1121,6 @@ export function resolveThreadStatusPill(input: {
       label: msg("Completed"),
       colorClass: "text-tone-positive",
       dotClass: "bg-tone-positive",
-      breathe: false,
     };
   }
 

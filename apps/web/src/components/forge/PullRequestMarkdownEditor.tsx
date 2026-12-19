@@ -12,16 +12,13 @@ import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
 import { Button } from "../ui/button";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { PullRequestMarkdown } from "./PullRequestMarkdown";
-import {
-  PullRequestMarkdownTextarea,
-  type PullRequestCompletionScope,
-} from "./PullRequestMarkdownTextarea";
+import { Textarea } from "../ui/textarea";
+import { markdownProseDirection } from "~/textDirection";
 
 export function PullRequestMarkdownEditor({
   value,
   cwd,
   environmentId,
-  completionScope,
   threadRef = null,
   placeholder,
   label,
@@ -35,7 +32,6 @@ export function PullRequestMarkdownEditor({
   readonly value: string;
   readonly cwd: string;
   readonly environmentId: EnvironmentId;
-  readonly completionScope: PullRequestCompletionScope | null;
   readonly threadRef?: ScopedThreadRef | null;
   readonly placeholder?: string | undefined;
   readonly label: string;
@@ -118,15 +114,16 @@ export function PullRequestMarkdownEditor({
           )}
         </div>
       ) : (
-        <PullRequestMarkdownTextarea
+        <Textarea
           autoFocus
           disabled={saving}
-          completionScope={completionScope}
+          dir={markdownProseDirection(draft)}
           value={draft}
           rows={6}
           placeholder={placeholder}
           aria-label={label}
-          onValueChange={(next) => {
+          onChange={(event) => {
+            const next = event.currentTarget.value;
             setDraft(next);
             onDraftChange?.(next);
           }}

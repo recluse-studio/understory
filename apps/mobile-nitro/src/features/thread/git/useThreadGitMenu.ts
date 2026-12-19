@@ -197,7 +197,7 @@ export function useThreadGitMenu(input: {
 
   const runQuickAction = () => {
     if (quickAction.disabled || target === null) return;
-    if (quickAction.kind === "open_pr") openExistingPullRequest(navigation, target, status);
+    if (quickAction.kind === "open_pr") openExistingPullRequest(status);
     else if (quickAction.kind === "run_pull") void pullThreadBranch(target);
     else if (quickAction.kind === "run_action" && quickAction.action)
       void runThreadGitActionWithPrompt(

@@ -15,7 +15,7 @@ import { PickerRowContent } from "./ui/picker-row-content";
 
 type ThreadShell = ReturnType<typeof useVisibleThreadShells>[number];
 
-/** Search over an environment's unarchived threads, to link one to a pull request or an issue. */
+/** Search over an environment's unarchived threads, to link one to an issue. */
 export function ThreadLinkPicker({
   environmentId,
   pending,

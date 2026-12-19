@@ -1,3 +1,4 @@
+import { waitingChoices } from "@undrstrytools/client-runtime/state/waiting-choice";
 import { useAtomValue } from "@effect/atom-react";
 import {
   VOICE_RECORDING_LIMIT_SECONDS,
@@ -327,10 +328,12 @@ class GlobalVoiceSession {
 
   private publish(next: VoiceInputSnapshot): void {
     this.snapshot = next;
+    waitingChoices.pause(this, voiceInputBlocksSubmission(next.state));
     for (const listener of this.listeners) listener();
   }
 
   dispose(): void {
+    waitingChoices.pause(this, false);
     this.unsubscribeRoute?.();
     this.unsubscribeRoute = null;
     this.unsubscribeAppState?.();

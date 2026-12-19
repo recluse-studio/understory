@@ -23,13 +23,22 @@ const activityInputs = Atom.make((get) => {
   };
 });
 
+let lastSnapshot: ReturnType<typeof buildAgentActivityWidgetPayload> | undefined;
+
+function updateWidget() {
+  if (!lastSnapshot) return;
+  const { props, expiries } = lastSnapshot;
+  const json = JSON.stringify({ ...props, appearance: appAtomRegistry.get(preferencesAtom).theme });
+  undrstryPlatform().setWidgetSnapshot("AgentActivity", json, expiries);
+}
+
 async function publish(source: LocalAgentActivitySource) {
   const platform = undrstryPlatform();
-  const { props, expiries } = buildAgentActivityWidgetPayload(source, Date.now());
-  const json = JSON.stringify(props);
-  const staleDate = expiries[0];
+  lastSnapshot = buildAgentActivityWidgetPayload(source, Date.now());
+  const staleDate = lastSnapshot.expiries[0];
+  const json = JSON.stringify(lastSnapshot.props);
   try {
-    platform.setWidgetSnapshot("AgentActivity", json, expiries);
+    updateWidget();
   } finally {
     await platform.syncAgentLiveActivity(
       staleDate === undefined ? undefined : json,
@@ -53,10 +62,16 @@ export function installLocalAgentActivity() {
     (input) => void activity.update(input),
     { immediate: true },
   );
+  const stopAppearance = appAtomRegistry.subscribe(
+    Atom.map(preferencesAtom, (prefs) => prefs.theme),
+    updateWidget,
+  );
   const stopForeground = onAppStateChange((state) => {
     if (state === "active") appAtomRegistry.update(foregroundReturns, (count) => count + 1);
   });
   return () => {
+    stopAppearance();
+    lastSnapshot = undefined;
     stopForeground();
     unsubscribe();
     activity.dispose();

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import IconGitMerge from "@tabler/icons-react-native/IconGitMerge";
 import IconGitPullRequestClosed from "@tabler/icons-react-native/IconGitPullRequestClosed";
 import IconGitPullRequestDraft from "@tabler/icons-react-native/IconGitPullRequestDraft";
@@ -39,7 +40,7 @@ function AppSymbolView(props: AppSymbolViewProps) {
         accessibilityLabel={props.accessibilityLabel}
         color={props.tintColor}
         size={props.size}
-        strokeWidth={2}
+        strokeWidth={WORKSPACE.stroke}
         style={props.style}
         testID={props.testID}
       />

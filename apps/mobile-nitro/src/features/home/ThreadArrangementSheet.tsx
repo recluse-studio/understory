@@ -526,6 +526,7 @@ export function ThreadArrangementSheet() {
                   {thread ? (
                     <>
                       <Text
+                        font="serif"
                         fontSize={16}
                         color={theme.foreground}
                         numberOfLines={2}
@@ -639,6 +640,7 @@ export function ThreadArrangementSheet() {
             }}
           >
             <Text
+              font="serif"
               fontSize={16}
               fontWeight="medium"
               color={theme.foreground}

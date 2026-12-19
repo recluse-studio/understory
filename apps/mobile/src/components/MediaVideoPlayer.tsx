@@ -195,7 +195,7 @@ function VideoActionBar(props: {
           }}
           disabled={saveToLibrary.disabled}
           onPress={saveToLibrary.run}
-          className="mr-1 min-h-[44px] justify-center active:opacity-70 android:min-h-[48px]"
+          className="mr-1 min-h-touch justify-center active:opacity-70"
         >
           <View className="flex-row items-center gap-1.5 rounded-full border border-border-subtle bg-secondary px-3 py-1.5">
             {media.saving ? (
@@ -235,7 +235,7 @@ function VideoActionBar(props: {
           }}
           disabled={shareAction.disabled}
           onPress={shareAction.run}
-          className="mr-1 min-h-[44px] justify-center active:opacity-70 android:min-h-[48px]"
+          className="mr-1 min-h-touch justify-center active:opacity-70"
         >
           <View className="flex-row items-center gap-1.5 rounded-full border border-border-subtle bg-secondary px-3 py-1.5">
             {media.sharing ? (
@@ -272,7 +272,7 @@ function VideoActionBar(props: {
           }}
           disabled={shareAction.disabled}
           onPress={shareAction.run}
-          className="size-[44px] items-center justify-center active:opacity-60 android:size-[48px]"
+          className="size-touch items-center justify-center active:opacity-60"
         >
           {media.sharing ? (
             <AppActivityIndicator size="small" colorClassName="accent-foreground-muted" />
@@ -293,7 +293,7 @@ function VideoActionBar(props: {
             accessible
             accessibilityRole="button"
             accessibilityLabel={gt`Media actions`}
-            className="size-[44px] items-center justify-center active:opacity-60 android:size-[48px]"
+            className="size-touch items-center justify-center active:opacity-60"
           >
             <SymbolView name="ellipsis" size={16} tintColorClassName="accent-foreground-muted" />
           </View>

@@ -1,3 +1,4 @@
+import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import {
   AuthPreviewOperateScope,
   type BrowserLinkTarget,
@@ -25,6 +26,7 @@ export interface ResolveLinkTargetInput {
 }
 
 export function resolveLinkTarget(input: ResolveLinkTargetInput): BrowserLinkTarget {
+  if (sourceControlClients.parseChangeRequestUrl(input.url) !== null) return "system";
   if (
     input.event.metaKey ||
     input.event.ctrlKey ||

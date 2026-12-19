@@ -209,6 +209,7 @@ private constructor(
     val style = parseStyle(styleJson)
     val links = parseLinkVariants(linksJson)
     textView.setTextColor(style.bodyColor)
+    textView.typeface = if (style.monospace) Typeface.MONOSPACE else Typeface.SERIF
     textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, style.bodyFontSize)
     textView.setLinkTextColor(style.linkColor)
     val selfRef = WeakReference(this)
@@ -268,8 +269,12 @@ private constructor(
       density: Float,
       softBreaks: Boolean,
       markdown: String,
-    ): String =
-      "${styleJson.hashCode()}:${linksJson.hashCode()}:${density.toRawBits()}:${if (softBreaks) 1 else 0}:$markdown"
+    ): String {
+      val fontScale = AndroidHost.context.resources.configuration.fontScale
+      val breaks = if (softBreaks) 1 else 0
+      return "${styleJson.hashCode()}:${linksJson.hashCode()}:${density.toRawBits()}:" +
+        "$fontScale:$breaks:$markdown"
+    }
 
     private val linkMenuCache = LruCache<String, Map<String, List<LinkMenuItem>>>(16)
 
@@ -402,6 +407,7 @@ private constructor(
           type = parseCssColor(syntaxObj?.optString("type")) ?: 0xFF953800.toInt(),
         )
         MarkdownStyle(
+          monospace = obj.optString("paragraphFontFamily") == "monospace",
           bodyFontSize = obj.optDouble("paragraphFontSize", 16.0).toFloat(),
           bodyLineHeight = obj.optDouble("paragraphLineHeight", 23.0).toFloat(),
           bodyColor = bodyColor,
@@ -424,9 +430,9 @@ private constructor(
             obj.optDouble("h1FontSize", 21.0).toFloat(),
             obj.optDouble("h2FontSize", 19.0).toFloat(),
             obj.optDouble("h3FontSize", 17.0).toFloat(),
-            obj.optDouble("h4FontSize", 15.0).toFloat(),
-            obj.optDouble("h5FontSize", 15.0).toFloat(),
-            obj.optDouble("h6FontSize", 15.0).toFloat(),
+            obj.optDouble("h4FontSize", 16.0).toFloat(),
+            obj.optDouble("h5FontSize", 16.0).toFloat(),
+            obj.optDouble("h6FontSize", 16.0).toFloat(),
           ),
           syntax = syntax,
           isDark = isLightColor(bodyColor),
@@ -618,7 +624,14 @@ private constructor(
       val softBreaks: Boolean,
       val onImageLoaded: (() -> Unit)?,
     ) {
-      val lineHeightPx = ceil(style.bodyLineHeight * density).toInt()
+      private val metrics = AndroidHost.context.resources.displayMetrics
+      val lineHeightPx = ceil(sp(style.bodyLineHeight)).toInt()
+
+      fun sp(value: Float): Float = TypedValue.applyDimension(
+        TypedValue.COMPLEX_UNIT_SP,
+        value,
+        metrics,
+      )
 
       fun dp(value: Float): Int = (value * density).roundToInt()
 
@@ -731,7 +744,7 @@ private constructor(
           val codeEnd = sb.length
           sb.setSpan(TypefaceSpan("monospace"), codeStart, codeEnd, EXCLUSIVE)
           sb.setSpan(
-            AbsoluteSizeSpan((style.codeBlockFontSize * density).roundToInt(), false),
+            AbsoluteSizeSpan(context.sp(style.codeBlockFontSize).roundToInt(), false),
             codeStart,
             codeEnd,
             EXCLUSIVE,
@@ -783,7 +796,7 @@ private constructor(
           val start = sb.length
           appendInline(sb, content, context)
           val end = sb.length
-          val sizePx = (style.headingSizes[level - 1] * density).roundToInt()
+          val sizePx = context.sp(style.headingSizes[level - 1]).roundToInt()
           sb.setSpan(AbsoluteSizeSpan(sizePx, false), start, end, EXCLUSIVE)
           sb.setSpan(StyleSpan(Typeface.BOLD), start, end, EXCLUSIVE)
           setBaseColor(sb, start, end, style.strongColor)
@@ -858,7 +871,7 @@ private constructor(
             }
           }
           sb.setSpan(
-            AbsoluteSizeSpan(((style.bodyFontSize - 1.5f) * density).roundToInt(), false),
+            AbsoluteSizeSpan(context.sp(style.bodyFontSize).roundToInt(), false),
             start,
             sb.length,
             EXCLUSIVE,
@@ -1038,7 +1051,7 @@ private constructor(
         sb.setSpan(
           MarkdownLinkIconSpan(icon, variant?.iconTint, color, style.linkUnderline),
           start + iconStart,
-          start + iconRunEnd(label, iconStart, style.bodyFontSize * context.density),
+          start + iconRunEnd(label, iconStart, context.sp(style.bodyFontSize)),
           EXCLUSIVE,
         )
       }
@@ -1109,7 +1122,7 @@ private constructor(
               val end = sb.length
               sb.setSpan(TypefaceSpan("monospace"), start, end, EXCLUSIVE)
               sb.setSpan(
-                AbsoluteSizeSpan((style.inlineCodeFontSize * density).roundToInt(), false),
+                AbsoluteSizeSpan(context.sp(style.inlineCodeFontSize).roundToInt(), false),
                 start,
                 end,
                 EXCLUSIVE,
@@ -1388,6 +1401,7 @@ private data class SyntaxColors(
 )
 
 private data class MarkdownStyle(
+  val monospace: Boolean = false,
   val bodyFontSize: Float = 16f,
   val bodyLineHeight: Float = 23f,
   val bodyColor: Int = 0xFF18181B.toInt(),
@@ -1634,6 +1648,7 @@ private class MarkdownImageSpan(
   private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = placeholderBg }
   private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     color = placeholderFg
+    typeface = Typeface.MONOSPACE
     textSize = 12f * density
   }
 

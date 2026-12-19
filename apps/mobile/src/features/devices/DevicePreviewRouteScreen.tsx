@@ -336,7 +336,7 @@ export function DevicePreviewScreen({
               <SheetCloseButton accessibilityLabel={gt`Close device preview`} onClose={onClose} />
               <AppText
                 numberOfLines={1}
-                className="flex-1 text-center font-undrstry-medium text-base"
+                className="font-prose flex-1 text-center font-undrstry-medium text-base"
               >
                 {preview?.name ?? gt({ context: "screen title" })`Devices`}
               </AppText>

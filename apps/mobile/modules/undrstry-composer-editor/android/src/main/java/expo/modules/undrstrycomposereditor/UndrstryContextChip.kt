@@ -9,14 +9,12 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.text.TextPaint
 import android.text.TextUtils
-import com.facebook.react.common.assets.ReactFontManager
 import kotlin.math.ceil
 import kotlin.math.min
 
 class UndrstryContextChip(
   content: Content,
   fontSize: Float,
-  chipTypeface: Typeface,
   private val color: Int,
   maximumWidth: Float,
   density: Float
@@ -31,14 +29,14 @@ class UndrstryContextChip(
 
   private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
     textSize = fontSize
-    typeface = chipTypeface
+    typeface = Typeface.MONOSPACE
     color = this@UndrstryContextChip.color
   }
   private val em = fontSize
 
   private val detailPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
     textSize = fontSize * 0.84f
-    typeface = chipTypeface
+    typeface = Typeface.MONOSPACE
     color = this@UndrstryContextChip.color
   }
   private val detailText = if (content.detail.isEmpty()) "" else " ${content.detail}"
@@ -88,18 +86,6 @@ class UndrstryContextChip(
   }
 
   companion object {
-    private const val DM_SANS_MEDIUM = "DMSans-Medium"
-
-    /** Matches the iOS chips: DM Sans text gets DM Sans Medium, anything else the platform medium. */
-    fun typefaceFor(fontFamily: String): Typeface {
-      val fonts = ReactFontManager.getInstance()
-      return if (fontFamily.startsWith("DMSans") && DM_SANS_MEDIUM in fonts.customFontFamilies) {
-        fonts.getTypeface(DM_SANS_MEDIUM, Typeface.NORMAL, null)
-      } else {
-        Typeface.create("sans-serif-medium", Typeface.NORMAL)
-      }
-    }
-
     fun color(
       value: String,
       fallback: Int

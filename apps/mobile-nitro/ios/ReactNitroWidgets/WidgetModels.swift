@@ -85,6 +85,7 @@ struct AgentActivityText: Codable, Hashable, Sendable {
 }
 
 struct AgentActivityPayload: Codable, Hashable, Sendable {
+  var appearance: String?
   var text: AgentActivityText?
   var title: String?
   var subtitle: String?
@@ -125,12 +126,10 @@ enum AgentPhaseStyle {
     if monochrome { return .primary }
     let light = colorScheme == .light
     switch phase {
-    case "waiting_for_approval": return Color(hex: light ? "#d97706" : "#fcd34d")
-    case "waiting_for_input": return Color(hex: light ? "#4f46e5" : "#a5b4fc")
-    case "failed": return Color(hex: light ? "#dc2626" : "#fca5a5")
-    case "completed": return Color(hex: light ? "#059669" : "#6ee7b7")
-    case "stale": return .secondary
-    default: return Color(hex: light ? "#0284c7" : "#7dd3fc")
+    case "waiting_for_approval", "waiting_for_input", "failed":
+      return Color(hex: light ? "#0b0b0e" : "#ecebe6")
+    case "stale": return Color(hex: light ? "#444449" : "#acaba6")
+    default: return Color(hex: light ? "#26262d" : "#c9c7c1")
     }
   }
 
@@ -160,8 +159,7 @@ struct WidgetPalette: Codable, Hashable, Sendable {
 
 struct WidgetTheme: Codable, Hashable, Sendable {
   var mode: String
-  var light: WidgetPalette
-  var dark: WidgetPalette
+  var palette: WidgetPalette?
 }
 
 struct SubscriptionUsageText: Codable, Hashable, Sendable {

@@ -37,7 +37,6 @@ import { cn } from "../../lib/cn";
 import { relativeTime } from "../../lib/time";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
 import { threadListEnvironmentsAtom } from "../../state/presentation";
-import { presentThreadPr } from "../../state/thread-pr-presentation";
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useSavedRemoteConnections } from "../../state/use-remote-environment-registry";
@@ -89,18 +88,6 @@ function useSampleChipContent(): ThreadRowItemContent {
     branch: "undrstry/mobile-workflows",
     isWorktree: true,
     issues: [{ displayKey: "#41" }, { displayKey: "#42" }],
-    pr: presentThreadPr(
-      {
-        number: 18642,
-        title,
-        url: "https://example.com/pull/18642",
-        baseRef: "main",
-        headRef: "undrstry/mobile-workflows",
-        state: "merged",
-      },
-      null,
-      m,
-    ),
     environmentLabel: gt({ context: "sample machine name" })`Studio Mac`,
     environmentMachine: "laptop",
     agents: {
@@ -373,7 +360,6 @@ export function SettingsThreadRowsRouteScreen() {
                       current === selectedThread.id ? null : selectedThread.id,
                     )
                   }
-                  onOpenThreadPullRequests={noop}
                   onDeleteThread={noop}
                   onNewThreadOnBranch={noop}
                   onRenameThread={noop}

@@ -4,12 +4,7 @@ import {
   ComposerEditorView as NativeComposerEditorView,
 } from "app-undrstryuikit";
 import { useLayoutEffect, useRef, useState } from "react";
-import {
-  type FontAsset,
-  registerView,
-  type SharedViewProps,
-  viewPropsSetters,
-} from "nitro-ui-renderer";
+import { registerView, type SharedViewProps, viewPropsSetters } from "nitro-ui-renderer";
 
 export type { ComposerChip, ComposerEditorState };
 
@@ -18,7 +13,6 @@ interface NativeProps extends SharedViewProps {
   textColor?: string;
   placeholderColor?: string;
   fontSize?: number;
-  fontAsset?: string;
   lineHeight?: number;
   contentInsetVertical?: number;
   editable?: boolean;
@@ -49,9 +43,6 @@ const NativeHost = registerView("ComposerEditorView", () => new NativeComposerEd
   },
   fontSize: (view, value) => {
     view.fontSize = value ?? 17;
-  },
-  fontAsset: (view, value) => {
-    view.fontAsset = value ?? "";
   },
   lineHeight: (view, value) => {
     view.lineHeight = value ?? 22;
@@ -98,8 +89,6 @@ export interface ComposerEditorProps extends Pick<SharedViewProps, "layout" | "s
   readonly textColor: string;
   readonly placeholderColor: string;
   readonly fontSize: number;
-  /** The app font for the draft and placeholder (Android); the system face when omitted. */
-  readonly font?: FontAsset | undefined;
   readonly lineHeight: number;
   readonly contentInsetVertical: number;
   readonly editable: boolean;
@@ -174,7 +163,6 @@ export function ComposerEditor(props: ComposerEditorProps) {
       textColor={props.textColor}
       placeholderColor={props.placeholderColor}
       fontSize={props.fontSize}
-      {...(props.font === undefined ? {} : { fontAsset: props.font })}
       lineHeight={props.lineHeight}
       contentInsetVertical={props.contentInsetVertical}
       editable={props.editable}

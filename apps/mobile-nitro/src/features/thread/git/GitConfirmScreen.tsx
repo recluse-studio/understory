@@ -68,6 +68,7 @@ export function GitConfirmScreen() {
             ).toLocaleUpperCase()}
           </Text>
           <Text
+            font="serif"
             fontSize={30}
             fontWeight="bold"
             color={theme.foreground}

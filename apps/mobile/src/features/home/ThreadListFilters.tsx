@@ -30,7 +30,7 @@ export function ThreadListFilters(props: {
       horizontal
       showsHorizontalScrollIndicator={false}
       style={{ marginHorizontal: -props.gutter, overflow: "visible" }}
-      contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 2, paddingBottom: 10, gap: 8 }}
+      contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 4, gap: 8 }}
     >
       <ListFilterMenu
         label={selectedEnvironment?.label ?? gt`All environments`}
@@ -91,13 +91,13 @@ export function ThreadListFilters(props: {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={gt`Reset thread filters`}
-          className="h-8 w-8 items-center justify-center"
+          className="size-touch items-center justify-center"
           onPress={() => {
             props.onEnvironmentChange(null);
             props.onProjectChange(null);
           }}
         >
-          <SymbolView name="xmark.circle.fill" size={18} tintColorClassName="accent-icon-muted" />
+          <SymbolView name="xmark.circle.fill" size={24} tintColorClassName="accent-icon-muted" />
         </Pressable>
       ) : null}
     </ScrollView>

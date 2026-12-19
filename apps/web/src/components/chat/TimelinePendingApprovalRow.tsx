@@ -1,5 +1,7 @@
+import { createWaitingChoiceRef } from "../../lib/waitingChoice";
 import {
   FULL_ACCESS_OVERRIDE_QUESTION,
+  approvalConsequence,
   fullAccessOverrideExplanation,
   PUSH_HOOKS_APPROVAL_LABEL,
   PUSH_HOOKS_APPROVAL_QUESTION,
@@ -56,12 +58,21 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
   const { pushHooks } = approval;
   const label = pushHooks ? PUSH_HOOKS_APPROVAL_LABEL : presentation.label;
   const canRespond = approval.responseCapability === "live";
+  const waitingChoiceRef = createWaitingChoiceRef(approval.requestId, approval.createdAt);
   return (
     <WorkLogRow
       role="group"
       aria-label={m(label)}
+      ref={
+        canRespond &&
+        canOperateThread &&
+        onRespondToApproval &&
+        !respondingRequestIds.includes(approval.requestId)
+          ? waitingChoiceRef
+          : undefined
+      }
       data-v2-item-type="approval_request"
-      data-calm-waiting={canRespond && canOperateThread ? "card" : undefined}
+      data-calm-waiting={canRespond ? "card" : undefined}
       wrapLabel
       icon={
         <ToolActivityIconView
@@ -92,12 +103,25 @@ export const TimelinePendingApprovalRow = memo(function TimelinePendingApprovalR
         {approval.reason ? (
           <span className="text-muted-foreground select-text wrap-anywhere">{approval.reason}</span>
         ) : null}
+        {canRespond ? (
+          <span className="text-secondary-label">
+            {canOperateThread ? (
+              approvalConsequence(approval, m)
+            ) : (
+              <T>Waiting for a connection with permission to respond.</T>
+            )}
+          </span>
+        ) : null}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           {canRespond ? (
             <>
               <span className="inline-flex items-center gap-1 text-warning">
                 <ShieldIcon aria-hidden className="size-3 shrink-0" />
-                <T>Waiting for approval</T>
+                {respondingRequestIds.includes(approval.requestId) ? (
+                  <T>Approval</T>
+                ) : (
+                  <T>Waiting for approval</T>
+                )}
               </span>
               {onRespondToApproval ? (
                 <div className="flex flex-wrap items-center gap-2">

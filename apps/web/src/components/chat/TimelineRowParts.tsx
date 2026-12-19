@@ -1,5 +1,4 @@
 import { useMessages } from "@undrstrytools/client-runtime/en";
-import { type ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { type TimestampFormat } from "@undrstrytools/contracts/settings";
 import { formatChatTimestampTooltip, formatDayAwareTimestamp } from "../../timestampFormat";
@@ -39,26 +38,5 @@ export function TimelineRowTimestamp({
     >
       {formatDayAwareTimestamp(createdAt, timestampFormat, undefined, undefined, m)}
     </SharedTooltipTrigger>
-  );
-}
-
-export function ActivityOverlay({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <span
-      aria-hidden
-      data-activity-overlay
-      className={cn(
-        "pointer-events-none absolute inset-0 block select-none text-foreground",
-        className,
-      )}
-    >
-      {children}
-    </span>
   );
 }

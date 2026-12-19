@@ -142,7 +142,7 @@ function BackgroundActivityAdvancedDialog({
                 <div className="text-sm font-medium">
                   <T>Shared policy</T>
                 </div>
-                <p className="text-xs leading-relaxed text-muted-foreground">
+                <p className="text-xs leading-relaxed text-(--poise-mid) selection:bg-(--poise-bone)/15">
                   <T>Controls whether background work may run after a subscribed interval fires.</T>
                 </p>
               </div>

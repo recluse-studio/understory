@@ -11,12 +11,12 @@ import { defaultMinSize, height, size, width } from "@expo/ui/jetpack-compose/mo
 import { View } from "react-native";
 import { useAndroidControlSizing } from "./useAndroidControlSizing";
 import { useAppearancePreferences } from "../../features/settings/appearance/AppearancePreferencesProvider";
-import { useScaledTextRole } from "../../features/settings/appearance/useScaledTextRole";
+import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import { SymbolView } from "./AppSymbol";
 
 export function FloatingActionButton(props: FloatingActionButtonProps) {
   const { themeVariables: colors } = useAppearancePreferences();
-  const typography = useScaledTextRole("footnote");
+  const typography = MOBILE_TYPOGRAPHY.footnote;
   const { scale, iconSize: standardIconSize, fabSize, largeFabSize } = useAndroidControlSizing();
   const buttonSize = props.variant === "large" ? largeFabSize : fabSize;
   const primary = props.tone === "primary";

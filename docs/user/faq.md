@@ -10,7 +10,7 @@ Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Pi
 
 - **Bring your own subscription**: Use Claude, Codex, and every other agent you already have installed in one place.
 - **Remote-first**: Run `undrstry up` on any box and drive it from anywhere.
-- **Native mobile app**: Approve steps, review PRs, and steer threads from iOS and Android.
+- **Native mobile app**: Approve steps, review changes, and steer threads from iOS and Android.
 - **Open source (MIT)**: Fork the source code under your own branding if you ever want something different.
 
 ## Can I use Understory with my Claude Code subscription?
@@ -23,7 +23,7 @@ Understory is free to self-host. You pay your own model and agent providers.
 
 ## Can I fork or redistribute Understory?
 
-Yes, for the source code. The [MIT License](https://github.com/pingdotgg/undrstrycode/blob/main/LICENSE) covers source code only—not Understory's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Undrstry Tools, Inc. See [TRADEMARK.md](https://github.com/pingdotgg/undrstrycode/blob/main/TRADEMARK.md).
+Yes, for the source code. The [MIT License](../../LICENSE) covers source code only—not Understory's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with Undrstry Tools, Inc. See [TRADEMARK.md](../../TRADEMARK.md).
 
 ## Can I connect more than one machine?
 
@@ -39,7 +39,7 @@ Keep Understory running on the host and create a one-time link in **Settings →
 
 ## How do I use Understory on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/undrstry-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=com.undrstrytools.undrstrycode) app and connect it to your computer with a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Open your iOS or Android build and use a [pairing link](./remote-access.md) to connect to the computer running Understory. Keep that computer awake while using the phone.
 
 ## Why does my connection keep dropping?
 
@@ -63,7 +63,7 @@ No. Understory focuses on frontier coding agents.
 
 ## Does my code go to Undrstry servers?
 
-No. Code and prompts go directly from your machine to your chosen provider. With Undrstry Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); Undrstry's relay coordinates the link without proxying your HTTP/WebSocket sessions.
+No. Code and prompts go directly from your machine to your chosen provider. Other devices [connect directly to your machine](./remote-access.md).
 
 Understory sends basic product usage events (provider, model, token totals—no prompts or file contents). Disable with `UNDRSTRYCODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1`. See [Product usage data](./telemetry.md).
 
@@ -77,7 +77,7 @@ Yes—on-device speech on iOS, Android, and macOS 26+ desktop, or via a paired e
 
 ## Does it work on Windows, Mac, and Linux?
 
-Yes, all three (desktop app and CLI). Note: there is no standalone `undrstry` binary for Intel Macs (use the desktop app there), and Windows users can also run agents inside WSL. See [Install](./install.md).
+Yes. Understory runs on Windows, macOS and Linux. See [Install Understory](./install.md) for build instructions.
 
 ## Why is my provider not showing up?
 

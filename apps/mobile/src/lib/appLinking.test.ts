@@ -163,7 +163,7 @@ describe("retired settings links", () => {
     "undrstrycode://settings",
     "undrstrycode://threads/env/id/files/settings/language",
     "https://app.undrstry.codes/threads/env/id/files/settings/auth",
-    "https://app.undrstry.codes/settings/notifications",
+    "undrstrycode://settings/notifications",
   ])("still handles %s", (url) => {
     expect(shouldHandleAppLink(url)).toBe(true);
   });

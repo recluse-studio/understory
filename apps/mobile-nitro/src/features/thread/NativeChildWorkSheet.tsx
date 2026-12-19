@@ -84,7 +84,7 @@ function NativeChild(props: { readonly child: OrchestrationV2NativeChildWork }) 
       <Text fontSize={14} fontWeight="bold" color={theme.foreground}>
         {child.role || m(msg("Subagent"))}
       </Text>
-      <Text fontSize={14} lineHeight={20} color={theme.secondary}>
+      <Text font="serif" fontSize={16} lineHeight={23} color={theme.secondary}>
         {child.prompt}
       </Text>
       {child.truncated ? (

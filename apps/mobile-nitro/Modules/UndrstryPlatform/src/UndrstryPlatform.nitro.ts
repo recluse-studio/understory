@@ -53,6 +53,9 @@ export interface IncomingSharePayload {
 export declare class UndrstryPlatform extends HybridObject {
   public constructor();
 
+  /** Mirrors the saved choice for the native window before the preferences file loads. */
+  setLaunchAppearance(light: boolean): void;
+
   /** Emits a native trace event for a fixed startup milestone. */
   markStartupPhase(phase: string): void;
 
@@ -186,17 +189,8 @@ export declare class UndrstryPlatform extends HybridObject {
     listener: ((x: number, y: number, z: number, timestampMs: number) => void) | undefined,
   ): void;
 
-  /** Whether Material You dynamic system colors are available on this device (Android 12+). */
-  isSystemColorsAvailable(): boolean;
-
-  /** JSON `{ light, dark }` Material You palettes from Android system colors, or `""` when unavailable. */
-  getSystemColorPalettesJson(): string;
-
   /** Device manufacturer (e.g. `"Apple"`, `"samsung"`, `"Google"`). */
   deviceManufacturer(): string;
-
-  /** Registers a bundled Nitro font asset with the system font manager for native views. */
-  registerFontAsset(assetName: string): boolean;
 
   /**
    * Publishes a JSON widget snapshot for `kind` (`AgentActivity` or `SubscriptionUsage`) and asks

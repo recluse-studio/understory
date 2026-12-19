@@ -1,7 +1,8 @@
-import { Text } from "nitro-ui-renderer";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
+import { Text, View } from "nitro-ui-renderer";
 
 import { Icon } from "./Icon.tsx";
-import { Pressable } from "./Pressable.tsx";
+import { MenuOverlay } from "./MenuButton.tsx";
 import { type Theme, useTheme } from "./theme.ts";
 
 export type ButtonTone = "primary" | "secondary" | "danger" | "text";
@@ -19,7 +20,6 @@ function toneColors(theme: Theme, tone: ButtonTone) {
   }
 }
 
-/** apps/mobile's Button: a 44 pt capsule in one of its tones, muted while disabled. */
 export function Button(props: {
   readonly label: string;
   readonly onPress: () => void;
@@ -35,23 +35,21 @@ export function Button(props: {
   const background = disabled ? theme.subtleStrong : colors.background;
   const foreground = disabled ? theme.muted : colors.foreground;
   return (
-    <Pressable
-      onPress={() => {
-        if (!disabled) props.onPress();
-      }}
+    <View
       layout={{
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
         gap: 8,
-        minHeight: props.compact ? 40 : 44,
-        paddingLeft: props.compact ? 20 : 24,
-        paddingRight: props.compact ? 20 : 24,
+        minHeight: WORKSPACE.touch,
+        minWidth: WORKSPACE.touch,
+        paddingLeft: props.compact ? WORKSPACE.gutter : WORKSPACE.wideGutter,
+        paddingRight: props.compact ? WORKSPACE.gutter : WORKSPACE.wideGutter,
         alignSelf: props.fullWidth ? "stretch" : "flex-start",
       }}
-      style={background === undefined ? {} : { background, cornerRadius: 22 }}
+      style={background === undefined ? {} : { background, cornerRadius: WORKSPACE.radius.button }}
     >
-      {props.icon ? <Icon name={props.icon} size={18} color={foreground} /> : null}
+      {props.icon ? <Icon name={props.icon} size={WORKSPACE.icon} color={foreground} /> : null}
       <Text
         fontSize={16}
         fontWeight="medium"
@@ -61,6 +59,7 @@ export function Button(props: {
       >
         {props.label}
       </Text>
-    </Pressable>
+      {disabled ? null : <MenuOverlay accessibilityTitle={props.label} onPress={props.onPress} />}
+    </View>
   );
 }

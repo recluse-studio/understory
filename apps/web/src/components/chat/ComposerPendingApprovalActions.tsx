@@ -1,3 +1,6 @@
+import { safeApprovalOrder } from "@undrstrytools/client-runtime/state/thread-requests";
+import { DELAYED_MS } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { useDelayedStatus } from "../../hooks/useDelayedStatus";
 import {
   type ProviderApprovalDecision,
   type ProviderApprovalOption,
@@ -54,15 +57,34 @@ export const ComposerPendingApprovalActions = memo(function ComposerPendingAppro
   const options: ReadonlyArray<ProviderApprovalOption> =
     providerOptions ??
     DEFAULT_APPROVAL_OPTIONS.map((option) => ({ ...option, label: m(option.label) }));
-  const primaryOptions = options.filter(
-    (option) => option.decision === "decline" || option.decision === "accept",
+  const delayed = useDelayedStatus(requestId, isResponding ? true : null, DELAYED_MS);
+  const ordered = safeApprovalOrder(options);
+  const primaryOptions = ordered.filter(
+    (option) =>
+      option.decision === "decline" || option.decision === "cancel" || option.decision === "accept",
   );
-  const moreOptions = options.filter(
-    (option) => option.decision !== "decline" && option.decision !== "accept",
+  const moreOptions = ordered.filter(
+    (option) => option.decision === "acceptAlways" || option.decision === "acceptForSession",
   );
 
   return (
     <>
+      {primaryOptions.some((option) => option.warning) ? (
+        <span className="basis-full text-sm text-warning">
+          {Array.from(new Set(primaryOptions.map((option) => option.warning).filter(Boolean))).join(
+            " ",
+          )}
+        </span>
+      ) : null}
+      {isResponding ? (
+        <span role="status" className="text-muted-foreground">
+          {disabled
+            ? gt`Reconnecting to check the decision…`
+            : delayed
+              ? gt`Still checking the decision. Check your connection.`
+              : gt`Confirming decision…`}
+        </span>
+      ) : null}
       {primaryOptions.map((option) => {
         const buttonProps = {
           disabled: disabled || isResponding || !canRespond,
@@ -118,7 +140,12 @@ export const ComposerPendingApprovalActions = memo(function ComposerPendingAppro
                   }}
                 >
                   {option.warning ? <TriangleAlertIcon className="size-3 text-warning" /> : null}
-                  <span className="min-w-0 whitespace-normal wrap-break-word">{option.label}</span>
+                  <span className="min-w-0 whitespace-normal wrap-break-word">
+                    {option.label}
+                    {option.warning ? (
+                      <span className="block text-sm text-warning">{option.warning}</span>
+                    ) : null}
+                  </span>
                 </MenuItem>
               );
               return option.warning ? (

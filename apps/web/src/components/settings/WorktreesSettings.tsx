@@ -63,12 +63,16 @@ export function WorktreesSettingsPanel() {
   return (
     <SettingsPageContainer>
       <SettingsSection
+        className="text-(--poise-ink) selection:bg-(--poise-bone)/15"
         id="worktree-creation"
         title={gt({ context: "settings section about creating worktrees" })`Creation`}
       >
         {!isProjectScope && <WorktreesDirectoryRow />}
         <StartFromRemoteRow />
-        <AdvancedSettings targetIds={[searchableSetting("worktree-submodules").id]}>
+        <AdvancedSettings
+          label={gt`Submodule handling`}
+          targetIds={[searchableSetting("worktree-submodules").id]}
+        >
           <WorktreeSubmodulesRow />
         </AdvancedSettings>
       </SettingsSection>

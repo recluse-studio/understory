@@ -10,17 +10,17 @@ struct AgentActivityLiveActivity: Widget {
       let model = AgentActivityLiveModel(context: context)
       return DynamicIsland {
         DynamicIslandExpandedRegion(.leading) {
-          HStack(spacing: 5) {
+          HStack(spacing: 4) {
             UndrstryMarkLogo(height: 15, color: model.tint(for: .dark, monochrome: false))
             Text(model.allDone || context.isStale ? model.activeLabel : "\(model.activeCount)")
-              .font(.system(size: 13, weight: .bold))
+              .font(.system(.footnote, design: .monospaced, weight: .bold))
               .foregroundStyle(model.tint(for: .dark, monochrome: false))
           }
           .padding(.leading, 4)
           .padding(.vertical, 4)
         }
         DynamicIslandExpandedRegion(.bottom) {
-          VStack(alignment: .leading, spacing: 5) {
+          VStack(alignment: .leading, spacing: 4) {
             ForEach(Array(model.ordered.prefix(3).enumerated()), id: \.offset) { _, row in
               AgentActivityCompactRow(
                 row: row,
@@ -48,7 +48,7 @@ struct AgentActivityLiveActivity: Widget {
             .widgetURL(model.deepLinkURL)
         } else {
           Text(model.compactTrailingLabel)
-            .font(.system(size: 11, weight: .semibold))
+            .font(.system(.caption, design: .monospaced, weight: .semibold))
             .foregroundStyle(model.tint(for: .dark, monochrome: false))
             .lineLimit(1)
             .minimumScaleFactor(0.5)
@@ -261,24 +261,24 @@ private struct AgentActivityMediumBanner: View {
       monochrome: monochrome,
       isLuminanceReduced: isLuminanceReduced
     )
-    VStack(alignment: .leading, spacing: 6) {
+    VStack(alignment: .leading, spacing: 4) {
       ZStack {
         HStack(spacing: 0) {
           UndrstryMarkLogo(height: 13, color: .primary)
           Spacer(minLength: 0)
         }
-        HStack(spacing: 6) {
+        HStack(spacing: 4) {
           Spacer(minLength: 0)
           Text(model.agentsLabel)
-            .font(.system(size: 13, weight: .semibold))
+            .font(.system(.footnote, design: .monospaced, weight: .semibold))
             .foregroundStyle(model.allDone ? headerColor : .primary)
             .lineLimit(1)
           if !model.attentionSuffix.isEmpty {
             Text("·")
-              .font(.system(size: 13))
+              .font(.system(.footnote, design: .monospaced))
               .foregroundStyle(.secondary)
             Text(model.attentionSuffix)
-              .font(.system(size: 13, weight: .semibold))
+              .font(.system(.footnote, design: .monospaced, weight: .semibold))
               .foregroundStyle(headerColor)
               .lineLimit(1)
           }
@@ -294,7 +294,7 @@ private struct AgentActivityMediumBanner: View {
         )
       }
     }
-    .padding(14)
+    .padding(12)
     .widgetURL(model.deepLinkURL)
   }
 }
@@ -311,24 +311,24 @@ private struct AgentActivitySmallBanner: View {
       monochrome: monochrome,
       isLuminanceReduced: isLuminanceReduced
     )
-    VStack(alignment: .leading, spacing: 5) {
-      HStack(spacing: 7) {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack(spacing: 8) {
         UndrstryMarkLogo(height: 14, color: .primary)
         Text(model.attentionRows.isEmpty ? model.activeLabel : model.summary)
-          .font(.system(size: 13, weight: .bold))
+          .font(.system(.footnote, design: .monospaced, weight: .bold))
           .foregroundStyle(headerColor)
           .lineLimit(1)
         Spacer(minLength: 6)
       }
       if let row = model.ordered.first {
-        HStack(spacing: 7) {
+        HStack(spacing: 8) {
           Text(row.threadTitle)
-            .font(.system(size: 12, weight: .semibold))
+            .font(.custom("IowanOldStyle-Bold", size: 16, relativeTo: .body))
             .foregroundStyle(.primary)
             .lineLimit(1)
           Spacer(minLength: 6)
           Text(row.status)
-            .font(.system(size: 11))
+            .font(.system(.caption, design: .monospaced))
             .foregroundStyle(
               AgentPhaseStyle.color(
                 row.phase,
@@ -341,7 +341,7 @@ private struct AgentActivitySmallBanner: View {
         }
       }
     }
-    .padding(10)
+    .padding(12)
     .widgetURL(model.deepLinkURL)
   }
 }
@@ -353,18 +353,18 @@ private struct AgentActivityCompactRow: View {
   let isLuminanceReduced: Bool
 
   var body: some View {
-    HStack(spacing: 7) {
+    HStack(spacing: 8) {
       Text(row.threadTitle)
-        .font(.system(size: 13, weight: .semibold))
+        .font(.custom("IowanOldStyle-Bold", size: 16, relativeTo: .body))
         .foregroundStyle(.primary)
         .lineLimit(1)
       Text(row.projectTitle)
-        .font(.system(size: 11))
+        .font(.system(.caption, design: .monospaced))
         .foregroundStyle(.secondary)
         .lineLimit(1)
       Spacer(minLength: 8)
       Text(row.status)
-        .font(.system(size: 11, weight: .semibold))
+        .font(.system(.caption, design: .monospaced, weight: .semibold))
         .foregroundStyle(
           AgentPhaseStyle.color(
             row.phase,

@@ -11,7 +11,7 @@ import { republishAgentActivityWidget } from "./publishAgentActivityWidget";
 import { publishSubscriptionUsage } from "./publishSubscriptionUsage";
 import { buildSubscriptionUsageSnapshot } from "./subscriptionUsageSnapshot";
 import { useSubscriptionUsageWidgetInstalled } from "./subscriptionUsageWidgetPresence";
-import { createWidgetTheme } from "./widgetTheme";
+import { createWidgetTheme } from "@undrstrytools/shared/mobileTheme";
 import type { MessageResolver } from "../i18n/messages";
 
 // Isolate quota changes from the much busier thread/config presentation stream.
@@ -45,15 +45,9 @@ function SubscriptionUsagePublisher({
   readonly locale: string;
   readonly resolve: MessageResolver;
 }) {
-  const {
-    themeMode,
-    themeAppearance,
-    themeVariablesByAppearance,
-    isReady: appearanceReady,
-  } = useAppearancePreferences();
+  const { themeAppearance, isReady: appearanceReady } = useAppearancePreferences();
   const catalog = useAtomValue(environmentCatalog.catalogValueAtom);
   const snapshot = useAtomValue(snapshotAtom(locale, resolve));
-  const androidAppearance = Platform.OS === "android" ? themeAppearance : null;
   // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- publishes subscription usage and theme to the native home screen widget
   useEffect(() => {
     if (!catalog.isReady || !appearanceReady) return;
@@ -61,39 +55,35 @@ function SubscriptionUsagePublisher({
       .then(() =>
         publishSubscriptionUsage({
           ...snapshot,
-          theme: createWidgetTheme(themeMode, themeVariablesByAppearance),
+          theme: createWidgetTheme(themeAppearance),
         }),
       )
       .catch((error: unknown) => {
         console.warn("Could not update subscription usage widget", error);
       });
-  }, [
-    catalog.isReady,
-    appearanceReady,
-    snapshot,
-    themeMode,
-    themeVariablesByAppearance,
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Android stores resolved colors; System appearance changes must republish them.
-    androidAppearance,
-  ]);
+  }, [catalog.isReady, appearanceReady, snapshot, themeAppearance]);
   return null;
 }
 
 export function SubscriptionUsageCoordinator() {
   const resolve = useMessages();
   const locale = useLocale();
+  const { themeAppearance, isReady } = useAppearancePreferences();
   const widgetInstalled = useSubscriptionUsageWidgetInstalled();
   const republishActivity = useEffectEvent(() => {
-    republishAgentActivityWidget(resolve).catch((error: unknown) => {
+    if (!isReady) return;
+    republishAgentActivityWidget(resolve, themeAppearance).catch((error: unknown) => {
       console.warn("Could not update agent activity widget", error);
     });
   });
-  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- republishes the agent activity widget's copy in the new UI language
+  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- republishes the agent activity widget when copy or appearance changes
   useEffect(
     () => republishActivity(),
     [
-      // oxlint-disable-next-line react/exhaustive-effect-dependencies -- the widget's copy follows the UI language.
+      // oxlint-disable-next-line react/exhaustive-effect-dependencies -- trigger an update without resetting the activity deadline.
       locale,
+      themeAppearance,
+      isReady,
     ],
   );
   if (!widgetInstalled) return null;

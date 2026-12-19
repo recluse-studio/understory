@@ -21,7 +21,7 @@ import { sourceControlEnvironment } from "../../state/sourceControl";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { formatShortTimestamp } from "../../timestampFormat";
 import { Button, InlineButton } from "../ui/button";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { RedactedSensitiveText } from "./RedactedSensitiveText";
 
 type SignInState =
@@ -211,7 +211,7 @@ export function SourceControlAppSignInSettings({
         disabled={!canSignIn || state.status === "starting"}
         onClick={() => void signIn()}
       >
-        {state.status === "starting" ? <Spinner /> : null}
+        {state.status === "starting" ? <BusyMark /> : null}
         {state.status === "failed" ? gt`Try again` : gt`Sign in with GitHub`}
       </Button>
     );
@@ -227,7 +227,9 @@ export function SourceControlAppSignInSettings({
       <div className="flex items-center gap-3 p-3">
         <AppMark signedIn={signedIn} />
         <div className="min-w-0 flex-1 space-y-0.5">
-          <p className="text-sm font-medium text-foreground">{appSignIn.appName}</p>
+          <p className="text-sm font-medium text-(--poise-ink) selection:bg-(--poise-bone)/15">
+            {appSignIn.appName}
+          </p>
           <div className="text-xs text-muted-foreground">{subtitle}</div>
         </div>
         <div className="shrink-0">{action}</div>

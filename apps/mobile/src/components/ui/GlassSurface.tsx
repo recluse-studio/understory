@@ -51,7 +51,7 @@ export function GlassSurface({
   const supportsGlass = Platform.OS === "ios" && isGlassEffectAPIAvailable();
   const hasShadow = chrome !== "none" && Platform.OS !== "android";
   const surfaceStyle: ViewStyle = {
-    borderRadius: MOBILE_SHAPE.glass,
+    borderRadius: MOBILE_SHAPE.panel,
     overflow: "hidden",
     shadowColor: hasShadow ? "#000000" : "transparent",
     shadowOpacity: hasShadow ? (isDarkMode ? 0.22 : 0.08) : 0,

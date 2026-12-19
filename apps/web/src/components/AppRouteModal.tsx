@@ -1,6 +1,6 @@
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { T, useGT } from "@undrstrytools/client-runtime/en";
-import { XIcon } from "lucide-react";
+import { CheckIcon, XIcon } from "lucide-react";
 import { useRouter } from "@tanstack/react-router";
 import {
   useEffect,
@@ -29,10 +29,12 @@ import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 export function AppRouteModal({
   label,
   actionsRef,
+  compact = false,
   children,
 }: {
   label: string;
   actionsRef?: RefObject<DialogPrimitive.Root.Actions | null>;
+  compact?: boolean;
   children: ReactNode;
 }) {
   const closeAppModal = useCloseAppModal();
@@ -116,7 +118,7 @@ export function AppRouteModal({
           }
           // Electron hit-tests drag regions under the backdrop regardless of z-index; without
           // this, presses above the modal move the window instead of dismissing it.
-          className="fixed inset-0 z-50 flex items-center justify-center [-webkit-app-region:no-drag] sm:p-6 sm:pt-(--app-modal-sm-top) lg:p-10"
+          className="fixed inset-0 z-50 flex items-center justify-center [-webkit-app-region:no-drag] sm:p-5 sm:pt-(--app-modal-sm-top) lg:p-10"
           onPointerDown={(event) => {
             backdropPressRef.current = event.target === event.currentTarget;
           }}
@@ -152,7 +154,11 @@ export function AppRouteModal({
             aria-label={label}
             data-slot="dialog-popup"
             data-app-modal=""
-            className="relative flex size-full min-h-0 min-w-0 flex-col overflow-hidden bg-background max-sm:pt-(--app-modal-top-inset) max-sm:pb-safe text-foreground outline-none transition-[opacity,scale] duration-150 ease-out [-webkit-app-region:no-drag] data-ending-style:scale-[0.985] data-ending-style:opacity-0 data-starting-style:scale-[0.985] data-starting-style:opacity-0 sm:max-h-[60rem] sm:max-w-[80rem] sm:rounded-2xl sm:border sm:shadow-2xl/40"
+            className={
+              compact
+                ? "relative flex w-full min-h-0 min-w-0 flex-col overflow-hidden bg-(--poise-ground) max-sm:size-full max-sm:pt-(--app-modal-top-inset) max-sm:pb-safe text-(--poise-ink) outline-none transition-opacity ease-out [-webkit-app-region:no-drag] data-ending-style:opacity-0 data-starting-style:opacity-0 sm:max-h-[46rem] sm:max-w-[42.5rem] sm:rounded-(--poise-sheet) sm:shadow-2xl/40 forced-colors:border forced-colors:border-current"
+                : "relative flex size-full min-h-0 min-w-0 flex-col overflow-hidden bg-(--poise-ground) max-sm:pt-(--app-modal-top-inset) max-sm:pb-safe text-(--poise-ink) outline-none transition-opacity ease-out [-webkit-app-region:no-drag] data-ending-style:opacity-0 data-starting-style:opacity-0 sm:max-h-[60rem] sm:max-w-[80rem] sm:rounded-(--poise-sheet) sm:shadow-2xl/40 forced-colors:border forced-colors:border-current"
+            }
           >
             {/* The emptied strip still moves the window, as the titlebar it replaces does. */}
             <div
@@ -192,5 +198,47 @@ export function AppRouteModalClose() {
     >
       <XIcon />
     </SharedTooltipTrigger>
+  );
+}
+
+export function AppRouteModalWoodlandClose({
+  ariaLabel,
+  className,
+}: {
+  ariaLabel?: string;
+  className?: string;
+}) {
+  const gt = useGT();
+  return (
+    <DialogPrimitive.Close
+      aria-label={ariaLabel ?? gt`Close`}
+      className={
+        className ??
+        "inline-flex size-11 items-center justify-center rounded-xl text-(--poise-ink) opacity-80 transition-colors duration-140 hover:bg-(--poise-wash) hover:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--poise-bone) motion-reduce:transition-none"
+      }
+    >
+      <XIcon className="size-4.5" aria-hidden="true" />
+    </DialogPrimitive.Close>
+  );
+}
+
+export function AppRouteModalWoodlandConfirm({
+  ariaLabel,
+  className,
+}: {
+  ariaLabel?: string;
+  className?: string;
+}) {
+  const gt = useGT();
+  return (
+    <DialogPrimitive.Close
+      aria-label={ariaLabel ?? gt`Done`}
+      className={
+        className ??
+        "inline-flex size-11 items-center justify-center rounded-xl bg-(--poise-lift) text-(--poise-bone) transition-colors duration-140 hover:bg-(--poise-overlay) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--poise-bone) motion-reduce:transition-none"
+      }
+    >
+      <CheckIcon className="size-4.5" aria-hidden="true" />
+    </DialogPrimitive.Close>
   );
 }

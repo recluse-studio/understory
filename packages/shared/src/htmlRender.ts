@@ -4,6 +4,7 @@ import {
   type ThemeAppearance,
   type ThemeColors,
 } from "./themePalettes.ts";
+import { MONO_FONT_STACK, READING_FONT_STACK } from "./typography.ts";
 import { EVENT_CODE_SHORTCUT_KEYS } from "./keybindings.ts";
 
 export const HTML_RENDER_TOOL_NAME = "html_render";
@@ -133,23 +134,6 @@ export function clampHtmlRenderHeight(height: number): number {
   return Math.min(HTML_RENDER_MAX_HEIGHT, Math.max(HTML_RENDER_MIN_HEIGHT, Math.round(height)));
 }
 
-export interface HtmlRenderFonts {
-  readonly sans: string;
-  readonly mono: string;
-}
-
-export const HTML_RENDER_DEFAULT_FONTS: HtmlRenderFonts = {
-  sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
-  // Concrete names only: some engines alias `ui-monospace` to the proportional UI font.
-  mono: '"SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace',
-};
-
-/** Arial-metric substitutes keep measured wrapping close to client system fonts. */
-export const HTML_RENDER_MEASURE_FONTS: HtmlRenderFonts = {
-  sans: '"Liberation Sans", Arimo, Arial, Helvetica, sans-serif',
-  mono: '"Liberation Mono", Cousine, Menlo, Consolas, monospace',
-};
-
 export interface HtmlRenderTheme {
   readonly appearance: ThemeAppearance;
   readonly variables: Readonly<Record<string, string>>;
@@ -208,11 +192,7 @@ function graphicColorOn(color: string, background: string): string {
 }
 
 /** Uses app tokens, except --accent is the brand color rather than a neutral hover surface. */
-export function htmlRenderTheme(
-  colors: ThemeColors,
-  appearance: ThemeAppearance,
-  fonts: HtmlRenderFonts = HTML_RENDER_DEFAULT_FONTS,
-): HtmlRenderTheme {
+export function htmlRenderTheme(colors: ThemeColors, appearance: ThemeAppearance): HtmlRenderTheme {
   const fixed = FIXED_COLORS[appearance];
   const accent = graphicColorOn(colors.accent, colors.canvas);
   return {
@@ -252,8 +232,8 @@ export function htmlRenderTheme(
       "--chart-1": accent,
       ...Object.fromEntries(fixed.chart.map((color, index) => [`--chart-${index + 2}`, color])),
       "--radius": "0.625rem",
-      "--font-sans": fonts.sans,
-      "--font-mono": fonts.mono,
+      "--font-sans": READING_FONT_STACK,
+      "--font-mono": MONO_FONT_STACK,
     },
   };
 }
@@ -453,8 +433,8 @@ export function htmlRenderThemeMessage(theme: HtmlRenderTheme) {
 }
 
 const BASE_CSS =
-  "html{box-sizing:border-box;padding:8px;background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;scrollbar-width:none}" +
-  "html::-webkit-scrollbar{display:none}body{margin:0}code,kbd,pre,samp{font-family:var(--font-mono)}" +
+  "html{box-sizing:border-box;padding:8px;background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:max(16px,100%);line-height:1.5;scrollbar-width:none}" +
+  "html::-webkit-scrollbar{display:none}body{margin:0}code,kbd,pre,samp,button,label,select{font-family:var(--font-mono)}input,textarea{font:inherit}" +
   // Focus outlines paint inside the element, so the frame edge never clips them.
   ":where(:focus-visible){outline:2px solid var(--ring)}:focus-visible{outline-width:2px!important;outline-offset:-2px!important}" +
   ":where(img:not(a[href] img,button img)){cursor:zoom-in}";

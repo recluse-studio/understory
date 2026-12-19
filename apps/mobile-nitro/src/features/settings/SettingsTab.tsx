@@ -18,7 +18,6 @@ import {
   AboutScreen,
   ClientStorageScreen,
   DiagnosticsScreen,
-  LegalScreen,
   LicenseDetailScreen,
   LicensesScreen,
 } from "./AboutScreens.tsx";
@@ -259,11 +258,6 @@ export function SettingsTab() {
         options={{ title: m(msg("License notice")) }}
       />
       <SettingsStack.Screen
-        name="Legal"
-        component={LegalScreen}
-        options={{ title: m(msg({ context: "legal documents page title" })`Legal`) }}
-      />
-      <SettingsStack.Screen
         name="Labs"
         component={StandardLabsScreen}
         getId={() => "Labs"}
@@ -280,12 +274,6 @@ export function SettingsTab() {
         component={HomeScreen}
         getId={() => "OverflowChats"}
         options={{ title: m(msg({ context: "navigation tab, list of chat threads" })`Chats`) }}
-      />
-      <SettingsStack.Screen
-        name="OverflowPullRequests"
-        component={IssuesScreen}
-        getId={() => "OverflowPullRequests"}
-        options={{ title: m(msg("Pull requests")) }}
       />
       <SettingsStack.Screen
         name="OverflowIssues"

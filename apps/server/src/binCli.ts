@@ -39,33 +39,22 @@ import { statusCommand, upCommand } from "./cli/up.ts";
 
 const layerCliRuntime = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer);
 
-const connectPublicConfigMissingMessage =
-  "Undrstry Connect commands are unavailable: this build is missing Undrstry Connect public configuration.";
-
-class ConnectPublicConfigMissingError extends CliError.UserError {
-  override get message() {
-    return connectPublicConfigMissingMessage;
-  }
-}
-
-const connectUnavailableCommand = Command.make("connect", {
+const retiredConnectCommand = Command.make("connect", {
   command: Argument.String("command").pipe(Argument.variadic),
 }).pipe(
-  Command.withDescription(
-    "Undrstry Connect is unavailable in builds without public configuration.",
-  ),
   Command.unlisted,
   Command.withHandler(() =>
     Effect.fail(
-      new CliError.ShowHelp({
-        commandPath: ["undrstry", "connect"],
-        errors: [new ConnectPublicConfigMissingError({ cause: connectPublicConfigMissingMessage })],
+      new CliError.UserError({
+        cause: "connect",
+        userMessage:
+          "Start Understory on the host and run `undrstry pair` to pair a device directly.",
       }),
     ),
   ),
 );
 
-export const makeCli = ({ cloudEnabled: _cloudEnabled = false } = {}) =>
+export const makeCli = () =>
   Command.make("undrstry", { ...sharedServerCommandFlags }).pipe(
     Command.withDescription(
       "Run Understory in this terminal and open it in your browser. To use it from your other devices, run `undrstry up`.",
@@ -102,7 +91,7 @@ export const makeCli = ({ cloudEnabled: _cloudEnabled = false } = {}) =>
       traceCommand,
       doctorCommand,
       triageCommand,
-      connectUnavailableCommand,
+      retiredConnectCommand,
     ]),
   );
 

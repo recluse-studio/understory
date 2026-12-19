@@ -123,13 +123,12 @@ const runStubbedDesktop = (stub: StubbedDesktop) =>
           discoveryFinished: Effect.succeed(true),
           updates: Stream.empty,
         }),
-        Effect.provideService(DesktopAppSettings.DesktopAppSettings, {
-          load: Effect.void,
-          get: Effect.succeed({
+        Effect.provide(
+          DesktopAppSettings.layerTest({
+            ...DesktopAppSettings.DEFAULT_DESKTOP_SETTINGS,
             localEnvironmentEnabled: stub.localEnvironmentEnabled,
-            serverExposureMode: "local-only",
           }),
-        } as unknown as DesktopAppSettings.DesktopAppSettings["Service"]),
+        ),
         Effect.provideService(DesktopLifecycle.DesktopLifecycle, {
           register: Effect.void,
           relaunch: () => Effect.void,
@@ -217,7 +216,10 @@ const runStubbedDesktop = (stub: StubbedDesktop) =>
           Layer.mock(DesktopWebLinks.DesktopWebLinks, {}),
           Layer.mock(ElectronMenu.ElectronMenu, {}),
           Layer.mock(ElectronShell.ElectronShell, {}),
-          Layer.mock(ElectronTheme.ElectronTheme, {}),
+          Layer.mock(ElectronTheme.ElectronTheme, {
+            shouldUseDarkColors: Effect.succeed(true),
+            setSource: () => Effect.void,
+          }),
           Layer.mock(ElectronWindow.ElectronWindow, {}),
           Layer.mock(MacPermissions.MacPermissions, {}),
           Layer.mock(AppleSpeech.AppleSpeech, {}),

@@ -26,14 +26,14 @@ export function Chip(props: {
 }) {
   const small = props.size === "small";
   const layout = cn(
-    "flex-row items-center gap-1.5 rounded-2xl px-3",
-    small ? "py-1" : "min-h-8 py-1.5",
+    "flex-row items-center justify-center gap-1 rounded-full px-3",
+    small ? "py-1" : "min-h-control min-w-touch py-2",
   );
   const iconColor = props.selected ? "accent-primary-foreground" : "accent-icon-muted";
   const content = (
     <>
       {props.icon ? (
-        <SymbolView name={props.icon} size={15} tintColorClassName={iconColor} />
+        <SymbolView name={props.icon} size={small ? 16 : 24} tintColorClassName={iconColor} />
       ) : null}
       <AppText
         textRole={small ? "caption" : "footnote"}
@@ -48,7 +48,11 @@ export function Chip(props: {
         {props.label}
       </AppText>
       {props.trailingIcon ? (
-        <SymbolView name={props.trailingIcon} size={11} tintColorClassName={iconColor} />
+        <SymbolView
+          name={props.trailingIcon}
+          size={small ? 12 : 24}
+          tintColorClassName={iconColor}
+        />
       ) : null}
     </>
   );
@@ -79,8 +83,10 @@ export function Chip(props: {
       accessibilityState={{ selected: props.selected, disabled: Boolean(props.disabled) }}
       disabled={props.disabled}
       onPress={props.onPress}
-      hitSlop={6}
-      className={props.disabled ? "opacity-45" : "active:opacity-70"}
+      className={cn(
+        "min-h-touch min-w-touch justify-center",
+        props.disabled ? "opacity-45" : "active:opacity-70",
+      )}
     >
       {body}
     </Pressable>

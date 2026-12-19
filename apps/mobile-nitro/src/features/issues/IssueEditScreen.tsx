@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
@@ -120,10 +121,10 @@ export function IssueEditScreen() {
         <Pressable
           key="save"
           onPress={() => void save()}
-          layout={{ height: 50, justifyContent: "center", alignItems: "center" }}
+          layout={{ minHeight: WORKSPACE.touch, justifyContent: "center", alignItems: "center" }}
           style={{
             background: canSave ? theme.prominentAction : theme.groupedCard,
-            cornerRadius: 25,
+            cornerRadius: WORKSPACE.radius.button,
           }}
         >
           <Text

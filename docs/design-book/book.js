@@ -156,10 +156,7 @@
       "collapsible, collapsible-section-header",
       "A down icon that turns, with the body fading in over 140 ms. Headers are dim mono, with no rule beneath.",
     ],
-    [
-      "color-picker",
-      "Kept for theme editing. Swatches are round, with a rise ring for the chosen one.",
-    ],
+    ["color-picker", "Provider accents only. The chosen swatch has a ring."],
     [
       "command",
       "The palette: the lantern opens it. A raised surface at 20 px radius. Rows keep their words.",
@@ -223,7 +220,7 @@
     [
       "Sidebar",
       "Sidebar.tsx, sidebar/",
-      "Spider mark and the serif name at the top. Favicons are greyscale until hovered or selected. Thread state is shown by brightness and one icon. The utility row keeps its items, drawn with this set: gear, pull requests, issues, usage.",
+      "Spider mark and the serif name at the top. Favicons are greyscale until hovered or selected. Thread state is shown by brightness and one icon. The utility row keeps its items, drawn with this set: gear, issues, usage.",
     ],
     [
       "Workspace top bar",
@@ -311,9 +308,9 @@
       "The one place where words lead. The page list is icon plus name. Rows are shade wells with rounded ends, and sections separate by space.",
     ],
     [
-      "Pull requests and issues",
-      "pullRequest/, issue/",
-      "Rows with the merge or mushroom icon whose brightness carries the state. No coloured status chips.",
+      "Issues",
+      "issue/",
+      "Rows with the mushroom icon whose brightness carries the state. No coloured status chips.",
     ],
     [
       "Usage",
@@ -327,7 +324,7 @@
     ],
     [
       "Standalone pages",
-      "routes/pair, connect, approve-agent, guest, welcome",
+      "routes/pair, setup, approve-agent, welcome",
       "The serif title, then one raised surface.",
     ],
     [
@@ -365,76 +362,76 @@
     ([s, f, r]) => `<tr><td>${esc(s)}</td><td><code>${esc(f)}</code></td><td>${esc(r)}</td></tr>`,
   ).join("");
 
-  // Colour roles for the understory theme
+  // Dark appearance
   const ROLES = [
     ["canvas", "#0b0b0e", "the page"],
-    ["chrome", "#09090c", "window chrome"],
+    ["chrome", "#0b0b0e", "window chrome"],
     ["toolbar", "#0b0b0e", "top bar"],
     ["toolbarForeground", "#c9c7c1", ""],
-    ["toolbarBorder", "transparent", "fade instead"],
-    ["toolbarControl", "#15151a", ""],
+    ["toolbarBorder", "#343335", "toolbar edge"],
+    ["toolbarControl", "#151518", ""],
     ["toolbarControlForeground", "#c9c7c1", ""],
-    ["toolbarControlHover", "#1d1d23", ""],
-    ["surface", "#111115", "shade"],
-    ["surfaceRaised", "#15151a", "lift"],
-    ["surfaceOverlay", "#1d1d23", "lift 2"],
-    ["text", "#ecebe6", "bone"],
-    ["textMuted", "#9a9893", "mid"],
-    ["border", "transparent", "fade instead"],
-    ["input", "#15151a", "lift"],
-    ["focus", "rgb(236 235 230 / 50%)", "focus ring"],
+    ["toolbarControlHover", "#1f1f21", ""],
+    ["surface", "#151518", "4.5% wash"],
+    ["surfaceRaised", "#1f1f21", "9% wash"],
+    ["surfaceOverlay", "#1d1d23", "overlay"],
+    ["text", "#c9c7c1", "reading ink"],
+    ["textMuted", "#acaba6", "secondary text"],
+    ["border", "#343335", "18% wash"],
+    ["input", "#3f3f40", "23% wash"],
+    ["focus", "#ecebe6", "focus ring"],
     ["accent", "#ecebe6", "primary button"],
     ["accentForeground", "#0b0b0e", ""],
-    ["secondary", "#1d1d23", ""],
+    ["secondary", "#1f1f21", ""],
     ["secondaryForeground", "#c9c7c1", ""],
-    ["muted", "#15151a", ""],
-    ["mutedForeground", "#7d7b78", "dim"],
-    ["placeholder", "#4a4947", "faint"],
-    ["secondaryLabel", "#9a9893", ""],
-    ["iconMuted", "#7d7b78", ""],
-    ["error", "#c8553d", "ember"],
-    ["errorForeground", "#e8a493", ""],
-    ["errorSurface", "#2a1511", ""],
-    ["warning", "#b08a5a", ""],
-    ["warningForeground", "#d9b98a", ""],
-    ["warningSurface", "#1f1910", ""],
-    ["update", "#9a9893", "the sprout"],
-    ["updateForeground", "#ecebe6", ""],
-    ["updateSurface", "#1d1d23", ""],
-    ["accentSurface", "#1d1d23", ""],
+    ["muted", "#151518", ""],
+    ["mutedForeground", "#acaba6", "secondary text"],
+    ["placeholder", "#acaba6", "secondary text"],
+    ["secondaryLabel", "#acaba6", "secondary text"],
+    ["iconMuted", "#acaba6", "secondary icon"],
+    ["error", "#ecebe6", "error indicator"],
+    ["errorForeground", "#c9c7c1", ""],
+    ["errorSurface", "#1f1f21", ""],
+    ["warning", "#ecebe6", "warning indicator"],
+    ["warningForeground", "#c9c7c1", ""],
+    ["warningSurface", "#1f1f21", ""],
+    ["update", "#ecebe6", "status indicator"],
+    ["updateForeground", "#c9c7c1", ""],
+    ["updateSurface", "#1f1f21", ""],
+    ["accentSurface", "#1f1f21", ""],
     ["accentSurfaceForeground", "#ecebe6", ""],
-    ["messageSurface", "#1d1d23", "person's bubble"],
-    ["messageForeground", "#ecebe6", ""],
-    ["messageAction", "#26262d", ""],
-    ["messageActionForeground", "#c9c7c1", ""],
-    ["messageActionHover", "#2e2e36", ""],
+    ["messageSurface", "#151518", "person's bubble"],
+    ["messageForeground", "#c9c7c1", ""],
+    ["messageAction", "#ecebe6", ""],
+    ["messageActionForeground", "#0b0b0e", ""],
+    ["messageActionHover", "#c9c7c1", ""],
     ["codeBackground", "#111115", ""],
     ["codeForeground", "#c9c7c1", ""],
-    ["searchMatchBackground", "#3a3352", "lilac, low"],
+    ["searchMatchBackground", "#343335", "match"],
     ["searchMatchForeground", "#ecebe6", ""],
-    ["searchMatchActiveBackground", "#b5a3e0", "lilac"],
+    ["searchMatchActiveBackground", "#ecebe6", "current match"],
     ["searchMatchActiveForeground", "#0b0b0e", ""],
-    ["sidebar", "#09090c", "sidebar pane"],
+    ["sidebar", "#0b0b0e", "sidebar pane"],
     ["sidebarForeground", "#c9c7c1", ""],
-    ["sidebarMutedForeground", "#7d7b78", ""],
-    ["sidebarControlSurface", "#15151a", ""],
-    ["sidebarRowHover", "#121216", ""],
-    ["sidebarRowActive", "#17171c", ""],
-    ["sidebarRowSelected", "#1d1d23", ""],
-    ["sidebarBorder", "transparent", "fade instead"],
-    ["terminalBackground", "#070709", "hollow"],
+    ["sidebarMutedForeground", "#acaba6", ""],
+    ["sidebarControlSurface", "#151518", ""],
+    ["sidebarRowHover", "#151518", ""],
+    ["sidebarRowActive", "#1f1f21", ""],
+    ["sidebarRowSelected", "#343335", ""],
+    ["sidebarBorder", "#343335", "sidebar edge"],
+    ["terminalBackground", "#0b0b0e", "terminal ground"],
     ["terminalForeground", "#c9c7c1", ""],
     ["terminalCursor", "#ecebe6", ""],
-    ["terminalSelection", "rgb(236 235 230 / 20%)", ""],
-    ["terminalScrollbar", "rgb(236 235 230 / 12%)", ""],
-    ["terminalScrollbarHover", "rgb(236 235 230 / 22%)", ""],
+    ["terminalSelection", "#3f3f40", ""],
+    ["terminalScrollbar", "#343335", ""],
+    ["terminalScrollbarHover", "#acaba6", ""],
   ];
   $("#roles").innerHTML = ROLES.map(
     ([r, v, u]) =>
       `<tr><td><code>${r}</code></td><td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:.5rem;background:${v}"></span><code>${v}</code></td><td>${u}</td></tr>`,
   ).join("");
   const ts =
-    "export const UNDERSTORY_DARK_THEME_COLORS: ThemeColors = {\n" +
+    "export const UNDRSTRY_CODE_DARK_THEME_COLORS: ThemeColors = {\n" +
     ROLES.map(([r, v]) => `  ${r}: "${v}",`).join("\n") +
     "\n};\n";
   $("#copy").addEventListener("click", async () => {
@@ -593,7 +590,7 @@
       resumeTimer = setTimeout(() => {
         typingCard.classList.remove("typing-paused");
         if (typingState) typingState.textContent = "Breathing calmly (waiting on you)";
-      }, 1200);
+      }, 2000);
     });
   }
 }

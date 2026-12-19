@@ -2,12 +2,9 @@ import type { ThreadReferenceCopyTarget } from "@undrstrytools/client-runtime/th
 import * as Haptics from "expo-haptics";
 
 import { writeComposerContextClipboard } from "./composerContextClipboard";
-import { tryCopyTextWithHaptic } from "./copyTextWithHaptic";
 
 /** Resolves false, after logging why, when the clipboard write fails. */
 export async function copyThreadReference(target: ThreadReferenceCopyTarget): Promise<boolean> {
-  if (!target.fragment)
-    return tryCopyTextWithHaptic(target.value, { target: target.clipboardTarget });
   try {
     await writeComposerContextClipboard(target.value, target.fragment);
   } catch (error) {

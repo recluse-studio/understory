@@ -434,7 +434,7 @@ export function ReadAloudSection() {
               autoComplete="off"
               textContentType="none"
               importantForAutofill="no"
-              className="rounded-lg border border-border-subtle px-3 py-2 text-foreground"
+              className="rounded-lg border border-border-subtle px-3 py-2 font-mono text-base text-foreground"
               value={key}
               onChangeText={setKey}
             />
@@ -606,7 +606,7 @@ export function ReadAloudSection() {
                     onChangeText={(voice) => change({ voice })}
                     autoCapitalize="none"
                     autoCorrect={false}
-                    className="rounded-lg border border-border-subtle px-3 py-2 text-foreground"
+                    className="rounded-lg border border-border-subtle px-3 py-2 font-mono text-base text-foreground"
                   />
                 </View>
                 <ListChoiceRow

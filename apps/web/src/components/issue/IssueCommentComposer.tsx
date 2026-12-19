@@ -22,7 +22,7 @@ import { ComposerSurface } from "../chat/ComposerSurface";
 import { readableFailure } from "../forge/pullRequestDetail.logic";
 import { Button } from "../ui/button";
 import { Menu, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "../ui/menu";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { toastManager } from "../ui/toast";
 
 /** The thread composer's card, floating over the issue's timeline, with a comment as its message. */
@@ -110,7 +110,7 @@ export function IssueCommentComposer({
               ref={textareaRef}
               rows={2}
               className={cn(
-                "field-sizing-content max-h-64 w-full resize-none bg-transparent px-3.5 pt-3 pb-1 text-base text-foreground outline-none wrap-anywhere placeholder:text-muted-foreground/70 disabled:opacity-64 sm:text-sm",
+                "field-sizing-content max-h-64 w-full resize-none bg-transparent px-3.5 pt-3 pb-1 font-mono text-base text-foreground outline-none wrap-anywhere placeholder:text-muted-foreground/70 disabled:opacity-64",
                 // Two full lines above the audience row; the padding counts against min-height.
                 audiences ? "min-h-[calc(2lh+1rem)]" : "min-h-[2lh]",
               )}
@@ -171,7 +171,7 @@ export function IssueCommentComposer({
               <TextFieldSpeechControls speech={speech} disabled={locked} />
               <button
                 type="submit"
-                className="flex size-8 items-center justify-center rounded-full bg-message-action text-message-action-foreground shadow-xs transition-all duration-150 enabled:cursor-pointer enabled:shadow-message-action/24 enabled:inset-shadow-control-highlight hover:scale-105 hover:bg-message-action-hover active:shadow-none active:inset-shadow-control-pressed disabled:pointer-events-none disabled:bg-foreground/12 disabled:text-muted-foreground disabled:shadow-none"
+                className="flex size-8 items-center justify-center rounded-full bg-message-action text-message-action-foreground shadow-xs transition-all enabled:cursor-pointer enabled:shadow-message-action/24 enabled:inset-shadow-control-highlight hover:scale-105 hover:bg-message-action-hover active:shadow-none active:inset-shadow-control-pressed disabled:pointer-events-none disabled:bg-foreground/12 disabled:text-muted-foreground disabled:shadow-none"
                 disabled={submitDisabled}
                 aria-label={
                   submitting
@@ -180,7 +180,7 @@ export function IssueCommentComposer({
                 }
               >
                 {submitting ? (
-                  <Spinner size="sm" aria-hidden />
+                  <BusyMark size="sm" aria-hidden />
                 ) : (
                   <ArrowUpIcon aria-hidden className="size-4" />
                 )}

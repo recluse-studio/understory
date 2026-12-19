@@ -5,13 +5,12 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import {
   AuthFilesystemReadScope,
   type OrchestrationMessageContext,
   resolveEnvironmentMachineKind,
 } from "@undrstrytools/contracts";
-import { msg, part, select } from "@undrstrytools/shared/en";
+import { msg } from "@undrstrytools/shared/en";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
@@ -41,7 +40,6 @@ import { useIOSChromePosture } from "../../ui/chromePosture.ts";
 import { useTheme } from "../../ui/theme.ts";
 import { alert, dismissKeyboard } from "../../ui/uikit.ts";
 import { ENVIRONMENT_MACHINE_SYMBOLS } from "../home/ThreadListRow.tsx";
-import { changeRequestTermKind } from "../forge/pullRequestPresentation.ts";
 import { Composer } from "../thread/Composer.tsx";
 import { useNewChatContext } from "./newChatContext.ts";
 import { ProjectCloneBanner } from "./ProjectCloneBanner.tsx";
@@ -146,7 +144,7 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
   const clone = useAtomValue(projectCloneAtom(environmentId, project?.id ?? null));
   const cloning = clone !== null && clone !== "pending" && clone.phase !== "done";
   const environmentReady = environmentId !== null && readEnvironmentReady(environmentId);
-  const gitMenu = useDraftGitMenu(isScratchDraft ? null : project, navigation);
+  const gitMenu = useDraftGitMenu(isScratchDraft ? null : project);
   // The model chip and picker read the draft's project for its default model.
   useEffect(() => {
     if (draft.projectId === null && fallbackProject !== null) {
@@ -279,32 +277,17 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
     ) : null;
 
   const worktree = workspaceMode === "worktree";
-  const pullRequest =
-    worktree && draft.pullRequestReference
-      ? sourceControlClients.parseChangeRequestUrl(draft.pullRequestReference)
-      : null;
   const shownBranch = worktree ? baseBranch : currentBranch;
   const branchLabel =
-    pullRequest !== null
-      ? m(
-          msg`${select(
-            { term: changeRequestTermKind(pullRequest.definition.changeRequest.singular) },
-            {
-              mr: part`From MR #${{ number: pullRequest.link.number }}`,
-              cr: part`From change request #${{ number: pullRequest.link.number }}`,
-              other: part`From PR #${{ number: pullRequest.link.number }}`,
-            },
-          )}`,
-        )
-      : shownBranch === null
-        ? environmentReady && branchesResult._tag === "Initial"
-          ? m(msg("Loading branches…"))
-          : m(msg("Choose branch"))
-        : !worktree
-          ? shownBranch
-          : context.startFromOrigin
-            ? m(msg`From ${{ branchName: shownBranch }} (remote)`)
-            : m(msg`From ${{ branchName: shownBranch }}`);
+    shownBranch === null
+      ? environmentReady && branchesResult._tag === "Initial"
+        ? m(msg("Loading branches…"))
+        : m(msg("Choose branch"))
+      : !worktree
+        ? shownBranch
+        : context.startFromOrigin
+          ? m(msg`From ${{ branchName: shownBranch }} (remote)`)
+          : m(msg`From ${{ branchName: shownBranch }}`);
   // Unread refs count as a repository, like apps/mobile, so the controls do not flash disabled.
   const gitRepo = branchList === null ? !isScratchDraft : isGitRepo;
 
@@ -394,7 +377,12 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
         {isScratchDraft ? null : workspaceControls}
       </View>
     );
-  const headingText = { fontSize: 24, fontWeight: "medium", color: theme.foreground } as const;
+  const headingText = {
+    font: "serif",
+    fontSize: 24,
+    fontWeight: "medium",
+    color: theme.foreground,
+  } as const;
   return (
     <KeyboardInset
       contentRise={HERO_RISE}
@@ -428,13 +416,13 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
       >
         <View layout={{ flexGrow: 1 }} />
         {target === null ? (
-          <Text fontSize={17} color={theme.secondary} numberOfLines={0}>
+          <Text font="serif" fontSize={17} color={theme.secondary} numberOfLines={0}>
             {m(msg("Connect an environment in Settings to start a thread."))}
           </Text>
         ) : project === null ? (
           projects.length > 0 ? (
             <View layout={{ alignItems: "center", gap: 16 }}>
-              <Text fontSize={17} color={theme.secondary} numberOfLines={0}>
+              <Text font="serif" fontSize={17} color={theme.secondary} numberOfLines={0}>
                 {m(msg("Choose a project to start a new thread."))}
               </Text>
               <View layout={{ flexDirection: "row", gap: 10 }}>
@@ -457,7 +445,7 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
             </View>
           ) : (
             <View layout={{ alignItems: "center", gap: 16 }}>
-              <Text fontSize={17} color={theme.secondary} numberOfLines={0}>
+              <Text font="serif" fontSize={17} color={theme.secondary} numberOfLines={0}>
                 {m(msg`${{ environment: target.label }} has no projects yet.`)}
               </Text>
               <View layout={{ flexDirection: "row", gap: 10 }}>

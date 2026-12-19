@@ -1,6 +1,5 @@
 /* oxlint-disable react/no-array-index-key -- Positions identify source rows and columns. */
 import { useContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
-import { useClientSettings } from "~/hooks/useSettings";
 import { observeResize } from "~/lib/observeResize";
 import { PREVIEW_PAGE_ROWS } from "./largeTextProtocol";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
@@ -359,9 +358,6 @@ function ScaledRows(
     heights: ReadonlyMap<number, number>;
   }>({ key: "", heights: new Map() });
   const [, setRowMeasureTick] = useState(0);
-  const typographyKey = useClientSettings(
-    (settings) => `${settings.fontFamilySans}:${settings.fontSizeInterface}`,
-  );
   const [layout, setLayout] = useState({ offset: 0, height: 0, rowHeight: 29 });
   const [top, setTop] = useState(0);
   const pendingReveal = useRef<PendingReveal | null>(null);
@@ -472,7 +468,7 @@ function ScaledRows(
   }, []);
   const page = Math.floor(first / PREVIEW_PAGE_ROWS);
   const visibleEnd = (first % PREVIEW_PAGE_ROWS) + Math.ceil(position.height / 29) + 1;
-  const sizesKey = `${props.sizes.join(",")}|${typographyKey}`;
+  const sizesKey = props.sizes.join(",");
   const pageCount = Math.min(
     Math.ceil(visibleEnd / PREVIEW_PAGE_ROWS),
     Math.ceil(props.count / PREVIEW_PAGE_ROWS) - page,

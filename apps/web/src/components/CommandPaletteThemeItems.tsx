@@ -1,24 +1,16 @@
-import { BUILT_IN_THEMES } from "@undrstrytools/shared/themePalettes";
 import { msg, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
-import { MonitorIcon, MoonIcon, PaletteIcon, SunIcon } from "lucide-react";
+import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 
 import { m } from "../i18n/messages";
 import { useTheme } from "../hooks/useTheme";
-import { getThemeDefinition } from "../themePalette";
 import {
   ADDON_ICON_CLASS,
   ITEM_ICON_CLASS,
   type CommandPaletteSubmenuItem,
 } from "./CommandPalette.logic";
-import {
-  STANDARD_THEME_CARDS,
-  getThemeCardDefinition,
-  ThemePreviewCircle,
-} from "./settings/ThemePreviewCircles";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 
 export const APPEARANCE_OPTIONS = [
-  { mode: "system", label: msg("System"), icon: MonitorIcon },
   { mode: "light", label: msg("Light"), icon: SunIcon },
   { mode: "dark", label: msg("Dark"), icon: MoonIcon },
 ] as const;
@@ -27,90 +19,21 @@ export function notifyThemeSaveFailure(): void {
   toastManager.add(
     stackedThreadToast({
       type: "error",
-      title: m(msg("Couldn't save theme selection")),
+      title: m(msg("Couldn't save appearance")),
       description: m(msg("Try again.")),
     }),
   );
 }
 
-const THEME_CARDS = [
-  ...STANDARD_THEME_CARDS.map((card) => ({ ...card, id: null })),
-  ...BUILT_IN_THEMES.map(getThemeCardDefinition),
-];
-
 export function useCommandPaletteThemeItems() {
-  const {
-    theme,
-    themeHalves,
-    resolvedTheme,
-    appearanceMode,
-    setAppearanceMode,
-    setTheme,
-    setThemeHalf,
-  } = useTheme();
-  const themeCards = THEME_CARDS;
+  const { appearanceMode, setAppearanceMode } = useTheme();
   const gt = useGT();
   const messages = useMessages();
-
-  const changeThemeItem: CommandPaletteSubmenuItem = {
-    kind: "submenu",
-    value: "action:change-theme",
-    searchTerms: ["change theme", "appearance", "colors", "palette"],
-    title: gt`Change theme`,
-    icon: <PaletteIcon className={ITEM_ICON_CLASS} />,
-    addonIcon: <PaletteIcon className={ADDON_ICON_CLASS} />,
-    shortcutCommand: "theme.select",
-    groups: [
-      {
-        value: "themes",
-        label: gt`Change theme`,
-        items: themeCards.map(({ id, label, previews }) => ({
-          kind: "action",
-          value: id === null ? "theme:standard" : `theme:palette:${id}`,
-          title: label,
-          description:
-            previews.length === 1
-              ? previews[0]!.mode === "light"
-                ? gt`For light mode`
-                : gt`For dark mode`
-              : undefined,
-          searchTerms: [label, "theme", "appearance"],
-          icon: <PaletteIcon className={ITEM_ICON_CLASS} />,
-          titleTrailingContent: (
-            <span className="flex shrink-0 items-center gap-2">
-              {(themeHalves?.[resolvedTheme] ?? getThemeDefinition(theme)?.id ?? null) === id ? (
-                <span className="text-xs text-muted-foreground/70">
-                  <T context="the theme or mode in use now">Current</T>
-                </span>
-              ) : null}
-              <span className="flex items-center gap-1" aria-hidden>
-                {previews.map((preview) => (
-                  <ThemePreviewCircle
-                    key={preview.mode}
-                    colors={preview.colors}
-                    mode={preview.mode}
-                    className="size-3 border-0"
-                  />
-                ))}
-              </span>
-            </span>
-          ),
-          run: async () => {
-            const saved =
-              previews.length === 1 && id !== null
-                ? setThemeHalf(previews[0]!.mode, id)
-                : setTheme(id ?? appearanceMode);
-            if (!saved) notifyThemeSaveFailure();
-          },
-        })),
-      },
-    ],
-  };
 
   const changeAppearanceItem: CommandPaletteSubmenuItem = {
     kind: "submenu",
     value: "action:change-appearance",
-    searchTerms: ["change appearance", "light", "dark", "system", "mode", "toggle"],
+    searchTerms: ["change appearance", "light", "dark", "mode", "toggle"],
     title: gt`Change appearance`,
     icon: <MonitorIcon className={ITEM_ICON_CLASS} />,
     addonIcon: <MonitorIcon className={ADDON_ICON_CLASS} />,
@@ -127,7 +50,7 @@ export function useCommandPaletteThemeItems() {
           icon: <Icon className={ITEM_ICON_CLASS} />,
           titleTrailingContent:
             appearanceMode === mode ? (
-              <span className="text-xs text-muted-foreground/70">
+              <span className="text-xs text-muted-foreground">
                 <T context="the theme or mode in use now">Current</T>
               </span>
             ) : undefined,
@@ -139,5 +62,5 @@ export function useCommandPaletteThemeItems() {
     ],
   };
 
-  return { changeThemeItem, changeAppearanceItem };
+  return { changeAppearanceItem };
 }

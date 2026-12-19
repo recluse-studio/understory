@@ -125,7 +125,7 @@ private final class ZoomableImagePage: UIScrollView, UIScrollViewDelegate {
   }()
 
   private let imageView = UIImageView()
-  private let spinner = UIActivityIndicatorView(style: .medium)
+  private let loadingMark = UIImageView(image: UIImage(systemName: "ellipsis"))
   private var task: URLSessionDataTask?
   private var currentURLString: String?
 
@@ -143,8 +143,9 @@ private final class ZoomableImagePage: UIScrollView, UIScrollViewDelegate {
     imageView.clipsToBounds = true
     addSubview(imageView)
 
-    spinner.hidesWhenStopped = true
-    addSubview(spinner)
+    loadingMark.tintColor = .white
+    loadingMark.isHidden = true
+    addSubview(loadingMark)
 
     let doubleTap = UITapGestureRecognizer(target: self, action: #selector(handleDoubleTap(_:)))
     doubleTap.numberOfTapsRequired = 2
@@ -165,7 +166,7 @@ private final class ZoomableImagePage: UIScrollView, UIScrollViewDelegate {
       imageView.frame = bounds
       contentSize = bounds.size
     }
-    spinner.center = CGPoint(x: bounds.midX, y: bounds.midY)
+    loadingMark.center = CGPoint(x: bounds.midX, y: bounds.midY)
   }
 
   func viewForZooming(in scrollView: UIScrollView) -> UIView? {
@@ -220,23 +221,23 @@ private final class ZoomableImagePage: UIScrollView, UIScrollViewDelegate {
     resetZoom()
 
     guard !urlString.isEmpty else {
-      spinner.stopAnimating()
+      loadingMark.isHidden = true
       return
     }
     if let cached = Self.cache.object(forKey: urlString as NSString) {
-      spinner.stopAnimating()
+      loadingMark.isHidden = true
       imageView.image = cached
       return
     }
     guard let url = URL(string: urlString) else { return }
 
     if url.isFileURL || url.scheme == "data" {
-      spinner.startAnimating()
+      loadingMark.isHidden = false
       DispatchQueue.global(qos: .userInitiated).async { [weak self] in
         let image = (try? Data(contentsOf: url)).flatMap { Self.decodeImage(from: $0, urlString: urlString) }
         DispatchQueue.main.async {
           guard let self, self.currentURLString == urlString else { return }
-          self.spinner.stopAnimating()
+          self.loadingMark.isHidden = true
           if let image {
             Self.cache.setObject(image, forKey: urlString as NSString)
             self.imageView.image = image
@@ -246,12 +247,12 @@ private final class ZoomableImagePage: UIScrollView, UIScrollViewDelegate {
       return
     }
 
-    spinner.startAnimating()
+    loadingMark.isHidden = false
     let dataTask = URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
       let image = data.flatMap { Self.decodeImage(from: $0, urlString: urlString) }
       DispatchQueue.main.async {
         guard let self, self.currentURLString == urlString else { return }
-        self.spinner.stopAnimating()
+        self.loadingMark.isHidden = true
         if let image {
           Self.cache.setObject(image, forKey: urlString as NSString)
           self.imageView.image = image

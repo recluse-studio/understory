@@ -1,17 +1,18 @@
 import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
-
+import { ConnectAgentSurface } from "../components/auth/ConnectAgentSurface";
 import { PairingPendingSurface, PairingRouteSurface } from "../components/auth/PairingRouteSurface";
 
 export const Route = createFileRoute("/pair")({
-  beforeLoad: async ({ context }) => {
+  beforeLoad: async ({ context, location }) => {
     const { authGateState } = context;
-
-    if (authGateState.status === "authenticated" || authGateState.status === "hosted-static") {
+    // MCP sign-in uses this server's consent form even in a browser that already paired.
+    if (!location.hash && new URLSearchParams(location.searchStr).has("client_id")) {
+      return { pairing: null };
+    }
+    if (authGateState.status === "authenticated" || authGateState.status === "remote-only") {
       throw redirect({ to: "/", replace: true });
     }
-    return {
-      authGateState,
-    };
+    return { pairing: authGateState };
   },
   component: PairRouteView,
   pendingComponent: PairRoutePendingView,
@@ -19,11 +20,8 @@ export const Route = createFileRoute("/pair")({
 
 function PairRouteView() {
   const router = useRouter();
-  const { authGateState } = Route.useRouteContext();
-
-  if (!authGateState) {
-    return null;
-  }
+  const { pairing: authGateState } = Route.useRouteContext();
+  if (!authGateState) return <ConnectAgentSurface />;
 
   return (
     <PairingRouteSurface

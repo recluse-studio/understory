@@ -1,6 +1,5 @@
 import type { DpopFailureReason } from "@undrstrytools/contracts";
 import {
-  UNDRSTRYCHAT_PLAN_TUNNEL_LIMITS,
   type RelayEnvironmentStatusResponse,
   type RelayProtectedError,
 } from "@undrstrytools/contracts/relay";
@@ -35,6 +34,10 @@ export function dpopFailureText(
 }
 
 /** The relay's refusal as marked sentences, for errors that carry `i18nMessage`. */
+const DIRECT_PAIRING_HINT = msg(
+  "The saved route is unavailable. Pair directly with the computer or remove the route.",
+);
+
 export function relayProtectedErrorText(error: RelayProtectedError): MarkedText {
   switch (error._tag) {
     case "RelayAuthInvalidError":
@@ -52,24 +55,12 @@ export function relayProtectedErrorText(error: RelayProtectedError): MarkedText 
     case "RelayEnvironmentLinkProofInvalidError":
       return [msg`Relay rejected the environment link proof (${{ reason: error.reason }}).`];
     case "RelayEnvironmentConnectNotAuthorizedError":
-      // "Not authorized" covers non-auth causes too; surface the reason so a
-      // missing link does not read as a credential problem.
-      if (error.reason === "environment_link_not_found") {
-        return [
-          msg(
-            "Relay has no active link for this environment. If it was deregistered from Undrstry Connect, link it again on that machine.",
-          ),
-        ];
-      }
-      if (error.reason === "managed_endpoint_allocation_not_ready") {
-        return [msg("The environment's Undrstry Connect tunnel is still being set up.")];
-      }
-      if (error.reason === "endpoint_provider_not_managed") {
-        return [
-          msg(
-            "This environment is linked only to publish agent activity, so it cannot accept connections. On that computer, open Settings > Sharing & access and turn Undrstry Connect on.",
-          ),
-        ];
+      if (
+        error.reason === "environment_link_not_found" ||
+        error.reason === "managed_endpoint_allocation_not_ready" ||
+        error.reason === "endpoint_provider_not_managed"
+      ) {
+        return [DIRECT_PAIRING_HINT];
       }
       return error.reason
         ? [msg`Relay rejected the environment connection request (${{ reason: error.reason }}).`]
@@ -87,13 +78,7 @@ export function relayProtectedErrorText(error: RelayProtectedError): MarkedText 
           ]
         : [msg`Relay cannot provision the managed endpoint (${{ reason: error.reason }}).`];
     case "RelayEnvironmentLinkLimitExceededError":
-      return error.maxTunnels < UNDRSTRYCHAT_PLAN_TUNNEL_LIMITS.premier
-        ? [
-            msg`Relay refused the link: this account already has its maximum of ${{ maxTunnels: error.maxTunnels }} managed tunnels. Unlink an environment, or link a paid Undrstry Chat account in your Undrstry Connect account settings on web or desktop. Pro raises the default limit to ${{ pro: UNDRSTRYCHAT_PLAN_TUNNEL_LIMITS.pro }} and Premier to ${{ premier: UNDRSTRYCHAT_PLAN_TUNNEL_LIMITS.premier }}.`,
-          ]
-        : [
-            msg`Relay refused the link: this account already has its maximum of ${{ maxTunnels: error.maxTunnels }} managed tunnels. Unlink an environment to free one up.`,
-          ];
+      return [DIRECT_PAIRING_HINT];
     case "RelayAgentActivityPublishProofExpiredError":
       return [msg("Relay rejected an expired agent activity publish proof.")];
     case "RelayAgentActivityPublishProofInvalidError":
@@ -148,9 +133,7 @@ export function relayOfflineReasonMessage(
   switch (status.offlineReason) {
     case "tunnel_released":
       return resolve(
-        msg(
-          "Offline for a while, so its Undrstry Connect tunnel was removed. Start Understory on that computer and update it to the latest version to reconnect.",
-        ),
+        msg("Start Understory on that computer, then use a new pairing link to connect directly."),
       );
     case undefined:
       return null;

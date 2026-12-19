@@ -30,7 +30,7 @@ import { Alert, AlertDescription } from "../ui/alert";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { RadioGroup } from "../ui/radio-group";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { StandalonePage, StandalonePageHeader } from "../ui/standalone-page";
 
 export const accessConfig: Record<
@@ -228,7 +228,7 @@ export function McpConsent({
           title={gt`Checking the sign-in request`}
           description={gt`One moment while this environment verifies the agent's request.`}
         />
-        <Spinner className="mt-6" size="lg" tone="muted" />
+        <BusyMark className="mt-6" size="lg" tone="muted" />
       </StandalonePage>
     );
   }
@@ -254,7 +254,7 @@ export function McpConsent({
     pending === null &&
     access !== null &&
     resolveApprovalDecision({ code: pairingCode, access, details }) !== null;
-  // A code from "Use Understory in another app" names its level, so the page does not ask again.
+  // A code can already specify the access level.
   const codeAccess = parseMcpApprovalCode(pairingCode)?.access;
   const approveLevel = codeAccess ?? access;
 
@@ -345,7 +345,7 @@ export function McpConsent({
             />
             <p className="text-xs text-muted-foreground">
               <T>
-                Get one from Use Understory in another app (MCP), Settings → Sharing & access, or{" "}
+                Get a code in Settings → Sharing & access or run{" "}
                 <code>undrstry auth pairing create</code> on this machine.
               </T>
             </p>

@@ -1,4 +1,4 @@
-import { scaledTypographyLineHeight } from "./appearancePreferences";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { MOBILE_TYPOGRAPHY } from "./typography";
 import type { NativeLayoutMetrics } from "./reserved-regions";
 
@@ -6,8 +6,6 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-const MEDIUM_LAYOUT_MIN_WIDTH = 600;
-const EXPANDED_LAYOUT_MIN_WIDTH = 720;
 const SPLIT_LAYOUT_MIN_HEIGHT = 600;
 
 const SPLIT_SIDEBAR_MIN_WIDTH = 280;
@@ -16,31 +14,21 @@ const SPLIT_SIDEBAR_DEFAULT_MAX_WIDTH = 380;
 export const CHAT_CONTENT_MAX_WIDTH = 960;
 // Limit Android reading width for wide foldables and keyboard-open split views.
 export const ANDROID_READING_MAX_WIDTH = 640;
-// min-h-8 uses the 14px rem configured in metro.config.js.
-export const THREAD_WORK_ROW_MIN_HEIGHT = 28;
+export const THREAD_WORK_ROW_MIN_HEIGHT = WORKSPACE.touch;
 
-export function deriveThreadArrangementSizing(input: {
-  readonly baseFontSize: number;
-  readonly fontScale: number;
-}) {
-  const bodyLineHeight = scaledTypographyLineHeight(MOBILE_TYPOGRAPHY.body, input.baseFontSize);
-  const headerLineHeight = scaledTypographyLineHeight(
-    MOBILE_TYPOGRAPHY.footnote,
-    input.baseFontSize,
-  );
+export function deriveThreadArrangementSizing(input: { readonly fontScale: number }) {
+  const bodyLineHeight = MOBILE_TYPOGRAPHY.body.lineHeight;
+  const headerLineHeight = MOBILE_TYPOGRAPHY.footnote.lineHeight;
   return {
-    rowHeight: Math.max(56, Math.ceil(2 * bodyLineHeight * input.fontScale) + 10),
-    headerHeight: Math.max(48, Math.ceil(headerLineHeight * input.fontScale) + 24),
+    rowHeight: Math.max(WORKSPACE.touch, Math.ceil(2 * bodyLineHeight * input.fontScale) + 10),
+    headerHeight: Math.max(WORKSPACE.touch, Math.ceil(headerLineHeight * input.fontScale) + 24),
   };
 }
 
-export function deriveThreadWorkLogSizing(input: {
-  readonly baseFontSize: number;
-  readonly fontScale: number;
-}) {
-  const lineHeight = scaledTypographyLineHeight(MOBILE_TYPOGRAPHY.footnote, input.baseFontSize);
+export function deriveThreadWorkLogSizing(input: { readonly fontScale: number }) {
+  const lineHeight = MOBILE_TYPOGRAPHY.footnote.lineHeight;
   return {
-    textSizeKey: `${input.baseFontSize}:${input.fontScale}`,
+    textSizeKey: String(input.fontScale),
     estimatedRowHeight: Math.max(
       THREAD_WORK_ROW_MIN_HEIGHT,
       Math.ceil(lineHeight * input.fontScale),
@@ -54,9 +42,6 @@ export function deriveThreadWorkLogSizing(input: {
 }
 
 const AUXILIARY_PANE_MIN_WIDTH = 260;
-const FILE_INSPECTOR_MIN_VIEWPORT_WIDTH = 820;
-// The inspector keeps its own width, so the sidebar steps aside only when the page would get
-// narrower than this: landscape 11" and 13" iPads keep three columns, portrait ones don't.
 export const INSPECTOR_MIN_MAIN_WIDTH = 320;
 
 /**
@@ -83,7 +68,6 @@ export interface WorkspacePaneLayout {
   readonly primarySidebarVisible: boolean;
   /** Whether the sidebar shows once a collapsed split expands; independent of the current width. */
   readonly primarySidebarWhenExpanded: boolean;
-  readonly primarySidebarSuppressedByAuxiliary: boolean;
   readonly contentPaneWidth: number;
   readonly supportsAuxiliaryPane: boolean;
   readonly auxiliaryPaneVisible: boolean;
@@ -104,10 +88,7 @@ export function deriveLayout(input: {
   const { width, height } = input;
   const metrics = input.nativeMetrics;
   const usableWidth = width - (metrics?.safeArea.left ?? 0) - (metrics?.safeArea.right ?? 0);
-  // UIKit retains split columns below the generic tablet breakpoint. Native
-  // columns follow its size class while reserving room for both column minimums.
-  // Unfolded in portrait, the inner display reports neither a side bar nor a
-  // fold, only its hinge.
+  // A real hinge can divide two usable panes even below the single-column breakpoint.
   const hasDuoGeometry =
     metrics &&
     (metrics.hasHinge === true ||
@@ -116,21 +97,17 @@ export function deriveLayout(input: {
   const variant: LayoutVariant =
     metrics && (input.nativeWorkspace || hasDuoGeometry)
       ? metrics.horizontalSizeClass === "regular" &&
-        usableWidth >= SPLIT_SIDEBAR_MIN_WIDTH + 320 &&
+        (usableWidth > WORKSPACE.singleColumn ||
+          (hasDuoGeometry && usableWidth >= SPLIT_SIDEBAR_MIN_WIDTH + 320)) &&
         (input.nativeWorkspace || height >= 400)
         ? // The native split floats its sidebar over an unfolded portrait Duo.
           input.nativeWorkspace === true && metrics.hasHinge === true && width < height
           ? "medium"
           : "expanded"
         : "compact"
-      : height < SPLIT_LAYOUT_MIN_HEIGHT || width < MEDIUM_LAYOUT_MIN_WIDTH
+      : height < SPLIT_LAYOUT_MIN_HEIGHT || usableWidth <= WORKSPACE.singleColumn
         ? "compact"
-        : width >= EXPANDED_LAYOUT_MIN_WIDTH
-          ? "expanded"
-          : // Only the Android shell floats a sidebar over a page; iOS keeps its phone stack.
-            metrics
-            ? "compact"
-            : "medium";
+        : "expanded";
 
   if (variant === "compact") {
     return {
@@ -214,54 +191,30 @@ export function isPrimarySidebarPinned(input: {
 export function deriveWorkspacePaneLayout(input: {
   readonly layout: Layout;
   readonly viewportWidth: number;
-  /** Width UIKit keeps out of its columns, such as the Duo's system bar. */
-  readonly horizontalSafeArea?: number;
-  readonly nativeWorkspace?: boolean;
   /** Whether the sidebar floats over the content rather than taking its room; medium by default. */
   readonly primarySidebarFloats?: boolean;
   readonly primarySidebarPreferredVisible: boolean;
   readonly auxiliaryPanePreferredVisible: boolean;
   readonly auxiliaryPanePreferredWidth?: number;
-  /** The native inspector column's width; UIKit lays it out, not this layout. */
-  readonly nativeInspectorWidth?: number;
 }): WorkspacePaneLayout {
   const viewportWidth = Math.max(0, input.viewportWidth);
   const floats = input.primarySidebarFloats ?? input.layout.variant === "medium";
-  const preferredPrimarySidebarVisible =
-    input.layout.usesSplitView && input.primarySidebarPreferredVisible;
-  const preferredPrimarySidebarWidth =
-    preferredPrimarySidebarVisible && !floats
+  const primarySidebarVisible = input.layout.usesSplitView && input.primarySidebarPreferredVisible;
+  const primarySidebarWidth =
+    primarySidebarVisible && !floats
       ? (input.layout.listPaneWidth ?? 0) + (input.layout.listPaneGap ?? 0)
       : 0;
   const fileInspector = deriveFileInspectorPaneLayout({
     layout: input.layout,
     viewportWidth,
     preferredWidth: input.auxiliaryPanePreferredWidth,
+    sidebarWidth: primarySidebarWidth,
   });
   const auxiliaryPaneVisible = fileInspector.supported && input.auxiliaryPanePreferredVisible;
-  const inspectorWidth = input.nativeWorkspace
-    ? (input.nativeInspectorWidth ?? null)
-    : fileInspector.width;
-  const primarySidebarSuppressedByAuxiliary =
-    preferredPrimarySidebarVisible &&
-    !floats &&
-    auxiliaryPaneVisible &&
-    inspectorWidth !== null &&
-    input.layout.listPaneWidth !== null &&
-    viewportWidth -
-      (input.nativeWorkspace ? (input.horizontalSafeArea ?? 0) : 0) -
-      input.layout.listPaneWidth -
-      (input.layout.listPaneGap ?? 0) -
-      inspectorWidth <
-      INSPECTOR_MIN_MAIN_WIDTH;
-  const primarySidebarVisible =
-    preferredPrimarySidebarVisible && !primarySidebarSuppressedByAuxiliary;
-  const primarySidebarWidth = primarySidebarVisible ? preferredPrimarySidebarWidth : 0;
 
   return {
     primarySidebarVisible,
     primarySidebarWhenExpanded: input.primarySidebarPreferredVisible,
-    primarySidebarSuppressedByAuxiliary,
     contentPaneWidth: Math.max(0, viewportWidth - primarySidebarWidth),
     supportsAuxiliaryPane: fileInspector.supported,
     auxiliaryPaneVisible,
@@ -276,12 +229,13 @@ export function deriveWorkspacePaneLayout(input: {
 export function nativeInspectorColumnWidth(input: {
   readonly viewportWidth: number;
   readonly horizontalSafeArea: number;
+  readonly sidebarWidth: number;
   readonly fraction: number;
 }) {
   const { viewportWidth } = input;
   const maxWidth = Math.min(
     viewportWidth * 0.6,
-    viewportWidth - input.horizontalSafeArea - INSPECTOR_MIN_MAIN_WIDTH,
+    viewportWidth - input.horizontalSafeArea - input.sidebarWidth - INSPECTOR_MIN_MAIN_WIDTH,
   );
   return Math.max(260, Math.min(maxWidth, viewportWidth * input.fraction));
 }
@@ -290,10 +244,14 @@ export function deriveFileInspectorPaneLayout(input: {
   readonly layout: Layout;
   readonly viewportWidth: number;
   readonly preferredWidth?: number;
+  readonly sidebarWidth?: number;
 }): FileInspectorPaneLayout {
   const viewportWidth = Math.max(0, input.viewportWidth);
   const supported =
-    input.layout.usesSplitView && viewportWidth >= FILE_INSPECTOR_MIN_VIEWPORT_WIDTH;
+    input.layout.usesSplitView &&
+    viewportWidth >= WORKSPACE.inspector &&
+    viewportWidth - (input.sidebarWidth ?? 0) >=
+      AUXILIARY_PANE_MIN_WIDTH + INSPECTOR_MIN_MAIN_WIDTH;
 
   return {
     supported,
@@ -301,17 +259,15 @@ export function deriveFileInspectorPaneLayout(input: {
       ? constrainAuxiliaryPaneWidth({
           preferredWidth: input.preferredWidth ?? viewportWidth * 0.4,
           viewportWidth,
+          sidebarWidth: input.sidebarWidth ?? 0,
         })
       : null,
   };
 }
 
-/**
- * Sized against the whole workspace, like the iOS inspector: the sidebar steps aside when the
- * page would get too narrow, so the sidebar never caps how wide the inspector can grow.
- */
 export function constrainAuxiliaryPaneWidth(input: {
   readonly preferredWidth: number;
+  readonly sidebarWidth?: number;
   readonly viewportWidth: number;
 }): number {
   const safePreferredWidth = Number.isFinite(input.preferredWidth)
@@ -320,7 +276,10 @@ export function constrainAuxiliaryPaneWidth(input: {
   const viewportWidth = Number.isFinite(input.viewportWidth) ? Math.max(0, input.viewportWidth) : 0;
   const maxWidth = Math.max(
     AUXILIARY_PANE_MIN_WIDTH,
-    Math.min(viewportWidth * 0.6, viewportWidth - INSPECTOR_MIN_MAIN_WIDTH),
+    Math.min(
+      viewportWidth * 0.6,
+      viewportWidth - (input.sidebarWidth ?? 0) - INSPECTOR_MIN_MAIN_WIDTH,
+    ),
   );
   return clamp(Math.round(safePreferredWidth), AUXILIARY_PANE_MIN_WIDTH, maxWidth);
 }

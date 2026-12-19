@@ -1,9 +1,9 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { SymbolView } from "./AppSymbol";
 import { NativeThemeHost } from "./NativeThemeHost.android";
 import {
   Box,
   Button as ComposeButton,
-  LoadingIndicator,
   FilledTonalButton,
   Row,
   RNHostView,
@@ -14,13 +14,13 @@ import { defaultMinSize, fillMaxWidth, size } from "@expo/ui/jetpack-compose/mod
 import { View } from "react-native";
 
 import { useControlTheme } from "./useControlTheme";
-import { useScaledTextRole } from "../../features/settings/appearance/useScaledTextRole";
+import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import type { ButtonProps } from "./Button";
 import { useAndroidControlSizing } from "./useAndroidControlSizing";
 
 export function Button(props: ButtonProps) {
   const { colors } = useControlTheme();
-  const typography = useScaledTextRole("footnote");
+  const typography = MOBILE_TYPOGRAPHY.footnote;
   const { scale, mediumIconSize } = useAndroidControlSizing();
   const tone = props.tone ?? "secondary";
   const Component =
@@ -71,7 +71,7 @@ export function Button(props: ButtonProps) {
             enabled={!props.disabled && !props.loading}
             onClick={props.onPress}
             modifiers={[
-              defaultMinSize({ minHeight: 48 }),
+              defaultMinSize({ minHeight: WORKSPACE.touch, minWidth: WORKSPACE.touch }),
               ...(props.fullWidth ? [fillMaxWidth()] : []),
             ]}
             colors={{
@@ -84,10 +84,7 @@ export function Button(props: ButtonProps) {
             <Row verticalAlignment="center">
               {props.loading ? (
                 <>
-                  <LoadingIndicator
-                    modifiers={[size(mediumIconSize, mediumIconSize)]}
-                    color={colors["--color-foreground-muted"]}
-                  />
+                  <Text style={typography}>…</Text>
                   <Box modifiers={[size(8 * scale, 1)]} />
                 </>
               ) : props.icon ? (

@@ -147,7 +147,7 @@ export function ProjectActionsSettings() {
                     <MenuGroupLabel>
                       <T>Import from undrstry.json</T>
                     </MenuGroupLabel>
-                    <p className="px-2 pb-2 text-pretty text-sm text-muted-foreground">
+                    <p className="px-2 pb-2 text-pretty text-sm text-(--poise-mid) selection:bg-(--poise-bone)/15">
                       <T>Add actions declared by this checkout without editing them first.</T>
                     </p>
                   </MenuGroup>

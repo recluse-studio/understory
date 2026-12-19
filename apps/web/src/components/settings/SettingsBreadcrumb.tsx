@@ -29,12 +29,14 @@ export function SettingsBreadcrumb({ pathname }: { pathname: string }) {
     <WorkspaceBreadcrumb ariaLabel={gt`Settings breadcrumb`}>
       {sectionLabel ? (
         <>
-          <WorkspaceBreadcrumbItem>{m(SETTINGS_LABEL)}</WorkspaceBreadcrumbItem>
-          <WorkspaceBreadcrumbSeparator />
+          <WorkspaceBreadcrumbItem className="max-sm:sr-only">
+            {m(SETTINGS_LABEL)}
+          </WorkspaceBreadcrumbItem>
+          <WorkspaceBreadcrumbSeparator className="max-sm:hidden" />
         </>
       ) : null}
-      <WorkspaceBreadcrumbItem current className="truncate">
-        {m(sectionLabel ?? SETTINGS_LABEL)}
+      <WorkspaceBreadcrumbItem current>
+        <span className="wrap-anywhere">{m(sectionLabel ?? SETTINGS_LABEL)}</span>
       </WorkspaceBreadcrumbItem>
     </WorkspaceBreadcrumb>
   );

@@ -9,10 +9,6 @@ import * as Semaphore from "effect/Semaphore";
 import { SavedViewIdentity } from "@undrstrytools/client-runtime/saved-views";
 import { readSearchQueryHistory } from "@undrstrytools/client-runtime/search-query-history";
 import {
-  PullRequestListControls,
-  PullRequestSavedView,
-} from "@undrstrytools/client-runtime/pull-request-list";
-import {
   HostPressureDismissal,
   type HostPressureDismissals,
 } from "@undrstrytools/client-runtime/host-pressure-dismissals";
@@ -22,16 +18,18 @@ import {
   IssueListSort,
   IssueListState,
   type ProviderInstanceId,
-  PullRequestMergeMethod,
   type SidebarProjectGroupingMode,
 } from "@undrstrytools/contracts";
 import { ToolCallVisibility } from "@undrstrytools/contracts/settings";
-import type { AndroidNavigationStyle } from "../lib/androidNavigationStyle";
-import type { MobileFontId, MobileMonoFontId } from "../lib/fontFamilies";
+import { Appearance } from "react-native";
 import type { ComposerEnterBehavior } from "../lib/composerEnterBehavior";
 import type { FollowUpBehavior } from "../lib/followUpBehavior";
 import { isMicrophoneKind, type MicrophoneEntry } from "../lib/microphonePriority";
-import { MOBILE_THEME_IDS, type MobileThemeId, type MobileThemeMode } from "../lib/mobileTheme";
+import {
+  migrateMobileAppearance,
+  resolveMobileAppearance,
+  type MobileThemeMode,
+} from "../lib/mobileTheme";
 import * as MobileDatabase from "./mobile-database";
 import * as MobileSecureStorage from "./mobile-secure-storage";
 import { MobileStorageDecodeError, MobileStorageEncodeError } from "./mobile-storage";
@@ -39,9 +37,6 @@ import { MobileStorageDecodeError, MobileStorageEncodeError } from "./mobile-sto
 const PREFERENCES_KEY = "undrstrycode.preferences";
 const PREFERENCES_FALLBACK_KEY = "undrstrycode.preferences.fallback";
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
-
-export { PullRequestListControls, PullRequestSavedView };
-const isPullRequestSavedView = Schema.is(PullRequestSavedView);
 
 export const IssueSavedView = Schema.Struct({
   ...SavedViewIdentity.fields,
@@ -64,12 +59,6 @@ const ThreadListFilters = Schema.Struct({
 });
 export type ThreadListFilters = typeof ThreadListFilters.Type;
 
-const PullRequestListPreferences = Schema.Struct({
-  environmentId: Schema.NullOr(Schema.String),
-  controls: Schema.Record(Schema.String, PullRequestListControls),
-});
-export type PullRequestListPreferences = typeof PullRequestListPreferences.Type;
-
 /**
  * The page each workspace tab last showed, reopened when the tab returns with columns. `key` is
  * that page's route key: reopening under the same key reuses the screen a tab kept mounted.
@@ -79,16 +68,6 @@ const WorkspaceSelections = Schema.Struct({
     Schema.Struct({
       environmentId: Schema.String,
       threadId: Schema.String,
-      key: Schema.optional(Schema.String),
-    }),
-  ),
-  pullRequests: Schema.optional(
-    Schema.Struct({
-      environmentId: Schema.String,
-      projectId: Schema.String,
-      repository: Schema.String,
-      number: Schema.Number,
-      host: Schema.optional(Schema.String),
       key: Schema.optional(Schema.String),
     }),
   ),
@@ -110,16 +89,8 @@ const WorkspaceSelections = Schema.Struct({
 });
 export type WorkspaceSelections = typeof WorkspaceSelections.Type;
 
-const PullRequestActivityVisibility = Schema.Struct({
-  bots: Schema.Boolean,
-  resolved: Schema.Boolean,
-});
-export type PullRequestActivityVisibility = typeof PullRequestActivityVisibility.Type;
-
 const isThreadListFilters = Schema.is(ThreadListFilters);
-const isPullRequestActivityVisibility = Schema.is(PullRequestActivityVisibility);
-const isWorkspaceSelections = Schema.is(WorkspaceSelections);
-const isPullRequestListPreferences = Schema.is(PullRequestListPreferences);
+const decodeWorkspaceSelections = Schema.decodeUnknownOption(WorkspaceSelections);
 const ThreadProject = Schema.Struct({
   environmentId: Schema.NonEmptyString,
   projectId: Schema.NonEmptyString,
@@ -130,43 +101,22 @@ export interface Preferences {
   readonly readAloud?: ReadAloudSettings;
   readonly navigationTabOrder?: readonly string[];
   readonly hiddenNavigationTabs?: readonly string[];
-  /** Whether pull requests or issues last held the tab bar slot they share. */
-  readonly sharedSlotTab?: "pullRequests" | "issues";
-  readonly pullRequestHideTestFiles?: boolean;
-  readonly pullRequestHideViewedFiles?: boolean;
-  /** Which hidden-by-default PR activity is shown: bot comments and resolved or dismissed ones. */
-  readonly pullRequestActivityVisibility?: PullRequestActivityVisibility;
-  readonly pullRequestMergeMethod?: PullRequestMergeMethod;
+  readonly reviewHideTestFiles?: boolean;
   readonly agentNotificationsEnabled?: boolean;
   readonly liveActivitiesEnabled?: boolean;
-  readonly themeId?: MobileThemeId;
-  readonly lightThemeId?: MobileThemeId;
-  readonly darkThemeId?: MobileThemeId;
   readonly themeMode?: MobileThemeMode;
-  readonly androidNavigationStyle?: AndroidNavigationStyle;
-  readonly baseFontSize?: number;
-  readonly fontId?: MobileFontId;
-  readonly monoFontId?: MobileMonoFontId;
-  readonly terminalFontSize?: number | null;
-  readonly markdownFontSize?: number;
-  readonly codeFontSize?: number | null;
   readonly codeWordBreak?: boolean;
   readonly mathRenderingEnabled?: boolean;
   /** Preserve opt-outs when a preferences file is also read by an older app. */
   readonly crashReportsEnabled?: boolean;
   /** Unset means on: connection traces are sent unless the user turns them off. */
   readonly connectionTracesEnabled?: boolean;
-  readonly connectOnboardingOptOutAccounts?: ReadonlyArray<string>;
   readonly collapsedProjectGroups?: readonly string[];
   readonly dismissedDatabaseStorageNotices?: readonly string[];
-  /** Per host, when the newest Undrstry Connect device this phone has announced first signed in. */
-  readonly connectDevicesSeenThrough?: Readonly<Record<string, number>>;
   readonly hostPressureDismissals?: HostPressureDismissals;
   /** Hardware-keyboard Return behavior in the composer. */
   readonly composerEnterBehavior?: ComposerEnterBehavior;
   readonly followUpBehavior?: FollowUpBehavior;
-  /** The client `language` setting: a locale code or "system". Unset means English. */
-  readonly language?: string;
   readonly microphones?: ReadonlyArray<MicrophoneEntry>;
   readonly projectGroupingEnabled?: boolean;
   readonly projectGroupingMode?: SidebarProjectGroupingMode;
@@ -189,9 +139,7 @@ export interface Preferences {
   readonly threadListCollapsedProjectFolders?: readonly string[];
   readonly threadListFilters?: ThreadListFilters;
   readonly threadSearchHistory?: ReadonlyArray<string>;
-  readonly pullRequestListFilters?: PullRequestListPreferences;
   readonly workspaceSelections?: WorkspaceSelections;
-  readonly pullRequestSavedViews?: ReadonlyArray<PullRequestSavedView>;
   readonly issueSavedViews?: ReadonlyArray<IssueSavedView>;
 }
 
@@ -236,43 +184,25 @@ export class MobilePreferencesStore extends Context.Service<
 
 const isReadAloudSettings = Schema.is(ReadAloudSettings);
 const isToolCallVisibility = Schema.is(ToolCallVisibility);
-const isPullRequestMergeMethod = Schema.is(PullRequestMergeMethod);
 
 function sanitizePreferences(parsed: Preferences): Preferences {
   const preferences: {
     readAloud?: ReadAloudSettings;
     navigationTabOrder?: readonly string[];
     hiddenNavigationTabs?: readonly string[];
-    sharedSlotTab?: "pullRequests" | "issues";
-    pullRequestHideTestFiles?: boolean;
-    pullRequestHideViewedFiles?: boolean;
-    pullRequestActivityVisibility?: PullRequestActivityVisibility;
-    pullRequestMergeMethod?: PullRequestMergeMethod;
+    reviewHideTestFiles?: boolean;
     agentNotificationsEnabled?: boolean;
     liveActivitiesEnabled?: boolean;
-    themeId?: MobileThemeId;
-    lightThemeId?: MobileThemeId;
-    darkThemeId?: MobileThemeId;
     themeMode?: MobileThemeMode;
-    androidNavigationStyle?: AndroidNavigationStyle;
-    baseFontSize?: number;
-    fontId?: MobileFontId;
-    monoFontId?: MobileMonoFontId;
-    terminalFontSize?: number | null;
-    markdownFontSize?: number;
-    codeFontSize?: number | null;
     codeWordBreak?: boolean;
     mathRenderingEnabled?: boolean;
     crashReportsEnabled?: boolean;
     connectionTracesEnabled?: boolean;
-    connectOnboardingOptOutAccounts?: ReadonlyArray<string>;
     collapsedProjectGroups?: readonly string[];
     dismissedDatabaseStorageNotices?: readonly string[];
-    connectDevicesSeenThrough?: Readonly<Record<string, number>>;
     hostPressureDismissals?: HostPressureDismissals;
     composerEnterBehavior?: ComposerEnterBehavior;
     followUpBehavior?: FollowUpBehavior;
-    language?: string;
     microphones?: ReadonlyArray<MicrophoneEntry>;
     projectGroupingEnabled?: boolean;
     projectGroupingMode?: SidebarProjectGroupingMode;
@@ -290,9 +220,7 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     threadListCollapsedProjectFolders?: readonly string[];
     threadListFilters?: ThreadListFilters;
     threadSearchHistory?: ReadonlyArray<string>;
-    pullRequestListFilters?: PullRequestListPreferences;
     workspaceSelections?: WorkspaceSelections;
-    pullRequestSavedViews?: ReadonlyArray<PullRequestSavedView>;
     issueSavedViews?: ReadonlyArray<IssueSavedView>;
   } = {};
 
@@ -300,84 +228,28 @@ function sanitizePreferences(parsed: Preferences): Preferences {
 
   if (Array.isArray(parsed.hiddenNavigationTabs)) {
     preferences.hiddenNavigationTabs = parsed.hiddenNavigationTabs.filter(
-      (tab): tab is string => typeof tab === "string",
+      (tab): tab is string => typeof tab === "string" && tab !== "pullRequests",
     );
   }
 
   if (Array.isArray(parsed.navigationTabOrder)) {
     preferences.navigationTabOrder = parsed.navigationTabOrder.filter(
-      (tab): tab is string => typeof tab === "string",
+      (tab): tab is string => typeof tab === "string" && tab !== "pullRequests",
     );
   }
 
-  if (parsed.sharedSlotTab === "pullRequests" || parsed.sharedSlotTab === "issues") {
-    preferences.sharedSlotTab = parsed.sharedSlotTab;
+  if (typeof parsed.reviewHideTestFiles === "boolean") {
+    preferences.reviewHideTestFiles = parsed.reviewHideTestFiles;
   }
-
-  if (typeof parsed.pullRequestHideTestFiles === "boolean") {
-    preferences.pullRequestHideTestFiles = parsed.pullRequestHideTestFiles;
-  }
-
-  if (typeof parsed.pullRequestHideViewedFiles === "boolean") {
-    preferences.pullRequestHideViewedFiles = parsed.pullRequestHideViewedFiles;
-  }
-
-  if (isPullRequestActivityVisibility(parsed.pullRequestActivityVisibility)) {
-    preferences.pullRequestActivityVisibility = parsed.pullRequestActivityVisibility;
-  }
-
-  if (isPullRequestMergeMethod(parsed.pullRequestMergeMethod)) {
-    preferences.pullRequestMergeMethod = parsed.pullRequestMergeMethod;
-  }
-
   if (typeof parsed.agentNotificationsEnabled === "boolean") {
     preferences.agentNotificationsEnabled = parsed.agentNotificationsEnabled;
   }
   if (typeof parsed.liveActivitiesEnabled === "boolean") {
     preferences.liveActivitiesEnabled = parsed.liveActivitiesEnabled;
   }
-  if (
-    typeof parsed.themeId === "string" &&
-    (MOBILE_THEME_IDS as readonly string[]).includes(parsed.themeId)
-  ) {
-    preferences.themeId = parsed.themeId as MobileThemeId;
-  }
-  if (
-    typeof parsed.lightThemeId === "string" &&
-    (MOBILE_THEME_IDS as readonly string[]).includes(parsed.lightThemeId)
-  ) {
-    preferences.lightThemeId = parsed.lightThemeId as MobileThemeId;
-  }
-  if (
-    typeof parsed.darkThemeId === "string" &&
-    (MOBILE_THEME_IDS as readonly string[]).includes(parsed.darkThemeId)
-  ) {
-    preferences.darkThemeId = parsed.darkThemeId as MobileThemeId;
-  }
-  if (
-    parsed.themeMode === "system" ||
-    parsed.themeMode === "light" ||
-    parsed.themeMode === "dark"
-  ) {
-    preferences.themeMode = parsed.themeMode;
-  }
-  if (parsed.androidNavigationStyle === "one-ui" || parsed.androidNavigationStyle === "material") {
-    preferences.androidNavigationStyle = parsed.androidNavigationStyle;
-  }
-  if (typeof parsed.baseFontSize === "number") preferences.baseFontSize = parsed.baseFontSize;
-  if (parsed.fontId === "system" || parsed.fontId === "dm-sans") preferences.fontId = parsed.fontId;
-  if (parsed.monoFontId === "system" || parsed.monoFontId === "meslo") {
-    preferences.monoFontId = parsed.monoFontId;
-  }
-  if (typeof parsed.terminalFontSize === "number" || parsed.terminalFontSize === null) {
-    preferences.terminalFontSize = parsed.terminalFontSize;
-  }
-  if (typeof parsed.markdownFontSize === "number") {
-    preferences.markdownFontSize = parsed.markdownFontSize;
-  }
-  if (typeof parsed.codeFontSize === "number" || parsed.codeFontSize === null) {
-    preferences.codeFontSize = parsed.codeFontSize;
-  }
+  preferences.themeMode = resolveMobileAppearance(parsed.themeMode, () =>
+    Appearance.getColorScheme(),
+  );
   if (typeof parsed.codeWordBreak === "boolean") preferences.codeWordBreak = parsed.codeWordBreak;
   if (typeof parsed.mathRenderingEnabled === "boolean")
     preferences.mathRenderingEnabled = parsed.mathRenderingEnabled;
@@ -387,11 +259,6 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   if (typeof parsed.connectionTracesEnabled === "boolean") {
     preferences.connectionTracesEnabled = parsed.connectionTracesEnabled;
   }
-  if (Array.isArray(parsed.connectOnboardingOptOutAccounts)) {
-    preferences.connectOnboardingOptOutAccounts = parsed.connectOnboardingOptOutAccounts.filter(
-      (account): account is string => typeof account === "string",
-    );
-  }
   if (Array.isArray(parsed.collapsedProjectGroups)) {
     preferences.collapsedProjectGroups = parsed.collapsedProjectGroups.filter(
       (key): key is string => typeof key === "string",
@@ -400,16 +267,6 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   if (Array.isArray(parsed.dismissedDatabaseStorageNotices)) {
     preferences.dismissedDatabaseStorageNotices = parsed.dismissedDatabaseStorageNotices.filter(
       (value): value is string => typeof value === "string",
-    );
-  }
-  if (
-    typeof parsed.connectDevicesSeenThrough === "object" &&
-    parsed.connectDevicesSeenThrough !== null
-  ) {
-    preferences.connectDevicesSeenThrough = Object.fromEntries(
-      Object.entries(parsed.connectDevicesSeenThrough).filter(
-        (entry): entry is [string, number] => typeof entry[1] === "number",
-      ),
     );
   }
   if (Array.isArray(parsed.hostPressureDismissals)) {
@@ -422,7 +279,6 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   if (parsed.followUpBehavior === "queue" || parsed.followUpBehavior === "steer") {
     preferences.followUpBehavior = parsed.followUpBehavior;
   }
-  if (typeof parsed.language === "string") preferences.language = parsed.language;
   if (Array.isArray(parsed.microphones)) {
     preferences.microphones = parsed.microphones.flatMap((entry): MicrophoneEntry[] => {
       if (typeof entry !== "object" || entry === null || !isMicrophoneKind(entry.kind)) return [];
@@ -502,15 +358,8 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   if (Array.isArray(parsed.threadSearchHistory)) {
     preferences.threadSearchHistory = readSearchQueryHistory(parsed.threadSearchHistory);
   }
-  if (isPullRequestListPreferences(parsed.pullRequestListFilters)) {
-    preferences.pullRequestListFilters = parsed.pullRequestListFilters;
-  }
-  if (isWorkspaceSelections(parsed.workspaceSelections)) {
-    preferences.workspaceSelections = parsed.workspaceSelections;
-  }
-  if (Array.isArray(parsed.pullRequestSavedViews)) {
-    preferences.pullRequestSavedViews = parsed.pullRequestSavedViews.filter(isPullRequestSavedView);
-  }
+  const selections = decodeWorkspaceSelections(parsed.workspaceSelections);
+  if (selections._tag === "Some") preferences.workspaceSelections = selections.value;
   if (Array.isArray(parsed.issueSavedViews)) {
     preferences.issueSavedViews = parsed.issueSavedViews.filter(isIssueSavedView);
   }
@@ -662,8 +511,14 @@ const make = Effect.fn("MobilePreferencesStore.make")(function* () {
       }
     }
 
+    let emptyStore = false;
     if (parsed === null) {
       const legacyJson = yield* secureStorage.getItem(PREFERENCES_KEY);
+      emptyStore =
+        databaseAvailable &&
+        Option.isNone(storedJson) &&
+        fallbackJson === null &&
+        legacyJson === null;
       const legacyPreferences = parsePayload(legacyJson);
       parsed = legacyPreferences;
       if (legacyJson !== null && legacyPreferences !== null && databaseAvailable) {
@@ -680,25 +535,42 @@ const make = Effect.fn("MobilePreferencesStore.make")(function* () {
       }
     }
 
-    return parsed === null ? {} : sanitizePreferences(parsed);
+    const preferences = sanitizePreferences(parsed ?? {});
+    const upgraded = migrateMobileAppearance(
+      parsed ?? {},
+      "themeMode",
+      preferences.themeMode ?? "dark",
+    );
+    if (upgraded && (parsed !== null || emptyStore)) {
+      yield* encode(PREFERENCES_KEY, upgraded).pipe(
+        Effect.flatMap((payload) => saveJson(payload)),
+        Effect.catch((error) => Effect.logWarning("Could not save the initial appearance.", error)),
+      );
+    }
+    return { preferences, source: upgraded ?? parsed };
   });
 
   const load = lock
     .withPermits(1)(loadUnlocked)
-    .pipe(Effect.mapError((cause) => new MobilePreferencesLoadError({ cause })));
+    .pipe(
+      Effect.map(({ preferences }) => preferences),
+      Effect.mapError((cause) => new MobilePreferencesLoadError({ cause })),
+    );
 
   const update = Effect.fn("MobilePreferencesStore.update")(
     (transform: (current: Preferences) => Partial<Preferences>) =>
       lock
         .withPermits(1)(
           Effect.gen(function* () {
-            const current = yield* loadUnlocked;
+            const { preferences: current, source } = yield* loadUnlocked;
             const patch = yield* Effect.try({
               try: () => transform(current),
               catch: (cause) => new MobilePreferencesSaveError({ cause }),
             });
             const next: Preferences = { ...current, ...patch };
-            const payload = yield* encode(PREFERENCES_KEY, next);
+            // Persist just the change over the migrated source. Re-encoding the sanitized
+            // view would discard preferences saved by another client or a newer version.
+            const payload = yield* encode(PREFERENCES_KEY, { ...source, ...patch });
             yield* saveJson(payload);
             return next;
           }),

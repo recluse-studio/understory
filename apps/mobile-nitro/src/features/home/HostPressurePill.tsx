@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { minuteTick } from "@undrstrytools/client-runtime/clock";
 import { scopeThreadRef } from "@undrstrytools/client-runtime/environment";
@@ -154,23 +155,27 @@ export function HostPressurePill(props: {
         style={{
           background: theme.warningBackground,
           borderColor: theme.warningBorder,
-          cornerRadius: expanded ? 18 : 22,
+          cornerRadius: WORKSPACE.radius.panel,
         }}
       >
         <Pressable
           onPress={() => setExpanded((current) => !current)}
           layout={{
-            minHeight: 42,
+            minHeight: WORKSPACE.touch,
             flexDirection: "row",
             alignItems: "center",
             gap: 8,
-            paddingLeft: 14,
+            paddingLeft: WORKSPACE.gutter,
             paddingRight: 12,
             paddingTop: 8,
             paddingBottom: 8,
           }}
         >
-          <Icon name="exclamationmark.triangle" size={14} color={theme.warningForeground} />
+          <Icon
+            name="exclamationmark.triangle"
+            size={WORKSPACE.icon}
+            color={theme.warningForeground}
+          />
           <Text
             fontSize={13}
             fontWeight="medium"
@@ -192,7 +197,7 @@ export function HostPressurePill(props: {
             <View
               layout={{
                 gap: 12,
-                paddingLeft: 14,
+                paddingLeft: WORKSPACE.gutter,
                 paddingRight: 14,
                 paddingBottom: 14,
                 paddingTop: 4,
@@ -250,7 +255,10 @@ export function HostPressurePill(props: {
 function HideOption(props: { readonly label: string; readonly onPress: () => void }) {
   const theme = useTheme();
   return (
-    <Pressable onPress={props.onPress} layout={{ paddingTop: 4, paddingBottom: 4 }}>
+    <Pressable
+      onPress={props.onPress}
+      layout={{ minHeight: WORKSPACE.touch, justifyContent: "center" }}
+    >
       <Text fontSize={13} fontWeight="medium" color={theme.primaryText}>
         {props.label}
       </Text>

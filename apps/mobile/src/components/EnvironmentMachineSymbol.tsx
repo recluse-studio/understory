@@ -16,7 +16,7 @@ export const ENVIRONMENT_MACHINE_SYMBOLS = {
 const ENVIRONMENT_MACHINE_KIND_LABELS: Record<EnvironmentMachineKind, string | Msg> = {
   server: msg({ context: "machine type" })`Server`,
   cloud: msg("Cloud VM"),
-  linux: msg("Linux/WSL"),
+  linux: msg("Linux"),
   desktop: msg({ context: "machine type" })`Desktop`,
   laptop: msg("Laptop"),
   "mac-mini": msg("Mini PC"),

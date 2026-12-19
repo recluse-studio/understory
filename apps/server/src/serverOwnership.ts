@@ -57,7 +57,7 @@ export class OlderBootServiceError extends Schema.TaggedError<OlderBootServiceEr
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
   override get message(): string {
-    return `An Understory background service set up for ${this.baseDir} may still run a release without the ownership lock. On that machine, try \`undrstry update\` and let it restart (or run \`undrstry service restart\` if the update is already installed). If the older launcher cannot update, run \`undrstry service uninstall\`, then reinstall with \`undrstry service install\` from a current CLI. You can also leave the service uninstalled. Pass \`--base-dir ${this.baseDir}\` to each command, and use \`npx undrstry@latest\` if \`undrstry\` is not installed or is outdated. Then retry. No server was stopped.`;
+    return `An older Understory service for ${this.baseDir} may still be running without an ownership lock. Check \`undrstry service status\` on that computer. Use \`undrstry service install\` from your current build to repair the service, then retry. Pass \`--base-dir ${this.baseDir}\` to each command. No server was stopped.`;
   }
 }
 

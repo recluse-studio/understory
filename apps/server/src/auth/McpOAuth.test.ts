@@ -321,7 +321,7 @@ it.effect("registers loopback and https clients and never redirects for an unver
       const query = new URLSearchParams(authorizeParams(clientId)).toString();
       const handoff = yield* handler(at(`/oauth/mcp/authorize?${query}`));
       expect(handoff.status).toBe(302);
-      expect(handoff.headers.get("location")).toBe(`/connect-agent?${query}`);
+      expect(handoff.headers.get("location")).toBe(`/pair?${query}`);
       const details = yield* handler(
         postJson("/oauth/mcp/approval", authorizeParams(clientId)),
       ).pipe(Effect.flatMap(json<Record<string, unknown>>));
@@ -725,47 +725,41 @@ it.live("an app approval code approves only an app sign-in, at its own level", (
   ),
 );
 
-it.effect(
-  "sends an app sign-in on the linked tunnel to the hosted app, and a link to its own page",
-  () =>
-    Effect.gen(function* () {
-      const handoff = (tunnelHostname: string, peerLink = false) =>
-        withRoutes(
-          (handler) =>
-            Effect.gen(function* () {
-              const registered = yield* handler(
-                at("/oauth/mcp/register", {
-                  method: "POST",
-                  headers: { "content-type": "application/json" },
-                  body: encodeJson({
-                    client_name: "Agent",
-                    redirect_uris: [REDIRECT],
-                    token_endpoint_auth_method: "none",
-                    ...(peerLink ? { software_id: MCP_PEER_LINK_SOFTWARE_ID } : {}),
-                  }),
+it.effect("keeps sign-in on the original environment for both apps and peer links", () =>
+  Effect.gen(function* () {
+    const handoff = (tunnelHostname: string, peerLink = false) =>
+      withRoutes(
+        (handler) =>
+          Effect.gen(function* () {
+            const registered = yield* handler(
+              at("/oauth/mcp/register", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: encodeJson({
+                  client_name: "Agent",
+                  redirect_uris: [REDIRECT],
+                  token_endpoint_auth_method: "none",
+                  ...(peerLink ? { software_id: MCP_PEER_LINK_SOFTWARE_ID } : {}),
                 }),
-              ).pipe(Effect.flatMap(json<{ client_id: string }>));
-              const query = new URLSearchParams(
-                authorizeParams(registered.client_id, "http://localhost:51234/callback"),
-              );
-              const response = yield* handler(at(`/oauth/mcp/authorize?${query}`));
-              return { location: response.headers.get("location")!, query: query.toString() };
-            }),
-          { ...notLinked, linked: true, cloudUserId: "user_1", tunnelHostname },
-        );
+              }),
+            ).pipe(Effect.flatMap(json<{ client_id: string }>));
+            const query = new URLSearchParams(
+              authorizeParams(registered.client_id, "http://localhost:51234/callback"),
+            );
+            const response = yield* handler(at(`/oauth/mcp/authorize?${query}`));
+            return { location: response.headers.get("location")!, query: query.toString() };
+          }),
+        { ...notLinked, linked: true, cloudUserId: "user_1", tunnelHostname },
+      );
 
-      const onTunnel = yield* handoff("box.example.ts.net");
-      const hosted = new URL(onTunnel.location);
-      expect(`${hosted.origin}${hosted.pathname}`).toBe("https://app.undrstry.codes/approve-agent");
-      expect(hosted.searchParams.get("environment")).toEqual(expect.any(String));
-      hosted.searchParams.delete("environment");
-      expect(hosted.searchParams.toString()).toBe(onTunnel.query);
+    const onTunnel = yield* handoff("box.example.ts.net");
+    expect(onTunnel.location).toBe(`/pair?${onTunnel.query}`);
 
-      const elsewhere = yield* handoff("other.undrstrycoderelay.com");
-      expect(elsewhere.location).toBe(`/connect-agent?${elsewhere.query}`);
-      const peerLink = yield* handoff("box.example.ts.net", true);
-      expect(peerLink.location).toBe(`/connect-agent?${peerLink.query}`);
-    }),
+    const elsewhere = yield* handoff("other.undrstrycoderelay.com");
+    expect(elsewhere.location).toBe(`/pair?${elsewhere.query}`);
+    const peerLink = yield* handoff("box.example.ts.net", true);
+    expect(peerLink.location).toBe(`/pair?${peerLink.query}`);
+  }),
 );
 
 it.live("one-click approves only access the browser session holds the scopes for", () =>

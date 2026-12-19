@@ -1,25 +1,39 @@
 // Must stay first: installs the globals the shared runtime expects.
 import "./platform/globals.ts";
 import { Component, type ComponentType, type ReactNode, useEffect, useState } from "react";
-import { registerApp, ScrollView, ScrollViewContent, Text } from "nitro-ui-renderer";
+import {
+  Appearance,
+  Application,
+  processColor,
+  renderRoot,
+  ScrollView,
+  ScrollViewContent,
+  Text,
+  useColorScheme,
+  ViewController,
+  Window,
+} from "nitro-ui-renderer";
+import { resolveMobileAppearance } from "@undrstrytools/shared/mobileTheme";
+import { APPEARANCE_COLORS } from "@undrstrytools/shared/themePalettes";
 
 import { markStartupPhase } from "./platform/startupTrace.ts";
 
 // Pool simulators do not stream app logs back, so startup failures render on screen.
 function FailureScreen(props: { readonly error: unknown }) {
+  const colors = APPEARANCE_COLORS[useColorScheme()];
   const error = props.error;
   const text =
     error instanceof Error
       ? `${error.name}: ${error.message}\n\n${error.stack ?? ""}`
       : String(error);
   return (
-    <ScrollView layout={{ flex: 1 }} style={{ background: 0xffffffff }}>
+    <ScrollView layout={{ flex: 1 }} style={{ background: colors.canvas }}>
       <ScrollViewContent layout={{ padding: 20, paddingTop: 80, gap: 12 }}>
-        <Text fontWeight="bold" color={0xd70015ff}>
+        <Text fontWeight="bold" color={colors.error}>
           {/* oxlint-disable-next-line undrstrycode/no-untranslated-copy -- renders before the app loads */}
           Undrstry Nitro failed to start
         </Text>
-        <Text fontSize={12} color={0x1c1c1eff}>
+        <Text fontSize={12} color={colors.text}>
           {text}
         </Text>
       </ScrollViewContent>
@@ -120,4 +134,13 @@ function Root() {
   );
 }
 
-registerApp(Root);
+// registerApp paints the root white while the app loads. Read the launch style after
+// constructing the window so iOS has the saved scene appearance available.
+Application.registerRoot((scene) => {
+  const controller = new ViewController();
+  const window = new Window(scene, controller);
+  const mode = resolveMobileAppearance(undefined, () => Appearance.getColorScheme());
+  controller.view.setBackgroundColor(processColor(APPEARANCE_COLORS[mode].canvas));
+  renderRoot(<Root />, controller);
+  return window;
+});

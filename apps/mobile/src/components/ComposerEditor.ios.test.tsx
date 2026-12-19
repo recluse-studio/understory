@@ -138,7 +138,7 @@ vi.mock("../lib/contextChipIconSource", () => ({ contextChipIconUri: () => "" })
 vi.mock("../features/settings/appearance/AppearancePreferencesProvider", () => ({
   useAppearancePreferences: () => ({ fontFamilies: { regular: "System" } }),
 }));
-vi.mock("../features/settings/appearance/useScaledTextRole", () => ({
+vi.mock("../lib/useComposerTextRole", () => ({
   useComposerTextRole: () => ({ fontSize: 16, lineHeight: 22 }),
 }));
 vi.mock("../lib/uuid", () => ({ uuidv4: () => "uuid", randomHex: () => "0000" }));

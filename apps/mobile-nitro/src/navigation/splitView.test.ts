@@ -276,16 +276,15 @@ describe("tab split controller registry", () => {
 });
 
 describe("supportsInspectorColumn", () => {
-  it("docks inspector column only when expanded and at least 820pt wide", () => {
+  it("docks inspector column only when expanded and at least 1000pt wide", () => {
     // Collapsed (iPhone, Duo folded) always uses sheet presentation.
     expect(
       supportsInspectorColumn({ isCollapsed: true, containerWidth: 900, fallback: true }),
     ).toBe(false);
-    // Duo unfolded portrait (~725pt) is expanded but below 820pt -> bottom sheet.
+    // Duo unfolded portrait (~725pt) is expanded but below the docking width -> bottom sheet.
     expect(
       supportsInspectorColumn({ isCollapsed: false, containerWidth: 725, fallback: false }),
     ).toBe(false);
-    // Duo unfolded landscape (~960pt) and iPad Pro portrait (834pt) -> 3rd split column.
     expect(
       supportsInspectorColumn({
         isCollapsed: false,
@@ -294,8 +293,8 @@ describe("supportsInspectorColumn", () => {
       }),
     ).toBe(true);
     expect(
-      supportsInspectorColumn({ isCollapsed: false, containerWidth: 960, fallback: false }),
-    ).toBe(true);
+      supportsInspectorColumn({ isCollapsed: false, containerWidth: 999, fallback: false }),
+    ).toBe(false);
     // Before first layout frame (width 0), uses posture fallback.
     expect(
       supportsInspectorColumn({ isCollapsed: false, containerWidth: 0, fallback: false }),

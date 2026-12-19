@@ -19,7 +19,7 @@ final class VoicePillView: UIVisualEffectView {
   private let collapsedContainer = UIButton(type: .system)
   private let collapsedDot = UIView()
   private let collapsedTimeLabel = UILabel()
-  private let collapsedSpinner = UIActivityIndicatorView(style: .medium)
+  private let collapsedLoadingMark = UIImageView(image: UIImage(systemName: "ellipsis"))
   private let collapsedErrorIcon = UIImageView()
 
   private let expandedStack = UIStackView()
@@ -28,7 +28,7 @@ final class VoicePillView: UIVisualEffectView {
   private let expandedTimeLabel = UILabel()
   private let stopButton = UIButton(type: .system)
   private let retryButton = UIButton(type: .system)
-  private let expandedSpinner = UIActivityIndicatorView(style: .medium)
+  private let expandedLoadingMark = UIImageView(image: UIImage(systemName: "ellipsis"))
 
   static func show(
     in host: UIView,
@@ -119,8 +119,8 @@ final class VoicePillView: UIVisualEffectView {
     collapsedTimeLabel.textColor = .label
     collapsedTimeLabel.isUserInteractionEnabled = false
 
-    collapsedSpinner.transform = CGAffineTransform(scaleX: 0.75, y: 0.75)
-    collapsedSpinner.isUserInteractionEnabled = false
+    collapsedLoadingMark.tintColor = .secondaryLabel
+    collapsedLoadingMark.isUserInteractionEnabled = false
 
     collapsedErrorIcon.image = UIImage(
       systemName: "exclamationmark.circle",
@@ -129,7 +129,7 @@ final class VoicePillView: UIVisualEffectView {
     collapsedErrorIcon.isUserInteractionEnabled = false
 
     let stack = UIStackView(arrangedSubviews: [
-      collapsedDot, collapsedTimeLabel, collapsedSpinner, collapsedErrorIcon,
+      collapsedDot, collapsedTimeLabel, collapsedLoadingMark, collapsedErrorIcon,
     ])
     stack.axis = .horizontal
     stack.alignment = .center
@@ -168,7 +168,7 @@ final class VoicePillView: UIVisualEffectView {
     }, for: .touchUpInside)
 
     titleButton.contentHorizontalAlignment = .leading
-    titleButton.titleLabel?.font = .systemFont(ofSize: 12, weight: .medium)
+    titleButton.titleLabel?.font = .monospacedSystemFont(ofSize: 12, weight: .medium)
     titleButton.titleLabel?.lineBreakMode = .byTruncatingTail
     titleButton.addAction(UIAction { [weak self] _ in
       self?.setExpanded(false)
@@ -199,9 +199,9 @@ final class VoicePillView: UIVisualEffectView {
       self?.onRetry?.callAndForget(())
     }, for: .touchUpInside)
 
-    expandedSpinner.transform = CGAffineTransform(scaleX: 0.75, y: 0.75)
+    expandedLoadingMark.tintColor = .secondaryLabel
 
-    for view in [cancelButton, titleButton, expandedTimeLabel, stopButton, retryButton, expandedSpinner] {
+    for view in [cancelButton, titleButton, expandedTimeLabel, stopButton, retryButton, expandedLoadingMark] {
       expandedStack.addArrangedSubview(view)
     }
     contentView.addSubview(expandedStack)
@@ -241,8 +241,7 @@ final class VoicePillView: UIVisualEffectView {
     collapsedTimeLabel.isHidden = !isRecording
     collapsedTimeLabel.text = elapsedText
     collapsedErrorIcon.isHidden = !isError
-    collapsedSpinner.isHidden = !isBusy
-    if isBusy { collapsedSpinner.startAnimating() } else { collapsedSpinner.stopAnimating() }
+    collapsedLoadingMark.isHidden = !isBusy
 
     titleButton.setTitle(isError ? statusLabel : label, for: .normal)
     titleButton.setTitleColor(isError ? .systemRed : .label, for: .normal)
@@ -250,8 +249,7 @@ final class VoicePillView: UIVisualEffectView {
     expandedTimeLabel.isHidden = !isRecording
     stopButton.isHidden = !isRecording
     retryButton.isHidden = !(isError && retryable)
-    expandedSpinner.isHidden = !isBusy
-    if isBusy { expandedSpinner.startAnimating() } else { expandedSpinner.stopAnimating() }
+    expandedLoadingMark.isHidden = !isBusy
 
     collapsedContainer.accessibilityLabel = "\(statusLabel), \(label)"
   }

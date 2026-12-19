@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { collectComposerModelMentions } from "@undrstrytools/client-runtime/composer-model-mentions";
 import { queuedRunEditBlockedReason } from "@undrstrytools/client-runtime/queued-run-edit";
@@ -202,7 +203,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                 onPress={() => void act(run.id, "edit")}
                 layout={{
                   flex: 1,
-                  minHeight: 56,
+                  minHeight: WORKSPACE.touch,
                   flexDirection: "row",
                   alignItems: "center",
                   gap: 10,
@@ -212,7 +213,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
               >
                 <View layout={{ flex: 1, gap: 2 }}>
                   {attribution === "undrstrycode" ? (
-                    <Text fontSize={11} fontWeight="medium" color={theme.muted}>
+                    <Text fontSize={12} fontWeight="medium" color={theme.muted}>
                       {m(msg("Sent by Understory"))}
                     </Text>
                   ) : null}
@@ -225,7 +226,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                   </Text>
                 </View>
                 {isEditing ? (
-                  <Text fontSize={11} color={theme.primary}>
+                  <Text fontSize={12} color={theme.primary}>
                     {m(
                       msg({ context: "status badge on the queued message being edited" })`Editing`,
                     ).toLocaleUpperCase()}
@@ -276,7 +277,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                 >
                   <View
                     layout={{
-                      minHeight: 36,
+                      minHeight: WORKSPACE.touch,
                       flexDirection: "row",
                       alignItems: "center",
                       gap: 6,
@@ -285,7 +286,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                     }}
                     style={{
                       background: theme.primary,
-                      cornerRadius: 18,
+                      cornerRadius: WORKSPACE.radius.button,
                       opacity: canSend ? 1 : 0.4,
                     }}
                   >
@@ -340,7 +341,7 @@ export function QueuedPill(props: { readonly target: QueueTarget; readonly count
       <Pressable
         onPress={() => openQueueSheet(props.target)}
         layout={{
-          height: 44,
+          minHeight: WORKSPACE.touch,
           flexDirection: "row",
           alignItems: "center",
           gap: 8,
@@ -348,7 +349,11 @@ export function QueuedPill(props: { readonly target: QueueTarget; readonly count
           paddingRight: 12,
           borderWidth: 1,
         }}
-        style={{ background: theme.glassFallback, cornerRadius: 22, borderColor: theme.border }}
+        style={{
+          background: theme.glassFallback,
+          cornerRadius: WORKSPACE.radius.button,
+          borderColor: theme.border,
+        }}
       >
         <Icon name="list.number" size={13} color={theme.foreground} />
         <Text fontSize={12} fontWeight="medium" color={theme.foreground}>

@@ -193,22 +193,11 @@ const encodeServerConfig = Schema.encodeSync(ServerConfig);
 const encodeServerConfigStreamEvent = Schema.encodeSync(ServerConfigStreamEvent);
 const encodeDefect = Schema.encodeSync(Schema.Defect());
 const ENCODED_SERVER_CONFIG = encodeServerConfig(SERVER_CONFIG);
-const THEME_SERVER_CONFIG: ServerConfigType = {
+const SOURCE_SERVER_CONFIG: ServerConfigType = {
   ...SERVER_CONFIG,
   environment: {
     ...SERVER_CONFIG.environment,
-    capabilities: {
-      ...SERVER_CONFIG.environment.capabilities,
-      environmentThemes: true,
-    },
-  },
-};
-const ENCODED_THEME_SERVER_CONFIG = encodeServerConfig(THEME_SERVER_CONFIG);
-const SOURCE_SERVER_CONFIG: ServerConfigType = {
-  ...THEME_SERVER_CONFIG,
-  environment: {
-    ...THEME_SERVER_CONFIG.environment,
-    capabilities: { ...THEME_SERVER_CONFIG.environment.capabilities, usageLimitSources: true },
+    capabilities: { ...SERVER_CONFIG.environment.capabilities, usageLimitSources: true },
   },
 };
 const PROVIDER = Schema.decodeSync(ServerProvider)({
@@ -607,11 +596,9 @@ describe("RpcSessionFactory", () => {
     }),
   );
 
-  it.effect.each([
-    { usageLimitSources: true },
-    { environmentThemes: true, usageLimitSources: true },
-  ])("replays usage sources and removal with %j", (options) =>
+  it.effect("replays usage sources and removal", () =>
     Effect.gen(function* () {
+      const options = { usageLimitSources: true };
       const { factory, sockets } = yield* makeFactory(options);
       const session = yield* factory.connect(PREPARED);
       const ready = yield* Effect.forkChild(session.ready);
@@ -625,13 +612,6 @@ describe("RpcSessionFactory", () => {
         Effect.forkChild,
       );
       expect((yield* Queue.take(observed)).type).toBe("snapshot");
-      const themes: ServerConfigStreamEventType[] = options.environmentThemes
-        ? [{ version: 1, type: "environmentThemesUpdated", payload: { themes: [] } }]
-        : [];
-      for (const event of themes) {
-        yield* publishConfigEvents(socket, [event]);
-        expect(yield* Queue.take(observed)).toEqual(event);
-      }
       const events: ServerConfigStreamEventType[] = [
         SOURCE_EVENT,
         { version: 1, type: "usageLimitSourcesUpdated", payload: { sources: [] } },
@@ -656,7 +636,7 @@ describe("RpcSessionFactory", () => {
         yield* publishConfigEvents(socket, [marker]);
         expect(yield* Queue.take(observed)).toEqual(marker);
         const replayed = Array.from(yield* Fiber.join(replay));
-        expect(replayed.slice(1)).toEqual([...themes, event, marker]);
+        expect(replayed.slice(1)).toEqual([event, marker]);
         let projection = applyServerConfigProjection(Option.none(), {
           version: 1,
           type: "snapshot",
@@ -707,13 +687,13 @@ describe("RpcSessionFactory", () => {
     "keeps durable config state alive after an owned $failure failure",
     ({ failure }) =>
       Effect.gen(function* () {
-        const { factory, sockets } = yield* makeFactory({ environmentThemes: true });
+        const { factory, sockets } = yield* makeFactory({ usageLimitSources: true });
         const firstSession = yield* factory.connect(PREPARED);
         const firstReady = yield* Effect.forkChild(firstSession.ready);
         const firstSocket = yield* awaitSocket(sockets);
         firstSocket.open();
-        yield* completeInitialConfig(firstSocket, ENCODED_THEME_SERVER_CONFIG, {
-          environmentThemes: true,
+        yield* completeInitialConfig(firstSocket, encodeServerConfig(SOURCE_SERVER_CONFIG), {
+          usageLimitSources: true,
         });
         yield* Fiber.join(firstReady);
 
@@ -742,7 +722,7 @@ describe("RpcSessionFactory", () => {
           clear: () => Effect.void,
         });
         const configState = yield* makeEnvironmentServerConfigState({
-          environmentThemes: true,
+          usageLimitSources: true,
         }).pipe(
           Effect.provideService(EnvironmentSupervisor.EnvironmentSupervisor, supervisor),
           Effect.provideService(Persistence.EnvironmentCacheStore, cache),
@@ -756,26 +736,11 @@ describe("RpcSessionFactory", () => {
             Effect.map(Option.getOrThrow),
           );
 
-        const firstThemes = [
-          {
-            id: "first-theme",
-            name: "First theme",
-            appearance: "dark" as const,
-            canvas: "#111111",
-            accent: "#ffffff",
-          },
-        ];
-        const firstThemeState = yield* awaitConfig(
-          (config) => config.environmentThemes?.[0]?.id === "first-theme",
+        const firstSources = yield* awaitConfig(
+          (config) => config.usageLimitSources?.length === 1,
         ).pipe(Effect.forkChild);
-        yield* publishConfigEvents(firstSocket, [
-          {
-            version: 1,
-            type: "environmentThemesUpdated",
-            payload: { themes: firstThemes },
-          },
-        ]);
-        expect((yield* Fiber.join(firstThemeState)).environmentThemes).toEqual(firstThemes);
+        yield* publishConfigEvents(firstSocket, [SOURCE_EVENT]);
+        const firstConfig = yield* Fiber.join(firstSources);
 
         const firstClosed = yield* firstSession.closed.pipe(Effect.exit, Effect.forkChild);
         const firstRequest = yield* awaitRequest(firstSocket);
@@ -812,9 +777,9 @@ describe("RpcSessionFactory", () => {
         yield* SubscriptionRef.set(activeSession, Option.none());
 
         const recoveredConfig = {
-          ...THEME_SERVER_CONFIG,
+          ...SOURCE_SERVER_CONFIG,
           environment: {
-            ...THEME_SERVER_CONFIG.environment,
+            ...SOURCE_SERVER_CONFIG.environment,
             label: "Recovered environment",
           },
         } satisfies ServerConfigType;
@@ -823,7 +788,7 @@ describe("RpcSessionFactory", () => {
         const secondSocket = yield* awaitSocket(sockets, 1);
         secondSocket.open();
         yield* completeInitialConfig(secondSocket, encodeServerConfig(recoveredConfig), {
-          environmentThemes: true,
+          usageLimitSources: true,
         });
         yield* Fiber.join(secondReady);
 
@@ -831,28 +796,17 @@ describe("RpcSessionFactory", () => {
           (config) => config.environment.label === "Recovered environment",
         ).pipe(Effect.forkChild);
         yield* SubscriptionRef.set(activeSession, Option.some(secondSession));
-        expect((yield* Fiber.join(recoveredState)).environmentThemes).toEqual(firstThemes);
+        expect((yield* Fiber.join(recoveredState)).usageLimitSources).toEqual(
+          firstConfig.usageLimitSources,
+        );
 
-        const recoveredThemes = [
-          {
-            id: "recovered-theme",
-            name: "Recovered theme",
-            appearance: "dark" as const,
-            canvas: "#000000",
-            accent: "#eeeeee",
-          },
-        ];
-        const liveRecoveredState = yield* awaitConfig(
-          (config) => config.environmentThemes?.[0]?.id === "recovered-theme",
-        ).pipe(Effect.forkChild);
+        const cleared = yield* awaitConfig((config) => config.usageLimitSources?.length === 0).pipe(
+          Effect.forkChild,
+        );
         yield* publishConfigEvents(secondSocket, [
-          {
-            version: 1,
-            type: "environmentThemesUpdated",
-            payload: { themes: recoveredThemes },
-          },
+          { version: 1, type: "usageLimitSourcesUpdated", payload: { sources: [] } },
         ]);
-        expect((yield* Fiber.join(liveRecoveredState)).environmentThemes).toEqual(recoveredThemes);
+        expect((yield* Fiber.join(cleared)).usageLimitSources).toEqual([]);
       }),
   );
 
@@ -865,7 +819,7 @@ describe("RpcSessionFactory", () => {
         .subscribeServerConfig({})
         .pipe(Stream.runHead, Effect.flip, Effect.forkChild);
       const customConfigFiber = yield* session
-        .subscribeServerConfig({ environmentThemes: true })
+        .subscribeServerConfig({ usageLimitSources: true })
         .pipe(Stream.runHead, Effect.flip, Effect.forkChild);
       const socket = yield* awaitSocket(sockets);
       socket.open();
@@ -1711,18 +1665,15 @@ describe("RpcSessionFactory", () => {
     }),
   );
 
-  it.effect("scopes environmentThemes per target without opening a second config stream", () =>
+  it.effect("shares one config stream for a remote target", () =>
     Effect.gen(function* () {
-      const environmentThemes = (target: PreparedConnection["target"]) =>
-        target._tag === "PrimaryConnectionTarget";
-      const { factory, sockets } = yield* makeFactory({ environmentThemes });
+      const { factory, sockets } = yield* makeFactory();
 
       const primarySession = yield* factory.connect(PREPARED);
       const primaryReady = yield* Effect.forkChild(primarySession.ready);
       const primarySocket = yield* awaitSocket(sockets, 0);
       primarySocket.open();
       yield* completeInitialConfig(primarySocket, ENCODED_SERVER_CONFIG, {
-        environmentThemes: true,
         workspaceSnapshotsOnDemand: true,
         discoveryDeltas: true,
         checkStampDeltas: true,
@@ -1800,7 +1751,7 @@ describe("RpcSessionFactory", () => {
         clearVcsRefs: () => Effect.void,
         clear: () => Effect.void,
       });
-      const state = yield* makeEnvironmentServerConfigState({ environmentThemes }).pipe(
+      const state = yield* makeEnvironmentServerConfigState({}).pipe(
         Effect.provideService(EnvironmentSupervisor.EnvironmentSupervisor, supervisor),
         Effect.provideService(Persistence.EnvironmentCacheStore, cache),
       );

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { T, useGT } from "@undrstrytools/client-runtime/en";
 import * as Dialog from "../../components/ui/Dialog";
@@ -14,7 +15,6 @@ import type { EnvironmentId } from "@undrstrytools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useEffect, useRef, useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
-import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cn } from "../../lib/cn";
 import { useUniwindTheme } from "../../lib/useUniwindTheme";
@@ -205,7 +205,11 @@ function PairingForm({
 
   return (
     <SettingsScreen
-      title={linked ? gt`Connect to ${{ environment: linked.label }}` : gt`Add environment`}
+      title={
+        routeFor
+          ? gt`Connect to ${{ environment: linked?.label ?? routeFor }}`
+          : gt`Add environment`
+      }
       actions={[
         {
           accessibilityLabel: connecting
@@ -250,7 +254,7 @@ function PairingForm({
             <View
               collapsable={false}
               className={cn(
-                "overflow-hidden rounded-[26px] border-continuous border bg-grouped-card",
+                "overflow-hidden rounded-xl border-continuous border bg-grouped-card",
                 pairingConnectionError ? "border-danger-foreground" : "border-transparent",
               )}
             >
@@ -292,10 +296,10 @@ function PairingForm({
   );
 }
 
-const SCAN_CARD_HEIGHT = 250;
-const SCAN_RETICLE_SIZE = 150;
+const SCAN_CARD_HEIGHT = 256;
+const SCAN_RETICLE_SIZE = 152;
 const SCAN_RETICLE_TOP = 36;
-const SCAN_RETICLE_RADIUS = 28;
+const SCAN_RETICLE_RADIUS = WORKSPACE.radius.panel;
 
 function PairingScanCard(props: {
   readonly cameraActive: boolean;
@@ -310,22 +314,9 @@ function PairingScanCard(props: {
       accessibilityLabel={props.cameraActive ? undefined : gt`Scan QR code`}
       disabled={props.cameraActive}
       onPress={props.onScanPress}
-      className={cn(
-        "overflow-hidden rounded-[26px] border-continuous",
-        light ? "bg-white" : "bg-black",
-      )}
+      className="overflow-hidden rounded-xl border-continuous bg-grouped-card"
       style={{ height: SCAN_CARD_HEIGHT }}
     >
-      <Svg accessibilityElementsHidden height="100%" style={StyleSheet.absoluteFill} width="100%">
-        <Defs>
-          <RadialGradient id="pairing-scan-backdrop" cx="50%" cy="50%" r="50%">
-            <Stop offset="0%" stopColor={light ? "#f4f4f5" : "#2e2e2e"} />
-            <Stop offset="100%" stopColor={light ? "#d9d9dc" : "#0e0e0e"} />
-          </RadialGradient>
-        </Defs>
-        <Rect fill="url(#pairing-scan-backdrop)" height="100%" width="100%" />
-      </Svg>
-
       {props.cameraActive ? (
         <>
           <CameraView
@@ -350,10 +341,7 @@ function PairingScanCard(props: {
         style={{ top: SCAN_RETICLE_TOP }}
       >
         <View
-          className={cn(
-            "items-center justify-center gap-2 border-continuous border-[3px]",
-            light ? "border-black/70" : "border-white/80",
-          )}
+          className="items-center justify-center gap-2 border-continuous border-2 border-foreground"
           style={{
             borderRadius: SCAN_RETICLE_RADIUS,
             height: SCAN_RETICLE_SIZE,
@@ -365,22 +353,17 @@ function PairingScanCard(props: {
               <SymbolView
                 name="qrcode.viewfinder"
                 size={44}
-                tintColorClassName={light ? "accent-black/60" : "accent-white/70"}
+                tintColorClassName="accent-icon"
                 type="monochrome"
                 weight="light"
               />
-              <Text
-                className={cn(
-                  "font-undrstry-medium text-sm",
-                  light ? "text-black/70" : "text-white/80",
-                )}
-              >
+              <Text className="font-undrstry-medium text-sm text-foreground">
                 <T>Tap to scan</T>
               </Text>
             </>
           )}
         </View>
-        <Text className={cn("text-center text-sm", light ? "text-black/70" : "text-white/80")}>
+        <Text className="rounded-md bg-grouped-card px-3 py-1 text-center text-sm text-foreground">
           {gt`Scan the code from ${{ command: "undrstry pair" }} or desktop Connections settings`}
         </Text>
       </View>

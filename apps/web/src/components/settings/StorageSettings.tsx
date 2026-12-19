@@ -277,7 +277,7 @@ function RetentionControl({
           </NumberFieldGroup>
         </NumberField>
       ) : (
-        <span className="text-xs text-muted-foreground">
+        <span className="text-xs text-(--poise-mid) selection:bg-(--poise-bone)/15">
           <T>Off</T>
         </span>
       )}
@@ -782,6 +782,7 @@ export function WorktreeCleanupSection() {
               }
             />
             <AdvancedSettings
+              label={gt`Worktree retention rules`}
               // The keep-when search result lands on this section, not its row.
               targetIds={["storage-worktrees", setting("storage-worktree-keep-when").id]}
             >

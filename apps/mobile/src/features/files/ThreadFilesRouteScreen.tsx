@@ -663,7 +663,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
   const gt = useGT();
   const insets = useSafeAreaInsets();
   const { fileInspector } = useWorkspacePaneState();
-  const { appearance, setCodeWordBreak } = useAppearancePreferences();
+  const { codeWordBreak, setCodeWordBreak } = useAppearancePreferences();
   const params = props.route.params;
   const targetLine = normalizeRouteLine(firstRouteParam(params.line));
   const { cwd, environmentId, projectName, relativePath, selectedThread, threadId } =
@@ -944,10 +944,10 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
       resolvedActiveMode === "source"
         ? ({
             id: "word-wrap",
-            title: appearance.codeWordBreak ? gt`Disable word wrap` : gt`Enable word wrap`,
+            title: codeWordBreak ? gt`Disable word wrap` : gt`Enable word wrap`,
             icon: "text.alignleft",
             inline: false,
-            onPress: () => setCodeWordBreak(!appearance.codeWordBreak),
+            onPress: () => setCodeWordBreak(!codeWordBreak),
           } as const)
         : null,
       canSelectText

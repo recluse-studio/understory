@@ -246,7 +246,7 @@ function WebhookFiltersField({
           <Label>
             <T>Filters</T>
           </Label>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-(--poise-mid) selection:bg-(--poise-bone)/15">
             <T>
               Run only when every filter matches. Other requests are logged as filtered. Separate
               “is one of” values with commas; a value can't contain a comma.

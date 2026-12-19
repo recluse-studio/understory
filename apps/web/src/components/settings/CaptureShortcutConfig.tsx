@@ -251,7 +251,7 @@ export function CaptureShortcutConfig({
       ) : null}
       <details className="text-xs text-muted-foreground">
         <summary className="cursor-pointer">
-          <T>Advanced</T>
+          <T>Shortcut diagnostics and settings file</T>
         </summary>
         <div className="mt-3 space-y-3">
           {error?.detail || result?.warning ? (

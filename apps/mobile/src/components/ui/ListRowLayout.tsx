@@ -33,7 +33,8 @@ export function ListRowLayout({
   return (
     <View
       className={cn(
-        "min-h-14 flex-row items-center gap-3 px-4 py-3",
+        "min-h-touch flex-row items-center gap-3 px-3",
+        description || meta ? "py-3" : "py-0",
         description && "min-h-18",
         disabled && "opacity-45",
       )}

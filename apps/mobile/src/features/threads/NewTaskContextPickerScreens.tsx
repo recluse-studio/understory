@@ -93,7 +93,10 @@ function EnvironmentPickerRow(props: {
             tintColorClassName="accent-icon-muted"
           />
           <View className="min-w-0 flex-1 gap-1">
-            <Text className="text-base font-undrstry-medium text-foreground" numberOfLines={1}>
+            <Text
+              className="font-prose text-base font-undrstry-medium text-foreground"
+              numberOfLines={1}
+            >
               {props.title}
             </Text>
             <View className="flex-row items-center gap-1.5">
@@ -176,7 +179,7 @@ function ToggleRow(props: {
     <View className="min-h-14 flex-row items-center gap-3 bg-grouped-card px-4 py-3">
       <Text
         className={cn(
-          "min-w-0 flex-1 text-base text-foreground",
+          "font-prose min-w-0 flex-1 text-base text-foreground",
           Platform.OS !== "android" && "font-undrstry-medium",
         )}
         numberOfLines={1}
@@ -193,17 +196,7 @@ function ToggleRow(props: {
 }
 
 function PickerSurface(props: { readonly children: ReactNode }) {
-  return (
-    <View
-      className={
-        Platform.OS === "android"
-          ? "overflow-hidden rounded-[28px] bg-grouped-card"
-          : "overflow-hidden rounded-2xl bg-grouped-card"
-      }
-    >
-      {props.children}
-    </View>
-  );
+  return <View className={"overflow-hidden rounded-xl bg-grouped-card"}>{props.children}</View>;
 }
 
 export function NewTaskEnvironmentPickerRouteScreen() {
@@ -555,12 +548,7 @@ export function BranchPickerScreen(props: {
   );
 
   const branchListHeader = props.worktree ? (
-    <View
-      className={cn(
-        "mb-3 overflow-hidden",
-        Platform.OS === "android" ? "rounded-[28px]" : "rounded-2xl",
-      )}
-    >
+    <View className={cn("mb-3 overflow-hidden", "rounded-xl")}>
       <ToggleRow
         onValueChange={props.worktree.onChangeStartFromOrigin}
         title={gt`Start from remote`}

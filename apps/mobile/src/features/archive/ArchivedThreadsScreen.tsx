@@ -211,7 +211,7 @@ function ArchivedThreadRow(props: {
       <View className="min-w-0 flex-1 gap-1">
         <View className="flex-row items-center gap-2">
           <Text
-            className="min-w-0 flex-1 text-base font-undrstry-bold leading-snug text-foreground"
+            className="font-prose min-w-0 flex-1 text-base font-undrstry-bold leading-snug text-foreground"
             numberOfLines={1}
           >
             {props.thread.title}

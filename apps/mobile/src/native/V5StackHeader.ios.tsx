@@ -5,7 +5,8 @@ import type {
 } from "@react-navigation/native-stack";
 import { useGT } from "@undrstrytools/client-runtime/en";
 import { isValidElement, useEffect, useRef } from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, useWindowDimensions } from "react-native";
+import { readingFontFamily } from "../lib/fontFamilies";
 import { KeyboardController, useKeyboardState } from "react-native-keyboard-controller";
 import { isDuoDevice } from "../lib/device-type";
 import { useMobileNavigationTheme } from "../lib/useMobileNavigationTheme";
@@ -317,19 +318,30 @@ export function V5StackHeader(props: {
             : BAR_BUTTON_WIDTH),
       0,
     );
+  const { fontScale } = useWindowDimensions();
   const titleStyle = StyleSheet.flatten(options.headerTitleStyle);
   const headerStyle = StyleSheet.flatten(options.headerStyle);
+  // The legacy RCTFont lookup used by native bars needs the system font's
+  // family name. Only the Fabric text renderer recognizes "ui-monospace".
+  const barLabel = { fontFamily: "Menlo", fontSize: 14 * fontScale };
+  const button = { normal: barLabel };
   const appearance = {
     // Clear colors remove UIKit material; let translucent bars supply their own blur background.
     backgroundColor: options.headerTransparent
       ? undefined
       : (headerStyle?.backgroundColor ?? theme.colors.card),
     shadowColor: options.headerShadowVisible === false ? "transparent" : undefined,
-    titleFontSize: titleStyle?.fontSize,
-    titleFontFamily: titleStyle?.fontFamily,
+    titleFontSize: (titleStyle?.fontSize ?? 18) * fontScale,
+    titleFontFamily: readingFontFamily,
     titleFontWeight: titleStyle?.fontWeight,
     titleFontColor: titleStyle?.color,
-    subtitleFontSize: options.headerSubtitleStyle?.fontSize,
+    largeTitleFontFamily: readingFontFamily,
+    largeTitleFontSize: 30 * fontScale,
+    button,
+    backButton: button,
+    prominentButton: button,
+    subtitleFontFamily: barLabel.fontFamily,
+    subtitleFontSize: (options.headerSubtitleStyle?.fontSize ?? 12) * fontScale,
     subtitleFontColor: options.headerSubtitleStyle?.color,
   };
   return (

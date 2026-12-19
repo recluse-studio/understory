@@ -12,9 +12,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textSize="12sp"
+        android:fontFamily="serif"
+        android:textSize="16sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/widget_ink"
         android:maxLines="1"
         android:ellipsize="end" />
 
@@ -22,9 +23,10 @@
         android:id="@+id/activity_row_project"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="6dp"
-        android:textSize="11sp"
-        android:textColor="#8E8E93"
+        android:layout_marginStart="8dp"
+        android:fontFamily="monospace"
+        android:textSize="12sp"
+        android:textColor="@color/widget_secondary"
         android:maxLines="1"
         android:ellipsize="end" />
 
@@ -33,8 +35,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:textSize="11sp"
+        android:fontFamily="monospace"
+        android:textSize="12sp"
         android:textStyle="bold"
-        android:textColor="#7DD3FC"
+        android:textColor="@color/widget_ink"
         android:maxLines="1" />
 </LinearLayout>

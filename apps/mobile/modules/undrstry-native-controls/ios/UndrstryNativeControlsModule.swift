@@ -1,7 +1,6 @@
 import AVFoundation
 import ExpoModulesCore
 import Photos
-import Security
 import UIKit
 import UniformTypeIdentifiers
 import WidgetKit
@@ -18,6 +17,9 @@ public final class UndrstryNativeControlsModule: Module {
 
   public func definition() -> ModuleDefinition {
     Events("videoPlaybackChange")
+    AsyncFunction("applyWindowAppearance") { (light: Bool) in
+      UserDefaults.standard.set(light, forKey: UndrstryLaunchAppearanceSubscriber.lightKey)
+    }
     Constants {
       if #available(iOS 26.0, *) {
         return [
@@ -200,22 +202,6 @@ public final class UndrstryNativeControlsModule: Module {
     dismissFilePresentation(identifier: identifier)
   }
 
-  // Rotates the interface without Simulator menu UI scripting, which CI
-  // runners cannot perform (osascript is denied Accessibility access there).
-  @JS
-  @MainActor
-  func applyShowcaseOrientation(orientation: String) async {
-    let mask: UIInterfaceOrientationMask = orientation == "landscape" ? .landscapeRight : .portrait
-    for case let windowScene as UIWindowScene in UIApplication.shared.connectedScenes {
-      windowScene.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { error in
-        NSLog("UndrstryNativeControls applyShowcaseOrientation(\(orientation)) failed: \(error)")
-      }
-      for window in windowScene.windows {
-        window.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
-      }
-    }
-  }
-
   // Geometry requests can fail before foreground activation; callers retry until bounds match.
   // Use screen bounds because iPadOS floating-window orientation can differ from the captured framebuffer.
   @JS
@@ -236,57 +222,6 @@ public final class UndrstryNativeControlsModule: Module {
   @MainActor
   func isProtectedDataAvailable() async -> Bool {
     UIApplication.shared.isProtectedDataAvailable
-  }
-
-  private func launchArgument(_ flag: String) -> String? {
-    let arguments = ProcessInfo.processInfo.arguments
-    guard
-      let flagIndex = arguments.firstIndex(of: flag),
-      arguments.indices.contains(flagIndex + 1)
-    else {
-      return nil
-    }
-    return arguments[flagIndex + 1]
-  }
-
-  @JS
-  func getShowcasePairingUrl() -> String? {
-    launchArgument("--showcasePairingUrl")
-  }
-
-  @JS
-  func getShowcaseScene() -> String? {
-    let scenePath = NSHomeDirectory() + "/Library/Caches/UndrstryShowcaseScene"
-    if let storedScene = try? String(contentsOfFile: scenePath, encoding: .utf8)
-      .trimmingCharacters(in: .whitespacesAndNewlines), !storedScene.isEmpty {
-      return storedScene
-    }
-    return launchArgument("--showcaseScene")
-  }
-
-  // The palette is fixed for the whole capture, so it only ever arrives as a
-  // launch argument — unlike the scene, which the runner rewrites in place.
-  @JS
-  func getShowcaseTheme() -> String? {
-    launchArgument("--showcaseTheme")
-  }
-
-  @JS
-  func getShowcaseOrientation() -> String? {
-    launchArgument("--showcaseOrientation")
-  }
-
-  @JS
-  func prepareShowcaseCapture() {
-    for itemClass in [kSecClassGenericPassword, kSecClassInternetPassword] {
-      SecItemDelete([kSecClass as String: itemClass] as CFDictionary)
-    }
-  }
-
-  @JS(.concurrent)
-  func markShowcaseReady(scene: String) async {
-    let readyPath = NSHomeDirectory() + "/Library/Caches/UndrstryShowcaseReadyScene"
-    try? scene.write(toFile: readyPath, atomically: true, encoding: .utf8)
   }
 
   private func presentVideo(url: URL, title: String, sourceIdentifier: String, identifier: String, promise: Promise) throws {

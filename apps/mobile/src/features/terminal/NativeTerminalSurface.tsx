@@ -6,6 +6,8 @@ import {
 import { useGT } from "@undrstrytools/client-runtime/en";
 import { memo, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
 import {
+  Platform,
+  useWindowDimensions,
   Pressable,
   ScrollView,
   TextInput,
@@ -17,6 +19,7 @@ import {
 } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";
+import { monoFontFamily } from "../../lib/fontFamilies";
 import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import {
@@ -88,11 +91,11 @@ const FallbackTerminalSurface = memo(function FallbackTerminalSurface({
   ref,
   ...props
 }: ReadyTerminalSurfaceProps) {
-  const fontSize = props.fontSize ?? MOBILE_TYPOGRAPHY.label.fontSize;
+  const fontSize = props.fontSize ?? MOBILE_TYPOGRAPHY.footnote.fontSize;
   const gt = useGT();
   const inputRef = useRef<TextInputInstance>(null);
-  const { themeAppearance, themeId, monoFontFamily } = useAppearancePreferences();
-  const theme = props.theme ?? getMobileTerminalTheme(themeId, themeAppearance);
+  const { themeAppearance } = useAppearancePreferences();
+  const theme = props.theme ?? getMobileTerminalTheme(themeAppearance);
   const statusLabel = props.readOnly
     ? gt`Viewing terminal output.`
     : props.isRunning
@@ -169,7 +172,7 @@ const FallbackTerminalSurface = memo(function FallbackTerminalSurface({
           placeholder={gt`type and press return`}
           placeholderTextColor={theme.mutedForeground}
           returnKeyType="send"
-          className="text-sm"
+          className="text-base"
           style={{
             color: theme.foreground,
             flex: 1,
@@ -219,9 +222,10 @@ const ReadyTerminalSurface = memo(function ReadyTerminalSurface({
   grid,
   ...props
 }: ReadyTerminalSurfaceProps) {
-  const fontSize = props.fontSize ?? MOBILE_TYPOGRAPHY.label.fontSize;
-  const { themeAppearance, themeId, monoFontFamily } = useAppearancePreferences();
-  const theme = props.theme ?? getMobileTerminalTheme(themeId, themeAppearance);
+  const fontSize = props.fontSize ?? MOBILE_TYPOGRAPHY.footnote.fontSize;
+  const { themeAppearance } = useAppearancePreferences();
+  const theme = props.theme ?? getMobileTerminalTheme(themeAppearance);
+  const { fontScale } = useWindowDimensions();
   const { onInput, onResize } = props;
   const NativeTerminalSurfaceView = resolveNativeTerminalSurfaceView();
   const gridCols = grid?.cols;
@@ -294,7 +298,7 @@ const ReadyTerminalSurface = memo(function ReadyTerminalSurface({
           mutedForegroundColor={theme.mutedForeground}
           terminalKey={props.terminalKey}
           initialBuffer={streaming ? "" : props.buffer}
-          fontSize={fontSize}
+          fontSize={Platform.OS === "ios" ? fontSize * fontScale : fontSize}
           fontFamily={monoFontFamily}
           sharedGrid={sharedGrid}
           style={{ flex: 1 }}

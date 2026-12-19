@@ -38,7 +38,6 @@ import { ProviderInstanceId } from "@undrstrytools/contracts";
 import * as Schema from "effect/Schema";
 
 import { getLocalStorageItem } from "../../hooks/useLocalStorage";
-import { useSupportsMultiplePullRequests } from "../../hooks/useSupportsMultiplePullRequests";
 import { useSidebarProjectGroups } from "../../hooks/useSidebarProjectGroups";
 import {
   resolveInitialThreadSidebarWidth,
@@ -61,7 +60,6 @@ import {
 import { cn } from "~/lib/utils";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
 import { IssueGlyph } from "../issue/issuePresentation";
-import { PullRequestGlyph } from "../forge/pullRequestIcons";
 import {
   DEFAULT_SIDEBAR_ROW_LAYOUT,
   SIDEBAR_ROW_ITEMS,
@@ -694,7 +692,6 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
   const gt = useGT();
   const m = useMessages();
   const environmentId = usePrimaryEnvironmentId();
-  const multiplePullRequestsSupported = useSupportsMultiplePullRequests(environmentId);
   const environments = useEnvironmentIdentities();
   const machines = useEnvironmentMachines();
   const providerEntries = useAtomValue(sidebarProviderEntriesAtom);
@@ -757,7 +754,7 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
           style={{ width }}
         >
           {/* Rows hover like the sidebar's, but a click only selects one: caught here before
-              any row control (Settle, Snooze, a pull request link) can act on a sample thread. */}
+              any row control (Settle, Snooze, an issue link) can act on a sample thread. */}
           <ul
             role="presentation"
             className="flex flex-col p-1"
@@ -788,7 +785,6 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
                 settlementSupported
                 snoozeSupported
                 pinningSupported
-                multiplePullRequestsSupported={multiplePullRequestsSupported}
                 isPinned={sample.pinned}
                 dropVerb={null}
                 dragOverPinned={false}
@@ -797,7 +793,6 @@ function PreviewSidebar(props: { layout: SidebarRowLayout }) {
                 wokeAt={sample.wokeAt}
                 isActive={sample.thread.id === selectedId}
                 isRouteThread={false}
-                readOpensPullRequestsInRightPanel={() => false}
                 jumpLabel={null}
                 environmentLabel={
                   showsEnvironments && sample.remote
@@ -851,7 +846,6 @@ const ITEM_ICONS: Record<Exclude<SidebarRowItemId, "spacer">, typeof TypeIcon> =
   branch: GitBranchIcon,
   terminals: TerminalIcon,
   subagents: BotIcon,
-  pullRequest: PullRequestGlyph.pullRequest,
   issues: IssueGlyph.issue,
   agents: CpuIcon,
   time: ClockIcon,

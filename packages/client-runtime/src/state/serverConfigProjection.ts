@@ -20,23 +20,14 @@ export interface ServerConfigProjection {
 }
 
 /**
- * Published themes, usage-limit sources and host pressure are current machine
+ * Usage-limit sources and host pressure are current machine
  * state, so a cache could restore a set the machine no longer reports.
  */
-export function withoutEnvironmentThemes(config: ServerConfig): ServerConfig {
-  if (
-    config.environmentThemes === undefined &&
-    config.usageLimitSources === undefined &&
-    config.hostPressure === undefined
-  ) {
+export function withoutLiveServerData(config: ServerConfig): ServerConfig {
+  if (config.usageLimitSources === undefined && config.hostPressure === undefined) {
     return config;
   }
-  const {
-    environmentThemes: _themes,
-    usageLimitSources: _sources,
-    hostPressure: _pressure,
-    ...rest
-  } = config;
+  const { usageLimitSources: _sources, hostPressure: _pressure, ...rest } = config;
   return rest;
 }
 
@@ -177,11 +168,6 @@ export function applyServerConfigProjection(
   const event = expandServerConfigStreamEvent(rawEvent, Option.getOrUndefined(current)?.config);
   switch (event.type) {
     case "snapshot": {
-      // Wire snapshots never contain published themes. Keep the previous set
-      // until the server sends its authoritative theme event.
-      const carriedThemes = Option.isSome(current)
-        ? current.value.config.environmentThemes
-        : undefined;
       const carriedSources = Option.isSome(current)
         ? current.value.config.usageLimitSources
         : undefined;
@@ -197,7 +183,6 @@ export function applyServerConfigProjection(
           Option.getOrUndefined(current)?.config.providers,
           event.config.providers,
         ),
-        ...(carriedThemes === undefined ? {} : { environmentThemes: carriedThemes }),
         ...(carriedSources === undefined ? {} : { usageLimitSources: carriedSources }),
         ...(carriedPressure === undefined ? {} : { hostPressure: carriedPressure }),
       };
@@ -247,16 +232,6 @@ export function applyServerConfigProjection(
           source: "live",
         };
       });
-    case "environmentThemesUpdated":
-      return Option.map(current, (projection) => ({
-        config: {
-          ...projection.config,
-          // Kept when empty: undefined means the theme event has not arrived yet.
-          environmentThemes: event.payload.themes,
-        },
-        latestEvent: event,
-        source: "live",
-      }));
     case "hostPressureUpdated":
       return Option.flatMap(current, (projection) => {
         // The same projection, so screens do not re-render, but still Some so the

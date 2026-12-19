@@ -1,4 +1,4 @@
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import type {
   PullRequestActor,
   PullRequestCheck,
@@ -218,7 +218,7 @@ export function PullRequestConflictGlyph({
 const CHECK_STATUS_PRESENTATION = {
   pending: {
     label: msg({ context: "check status" })`Running`,
-    Icon: Spinner,
+    Icon: BusyMark,
     toneClassName: "text-tone-caution",
   },
   "action-required": {
@@ -253,7 +253,7 @@ const CHECK_STATUS_PRESENTATION = {
   },
 } as const satisfies Record<
   PullRequestCheckStatus,
-  { label: string | Msg; Icon: typeof CircleCheckIcon | typeof Spinner; toneClassName: string }
+  { label: string | Msg; Icon: typeof CircleCheckIcon | typeof BusyMark; toneClassName: string }
 >;
 
 function isWorkflowApprovalCheck(check: Pick<PullRequestCheck, "status" | "url">): boolean {

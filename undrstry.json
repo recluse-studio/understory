@@ -1,5 +1,4 @@
 {
-  "$schema": "https://undrstry.codes/schema/undrstry.json",
   "iconPath": "assets/dev/blueprint-web-apple-touch-180.png",
   "scripts": [
     {

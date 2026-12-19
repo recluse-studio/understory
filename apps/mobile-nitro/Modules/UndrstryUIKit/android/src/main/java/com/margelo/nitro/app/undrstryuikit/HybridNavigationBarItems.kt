@@ -1,7 +1,6 @@
 package com.margelo.nitro.app.undrstryuikit
 
 import android.content.Context
-import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
@@ -20,7 +19,6 @@ import android.widget.BaseAdapter
 import android.widget.LinearLayout
 import android.widget.ListPopupWindow
 import android.widget.PopupMenu
-import android.widget.ProgressBar
 import android.widget.SearchView
 import android.widget.TextView
 import android.widget.Toolbar
@@ -360,7 +358,7 @@ private constructor(
       text = "Code"
       setTextColor(palette.headerMuted)
       setTextSize(TypedValue.COMPLEX_UNIT_SP, 21f)
-      typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+      typeface = Typeface.SERIF
       letterSpacing = -0.024f
       maxLines = 1
     }
@@ -374,8 +372,8 @@ private constructor(
     val badge = TextView(context).apply {
       text = "BETA"
       setTextColor(palette.headerMuted)
-      setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f)
-      typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+      typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
       letterSpacing = 0.1f
       maxLines = 1
       setPadding(dp(context, 5.25f), dp(context, 1.75f), dp(context, 5.25f), dp(context, 1.75f))
@@ -409,16 +407,18 @@ private constructor(
       setOnClickListener { onStatusTitlePressed?.callAndForget() }
     }
     if (progress) {
-      val spinner = ProgressBar(context, null, android.R.attr.progressBarStyleSmall).apply {
-        indeterminateTintList = ColorStateList.valueOf(palette.headerMuted)
+      val loadingMark = TextView(context).apply {
+        text = "…"
+        gravity = Gravity.CENTER
+        setTextColor(palette.headerMuted)
       }
-      row.addView(spinner, LinearLayout.LayoutParams(dp(context, 18f), dp(context, 18f)))
+      row.addView(loadingMark, LinearLayout.LayoutParams(dp(context, 18f), dp(context, 18f)))
     }
     val text = TextView(context).apply {
       this.text = label
       setTextColor(palette.headerMuted)
       setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-      typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+      typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
       maxLines = 1
       ellipsize = TextUtils.TruncateAt.END
     }
@@ -462,7 +462,7 @@ private constructor(
       this.text = label
       setTextColor(palette.headerFg)
       setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-      typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+      typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
       letterSpacing = -0.02f
       maxLines = 1
       ellipsize = TextUtils.TruncateAt.END
@@ -496,11 +496,11 @@ private constructor(
       if (child is TextView && child.tag != CUSTOM_TITLE_TAG) {
         if (!toolbar.subtitle.isNullOrEmpty() && child.text == toolbar.subtitle) {
           child.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-          child.typeface = Typeface.create("sans-serif", Typeface.NORMAL)
+          child.typeface = Typeface.MONOSPACE
           child.setTextColor(palette.headerMuted)
         } else if (child.text == toolbar.title) {
           child.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-          child.typeface = Typeface.create("sans-serif", Typeface.NORMAL)
+          child.typeface = Typeface.SERIF
           child.setTextColor(palette.headerFg)
         }
       }

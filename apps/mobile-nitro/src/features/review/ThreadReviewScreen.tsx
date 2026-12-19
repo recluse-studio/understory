@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { deriveThreadCheckpointSummaries } from "@undrstrytools/client-runtime/state/thread-checkpoints";
 import { reviewTurnDiffText } from "@undrstrytools/client-runtime/state/thread-repositories";
@@ -477,7 +478,7 @@ export function ThreadReviewScreen(props?: { readonly inspector?: ThreadReviewIn
             paddingTop: 8,
             paddingBottom: 8,
           }}
-          style={{ background: theme.groupedCard, cornerRadius: 28 }}
+          style={{ background: theme.groupedCard, cornerRadius: WORKSPACE.radius.panel }}
         >
           <Text
             fontSize={15}

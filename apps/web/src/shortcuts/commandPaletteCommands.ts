@@ -9,7 +9,7 @@ import {
 import { overlayModeForCommand } from "../components/CommandPalette.logic";
 import { APPEARANCE_OPTIONS, notifyThemeSaveFailure } from "../components/CommandPaletteThemeItems";
 import { toastManager } from "../components/ui/toast";
-import { getThemeSnapshot, setAppearanceMode } from "../hooks/useTheme";
+import { getRenderedAppearance, setAppearanceMode } from "../hooks/useTheme";
 import { m } from "../i18n/messages";
 import { isRightPanelOpen, selectActiveRightPanel, useRightPanelStore } from "../rightPanelStore";
 import { type CommandHandler, type CommandScopeOptions, registerCommands } from "./dispatcher";
@@ -75,7 +75,7 @@ export function installCommandPaletteCommands(
       "appearance.cycle": (event) => {
         consume(event);
         if (event.repeat) return;
-        const { appearanceMode } = getThemeSnapshot();
+        const appearanceMode = getRenderedAppearance();
         const index = APPEARANCE_OPTIONS.findIndex((option) => option.mode === appearanceMode);
         const nextMode = APPEARANCE_OPTIONS[(index + 1) % APPEARANCE_OPTIONS.length]!.mode;
         if (!setAppearanceMode(nextMode)) {
@@ -88,7 +88,6 @@ export function installCommandPaletteCommands(
             msg`${select(
               { mode: nextMode },
               {
-                system: "Appearance: System",
                 light: "Appearance: Light",
                 other: "Appearance: Dark",
               },
@@ -96,11 +95,6 @@ export function installCommandPaletteCommands(
           ),
           timeout: 1500,
         });
-      },
-      "theme.select": (event) => {
-        consume(event);
-        if (event.repeat) return;
-        dispatchCommandPalette({ _tag: "OpenChangeTheme" });
       },
       "usage.open": (event) => {
         consume(event);

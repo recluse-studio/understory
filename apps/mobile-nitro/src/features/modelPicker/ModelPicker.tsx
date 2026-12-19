@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { rankModelPickerSearch } from "@undrstrytools/client-runtime/model-search";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
@@ -11,7 +12,6 @@ import {
   type ThreadId,
 } from "@undrstrytools/contracts";
 import { getProviderOptionCurrentValue } from "@undrstrytools/shared/model";
-import { themeColorWithAlpha } from "@undrstrytools/shared/mobileTheme";
 import {
   modelFavoriteChanges,
   resolveModelFavoriteSlug,
@@ -234,6 +234,8 @@ const OPTIONS_FADE = 20;
 const SEARCH_FADE = 12;
 /** Below this much room (a phone in landscape) the options scroll at the end of the models. */
 const PINNED_OPTIONS_MIN_HEIGHT = 400;
+// UIKit scales an inset sheet down slightly. Leave one grid step so its controls still measure 60 pt.
+const PICKER_TARGET = WORKSPACE.touch + WORKSPACE.grid;
 
 function RailItemView(props: RailRowMap["rail"]) {
   const theme = useTheme();
@@ -242,21 +244,26 @@ function RailItemView(props: RailRowMap["rail"]) {
     <View layout={{ alignItems: "center", paddingBottom: 6 }}>
       <Pressable
         onPress={() => actions?.current.selectRail(props.id)}
-        layout={{ width: 44, height: 44, justifyContent: "center", alignItems: "center" }}
+        layout={{
+          width: PICKER_TARGET,
+          height: PICKER_TARGET,
+          justifyContent: "center",
+          alignItems: "center",
+        }}
         style={{
-          background: props.selected ? theme.groupedCard : theme.screenClear,
-          cornerRadius: 12,
+          background: props.selected ? theme.splitSelection : theme.screenClear,
+          cornerRadius: WORKSPACE.radius.row,
           cornerCurve: "continuous",
         }}
       >
         {props.driver === null ? (
           <Icon
             name="star.fill"
-            size={20}
+            size={WORKSPACE.icon}
             color={props.selected ? theme.foreground : theme.secondary}
           />
         ) : (
-          <ProviderIcon driver={props.driver} size={24} opacity={props.selected ? 1 : 0.72} />
+          <ProviderIcon driver={props.driver} size={WORKSPACE.icon} />
         )}
       </Pressable>
     </View>
@@ -295,7 +302,7 @@ function ModelRowView(props: MainRowMap["model"]) {
   const m = useMessages();
   const actions = useContext(ActionsContext);
   return (
-    <View layout={{ paddingLeft: 8, paddingRight: 8, paddingBottom: 2 }}>
+    <View layout={{ paddingLeft: 8, paddingRight: 8, paddingBottom: WORKSPACE.grid }}>
       <Pressable
         onPress={() => actions?.current.selectModel(props.option)}
         layout={{
@@ -304,66 +311,64 @@ function ModelRowView(props: MainRowMap["model"]) {
           gap: 8,
           paddingLeft: 12,
           paddingRight: 4,
-          minHeight: 48,
+          minHeight: PICKER_TARGET,
         }}
         style={{
-          background: props.selected ? theme.groupedCard : theme.screenClear,
-          cornerRadius: 12,
+          background: props.selected ? theme.splitSelection : theme.screenClear,
+          cornerRadius: WORKSPACE.radius.row,
           cornerCurve: "continuous",
         }}
       >
-        {props.showProvider ? <ProviderIcon driver={props.option.driver} size={20} /> : null}
-        <Text
-          fontSize={16}
-          fontWeight={props.selected ? "semibold" : "medium"}
-          color={theme.foreground}
-          numberOfLines={1}
-          ellipsizeMode="tail"
-          layout={{ flexShrink: 1 }}
+        {props.showProvider ? (
+          <ProviderIcon driver={props.option.driver} size={WORKSPACE.icon} />
+        ) : null}
+        <View
+          layout={{
+            flex: 1,
+            flexDirection: "row",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: WORKSPACE.grid,
+            paddingTop: 8,
+            paddingBottom: 8,
+          }}
         >
-          {props.option.label}
-        </Text>
-        {props.option.isDefault ? (
-          <View
-            layout={{ paddingLeft: 6, paddingRight: 6, paddingTop: 2, paddingBottom: 2 }}
-            style={{
-              background: themeColorWithAlpha(
-                theme.foreground,
-                theme.appearance === "dark" ? 0.09 : 0.07,
-              ),
-              cornerRadius: 6,
-            }}
+          <Text
+            fontSize={16}
+            fontWeight={props.selected ? "semibold" : "medium"}
+            color={theme.foreground}
+            numberOfLines={2}
+            ellipsizeMode="tail"
+            layout={{ flexShrink: 1 }}
           >
-            <Text fontSize={11} fontWeight="semibold" color={theme.secondary}>
+            {props.option.label}
+          </Text>
+          {props.option.isDefault ? (
+            <Text fontSize={12} fontWeight="semibold" color={theme.secondary}>
               {m(msg({ context: "badge on the default model" })`Default`)}
             </Text>
-          </View>
-        ) : null}
-        {props.option.isLegacy ? (
-          <View
-            layout={{ paddingLeft: 6, paddingRight: 6, paddingTop: 2, paddingBottom: 2 }}
-            style={{
-              background: themeColorWithAlpha(
-                theme.foreground,
-                theme.appearance === "dark" ? 0.08 : 0.05,
-              ),
-              cornerRadius: 6,
-            }}
-          >
-            <Text fontSize={11} fontWeight="medium" color={theme.secondary}>
+          ) : null}
+          {props.option.isLegacy ? (
+            <Text fontSize={12} fontWeight="medium" color={theme.secondary}>
               {m(msg({ context: "badge on an older model" })`Legacy`)}
             </Text>
-          </View>
+          ) : null}
+        </View>
+        {props.selected ? (
+          <Icon name="checkmark" size={WORKSPACE.icon} color={theme.primary} />
         ) : null}
-        <View layout={{ flexGrow: 1 }} />
-        {props.selected ? <Icon name="checkmark" size={17} color={theme.primary} /> : null}
         <Pressable
           onPress={() => actions?.current.toggleFavorite(props.option)}
-          layout={{ width: 44, height: 44, justifyContent: "center", alignItems: "center" }}
+          layout={{
+            width: PICKER_TARGET,
+            height: PICKER_TARGET,
+            justifyContent: "center",
+            alignItems: "center",
+          }}
         >
           <Icon
             name={props.favorite ? "star.fill" : "star"}
-            size={18}
+            size={WORKSPACE.icon}
             color={props.favorite ? theme.warning : theme.tertiary}
           />
         </Pressable>
@@ -378,11 +383,16 @@ function LegacyToggleView(props: MainRowMap["legacyToggle"]) {
   const m = useMessages();
   const actions = useContext(ActionsContext);
   return (
-    <View layout={{ paddingLeft: 8, paddingRight: 8, paddingBottom: 2 }}>
+    <View layout={{ paddingLeft: 8, paddingRight: 8, paddingBottom: WORKSPACE.grid }}>
       <Pressable
         onPress={() => actions?.current.toggleLegacy(props.providerKey)}
-        layout={{ justifyContent: "center", paddingLeft: 12, paddingRight: 12, minHeight: 44 }}
-        style={{ cornerRadius: 12, cornerCurve: "continuous" }}
+        layout={{
+          justifyContent: "center",
+          paddingLeft: 12,
+          paddingRight: 12,
+          minHeight: PICKER_TARGET,
+        }}
+        style={{ cornerRadius: WORKSPACE.radius.row, cornerCurve: "continuous" }}
       >
         <Text fontSize={15} color={theme.secondary} numberOfLines={1}>
           {props.expanded
@@ -411,11 +421,11 @@ function OptionMenuRow(props: {
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        minHeight: 48,
-        paddingLeft: 16,
-        paddingRight: 14,
-        paddingTop: 10,
-        paddingBottom: 10,
+        minHeight: PICKER_TARGET,
+        paddingLeft: WORKSPACE.gutter,
+        paddingRight: WORKSPACE.gutter,
+        paddingTop: WORKSPACE.gutter,
+        paddingBottom: WORKSPACE.gutter,
       }}
     >
       <Text fontSize={16} color={theme.foreground} numberOfLines={1}>
@@ -454,9 +464,9 @@ function OptionToggleRow(props: {
         flexDirection: "row",
         alignItems: "center",
         gap: 10,
-        minHeight: 48,
-        paddingLeft: 16,
-        paddingRight: 14,
+        minHeight: PICKER_TARGET,
+        paddingLeft: WORKSPACE.gutter,
+        paddingRight: WORKSPACE.gutter,
         paddingTop: 8,
         paddingBottom: 8,
       }}
@@ -476,7 +486,6 @@ function OptionsCardView(props: { readonly state: OptionsState; readonly bottomI
   const actions = useContext(ActionsContext);
   const { state } = props;
 
-  const hairline = themeColorWithAlpha(theme.foreground, theme.appearance === "dark" ? 0.1 : 0.08);
   const runtimeLabel = RUNTIME_MODE_CHOICES.find(
     (choice) => choice.mode === state.runtimeMode,
   )?.label;
@@ -541,9 +550,9 @@ function OptionsCardView(props: { readonly state: OptionsState; readonly bottomI
   return (
     <View
       layout={{
-        paddingLeft: 10,
-        paddingRight: 10,
-        paddingTop: 10,
+        paddingLeft: WORKSPACE.gutter,
+        paddingRight: WORKSPACE.gutter,
+        paddingTop: WORKSPACE.gutter,
         paddingBottom: 12 + props.bottomInset,
         gap: 6,
       }}
@@ -567,14 +576,17 @@ function OptionsCardView(props: { readonly state: OptionsState; readonly bottomI
       <View
         style={{
           background: theme.groupedCard,
-          cornerRadius: 16,
+          cornerRadius: WORKSPACE.radius.panel,
           cornerCurve: "continuous",
         }}
       >
         {rows.map((row, index) => (
           <Fragment key={row.key}>
             {index === 0 ? null : (
-              <View layout={{ height: 1, marginLeft: 16 }} style={{ background: hairline }} />
+              <View
+                layout={{ height: 1, marginLeft: 16 }}
+                style={{ background: theme.borderSubtle }}
+              />
             )}
             {row.node}
           </Fragment>
@@ -919,11 +931,6 @@ function ModelPickerContent() {
 
   if (target === null) return null;
 
-  const dividerColor = themeColorWithAlpha(
-    theme.foreground,
-    theme.appearance === "dark" ? 0.1 : 0.08,
-  );
-
   // One fade per edge across the whole sheet, in place of UIKit's per-list scroll edge effects:
   // those end at each list's bounds, which shows as a seam at the divider when one list is scrolled.
   const fadeIn = { start: { x: 0.5, y: 0 }, end: { x: 0.5, y: 1 } };
@@ -940,7 +947,7 @@ function ModelPickerContent() {
           }}
           style={{ background: theme.screen }}
         >
-          <View layout={{ width: 58 }}>
+          <View layout={{ width: PICKER_TARGET + WORKSPACE.grid }}>
             <List
               dataSource={railDataSource}
               renderers={railRenderers}
@@ -952,7 +959,7 @@ function ModelPickerContent() {
           </View>
           <View
             layout={{ width: 1, marginTop: insets.top + 8, marginBottom: insets.bottom + 8 }}
-            style={{ background: dividerColor }}
+            style={{ background: theme.borderSubtle }}
           />
           {/* The models scroll in their own list; the options sit under it, outside any scroll view. */}
           <View layout={{ flex: 1 }}>
@@ -1032,7 +1039,7 @@ let native: UndrstryUIKit | undefined;
 const uikit = () => (native ??= new UndrstryUIKit());
 let sheet: ViewController | undefined;
 
-function presentModelSheet(target: PickerTarget): void {
+function presentModelSheet(target: PickerTarget, onDismiss?: () => void): void {
   appAtomRegistry.set(targetAtom, target);
   appAtomRegistry.set(queryAtom, "");
   appAtomRegistry.set(railAtom, null);
@@ -1052,13 +1059,16 @@ function presentModelSheet(target: PickerTarget): void {
     mNow(msg("Model")),
     mNow(msg("Find a model")),
     (text) => appAtomRegistry.set(queryAtom, text),
-    () => appAtomRegistry.set(queryAtom, ""),
+    () => {
+      appAtomRegistry.set(queryAtom, "");
+      onDismiss?.();
+    },
   );
 }
 
 /** Opens the native model sheet for `ref`. Its React root is created once and reused. */
-export function openModelPicker(ref: ThreadRef): void {
-  presentModelSheet(ref);
+export function openModelPicker(ref: ThreadRef, onDismiss?: () => void): void {
+  presentModelSheet(ref, onDismiss);
 }
 
 /** Opens the native model sheet for an external draft (e.g. a scheduled task). */

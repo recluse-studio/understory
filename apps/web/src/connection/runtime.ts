@@ -1,4 +1,4 @@
-import { Connection, type ConnectionTarget } from "@undrstrytools/client-runtime/connection";
+import { Connection } from "@undrstrytools/client-runtime/connection";
 import type { ServerConfigSubscriptionOptions } from "@undrstrytools/client-runtime/state/server";
 import { ShellSnapshotLoader } from "@undrstrytools/client-runtime/state/shell";
 import {
@@ -9,21 +9,13 @@ import { PullRequestDiffLoader } from "@undrstrytools/client-runtime/state/pull-
 import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";
 
-import { isLocalEnvironmentDisabled } from "../localEnvironment";
-
 import * as Runtime from "../lib/runtime";
 import * as BackgroundActivityReporter from "../lib/backgroundActivityReporter";
 import * as ConnectionPlatform from "./platform";
 
-/** Only the local machine's environment feeds theme palettes; skip remote theme streams unless local is off and host lookup runs asynchronously. */
-export function shouldSubscribeEnvironmentThemes(target: ConnectionTarget): boolean {
-  return target._tag === "PrimaryConnectionTarget" || isLocalEnvironmentDisabled();
-}
-
 export const WEB_SERVER_CONFIG_SUBSCRIPTION_OPTIONS = {
   keybindingsOverridesOnly: true,
   sparseSettings: true,
-  environmentThemes: shouldSubscribeEnvironmentThemes,
   usageLimitSources: true,
   hostPressure: true,
   usageLimitsCommand: true,

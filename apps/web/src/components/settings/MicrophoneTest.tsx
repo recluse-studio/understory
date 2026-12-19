@@ -1,3 +1,4 @@
+import { setRecordingActive } from "../../lib/waitingChoice";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { MICROPHONE_PERMISSION_ERROR } from "@undrstrytools/client-runtime/voice-input";
@@ -56,6 +57,7 @@ export function MicrophoneTest({
     const current = capture.current;
     if (!current) return;
     capture.current = null;
+    setRecordingActive(current, false);
     clearTimeout(current.timer);
     clearInterval(current.elapsedTimer);
     current.worklet?.disconnect();
@@ -99,6 +101,7 @@ export function MicrophoneTest({
     }
     const current: Capture = {};
     capture.current = current;
+    setRecordingActive(current, true);
     try {
       const stream = await requestMicrophone(microphoneId);
       if (capture.current !== current) {

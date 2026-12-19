@@ -7,6 +7,7 @@ export {
   autoRevealInspectorVisibility,
   clearTabSplitLayout,
   closeInspectorVisibility,
+  collapseSplit,
   EMPTY_INSPECTOR_VISIBILITY_STATE,
   EMPTY_MOUNTED_INSPECTOR_STATE,
   FILE_INSPECTOR_MIN_VIEWPORT_WIDTH,
@@ -95,7 +96,7 @@ export function useIsSplitExpanded(): boolean {
 
 /**
  * Whether this screen can open content in the split navigator's side-by-side 3rd Inspector column.
- * True on wide expanded viewports (>= 820pt: iPad, iPhone Duo unfolded landscape); false on compact
+ * True on wide expanded viewports with room for all three columns. False on compact
  * phones, narrow unfolded poses (e.g. Duo unfolded portrait), and inside sheets/inspectors.
  */
 export function useCanUseSplitInspector(): boolean {

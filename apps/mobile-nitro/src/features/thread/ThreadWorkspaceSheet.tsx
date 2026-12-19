@@ -206,7 +206,8 @@ export function ThreadWorkspaceSheet() {
                 />
                 <View layout={{ flex: 1, gap: 2 }}>
                   <Text
-                    fontSize={15}
+                    font="serif"
+                    fontSize={16}
                     fontWeight="medium"
                     color={theme.foreground}
                     numberOfLines={1}

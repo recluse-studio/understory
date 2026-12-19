@@ -1,7 +1,18 @@
+import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
+import {
+  type AtomCommandResult,
+  isAtomCommandInterrupted,
+  squashAtomCommandFailure,
+} from "@undrstrytools/client-runtime/state/runtime";
+import { DELAYED_MS, waitingChoices } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { WaitingWash } from "./WaitingWash.tsx";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { isPendingUserInputOptionSelected } from "@undrstrytools/client-runtime/state/pending-user-input";
 import {
   approvalTextParts,
+  approvalConsequence,
+  safeApprovalOrder,
   FULL_ACCESS_OVERRIDE_QUESTION,
   fullAccessOverrideExplanation,
   PUSH_HOOKS_APPROVAL_QUESTION,
@@ -12,7 +23,7 @@ import {
 import { buildPendingUserInputAnswers } from "@undrstrytools/client-runtime/state/pending-user-input";
 import type { ProviderApprovalOption, ScopedThreadRef } from "@undrstrytools/contracts";
 import { msg, plural, part as gtPart } from "@undrstrytools/shared/en";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Text, TextInput, View } from "nitro-ui-renderer";
 
 import { useMessages } from "../../i18n/messages.ts";
@@ -51,7 +62,7 @@ export function Card(props: { readonly children: React.ReactNode }) {
 export function Eyebrow(props: { readonly children: string }) {
   const theme = useTheme();
   return (
-    <Text fontSize={11} fontWeight="bold" color={theme.secondary}>
+    <Text fontSize={12} fontWeight="bold" color={theme.secondary}>
       {props.children.toUpperCase()}
     </Text>
   );
@@ -67,7 +78,7 @@ export function RequestOutcome(props: {
   const row = (
     <View
       layout={{
-        minHeight: 36,
+        minHeight: props.onPress ? WORKSPACE.touch : WORKSPACE.control,
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
@@ -88,7 +99,7 @@ export function RequestTitle(props: { readonly title: string; readonly detail?: 
   const theme = useTheme();
   return (
     <View layout={{ gap: 4 }}>
-      <Text fontSize={16} fontWeight="bold" color={theme.foreground}>
+      <Text font="serif" fontSize={16} fontWeight="bold" color={theme.foreground}>
         {props.title}
       </Text>
       {props.detail?.trim() ? (
@@ -133,24 +144,50 @@ export function RequestField(props: {
       onTextChanged={(change) => props.onChange(change.text)}
       onBeforeTextChange={(edit) => (props.editable ? edit.proposedText : edit.text)}
       layout={{
-        height: 48,
-        paddingLeft: 14,
-        paddingRight: 14,
+        height: WORKSPACE.touch,
+        paddingLeft: WORKSPACE.gutter,
+        paddingRight: WORKSPACE.gutter,
         borderWidth: 1,
       }}
       style={{
         background: theme.inputBackground,
-        cornerRadius: 16,
+        cornerRadius: WORKSPACE.radius.field,
         borderColor: theme.inputBorder,
       }}
     />
   );
 }
 
+function useAnswerFeedback(responding: boolean) {
+  const m = useMessages();
+  const [error, setError] = useState<string | null>(null);
+  const report = async (outcome: Promise<AtomCommandResult<unknown, unknown> | undefined>) => {
+    setError(null);
+    const result = await outcome;
+    if (result?._tag === "Failure" && !isAtomCommandInterrupted(result)) {
+      setError(
+        errorDisplayMessage(squashAtomCommandFailure(result), m) ??
+          m(msg("Could not confirm the answer. Check this request before trying again.")),
+      );
+    }
+  };
+  const [delayed, setDelayed] = useState(false);
+  useEffect(() => {
+    if (!responding) return;
+    const timer = setTimeout(() => setDelayed(true), DELAYED_MS);
+    return () => {
+      clearTimeout(timer);
+      setDelayed(false);
+    };
+  }, [responding]);
+  return { delayed: responding && delayed, error, report };
+}
+
 /** apps/mobile's PendingApprovalCard: what the agent asks to do and the provider's choices. */
 export function PendingApprovalCard(props: {
   readonly threadRef: ScopedThreadRef;
   readonly approval: ThreadPendingApproval;
+  readonly online: boolean;
   readonly canOperate: boolean;
 }) {
   const theme = useTheme();
@@ -167,6 +204,7 @@ export function PendingApprovalCard(props: {
     },
   ];
   const warning = options.find((option) => option.warning)?.warning;
+  const { delayed, error, report } = useAnswerFeedback(responding);
   const canRespond = approval.responseCapability === "live";
   const { pushHooks } = approval;
   const detail = !pushHooks && approval.detail ? approvalTextParts(approval.detail) : null;
@@ -174,8 +212,11 @@ export function PendingApprovalCard(props: {
     parts.map((part) => part.text).join("");
   return (
     <Card>
+      {canRespond && props.online && props.canOperate && !responding ? (
+        <WaitingWash choice={approval} />
+      ) : null}
       <Eyebrow>{m(msg("Approval needed"))}</Eyebrow>
-      <Text fontSize={18} fontWeight="bold" color={theme.foreground}>
+      <Text font="serif" fontSize={18} fontWeight="bold" color={theme.foreground}>
         {pushHooks ? m(PUSH_HOOKS_APPROVAL_QUESTION) : (approval.appName ?? approval.requestKind)}
       </Text>
       {pushHooks ? (
@@ -237,29 +278,43 @@ export function PendingApprovalCard(props: {
           {warning}
         </Text>
       ) : null}
-      <View layout={{ gap: 8 }}>
-        {options.map((option) => (
-          <Button
-            key={option.decision}
-            label={option.label}
-            tone={
-              option.decision === "accept"
-                ? "primary"
-                : option.decision === "decline"
-                  ? "danger"
-                  : "secondary"
-            }
-            disabled={!canRespond || responding || !props.canOperate}
-            onPress={() =>
-              void respondToApproval(props.threadRef, approval.requestId, option.decision)
-            }
-            fullWidth
-          />
+      {props.online && props.canOperate && canRespond ? (
+        <Text fontSize={14} lineHeight={20} color={theme.secondary}>
+          {responding
+            ? m(
+                delayed
+                  ? msg("Still checking the decision. Check your connection.")
+                  : msg("Confirming decision…"),
+              )
+            : approvalConsequence(approval, m)}
+        </Text>
+      ) : null}
+      <View layout={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        {safeApprovalOrder(options).map((option) => (
+          <View key={option.decision} layout={{ flexGrow: 1, flexShrink: 1, width: 146 }}>
+            <Button
+              compact
+              label={option.label}
+              tone={option.decision === "accept" ? "primary" : "secondary"}
+              disabled={!canRespond || responding || !props.online || !props.canOperate}
+              onPress={() =>
+                void report(respondToApproval(props.threadRef, approval.requestId, option.decision))
+              }
+              fullWidth
+            />
+          </View>
         ))}
       </View>
-      {props.canOperate ? null : (
+      <RequestError message={error} />
+      {props.online && props.canOperate ? null : (
         <Text fontSize={12} color={theme.muted}>
-          {m(msg("This connection cannot respond to approvals."))}
+          {m(
+            props.online
+              ? msg("This connection cannot respond to approvals.")
+              : responding
+                ? msg("Reconnecting to check the decision…")
+                : msg("Reconnect to answer this request."),
+          )}
         </Text>
       )}
     </Card>
@@ -273,6 +328,7 @@ export function PendingApprovalCard(props: {
 export function PendingUserInputCard(props: {
   readonly threadRef: ScopedThreadRef;
   readonly request: ThreadPendingUserInput;
+  readonly online: boolean;
   readonly canOperate: boolean;
   /** Present while a run can be stopped; the card's Stop stands in for the composer's. */
   readonly onStop: (() => void) | null;
@@ -284,6 +340,7 @@ export function PendingUserInputCard(props: {
   const drafts = userInputDrafts(useAtomValue(userInputDraftsAtom), props.threadRef, request);
   const responding = useAtomValue(respondingRequestsAtom)[request.requestId] === true;
   const answers = buildPendingUserInputAnswers(request.questions, drafts);
+  const { delayed, error, report } = useAnswerFeedback(responding);
   const canRespond = request.responseCapability !== "not_resumable";
   const disabled = !canRespond || responding;
   const count = request.questions.length;
@@ -293,7 +350,12 @@ export function PendingUserInputCard(props: {
         onPress={() => {
           if (props.canOperate) props.onStop?.();
         }}
-        layout={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}
+        layout={{
+          width: WORKSPACE.touch,
+          height: WORKSPACE.touch,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
         style={{ background: theme.dangerBackground, cornerRadius: 18 }}
       >
         <Icon name="stop.fill" size={13} color={theme.danger} />
@@ -313,11 +375,21 @@ export function PendingUserInputCard(props: {
           paddingRight: 6,
           borderWidth: 1,
         }}
-        style={{ background: theme.cardAlt, cornerRadius: 26, borderColor: theme.border }}
+        style={{
+          background: theme.cardAlt,
+          cornerRadius: WORKSPACE.radius.panel,
+          borderColor: theme.border,
+        }}
       >
         <Pressable
           onPress={() => setCollapsed(false)}
-          layout={{ flex: 1, minHeight: 40, flexDirection: "row", alignItems: "center", gap: 8 }}
+          layout={{
+            flex: 1,
+            minHeight: WORKSPACE.touch,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 8,
+          }}
         >
           <Eyebrow>{m(msg("User input needed"))}</Eyebrow>
           <Text fontSize={12} color={theme.muted}>
@@ -335,6 +407,7 @@ export function PendingUserInputCard(props: {
 
   return (
     <Card>
+      {!disabled && props.online && props.canOperate ? <WaitingWash choice={request} /> : null}
       <View layout={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
         <Pressable
           onPress={() => setCollapsed(true)}
@@ -342,13 +415,18 @@ export function PendingUserInputCard(props: {
         >
           <View layout={{ flex: 1, gap: 10 }}>
             <Eyebrow>{m(msg("User input needed"))}</Eyebrow>
-            <Text fontSize={18} fontWeight="bold" color={theme.foreground}>
+            <Text font="serif" fontSize={18} fontWeight="bold" color={theme.foreground}>
               {m(msg("Fill in the pending answers"))}
             </Text>
           </View>
           <View
-            layout={{ width: 32, height: 32, alignItems: "center", justifyContent: "center" }}
-            style={{ background: theme.subtleStrong, cornerRadius: 16 }}
+            layout={{
+              width: WORKSPACE.touch,
+              height: WORKSPACE.touch,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+            style={{ background: theme.subtleStrong, cornerRadius: WORKSPACE.radius.button }}
           >
             <Icon name="chevron.down" size={13} color={theme.iconSubtle} />
           </View>
@@ -382,17 +460,17 @@ export function PendingUserInputCard(props: {
                           selectUserInputOption(props.threadRef, request, question, value);
                       }}
                       layout={{
-                        minHeight: 48,
+                        minHeight: WORKSPACE.touch,
                         gap: 2,
-                        paddingLeft: 14,
-                        paddingRight: 14,
+                        paddingLeft: WORKSPACE.gutter,
+                        paddingRight: WORKSPACE.gutter,
                         paddingTop: 12,
                         paddingBottom: 12,
                         borderWidth: 1,
                       }}
                       style={{
                         background: selected ? `${theme.primary}1a` : theme.inputBackground,
-                        cornerRadius: 16,
+                        cornerRadius: WORKSPACE.radius.field,
                         borderColor: selected ? theme.primary : theme.border,
                       }}
                     >
@@ -410,7 +488,7 @@ export function PendingUserInputCard(props: {
                       ) : null}
                     </Pressable>
                     {option.preview ? (
-                      <View layout={{ paddingLeft: 14, paddingRight: 14 }}>
+                      <View layout={{ paddingLeft: WORKSPACE.gutter, paddingRight: 14 }}>
                         <MessageMarkdown threadRef={props.threadRef} text={option.preview} />
                       </View>
                     ) : null}
@@ -423,22 +501,23 @@ export function PendingUserInputCard(props: {
                 multiline
                 defaultValue={draft?.customAnswer ?? ""}
                 placeholder={m(msg("Or type a custom answer"))}
-                onTextChanged={(change) =>
-                  setUserInputCustomAnswer(props.threadRef, request, question, change.text)
-                }
+                onTextChanged={(change) => {
+                  waitingChoices.interrupt();
+                  setUserInputCustomAnswer(props.threadRef, request, question, change.text);
+                }}
                 layout={{
-                  minHeight: 48,
+                  minHeight: WORKSPACE.touch,
                   maxHeight: 140,
                   height: undefined,
-                  paddingLeft: 14,
-                  paddingRight: 14,
+                  paddingLeft: WORKSPACE.gutter,
+                  paddingRight: WORKSPACE.gutter,
                   paddingTop: 12,
                   paddingBottom: 12,
                   borderWidth: 1,
                 }}
                 style={{
                   background: theme.inputBackground,
-                  cornerRadius: 16,
+                  cornerRadius: WORKSPACE.radius.field,
                   borderColor: theme.inputBorder,
                 }}
               />
@@ -447,24 +526,33 @@ export function PendingUserInputCard(props: {
         );
       })}
       <Button
-        label={m(msg("Submit answers"))}
+        label={
+          responding
+            ? m(delayed ? msg("Still checking. Check your connection.") : msg("Confirming answer…"))
+            : m(msg("Submit answers"))
+        }
         fullWidth
         tone={answers ? "primary" : "secondary"}
-        disabled={!props.canOperate || disabled || answers === null}
-        onPress={() => void submitUserInput(props.threadRef, request)}
+        disabled={!props.online || !props.canOperate || disabled || answers === null}
+        onPress={() => void report(submitUserInput(props.threadRef, request))}
       />
       {request.dismissible ? (
         <Button
           label={m(msg("Dismiss without answering"))}
           tone="text"
           fullWidth
-          disabled={responding}
-          onPress={() => void dismissUserInput(props.threadRef, request)}
+          disabled={!props.online || !props.canOperate || responding}
+          onPress={() => void report(dismissUserInput(props.threadRef, request))}
         />
       ) : null}
-      {props.canOperate ? null : (
+      <RequestError message={error} />
+      {props.online && props.canOperate ? null : (
         <Text fontSize={12} color={theme.tertiary}>
-          {m(msg("This connection cannot submit answers."))}
+          {m(
+            props.online
+              ? msg("This connection cannot submit answers.")
+              : msg("Your answers are here. Reconnect to submit them."),
+          )}
         </Text>
       )}
     </Card>

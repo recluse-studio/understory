@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { Children, Fragment, isValidElement, type ReactNode } from "react";
 import { type ColorValue, Text, View } from "nitro-ui-renderer";
 
@@ -22,7 +23,7 @@ export function GroupedSection(props: {
       )}
       <View
         layout={{ overflow: "hidden" }}
-        style={{ background: theme.groupedCard, cornerRadius: 24 }}
+        style={{ background: theme.groupedCard, cornerRadius: WORKSPACE.radius.panel }}
       >
         {rows.map((row, index) => (
           // Children.toArray gives each row a stable key.
@@ -74,19 +75,28 @@ export function GroupedRow(props: {
       layout={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 14,
-        minHeight: 56,
-        paddingLeft: 18,
-        paddingRight: 18,
-        paddingTop: 10,
-        paddingBottom: 10,
+        gap: WORKSPACE.gutter,
+        borderWidth: props.selected ? 2 : 0,
+        minHeight: WORKSPACE.touch,
+        paddingLeft: WORKSPACE.wideGutter,
+        paddingRight: WORKSPACE.wideGutter,
+        paddingTop: WORKSPACE.gutter,
+        paddingBottom: WORKSPACE.gutter,
       }}
-      style={props.selected === true ? { background: theme.splitSelection } : undefined}
+      style={
+        props.selected === true
+          ? {
+              background: theme.splitSelection,
+              cornerRadius: WORKSPACE.radius.row,
+              borderColor: theme.foreground,
+            }
+          : undefined
+      }
     >
       {props.icon === undefined ? null : (
         <Icon
           name={props.icon}
-          size={22}
+          size={WORKSPACE.icon}
           color={disabled ? theme.tertiary : (props.iconColor ?? tint ?? theme.foreground)}
         />
       )}
@@ -123,6 +133,7 @@ export function LargeTitle(props: { readonly title: string; readonly topInset: n
   const theme = useTheme();
   return (
     <Text
+      font="serif"
       fontSize={30}
       fontWeight="bold"
       color={theme.foreground}

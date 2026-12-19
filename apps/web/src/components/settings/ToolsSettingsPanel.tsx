@@ -35,7 +35,7 @@ import { Button } from "../ui/button";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { toastManager } from "../ui/toast";
 import { useMcpServerDialog } from "./McpServerDialog";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
@@ -201,7 +201,7 @@ function McpServerRows({
           <SettingsRow
             title={
               <span className="inline-flex items-center gap-2">
-                <Spinner size="sm" tone="muted" />
+                <BusyMark size="sm" tone="muted" />
                 <T>Checking your MCP servers…</T>
               </span>
             }
@@ -626,7 +626,7 @@ function McpGatewayServerRow({
               disabled={removing === "busy"}
               onClick={() => void remove()}
             >
-              {removing === "busy" && <Spinner size="sm" />}
+              {removing === "busy" && <BusyMark size="sm" />}
               <T>Remove</T>
             </Button>
           </AlertDialogFooter>
@@ -810,7 +810,7 @@ function AgentMcpServerRows({
         <SettingsRow
           title={
             <span className="inline-flex items-center gap-2">
-              <Spinner size="sm" tone="muted" />
+              <BusyMark size="sm" tone="muted" />
               <T>Reading your agents' configs…</T>
             </span>
           }

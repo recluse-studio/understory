@@ -1688,7 +1688,7 @@ export function scoreSearchTerms(
       quality: match.quality,
       // Below the word-start class: a match only in hidden keywords must not put
       // its group above a result whose name matches. Inside the group an exact
-      // alias still beats a name prefix ("pr" lists "Open pull requests" first).
+      // alias still beats a name prefix.
       ...(match.primaryRanges.length > 0
         ? {}
         : { groupQuality: Math.min(match.quality, KEYWORD_QUALITY) }),

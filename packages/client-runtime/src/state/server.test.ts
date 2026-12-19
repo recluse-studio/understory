@@ -74,7 +74,7 @@ const CONFIG = {
   observability: null,
   providers: [],
   settings: {},
-  environment: { capabilities: { environmentThemes: true } },
+  environment: { capabilities: {} },
 } as unknown as ServerConfig;
 
 const snapshotEvent = (config: ServerConfig): ServerConfigStreamEvent => ({
@@ -193,7 +193,7 @@ const makeConfigPersistenceHarness = Effect.fn("test.makeConfigPersistenceHarnes
     clear: () => Effect.void,
   });
   const state = yield* makeEnvironmentServerConfigState(
-    { environmentThemes: true, usageLimitSources: true },
+    { usageLimitSources: true },
     machineCatalogs,
   ).pipe(
     Effect.provideService(EnvironmentSupervisor.EnvironmentSupervisor, supervisor),

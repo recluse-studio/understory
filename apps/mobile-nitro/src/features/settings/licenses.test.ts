@@ -18,8 +18,8 @@ describe("NITRO_LICENSES", () => {
     expect(filterNitroLicenses(NITRO_LICENSES, "ghostty", m).map((e) => e.key)).toEqual([
       "ghostty",
     ]);
-    expect(filterNitroLicenses(NITRO_LICENSES, "OFL-1.1", m).map((e) => e.key)).toEqual([
-      "dm-sans",
+    expect(filterNitroLicenses(NITRO_LICENSES, "BSD-3-Clause", m).map((e) => e.key)).toEqual([
+      "diff",
     ]);
   });
 

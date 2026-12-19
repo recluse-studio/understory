@@ -1,7 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { ProjectIconColor } from "@undrstrytools/contracts";
 import {
-  DEFAULT_MOBILE_THEME_ID,
   flattenThemeColor,
   getMobileThemeVariables,
   isDarkThemeColor,
@@ -10,23 +9,13 @@ import {
   themeColorWithAlpha,
   themeColorWithContrast,
 } from "@undrstrytools/shared/mobileTheme";
-import { useSyncExternalStore } from "react";
-import { Platform } from "nitro-ui-core";
-import { Appearance } from "nitro-ui-renderer";
-
 import { preferencesAtom } from "../state/preferences.ts";
-import type { ThemeId } from "../state/preferences.logic.ts";
-import {
-  materialYouPaletteToMobileThemeVariables,
-  readSystemColorPalettes,
-} from "./materialYou.ts";
 
 // Not theme variables in apps/mobile either: its adaptive Tailwind pairs (600 light, 400 dark),
 // the composer shadow, and GitHub's syntax palette from EnrichedMarkdownText.
 const FIXED = {
   light: {
     composerShadow: "rgba(0, 0, 0, 0.15)",
-    composerSendDisabled: "rgba(0, 0, 0, 0.09)",
     done: "#007a55",
     working: "#0084d1",
     warning: "#bb4d00",
@@ -51,7 +40,6 @@ const FIXED = {
   },
   dark: {
     composerShadow: "rgba(0, 0, 0, 0.35)",
-    composerSendDisabled: "rgba(255, 255, 255, 0.14)",
     done: "#5ee9b5",
     working: "#00bcff",
     warning: "#ffb86a",
@@ -76,107 +64,8 @@ const FIXED = {
   },
 } as const;
 
-const ANDROID_CARD_TEXT_ROLES = [
-  "--color-foreground-secondary",
-  "--color-foreground-muted",
-  "--color-placeholder",
-  "--color-primary-text",
-] as const;
-
-/** Mirrors apps/mobile's mobileThemeVariables.ts Android chrome & card derivation. */
-function applyAndroidThemeVariables(
-  variables: MobileThemeVariables,
-  themeId: ThemeId,
-  appearance: MobileThemeAppearance,
-): MobileThemeVariables {
-  const usesDefaultPalette = themeId === DEFAULT_MOBILE_THEME_ID || themeId === "material-you";
-  const frame = themeColorWithAlpha(
-    variables[usesDefaultPalette ? "--color-row-hover" : "--color-drawer"],
-    1,
-  );
-  const screen = variables["--color-screen"];
-  const groupedCard =
-    appearance === "dark"
-      ? themeColorWithContrast(
-          variables["--color-grouped-card"],
-          [screen, flattenThemeColor(frame, screen)],
-          1.2,
-        )
-      : variables["--color-grouped-card"];
-  const readableOnCard = (role: (typeof ANDROID_CARD_TEXT_ROLES)[number]) =>
-    [role, themeColorWithContrast(variables[role], groupedCard)] as const;
-  return {
-    ...variables,
-    ...Object.fromEntries(ANDROID_CARD_TEXT_ROLES.map(readableOnCard)),
-    "--color-header": frame,
-    "--color-header-foreground": variables["--color-drawer-foreground"],
-    "--color-drawer": screen,
-    "--color-grouped-card": groupedCard,
-    "--color-composer-surface": themeColorWithAlpha(
-      groupedCard,
-      appearance === "dark" ? 0.94 : 0.96,
-    ),
-  };
-}
-
-/** Mirrors apps/mobile's mobileThemeVariables.ts: the default light sidebar is the grey frame. */
-function applyIosThemeVariables(
-  variables: MobileThemeVariables,
-  themeId: ThemeId,
-  appearance: MobileThemeAppearance,
-): MobileThemeVariables {
-  const usesDefaultPalette = themeId === DEFAULT_MOBILE_THEME_ID || themeId === "material-you";
-  if (!usesDefaultPalette || appearance !== "light") return variables;
-  return {
-    ...variables,
-    "--color-drawer": themeColorWithAlpha(variables["--color-row-hover"], 1),
-    "--color-drawer-foreground-muted": variables["--color-foreground-muted"],
-  };
-}
-
-/** Mirrors apps/mobile's withVisibleSelection: a selected row stays visible on the drawer. */
-function withVisibleSelection(variables: MobileThemeVariables): MobileThemeVariables {
-  const selected = themeColorWithContrast(
-    flattenThemeColor(variables["--color-thread-selected"], variables["--color-drawer"]),
-    flattenThemeColor(variables["--color-drawer"], variables["--color-screen"]),
-    1.2,
-  );
-  return {
-    ...variables,
-    "--color-thread-selected": selected,
-    "--color-thread-selected-foreground": themeColorWithContrast(
-      variables["--color-thread-selected-foreground"],
-      selected,
-    ),
-    "--color-thread-selected-foreground-muted": themeColorWithContrast(
-      variables["--color-thread-selected-foreground-muted"],
-      selected,
-    ),
-  };
-}
-
-/** apps/mobile's theme tokens for a color theme, under the names Nitro's components use. */
-function buildTheme(themeId: ThemeId, appearance: MobileThemeAppearance) {
-  const baseVariables = getMobileThemeVariables(
-    themeId === "material-you" ? DEFAULT_MOBILE_THEME_ID : themeId,
-    appearance,
-  );
-  const systemPalettes = themeId === "material-you" ? readSystemColorPalettes() : null;
-  const resolved =
-    themeId === "material-you" && systemPalettes !== null
-      ? materialYouPaletteToMobileThemeVariables(
-          systemPalettes[appearance],
-          appearance,
-          baseVariables,
-        )
-      : baseVariables;
-  // Material You keeps its palette's own selection roles, as it does in apps/mobile.
-  const v =
-    Platform.OS !== "android"
-      ? withVisibleSelection(applyIosThemeVariables(resolved, themeId, appearance))
-      : themeId === "material-you"
-        ? resolved
-        : withVisibleSelection(applyAndroidThemeVariables(resolved, themeId, appearance));
+function buildTheme(appearance: MobileThemeAppearance) {
+  const v = getMobileThemeVariables(appearance);
   return {
     /** Every theme variable, for roles with no name here (the markdown palette). */
     variables: v,
@@ -230,10 +119,8 @@ function buildTheme(themeId: ThemeId, appearance: MobileThemeAppearance) {
     glassSurface: v["--color-glass-surface"],
     cardAlt: v["--color-card-alt"],
     subtleStrong: v["--color-subtle-strong"],
-    splitSelection: themeColorWithAlpha(
-      v["--color-foreground"],
-      appearance === "dark" ? 0.14 : 0.08,
-    ),
+    splitSelection: v["--color-thread-selected"],
+    composerSendDisabled: v["--color-wash-lift"],
     iconSubtle: v["--color-icon-subtle"],
     inputBackground: v["--color-input"],
     primaryText: v["--color-primary-text"],
@@ -245,56 +132,14 @@ function buildTheme(themeId: ThemeId, appearance: MobileThemeAppearance) {
 
 export type Theme = ReturnType<typeof buildTheme>;
 
-const cache = new Map<string, Theme>();
+const themes = { light: buildTheme("light"), dark: buildTheme("dark") };
 
-export function themeFor(themeId: ThemeId, appearance: MobileThemeAppearance): Theme {
-  const key = `${themeId}:${appearance}`;
-  let theme = cache.get(key);
-  if (theme === undefined) {
-    theme = buildTheme(themeId, appearance);
-    cache.set(key, theme);
-  }
-  return theme;
+export function themeFor(appearance: MobileThemeAppearance): Theme {
+  return themes[appearance];
 }
 
-const appearanceListeners = new Set<() => void>();
-let observedAppearance: ReturnType<typeof Appearance.getColorScheme> | undefined;
-let nativeAppearanceSubscription:
-  | ReturnType<typeof Appearance.addOnColorSchemeChangedListener>
-  | undefined;
-
-function subscribeAppearance(listener: () => void): () => void {
-  appearanceListeners.add(listener);
-  if (nativeAppearanceSubscription === undefined) {
-    nativeAppearanceSubscription = Appearance.addOnColorSchemeChangedListener(() => {
-      const appearance = Appearance.getColorScheme();
-      if (observedAppearance === appearance) return;
-      observedAppearance = appearance;
-      for (const notify of appearanceListeners) notify();
-    });
-    observedAppearance = Appearance.getColorScheme();
-  }
-  return () => {
-    appearanceListeners.delete(listener);
-    if (appearanceListeners.size !== 0) return;
-    nativeAppearanceSubscription?.remove();
-    nativeAppearanceSubscription = undefined;
-    observedAppearance = undefined;
-  };
-}
-
-function getAppearance() {
-  return observedAppearance ?? Appearance.getColorScheme();
-}
-
-/** The chosen color theme for the current appearance, like apps/mobile's per-appearance themes. */
 export function useTheme(): Theme {
-  const appearance =
-    useSyncExternalStore(subscribeAppearance, getAppearance) === "dark" ? "dark" : "light";
-  const themeId = useAtomValue(preferencesAtom, (preferences) =>
-    appearance === "dark" ? preferences.darkThemeId : preferences.lightThemeId,
-  );
-  return themeFor(themeId, appearance);
+  return themeFor(useAtomValue(preferencesAtom, (preferences) => preferences.theme));
 }
 
 // apps/mobile's project monogram colors: Tailwind 500, on a 15% tint of itself.

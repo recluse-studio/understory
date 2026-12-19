@@ -1,4 +1,4 @@
-import { threadChipCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
+import { resolveThreadReferenceCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
 import {
   type ComposerContextClipboardFragment,
   EnvironmentId,
@@ -32,17 +32,20 @@ const importAll =
 
 describe("importPastedComposerText", () => {
   it("pastes a copied thread link back as the chip it was copied from", () => {
-    const target = threadChipCopyTarget(thread, "Fix the login flow");
+    const target = resolveThreadReferenceCopyTarget({
+      threadRef: thread,
+      title: "Fix the login flow",
+    });
     const imported: Array<ComposerContextClipboardFragment> = [];
     const text = importPastedComposerText(
       clipboard({
         "text/plain": `See ${target.value}`,
-        [COMPOSER_CONTEXT_CLIPBOARD_MIME]: encodeComposerContextFragment(target.fragment!)!,
+        [COMPOSER_CONTEXT_CLIPBOARD_MIME]: encodeComposerContextFragment(target.fragment)!,
       }),
       importAll(imported),
     );
     expect(text).toBe(`See ${chip("Fix the login flow")}`);
-    expect(imported.map((fragment) => fragment.records)).toEqual([target.fragment!.records]);
+    expect(imported.map((fragment) => fragment.records)).toEqual([target.fragment.records]);
   });
 
   it("makes a chip of a v2 link pasted without Undrstry's clipboard format", () => {

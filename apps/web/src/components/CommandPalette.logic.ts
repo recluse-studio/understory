@@ -88,7 +88,7 @@ export interface WorkspaceFolderPickerTarget {
 }
 
 export type CommandPaletteOpenIntent =
-  | { readonly kind: "new-thread-in" | "change-theme" }
+  | { readonly kind: "new-thread-in" }
   | { readonly kind: "change-workspace-folder"; readonly target: WorkspaceFolderPickerTarget }
   | {
       readonly kind: "add-project";
@@ -123,7 +123,6 @@ export type CommandPaletteUiAction =
   | { readonly _tag: "OpenAddProject"; readonly draftId?: DraftId }
   | { readonly _tag: "OpenNewThreadIn" }
   | { readonly _tag: "OpenWorkspaceFolder"; readonly target: WorkspaceFolderPickerTarget }
-  | { readonly _tag: "OpenChangeTheme" }
   | {
       readonly _tag: "OpenChildSearch";
       readonly mode: "files" | "content";
@@ -189,8 +188,6 @@ export function reduceCommandPaletteUiState(
       return openWithIntent({ kind: "change-workspace-folder", target: action.target });
     case "OpenNewThreadIn":
       return openWithIntent({ kind: "new-thread-in" });
-    case "OpenChangeTheme":
-      return openWithIntent({ kind: "change-theme" });
   }
 }
 
@@ -725,7 +722,7 @@ export function filterCommandPaletteGroups(
       ];
 }
 
-/** Every option inside a submenu as one row, e.g. "New thread in undrstrycode" or "Change theme: Dracula". */
+/** Every option inside a submenu as one row, e.g. "New thread in undrstrycode". */
 export function buildNestedSearchItems(
   items: ReadonlyArray<CommandPaletteActionItem | CommandPaletteSubmenuItem>,
   query: string,
@@ -747,7 +744,7 @@ export function buildNestedSearchItems(
         const title = `${prefix}${name}`;
         if (topLevelNames.has(title)) return [];
         const { searchTitle: _searchTitle, ...rest } = child;
-        // Only the combined title: child keywords like "theme" would list every theme.
+        // Only the combined title: shared child keywords would list every option.
         return [{ ...rest, title, searchTerms: [title] }];
       }),
     );

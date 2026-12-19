@@ -1,3 +1,4 @@
+import { announce } from "../../lib/announce";
 import { msg } from "@undrstrytools/client-runtime/en";
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { m } from "~/i18n/messages";
@@ -13,6 +14,8 @@ import {
 } from "@undrstrytools/contracts";
 import {
   derivePendingThreadRequests,
+  onThreadRequestsResolved,
+  requestOutcomeText,
   seedUserInputDraftAnswers,
   userInputDraftKey,
 } from "@undrstrytools/client-runtime/state/thread-requests";
@@ -20,7 +23,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@undrstrytools/client-runtime/state/runtime";
-import { useRef, useState, type RefObject, type SetStateAction } from "react";
+import { useEffect, useRef, useState, type RefObject, type SetStateAction } from "react";
 import { useShallow } from "zustand/react/shallow";
 import {
   type ComposerThreadDraftState,
@@ -298,6 +301,22 @@ export function usePendingThreadRequests(input: {
     composerRef,
     setThreadError,
   } = input;
+  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- speak only committed outcomes for this open conversation
+  useEffect(
+    () =>
+      onThreadRequestsResolved((event) => {
+        if (
+          !event.outcomes ||
+          event.environmentId !== environmentId ||
+          event.threadId !== activeThreadId ||
+          document.hidden
+        )
+          return;
+        announce(event.outcomes.map((outcome) => requestOutcomeText(outcome, m)).join(" "));
+      }),
+    [environmentId, activeThreadId],
+  );
+
   const respondToThreadApproval = useOrchestrationCommand(threadEnvironment.respondToApproval, {
     reportFailure: false,
   });

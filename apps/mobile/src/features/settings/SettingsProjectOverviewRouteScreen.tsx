@@ -331,7 +331,10 @@ function ProjectOverviewContent(props: {
           size={48}
         />
         <View className="min-w-0 flex-1">
-          <Text className="text-xl font-undrstry-semibold text-foreground" numberOfLines={2}>
+          <Text
+            className="font-prose text-xl font-undrstry-semibold text-foreground"
+            numberOfLines={2}
+          >
             {displayName}
           </Text>
           <Text className="text-sm text-foreground-muted">

@@ -18,10 +18,12 @@ screen never asks which platform or window width it is on.
    appearance and the Android fallback. See [Mobile navigation](./12_mobile-navigation.md).
 2. **Workspace shell.** [`features/layout`](../../apps/mobile/src/features/layout/) owns placement
    and widths, from the width class in [`layout.ts`](../../apps/mobile/src/lib/layout.ts):
-   - _Expanded_: sidebar, content and inspector columns.
-   - _Medium_ (600–720pt wide): the sidebar sits beside a list and floats over a page.
-   - _Compact_ (under 600pt either way): the sidebar is the root, and pages push.
-   - Where the inspector column does not fit, the inspector is a sheet.
+   - The inspector folds first. On narrower screens it opens as a sheet on request.
+   - The sidebar and detail stay together until the window needs a single column. Compact
+     size classes and short windows can force a stack sooner. A physical hinge can keep two
+     panes usable, with the sidebar floating over a page on an unfolded portrait Duo.
+   - [Shared workspace dimensions](../../packages/shared/src/workspaceLayout.ts) give the
+     reference widths. Native safe areas and reserved regions still constrain each pane.
 
    The workspace tabs, dock and toolbars live in `features/layout/workspace`. Stacks nested in a
    sheet or popover, and screens rendered under a route of their own, also come from here.

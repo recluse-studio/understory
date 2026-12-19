@@ -130,7 +130,9 @@ class HybridUndrstryUIKit : HybridUndrstryUIKitSpec(), ActivityAttachment {
           return super.dispatchKeyEvent(event)
         }
       }
+      val palette = AndroidNavigationChrome.paletteFor(activity)
       val root = LinearLayout(activity).apply {
+        background = sheetSurface(activity, palette.headerBg)
         orientation = LinearLayout.VERTICAL
         layoutParams = ViewGroup.LayoutParams(
           ViewGroup.LayoutParams.MATCH_PARENT,
@@ -150,11 +152,12 @@ class HybridUndrstryUIKit : HybridUndrstryUIKitSpec(), ActivityAttachment {
       val header = LinearLayout(activity).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(16), dp(4), dp(12), dp(8))
+        setPadding(dp(20), dp(4), dp(12), dp(8))
         visibility = if (title.isEmpty()) View.GONE else View.VISIBLE
       }
       val titleView = TextView(activity).apply {
         text = title
+        setTextColor(palette.headerFg)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
         setTypeface(typeface, Typeface.BOLD)
       }
@@ -175,7 +178,14 @@ class HybridUndrstryUIKit : HybridUndrstryUIKitSpec(), ActivityAttachment {
           hint = searchPlaceholder
           isSingleLine = true
           setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-          setPadding(dp(12), dp(10), dp(12), dp(10))
+          setTextColor(palette.headerFg)
+          setHintTextColor(palette.headerMuted)
+          minHeight = dp(60)
+          setPadding(dp(12), dp(12), dp(12), dp(12))
+          background = GradientDrawable().apply {
+            setColor(palette.subtleBg)
+            cornerRadius = 10f * density
+          }
           addTextChangedListener(
             object : TextWatcher {
               override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -191,7 +201,7 @@ class HybridUndrstryUIKit : HybridUndrstryUIKitSpec(), ActivityAttachment {
           LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
-          ).apply { setMargins(dp(16), 0, dp(16), dp(8)) },
+          ).apply { setMargins(dp(20), 0, dp(20), dp(8)) },
         )
       }
 
@@ -233,6 +243,7 @@ class HybridUndrstryUIKit : HybridUndrstryUIKitSpec(), ActivityAttachment {
       dialog.setOnShowListener {
         val sheet = dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
         if (sheet != null) {
+          sheet.setBackgroundColor(android.graphics.Color.TRANSPARENT)
           val maxHeight = (activity.window.decorView.height * 0.85).toInt()
           sheet.layoutParams.height = maxHeight
           sheet.requestLayout()
@@ -827,6 +838,16 @@ class HybridUndrstryUIKit : HybridUndrstryUIKitSpec(), ActivityAttachment {
       )
       activeSnackbar = snackbar
       snackbar.show()
+    }
+  }
+
+  override fun announce(message: String) {
+    mainHandler.post {
+      val window = runCatching { AndroidHost.activity.window }.getOrNull() ?: return@post
+      if (window.decorView.hasWindowFocus()) {
+        @Suppress("DEPRECATION")
+        window.decorView.announceForAccessibility(message)
+      }
     }
   }
 

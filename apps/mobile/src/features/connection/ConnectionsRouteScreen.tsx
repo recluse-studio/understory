@@ -12,7 +12,6 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { useRemoteConnections } from "../../state/use-remote-environment-registry";
 import { splitEnvironmentSections } from "./environmentSections";
 import { LocalEnvironmentList } from "./LocalEnvironmentList";
-import { PullRequestRoutingSettings } from "./PullRequestRoutingSettings";
 import { LinkedEnvironmentsSection } from "./LinkedEnvironmentsSection";
 import { LinkSeveralEnvironmentsAction } from "./LinkSeveralEnvironments";
 
@@ -85,6 +84,7 @@ export function ConnectionsRouteScreen() {
                 draftUrls={draftUrls}
                 onDraftUrlChange={handleDraftUrlChange}
                 onToggle={handleToggle}
+                onPairDirectly={(routeFor) => navigation.navigate("ConnectionsNew", { routeFor })}
                 onReconnect={onReconnectEnvironment}
                 onRemove={onRemoveEnvironmentPress}
                 onSetEnabled={onSetEnvironmentEnabled}
@@ -111,6 +111,7 @@ export function ConnectionsRouteScreen() {
                 draftUrls={draftUrls}
                 onDraftUrlChange={handleDraftUrlChange}
                 onToggle={handleToggle}
+                onPairDirectly={(routeFor) => navigation.navigate("ConnectionsNew", { routeFor })}
                 onReconnect={onReconnectEnvironment}
                 onRemove={onRemoveEnvironmentPress}
                 onSetEnabled={onSetEnvironmentEnabled}
@@ -134,7 +135,6 @@ export function ConnectionsRouteScreen() {
               />
             </Fragment>
           ))}
-        <PullRequestRoutingSettings />
       </ScrollView>
     </View>
   );

@@ -7,8 +7,13 @@ import type { NavigationState, PartialState } from "@react-navigation/native";
  * to the NotFound wildcard route on every dev launch.
  */
 export function shouldHandleAppLink(url: string): boolean {
-  // Only the route: a thread link's ?prompt= may mention either lifecycle URL.
+  // Ignore lifecycle URLs embedded in query strings.
   const route = url.split(/[?#]/)[0] ?? "";
+  if (
+    /^https:\/\/app\.undrstry\.codes(?:\/|$)/i.test(route) &&
+    !route.startsWith("https://app.undrstry.codes/threads/")
+  )
+    return false;
   return (
     !route.includes("://expo-development-client") &&
     !route.includes("://expo-sharing") &&

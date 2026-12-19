@@ -166,8 +166,6 @@ const DEFAULT_ANNOTATION_THEME: DesktopPreviewAnnotationTheme = {
   border: "rgb(0 0 0 / 8%)",
   input: "rgb(0 0 0 / 10%)",
   ring: "oklch(0.488 0.217 264)",
-  fontSans: "system-ui, sans-serif",
-  fontMono: "ui-monospace, monospace",
 };
 
 const buildPreviewPictureInPictureDataUrl = (): string => {

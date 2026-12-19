@@ -13,7 +13,6 @@ import {
 } from "~/environments/primary";
 import {
   type AdvertisedEndpoint,
-  type AuthClientMetadata,
   type AuthClientSession,
   type AuthGrantScope,
   type AuthPairingLink,
@@ -21,7 +20,6 @@ import {
   AuthTerminalReadScope,
   type DesktopServerExposureState,
   type DesktopSshEnvironmentTarget,
-  type DesktopUpdateState,
   type EnvironmentId,
   type ServerAuthPolicy,
   type ServerDirectEndpoint,
@@ -82,17 +80,6 @@ export function resolveTailscaleServeBaseUrl(
   } catch {
     return endpoint.httpBaseUrl;
   }
-}
-
-/**
- * Once client/server versions match, this passive Version label follows the sidebar update action,
- * including retryable failures. Rechecks retain downloaded-update labels; `state` is null outside desktop.
- */
-export function resolveLocalVersionStatusLabel(
-  _state: DesktopUpdateState | null,
-  resolve: MessageResolver = m,
-): string {
-  return resolve(msg("Up to date"));
 }
 
 export type QrEndpointOption = {
@@ -421,31 +408,4 @@ export function resolveAccessEnvironmentId(input: {
     (input.environments.find((environment) => environment.connected) ?? input.environments[0])
       ?.environmentId ?? null
   );
-}
-
-/** A short name for a Undrstry Connect device: its label, or what it runs on. */
-export function connectDeviceName(
-  {
-    client,
-  }: {
-    readonly client?: AuthClientMetadata | undefined;
-  },
-  resolve: MessageResolver = m,
-): string {
-  return client?.label ?? client?.os ?? client?.browser ?? resolve(msg("this device"));
-}
-
-/** How a Undrstry Connect device describes itself. It can say anything, so the code is what to trust. */
-export function describeConnectDeviceClient(
-  {
-    client,
-  }: {
-    readonly client?: AuthClientMetadata | undefined;
-  },
-  resolve: MessageResolver = m,
-): string {
-  const bits = [client?.label, client?.os, client?.browser, client?.ipAddress].filter(
-    (value): value is string => typeof value === "string" && value.length > 0,
-  );
-  return bits.length > 0 ? [...new Set(bits)].join(" · ") : resolve(msg("Unknown device"));
 }

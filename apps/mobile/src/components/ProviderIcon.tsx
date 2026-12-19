@@ -141,8 +141,8 @@ export function ProviderInstanceIcon(props: {
               !props.surfaceColor && (props.surfaceClassName ?? "border-screen"),
             )}
             style={{
-              height: 12,
-              minWidth: 12,
+              minHeight: 16,
+              minWidth: 16,
               paddingHorizontal: 2,
               borderRadius: 999,
               borderWidth: 1,
@@ -156,9 +156,9 @@ export function ProviderInstanceIcon(props: {
             <Text
               className={accentColor ? undefined : "text-foreground-muted"}
               style={{
-                fontSize: 7,
+                fontSize: 12,
                 fontWeight: "600",
-                lineHeight: 9,
+                lineHeight: 14,
                 ...(accentColor ? { color: providerAccentForegroundColor(accentColor) } : {}),
               }}
             >

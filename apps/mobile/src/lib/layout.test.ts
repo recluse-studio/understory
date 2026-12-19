@@ -5,7 +5,7 @@ import { deriveLayout, deriveWorkspacePaneLayout, nativeInspectorColumnWidth } f
 describe("native workspace sizing", () => {
   it.each([
     { width: 669, height: 951, hasHinge: true, nativeWorkspace: true, overlay: true },
-    { width: 669, height: 951, hasHinge: false, nativeWorkspace: true, overlay: false },
+    { width: 681, height: 951, hasHinge: false, nativeWorkspace: true, overlay: false },
   ])(
     "overlays only a native unfolded portrait Duo sidebar: %j",
     ({ overlay, nativeWorkspace, ...size }) => {
@@ -37,8 +37,8 @@ describe("native workspace sizing", () => {
   );
 
   it.each([
-    { width: 600, horizontalSizeClass: "regular" as const, split: true },
-    { width: 599, horizontalSizeClass: "regular" as const, split: false },
+    { width: 681, horizontalSizeClass: "regular" as const, split: true },
+    { width: 680, horizontalSizeClass: "regular" as const, split: false },
     { width: 715, horizontalSizeClass: "compact" as const, split: false },
   ])("respects UIKit collapse and native column minimums: %j", ({ split, ...size }) => {
     const nativeMetrics = {
@@ -56,8 +56,8 @@ describe("native workspace sizing", () => {
 
 describe("width classes", () => {
   it.each([
-    { width: 599, height: 900, variant: "compact" },
-    { width: 600, height: 900, variant: "medium" },
+    { width: 680, height: 900, variant: "compact" },
+    { width: 681, height: 900, variant: "expanded" },
     { width: 720, height: 900, variant: "expanded" },
     { width: 900, height: 599, variant: "compact" },
   ] as const)("classes a window without native columns by size: %j", ({ variant, ...size }) => {
@@ -67,32 +67,31 @@ describe("width classes", () => {
 
 describe("deriveWorkspacePaneLayout", () => {
   it.each([
-    { width: 1_194, height: 834, horizontalSafeArea: 0, fraction: 0.4, suppressed: false },
-    { width: 1_032, height: 1_376, horizontalSafeArea: 0, fraction: 0.4, suppressed: true },
+    { width: 999, height: 834, docked: false },
+    { width: 1_000, height: 1_376, docked: true },
   ])(
-    "steps the sidebar aside for the native inspector only when the page gets too narrow ($width wide)",
-    ({ width, height, horizontalSafeArea, fraction, suppressed }) => {
+    "folds the inspector first without hiding the sidebar ($width wide)",
+    ({ width, height, docked }) => {
       const layout = deriveLayout({ width, height });
       for (const primarySidebarPreferredVisible of [true, false]) {
-        expect(
-          deriveWorkspacePaneLayout({
-            layout,
-            viewportWidth: width,
-            horizontalSafeArea,
-            nativeWorkspace: true,
-            primarySidebarPreferredVisible,
-            auxiliaryPanePreferredVisible: true,
-            nativeInspectorWidth: nativeInspectorColumnWidth({
-              viewportWidth: width,
-              horizontalSafeArea,
-              fraction,
-            }),
-          }),
-        ).toMatchObject({
-          primarySidebarVisible: primarySidebarPreferredVisible && !suppressed,
-          primarySidebarSuppressedByAuxiliary: primarySidebarPreferredVisible && suppressed,
-          auxiliaryPaneVisible: true,
+        const panes = deriveWorkspacePaneLayout({
+          layout,
+          viewportWidth: width,
+          primarySidebarPreferredVisible,
+          auxiliaryPanePreferredVisible: true,
         });
+        expect(panes.primarySidebarVisible).toBe(primarySidebarPreferredVisible);
+        expect(panes.auxiliaryPaneVisible).toBe(docked);
+        if (docked) {
+          const inspector = nativeInspectorColumnWidth({
+            viewportWidth: width,
+            horizontalSafeArea: 0,
+            sidebarWidth: width - panes.contentPaneWidth,
+            fraction: 0.4,
+          });
+          expect(inspector).toBe(panes.auxiliaryPaneWidth);
+          expect(panes.contentPaneWidth - inspector).toBeGreaterThanOrEqual(320);
+        }
       }
     },
   );

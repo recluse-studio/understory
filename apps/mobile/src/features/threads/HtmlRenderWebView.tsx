@@ -13,7 +13,7 @@ import {
 } from "@undrstrytools/shared/htmlRender";
 import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef, useState } from "react";
-import { Platform, Pressable, View, type ColorValue } from "react-native";
+import { Pressable, View, type ColorValue } from "react-native";
 import { WebView, type WebViewMessageEvent } from "react-native-webview";
 
 import { SymbolView } from "../../components/ui/AppSymbol";
@@ -34,15 +34,8 @@ export function htmlRenderRowHeight(frameHeight: number) {
 }
 
 export function useHtmlRenderTheme() {
-  const { themeId, themeAppearance, themeVariables, systemColorsActive } =
-    useAppearancePreferences();
-  return mobileHtmlRenderTheme({
-    themeId,
-    appearance: themeAppearance,
-    variables: themeVariables,
-    systemColors: systemColorsActive,
-    platform: Platform.OS,
-  });
+  const { themeAppearance } = useAppearancePreferences();
+  return mobileHtmlRenderTheme(themeAppearance);
 }
 
 function postTheme(view: WebView<object> | null, theme: HtmlRenderTheme) {

@@ -41,17 +41,11 @@ function SubscriptionUsage(
   const limit = family === "systemExtraLarge" ? 6 : family === "systemLarge" ? 4 : 2;
   const monochrome =
     widgetEnvironment.widgetRenderingMode !== "fullColor" || widgetEnvironment.isLuminanceReduced;
-  const mode = props.theme?.mode;
-  const appearance =
-    mode === "light" || mode === "dark"
-      ? mode
-      : widgetEnvironment.colorScheme === "dark"
-        ? "dark"
-        : "light";
+  const appearance = props.theme?.mode === "light" ? "light" : "dark";
   // StandBy can remove the card even in full color; text must then follow the host.
   const palette =
     !accessory && !monochrome && widgetEnvironment.showsContainerBackground !== false
-      ? props.theme?.[appearance]
+      ? props.theme?.palette
       : undefined;
   const primary = palette?.foreground ?? "primary";
   const secondary = palette?.secondary ?? "secondary";
@@ -120,7 +114,7 @@ function SubscriptionUsage(
     const barModifiers = [
       progressViewStyle("linear"),
       frame({ height: 4 }),
-      ...(monochrome ? [] : [tint(provider.name === "Claude" ? "#d97757" : "#8e8e93")]),
+      ...(palette ? [tint(palette.foreground)] : []),
     ];
     if (accessory) {
       return (
@@ -147,7 +141,7 @@ function SubscriptionUsage(
           <HStack spacing={4}>
             <Text
               modifiers={[
-                font({ textStyle: "caption", weight: "semibold" }),
+                font({ design: "monospaced", textStyle: "caption", weight: "semibold" }),
                 lineLimit(1),
                 foregroundStyle(primary),
               ]}
@@ -158,7 +152,7 @@ function SubscriptionUsage(
             <Spacer />
             <Text
               modifiers={[
-                font({ textStyle: "caption", weight: "semibold" }),
+                font({ design: "monospaced", textStyle: "caption", weight: "semibold" }),
                 lineLimit(1),
                 layoutPriority(1),
                 foregroundStyle(primary),
@@ -189,7 +183,11 @@ function SubscriptionUsage(
       >
         <Text
           modifiers={[
-            font({ textStyle: compact ? "caption" : "headline", weight: "bold" }),
+            font({
+              design: "monospaced",
+              textStyle: compact ? "caption" : "headline",
+              weight: "bold",
+            }),
             lineLimit(1),
             foregroundStyle(primary),
           ]}
@@ -198,7 +196,11 @@ function SubscriptionUsage(
         </Text>
         {!compact || shown.length === 0 ? (
           <Text
-            modifiers={[font({ textStyle: "caption2" }), foregroundStyle(secondary), lineLimit(1)]}
+            modifiers={[
+              font({ design: "monospaced", textStyle: "caption" }),
+              foregroundStyle(secondary),
+              lineLimit(1),
+            ]}
           >
             {detail === text.subscriptionRemaining ? " " : detail}
           </Text>
@@ -223,7 +225,7 @@ function SubscriptionUsage(
             <HStack spacing={4}>
               <Text
                 modifiers={[
-                  font({ textStyle: compact || dense ? "caption2" : "caption" }),
+                  font({ design: "monospaced", textStyle: "caption" }),
                   foregroundStyle(secondary),
                   lineLimit(1),
                 ]}
@@ -233,18 +235,10 @@ function SubscriptionUsage(
               <Spacer />
               <Text
                 modifiers={[
-                  font({
-                    textStyle: compact || dense ? "caption2" : "caption",
-                    weight: "semibold",
-                  }),
+                  font({ design: "monospaced", textStyle: "caption", weight: "semibold" }),
                   lineLimit(1),
                   layoutPriority(1),
-                  foregroundStyle(
-                    window.remaining <= 10 && !monochrome
-                      ? (palette?.danger ??
-                          (widgetEnvironment.colorScheme === "light" ? "#dc2626" : "#fca5a5"))
-                      : primary,
-                  ),
+                  foregroundStyle(window.remaining <= 10 && palette ? palette.danger : primary),
                 ]}
               >
                 {text.percentLeft.replace("{remaining}", String(window.remaining))}
@@ -252,7 +246,13 @@ function SubscriptionUsage(
             </HStack>
             <ProgressView value={window.remaining / 100} modifiers={barModifiers} />
             {!compact ? (
-              <Text modifiers={[font({ size: 10 }), foregroundStyle(secondary), lineLimit(1)]}>
+              <Text
+                modifiers={[
+                  font({ design: "monospaced", textStyle: "caption" }),
+                  foregroundStyle(secondary),
+                  lineLimit(1),
+                ]}
+              >
                 {window.reset}
               </Text>
             ) : null}
@@ -260,7 +260,11 @@ function SubscriptionUsage(
         ))}
         {!compact && !stale && hiddenCount > 0 ? (
           <Text
-            modifiers={[font({ textStyle: "caption2" }), foregroundStyle(secondary), lineLimit(1)]}
+            modifiers={[
+              font({ design: "monospaced", textStyle: "caption" }),
+              foregroundStyle(secondary),
+              lineLimit(1),
+            ]}
           >
             {/* oxlint-disable-next-line undrstrycode/no-untranslated-copy -- widget fallback until the app publishes translated text */}
             {text.moreInApp[String(hiddenCount)] ?? `${hiddenCount} more in Undrstry`}
@@ -272,7 +276,7 @@ function SubscriptionUsage(
   return (
     <VStack
       alignment="leading"
-      spacing={accessory || dense ? 2 : 6}
+      spacing={accessory || dense ? 2 : 8}
       modifiers={[
         ...(props.url ? [widgetURL(props.url)] : []),
         ...(palette
@@ -284,7 +288,12 @@ function SubscriptionUsage(
       ]}
     >
       {providers.length === 0 ? (
-        <Text modifiers={[font({ textStyle: "caption" }), foregroundStyle(secondary)]}>
+        <Text
+          modifiers={[
+            font({ design: "monospaced", textStyle: "caption" }),
+            foregroundStyle(secondary),
+          ]}
+        >
           {text.noLimits}
         </Text>
       ) : compact ? (
@@ -299,7 +308,11 @@ function SubscriptionUsage(
       {!accessory ? <Spacer /> : null}
       {!accessory ? (
         <Text
-          modifiers={[font({ textStyle: "caption2" }), foregroundStyle(secondary), lineLimit(1)]}
+          modifiers={[
+            font({ design: "monospaced", textStyle: "caption" }),
+            foregroundStyle(secondary),
+            lineLimit(1),
+          ]}
         >
           {props.checkedAt
             ? text.asOf.replace(

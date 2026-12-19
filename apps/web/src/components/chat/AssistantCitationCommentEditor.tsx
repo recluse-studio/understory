@@ -115,7 +115,7 @@ export function AssistantCitationCommentEditor({
         placeholder={gt`Add an optional comment...`}
         rows={2}
         dir={textDirection(comment)}
-        className="field-sizing-content block max-h-40 min-h-16 w-full resize-none bg-transparent px-1 py-1.5 text-base outline-none placeholder:text-muted-foreground sm:text-sm"
+        className="field-sizing-content block max-h-40 min-h-16 w-full resize-none bg-transparent px-1 py-1.5 font-mono text-base outline-none placeholder:text-muted-foreground"
         value={comment}
         onChange={(event) => updateComment(event.currentTarget.value)}
         onKeyDown={(event) => {

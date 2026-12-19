@@ -1,5 +1,5 @@
 import { useGT } from "@undrstrytools/client-runtime/en";
-import { useAndroidFloatingTabs } from "../../settings/appearance/AppearancePreferencesProvider";
+import { hasFloatingAndroidTabs } from "../../settings/appearance/AppearancePreferencesProvider";
 import { WorkspaceNoTabs } from "./WorkspaceNoTabs";
 import { useEnabledNavigationTabs } from "./navigation-tabs";
 import { NAVIGATION_TAB_ORDER } from "./navigation-tab-order";
@@ -40,7 +40,6 @@ export function WorkspaceRootScreen() {
 
 function WorkspaceRoot() {
   const gt = useGT();
-  const floatingTabsEnabled = useAndroidFloatingTabs();
   const { layout, startNewTask, workspacePageWidth } = useAdaptiveWorkspaceLayout();
   const controls = useWorkspaceTabControls()!;
   const tab = useWorkspaceTabsSelector((state) => state.selectedTab)!;
@@ -56,7 +55,7 @@ function WorkspaceRoot() {
     const paneFor = (paneTab: WorkspaceTab) => {
       const bottomClearance = layout.usesSplitView
         ? controls.bottomClearance
-        : floatingTabsEnabled
+        : hasFloatingAndroidTabs
           ? insets.bottom + FLOATING_TABS.bottom + FLOATING_TABS.edge + fabSize
           : paneTab === "threads"
             ? fabClearance + 16
@@ -65,7 +64,7 @@ function WorkspaceRoot() {
         context: { ...controls, bottomClearance },
         insets: layout.usesSplitView
           ? insets
-          : floatingTabsEnabled
+          : hasFloatingAndroidTabs
             ? !workspaceUsesColumns(paneTab)
               ? { ...insets, bottom: bottomClearance }
               : insets
@@ -76,7 +75,7 @@ function WorkspaceRoot() {
       WorkspaceTab,
       ReturnType<typeof paneFor>
     >;
-  }, [controls, layout.usesSplitView, floatingTabsEnabled, insets, fabClearance, fabSize]);
+  }, [controls, layout.usesSplitView, insets, fabClearance, fabSize]);
   const selectTab = useSelectWorkspaceTab();
   // Tabs are panes of Home, not routes, so Back has nothing to pop and would leave the app.
   // An open search keeps Back for itself.
@@ -98,14 +97,7 @@ function WorkspaceRoot() {
     ) : layout.usesSplitView ? (
       <>
         <NativeStackScreenOptions options={{ headerShown: false }} />
-        <AppBar
-          embedded
-          title={
-            tab === "issues"
-              ? gt({ context: "screen title, list of issues" })`Issues`
-              : gt`Pull requests`
-          }
-        />
+        <AppBar embedded title={gt({ context: "screen title, list of issues" })`Issues`} />
         <WorkspaceEmptyDetail tab={tab} />
       </>
     ) : tab === "issues" ? (
@@ -144,7 +136,7 @@ function WorkspaceRoot() {
             />
           </WorkspaceAppBarScope>
         )}
-        {layout.usesSplitView ? null : floatingTabsEnabled ? (
+        {layout.usesSplitView ? null : hasFloatingAndroidTabs ? (
           <FloatingWorkspaceTabs fillWidth onNewThread={startNewTask} />
         ) : (
           <AndroidWorkspaceNavigation onNewThread={startNewTask} />

@@ -2128,6 +2128,10 @@ function ComposerPromptEditorTiptapInner(
     editorRef,
     () => ({
       focus: () => {
+        if (editor && !editor.state.selection.empty) {
+          editor.view.focus();
+          return;
+        }
         // The collapsed cursor cannot say where inside `$name` text a caret
         // sits, so restoring the caret passes along its exact offset.
         focusAt(snapshotRef.current.cursor, snapshotRef.current.expandedCursor);
@@ -2259,7 +2263,7 @@ function ComposerPromptEditorTiptapInner(
         <ComposerCitationCommentContext value={citationCommentActions}>
           <div
             className={cn(
-              "relative grid grid-cols-[minmax(0,1fr)] font-(family-name:--font-composer,var(--font-sans)) text-(length:--font-size-prompt,var(--text-sm)) max-sm:pointer-coarse:text-(length:--font-size-prompt-touch)",
+              "relative grid grid-cols-[minmax(0,1fr)] font-prose text-base",
               containerClassName,
             )}
           >

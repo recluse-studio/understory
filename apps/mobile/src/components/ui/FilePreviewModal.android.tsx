@@ -127,7 +127,7 @@ function DocumentPreview(props: {
   return (
     <Modal transparent animationType="fade" onRequestClose={props.onRequestClose}>
       <View className="flex-1 items-center justify-center bg-backdrop p-6">
-        <View className="w-full max-w-sm gap-4 rounded-2xl bg-sheet-solid p-6">
+        <View className="w-full max-w-sm gap-4 rounded-3xl bg-sheet-solid p-5">
           <Text className="font-undrstry-semibold text-foreground">
             <T>Opening document…</T>
           </Text>
@@ -167,7 +167,7 @@ function ImagePreviewPageHeader(header: { readonly imageIndex: number }) {
     onAttachFile: props.onAttachFile,
   });
   return (
-    <View className="bg-black/70" style={{ paddingTop: insets.top }}>
+    <View className="bg-header" style={{ paddingTop: insets.top }}>
       <MediaPreviewHeader
         title={source?.name ?? gt`Image`}
         media={mediaActions}

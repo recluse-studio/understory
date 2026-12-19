@@ -20,7 +20,13 @@ export function AppText({ className, textRole, ...props }: AppTextProps) {
   return (
     <RNText
       className={cn(
-        "font-sans text-foreground",
+        "text-foreground",
+        textRole === "title" ||
+          textRole === "largeTitle" ||
+          textRole === "display" ||
+          textRole === "headline"
+          ? "font-prose"
+          : "font-mono",
         textRole && MOBILE_TEXT_CLASSES[textRole],
         className,
       )}
@@ -40,8 +46,9 @@ export function AppTextInput({ className, ref, ...props }: AppTextInputProps) {
     <RNTextInput
       ref={ref}
       className={cn(
-        "min-h-13.5 rounded-2xl border border-input-border bg-input px-3.5 py-3 font-sans text-base text-foreground",
+        "min-h-touch rounded-lg border border-input-border bg-input px-3 py-3 font-prose text-foreground",
         className,
+        "text-base",
       )}
       placeholderTextColorClassName="accent-placeholder"
       selectionColorClassName={"accent-focus/32"}

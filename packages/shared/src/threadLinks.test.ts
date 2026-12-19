@@ -9,7 +9,7 @@ import type { M } from "./en.ts";
 import {
   formatThreadLink,
   guessThreadLinkRef,
-  hostedThreadLink,
+  threadLinkHref,
   parseThreadLinkHref,
   replaceThreadLinks,
   threadLinkCandidates,
@@ -83,14 +83,16 @@ describe("thread links", () => {
     ).toBe("[There](undrstry-thread://v2/there/t1) and [Here](undrstry-thread://v2/local/t1)");
   });
 
-  it("turns a v2 link it cannot resolve into plain text, never the raw link", () => {
+  it("keeps remote links actionable when only the local computer is available", () => {
     expect(
       relabelThreadLinks(
         "<undrstry-thread://v2/there/t1>, <undrstry-thread://v2/local/t1>, [Old title](undrstry-thread://v2/there/t1)",
         local,
         () => undefined,
       ),
-    ).toBe("Thread on another machine, Thread no longer available, Old title");
+    ).toBe(
+      "[Thread on there](undrstry-thread://v2/there/t1), Thread no longer available, [Old title](undrstry-thread://v2/there/t1)",
+    );
     expect(relabelThreadLinks("[Old](undrstry-thread://v1/t1)", local, () => undefined)).toBe(
       "[Old](undrstry-thread://v1/t1)",
     );
@@ -240,28 +242,27 @@ describe("thread links", () => {
 
   it("writes a titleless autolink that opens that exact thread", () => {
     const link = formatThreadLink(ref("env-1", "thread:delegated-task:mcp%3A1"));
-    expect(link).toBe("<undrstry-thread://v2/env-1/thread:delegated-task:mcp%3A1>");
-    expect(parseThreadLinkHref(link.slice(1, -1))).toEqual(
-      ref("env-1", "thread:delegated-task:mcp%3A1"),
-    );
+    expect(link).toBe("<undrstry-thread://v3/env-1/thread%3Adelegated-task%3Amcp%253A1>");
+    expect(parseThreadLinkHref(link.slice(1, -1))).toEqual({
+      ...ref("env-1", "thread:delegated-task:mcp%3A1"),
+      encoded: true,
+    });
   });
 });
 
-describe("hosted thread links", () => {
+describe("portable and legacy thread links", () => {
   it("escapes every id character a sentence or path could claim, and reads it back", () => {
     const thread = ref("env.1", "thread:delegated/mcp%3A1.");
-    const link = hostedThreadLink(thread);
-    expect(link).toBe(
-      "https://app.undrstry.codes/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E",
-    );
-    expect(parseThreadLinkHref(link)).toEqual({ ...thread, hosted: true });
-    expect(hostedThreadLink(thread, "https://preview.undrstry.codes/")).toMatch(
-      /^https:\/\/preview\.undrstry\.codes\/threads\//,
-    );
+    const link = threadLinkHref(thread);
+    expect(link).toBe("undrstry-thread://v3/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E");
+    expect(parseThreadLinkHref(link)).toEqual({ ...thread, encoded: true });
+
+    const split = [ref("a/b", "c"), ref("a", "b/c")];
+    expect(threadLinkRefs(split.map(threadLinkHref).join(" "), local)).toEqual(split);
 
     const literal = ref("local", "task%3A1");
-    const literalUrl = hostedThreadLink(literal);
-    expect(literalUrl).toBe("https://app.undrstry.codes/threads/local/task%253A1");
+    const literalUrl = threadLinkHref(literal);
+    expect(literalUrl).toBe("undrstry-thread://v3/local/task%253A1");
     expect(threadLinkCandidates(parseThreadLinkHref(literalUrl)!, local)).toEqual([literal]);
     expect(threadLinkRefs(literalUrl, local)).toEqual([literal]);
     expect(relabelThreadLinks(literalUrl, local, titlesIn({ local: { "task:1": "Other" } }))).toBe(
@@ -273,17 +274,17 @@ describe("hosted thread links", () => {
         local,
         titlesIn({ local: { "task%3A1": "Literal", "task:1": "Other" } }),
       ),
-    ).toBe("[Literal](undrstry-thread://v2/local/task%3A1)");
+    ).toBe("[Literal](undrstry-thread://v3/local/task%253A1)");
   });
 
   it("reads only a bare thread path on the hosted app", () => {
     expect(parseThreadLinkHref("https://app.undrstry.codes/threads/env-1/thread-1")).toEqual({
       ...ref("env-1", "thread-1"),
-      hosted: true,
+      encoded: true,
     });
     expect(parseThreadLinkHref("https://app.undrstry.codes/threads/env.1/task.foo")).toEqual({
       ...ref("env.1", "task.foo"),
-      hosted: true,
+      encoded: true,
     });
     expect(parseThreadLinkHref("https://app.undrstry.codes/threads/local/task.")).toBeNull();
     expect(
@@ -328,7 +329,7 @@ describe("hosted thread links", () => {
     );
     expect(
       relabelThreadLinks("https://app.undrstry.codes/threads/there/t1", local, () => undefined),
-    ).toBe("Thread on another machine");
+    ).toBe("[Thread on there](undrstry-thread://v2/there/t1)");
     expect(threadLinkRefs("Open https://app.undrstry.codes/threads/there/t%3A1", local)).toEqual([
       ref("there", "t:1"),
     ]);

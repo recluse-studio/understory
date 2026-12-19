@@ -8,6 +8,11 @@ import { copyText as copyPlatformText } from "../platform/native.ts";
 
 let native: UndrstryUIKit | undefined;
 
+export function announce(message: string): void {
+  native ??= new UndrstryUIKit();
+  native.announce(message);
+}
+
 export function dismissKeyboard(): void {
   native ??= new UndrstryUIKit();
   native.dismiss();

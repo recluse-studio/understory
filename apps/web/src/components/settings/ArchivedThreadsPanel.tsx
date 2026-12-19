@@ -3,7 +3,7 @@ import type { ContextMenuSource } from "@undrstrytools/contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { m as resolveMessage } from "~/i18n/messages";
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { ArchiveIcon, ArchiveX, Trash2Icon } from "lucide-react";
 import { scopeThreadRef, scopedThreadKey } from "@undrstrytools/client-runtime/environment";
 import { presentThreadShell } from "@undrstrytools/client-runtime/state/shell";
@@ -323,7 +323,7 @@ export function ArchivedThreadsPanel() {
             title={
               <span className="inline-flex items-center gap-2">
                 {isLoadingArchive ? (
-                  <Spinner size="sm" tone="muted" />
+                  <BusyMark size="sm" tone="muted" />
                 ) : (
                   <ArchiveIcon className="size-3.5 text-muted-foreground" />
                 )}

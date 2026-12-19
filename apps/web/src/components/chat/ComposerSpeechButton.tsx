@@ -9,7 +9,7 @@ import { VoiceInputPill, VoiceWaveform } from "./VoiceInputPill";
 import { m, type MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import { Button } from "../ui/button";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 type DownloadProgress = { downloaded: number; total: number } | null;
@@ -194,12 +194,12 @@ export function ComposerSpeechRecordingPill(props: {
 
   return (
     <VoiceInputPill size={props.size}>
-      <ShortcutTooltip label={gt`Cancel voice input`} shortcut={props.cancelShortcutLabel}>
+      <ShortcutTooltip label={gt`Discard voice input`} shortcut={props.cancelShortcutLabel}>
         <Button
           type="button"
           size={compact ? "icon-xs-pill" : "icon-sm-pill"}
           variant="ghost"
-          aria-label={gt`Cancel voice input`}
+          aria-label={gt`Discard voice input`}
           onPointerDown={keepFocus}
           onClick={props.onCancel}
           className="shrink-0"
@@ -228,7 +228,7 @@ export function ComposerSpeechRecordingPill(props: {
           </>
         ) : (
           <>
-            <Spinner aria-hidden size="sm" tone="muted" className="shrink-0" />
+            <BusyMark aria-hidden size="sm" tone="muted" className="shrink-0" />
             <span className="min-w-0 truncate text-sm text-muted-foreground">
               {presentation.status}
             </span>
@@ -247,17 +247,17 @@ export function ComposerSpeechRecordingPill(props: {
           {gt({ context: "verb, skips cleaning up the transcript" })`Skip`}
         </Button>
       ) : showRecordingLayout ? (
-        <ShortcutTooltip label={gt`Finish voice input`} shortcut={props.finishShortcutLabel}>
+        <ShortcutTooltip label={gt`Stop and transcribe`} shortcut={props.finishShortcutLabel}>
           <Button
             type="button"
             size={compact ? "icon-xs-pill" : "icon-sm-pill"}
-            aria-label={gt`Finish voice input`}
+            aria-label={gt`Stop and transcribe`}
             disabled={starting}
             onPointerDown={keepFocus}
             onClick={props.onStop}
             className="shrink-0"
           >
-            {starting ? <Spinner aria-hidden /> : <CheckIcon />}
+            {starting ? <BusyMark aria-hidden /> : <CheckIcon />}
           </Button>
         </ShortcutTooltip>
       ) : null}

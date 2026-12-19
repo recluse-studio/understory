@@ -108,12 +108,12 @@ private class SwipeActionsHostView(context: Context) : NitroViewGroup(context) {
   private val circlePaint = Paint(Paint.ANTI_ALIAS_FLAG)
   private val glyphPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     textAlign = Paint.Align.CENTER
-    typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+    typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
   }
   private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     textAlign = Paint.Align.CENTER
     textSize = 11f * density
-    typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+    typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
   }
 
   private var resolvedActions: Array<SwipeAction> = emptyArray()

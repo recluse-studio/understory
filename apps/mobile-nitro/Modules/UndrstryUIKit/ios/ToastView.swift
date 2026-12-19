@@ -1,9 +1,6 @@
 internal import NitroModules
 internal import UIKit
 
-/// apps/mobile's swipe-dismissed toast (components/ui/Toast.tsx on iOS): a 28 pt glass capsule
-/// with a checkmark, a semibold footnote message and a compact action button, 8 pt above the
-/// host screen's bottom safe area, which already clears the tab bar.
 @MainActor
 final class ToastView: UIVisualEffectView {
   private static weak var current: ToastView?
@@ -22,9 +19,9 @@ final class ToastView: UIVisualEffectView {
     let phone = host.traitCollection.userInterfaceIdiom == .phone
     NSLayoutConstraint.activate([
       toast.leadingAnchor.constraint(
-        equalTo: host.safeAreaLayoutGuide.leadingAnchor, constant: phone ? 29 : 20),
+        equalTo: host.safeAreaLayoutGuide.leadingAnchor, constant: phone ? 12 : 20),
       toast.trailingAnchor.constraint(
-        equalTo: host.safeAreaLayoutGuide.trailingAnchor, constant: phone ? -23 : -20),
+        equalTo: host.safeAreaLayoutGuide.trailingAnchor, constant: phone ? -12 : -20),
       toast.bottomAnchor.constraint(equalTo: host.safeAreaLayoutGuide.bottomAnchor, constant: -8),
     ])
     current = toast
@@ -56,7 +53,7 @@ final class ToastView: UIVisualEffectView {
       effect = UIBlurEffect(style: .systemThickMaterial)
     }
     translatesAutoresizingMaskIntoConstraints = false
-    layer.cornerRadius = 28
+    layer.cornerRadius = 14
     layer.cornerCurve = .continuous
     clipsToBounds = true
 
@@ -69,7 +66,7 @@ final class ToastView: UIVisualEffectView {
 
     let label = UILabel()
     label.text = message
-    label.font = .systemFont(ofSize: 14, weight: .semibold)
+    label.font = .monospacedSystemFont(ofSize: 14, weight: .semibold)
     label.numberOfLines = 0
 
     var configuration = UIButton.Configuration.tinted()
@@ -100,7 +97,7 @@ final class ToastView: UIVisualEffectView {
       row.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
       row.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
       row.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
-      row.heightAnchor.constraint(greaterThanOrEqualToConstant: 40),
+      row.heightAnchor.constraint(greaterThanOrEqualToConstant: 60),
     ])
     addGestureRecognizer(UIPanGestureRecognizer(target: self, action: #selector(pan(_:))))
   }

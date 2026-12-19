@@ -181,7 +181,7 @@ export function ThreadHandoffCard({ thread }: { readonly thread: EnvironmentThre
     <View className="mx-3 mb-2 gap-2 rounded-xl border border-border-subtle bg-screen p-3">
       <Text
         className={cn(
-          "text-sm font-undrstry-bold",
+          "font-prose text-base font-undrstry-bold",
           handoff.state === "failed" ? "text-danger-foreground" : "text-foreground",
         )}
       >

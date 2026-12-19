@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import {
   runAtomCommand,
@@ -248,7 +249,7 @@ function RecoveryAction(props: {
       onPress={() => {
         if (!props.disabled) props.onPress();
       }}
-      layout={{ minHeight: 44, justifyContent: "center" }}
+      layout={{ minHeight: WORKSPACE.touch, justifyContent: "center" }}
     >
       <Text fontSize={14} fontWeight="medium" color={props.disabled ? theme.muted : theme.primary}>
         {props.label}

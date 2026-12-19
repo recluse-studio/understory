@@ -1,6 +1,6 @@
 internal import NitroModules
 internal import NitroUIRenderer
-internal import UIKit
+public import UIKit
 
 final class HybridNavigationBarItems: HybridNavigationBarItemsSpec {
   typealias AllowedChildrenType = Never
@@ -305,8 +305,7 @@ final class NavigationBarItemsView: UIView, UISearchResultsUpdating {
       let appearance = UINavigationBarAppearance()
       appearance.configureWithDefaultBackground()
       appearance.backgroundEffect = UIBlurEffect(style: .systemChromeMaterial)
-      // Keep the app's bar title font (AppDelegate), which the appearance would otherwise reset.
-      appearance.titleTextAttributes = UINavigationBar.appearance().titleTextAttributes ?? [:]
+      appearance.applyUnderstoryTypography()
       return appearance
     }()
     materialAppearance = appearance
@@ -402,8 +401,7 @@ final class NavigationBarItemsView: UIView, UISearchResultsUpdating {
 
   /// Matches apps/mobile's nativeHeaderScrollEdgeEffects: automatic top edge blur and hidden bottom
   /// edge effect on tabbed screens (kept automatic when a pushed screen hosts a bottom search bar).
-  /// Never copies a static ancestor color onto scrollView.backgroundColor so live Light/Dark and
-  /// custom theme switches recolor immediately without stale backgrounds.
+  /// Keep the scroll view transparent so a Light/Dark switch repaints the surface immediately.
   private func applyScrollEdgeEffects(to scrollView: UIScrollView) {
     if #available(iOS 26.0, *) {
       scrollView.topEdgeEffect.style = .automatic
@@ -1046,7 +1044,7 @@ private final class BrandTitleView: UIView {
     suffix.attributedText = NSAttributedString(
       string: "Understory",
       attributes: [
-        .font: UIFont.systemFont(ofSize: 21, weight: .medium),
+        .font: UIFontMetrics.default.scaledFont(for: .poiseReading(size: 21)),
         .foregroundColor: UIColor.secondaryLabel,
         .kern: -0.5,
       ])
@@ -1057,7 +1055,7 @@ private final class BrandTitleView: UIView {
     badge.attributedText = NSAttributedString(
       string: Self.stageLabel.uppercased(),
       attributes: [
-        .font: UIFont.systemFont(ofSize: 9, weight: .bold),
+        .font: UIFont.monospacedSystemFont(ofSize: 12, weight: .bold),
         .foregroundColor: UIColor.secondaryLabel,
         .kern: 0.9,
       ])
@@ -1110,12 +1108,12 @@ private final class BrandTitleView: UIView {
   }
 }
 
-/// apps/mobile's WorkspaceConnectionTitle: offline symbol or activity spinner + bold muted label,
+/// apps/mobile's WorkspaceConnectionTitle: offline symbol or loading mark + bold muted label,
 /// tappable to open environment settings, hosted in `UINavigationItem.titleView`.
 private final class StatusTitleView: UIView {
   private let stack = UIStackView()
   private let iconView = UIImageView()
-  private let spinner = UIActivityIndicatorView(style: .medium)
+  private let loadingMark = UIImageView(image: UIImage(systemName: "ellipsis"))
   private let label = UILabel()
   private var onPress: (() -> Void)?
 
@@ -1153,19 +1151,19 @@ private final class StatusTitleView: UIView {
     iconView.setContentHuggingPriority(.required, for: .horizontal)
     iconView.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-    spinner.hidesWhenStopped = true
-    spinner.transform = CGAffineTransform(scaleX: 0.85, y: 0.85)
-    spinner.setContentHuggingPriority(.required, for: .horizontal)
-    spinner.setContentCompressionResistancePriority(.required, for: .horizontal)
+    loadingMark.isHidden = true
+    loadingMark.transform = CGAffineTransform(scaleX: 0.85, y: 0.85)
+    loadingMark.setContentHuggingPriority(.required, for: .horizontal)
+    loadingMark.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-    label.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+    label.font = UIFontMetrics.default.scaledFont(for: .poiseReading(size: 16, bold: true))
     label.numberOfLines = 1
     label.lineBreakMode = .byTruncatingTail
     label.setContentHuggingPriority(.defaultHigh, for: .horizontal)
     label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
     stack.addArrangedSubview(iconView)
-    stack.addArrangedSubview(spinner)
+    stack.addArrangedSubview(loadingMark)
     stack.addArrangedSubview(label)
 
     NSLayoutConstraint.activate([
@@ -1192,14 +1190,12 @@ private final class StatusTitleView: UIView {
     label.text = title
     label.textColor = labelColor
     iconView.tintColor = iconColor
-    spinner.color = iconColor
+    loadingMark.tintColor = iconColor
     iconView.isHidden = progress
     if progress {
-      spinner.isHidden = false
-      spinner.startAnimating()
+      loadingMark.isHidden = false
     } else {
-      spinner.stopAnimating()
-      spinner.isHidden = true
+      loadingMark.isHidden = true
     }
     invalidateIntrinsicContentSize()
   }
@@ -1214,4 +1210,31 @@ private final class StatusTitleView: UIView {
   }
 
   required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+}
+
+extension UINavigationBarAppearance {
+  public func applyUnderstoryTypography() {
+    titleTextAttributes[.font] = UIFontMetrics(forTextStyle: .headline)
+      .scaledFont(for: .poiseReading(size: 18, bold: true))
+    largeTitleTextAttributes[.font] = UIFontMetrics(forTextStyle: .largeTitle)
+      .scaledFont(for: .poiseReading(size: 30, bold: true))
+    if #available(iOS 26.0, *) {
+      subtitleTextAttributes[.font] = UIFontMetrics(forTextStyle: .caption1)
+        .scaledFont(for: .monospacedSystemFont(ofSize: 12, weight: .regular))
+    }
+    let label = UIFontMetrics(forTextStyle: .subheadline)
+      .scaledFont(for: .monospacedSystemFont(ofSize: 14, weight: .medium))
+    for button in [buttonAppearance, doneButtonAppearance, backButtonAppearance] {
+      button.normal.titleTextAttributes[.font] = label
+    }
+  }
+}
+
+extension UIFont {
+  static func poiseReading(size: CGFloat, bold: Bool = false) -> UIFont {
+    UIFont(name: bold ? "IowanOldStyle-Bold" : "IowanOldStyle-Roman", size: size)
+      ?? UIFont(name: bold ? "Palatino-Bold" : "Palatino-Roman", size: size)
+      ?? UIFont(name: bold ? "Georgia-Bold" : "Georgia", size: size)
+      ?? .systemFont(ofSize: size, weight: bold ? .bold : .regular)
+  }
 }

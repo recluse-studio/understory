@@ -1,9 +1,10 @@
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { videoMimeType } from "@undrstrytools/shared/video";
 import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
-import { Modal, Pressable, View } from "react-native";
+import { Modal, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Button } from "./Button";
 import { AppActivityIndicator } from "./AppActivityIndicator";
 import { useLocalAttachmentPreview } from "../../lib/localAttachmentPreview";
 import { usePreviewPresentation, videoPreviewKey } from "../../lib/previewPresentation";
@@ -132,7 +133,7 @@ function OpenVideoPreviewModal(props: {
       navigationBarTranslucent
     >
       <View
-        className="flex-1 bg-black"
+        className="flex-1 bg-screen"
         style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
       >
         <MediaPreviewHeader
@@ -142,9 +143,9 @@ function OpenVideoPreviewModal(props: {
           onClose={props.onRequestClose}
         />
         {playback.uri === null && !playback.unavailable ? (
-          <View className="flex-1 items-center justify-center gap-3 px-6">
-            <AppActivityIndicator color="#ffffff" />
-            <AppText className="text-sm text-white/80">
+          <View className="flex-1 items-center justify-center gap-3 px-5">
+            <AppActivityIndicator colorClassName="accent-foreground-muted" />
+            <AppText className="text-sm text-foreground-muted">
               <T>Loading video...</T>
             </AppText>
           </View>
@@ -162,35 +163,26 @@ function OpenVideoPreviewModal(props: {
           />
         )}
         {playback.error ? (
-          <AppText accessibilityRole="alert" className="px-4 pb-3 text-sm text-white/80">
+          <AppText accessibilityRole="alert" className="px-3 pb-3 text-sm text-foreground-muted">
             {playback.error}
           </AppText>
         ) : null}
-        {saveToLibrary ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={saveToLibrary.title}
-            disabled={playback.uri === null || saveToLibrary.disabled}
-            onPress={saveToLibrary.run}
-            className="mx-4 my-3 min-h-12 items-center justify-center rounded-xl bg-white/15 px-4"
-          >
-            <AppText className="font-undrstry-medium text-base text-white">
-              {saveToLibrary.title}
-            </AppText>
-          </Pressable>
-        ) : (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={gt`Save or share video`}
-            disabled={playback.uri === null || mediaActions.sharing}
-            onPress={mediaActions.share}
-            className="mx-4 my-3 min-h-12 items-center justify-center rounded-xl bg-white/15 px-4"
-          >
-            <AppText className="font-undrstry-medium text-base text-white">
-              {mediaActions.sharing ? gt`Opening share sheet...` : gt`Save or share video`}
-            </AppText>
-          </Pressable>
-        )}
+        <View className="p-3">
+          <Button
+            tone="primary"
+            fullWidth
+            accessibilityLabel={saveToLibrary?.title ?? gt`Save or share video`}
+            label={
+              saveToLibrary?.title ??
+              (mediaActions.sharing ? gt`Opening share sheet...` : gt`Save or share video`)
+            }
+            disabled={
+              playback.uri === null ||
+              (saveToLibrary ? saveToLibrary.disabled : mediaActions.sharing)
+            }
+            onPress={saveToLibrary?.run ?? mediaActions.share}
+          />
+        </View>
       </View>
     </Modal>
   );

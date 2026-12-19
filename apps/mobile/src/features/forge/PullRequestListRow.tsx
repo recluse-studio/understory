@@ -214,7 +214,7 @@ export const PullRequestListRow = memo(
                 </Text>
               </View>
               <Text
-                className={cn("text-base leading-5 font-undrstry-medium", foreground)}
+                className={cn("font-prose text-base leading-6 font-undrstry-medium", foreground)}
                 numberOfLines={2}
                 ellipsizeMode="tail"
               >

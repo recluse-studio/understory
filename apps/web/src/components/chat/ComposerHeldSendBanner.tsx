@@ -3,7 +3,7 @@ import { msg, useGT, plural, part } from "@undrstrytools/client-runtime/en";
 import { composerTargetKey, type ComposerThreadTarget } from "../../composerDraftStore";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { Button } from "../ui/button";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import type { ComposerBannerStackItem } from "./ComposerBannerStack";
 import { usePreparingComposerImages } from "./preparingComposerImages";
 
@@ -36,7 +36,7 @@ export function heldComposerSendBannerItem(
   return {
     id: HELD_COMPOSER_SEND_BANNER_ID,
     variant: "info",
-    icon: <Spinner size="xs" aria-hidden="true" />,
+    icon: <BusyMark size="xs" aria-hidden="true" />,
     title: <HeldComposerSendStatus draftTarget={input.draftTarget} />,
     description: resolve(msg("Edit or press Esc to cancel")),
     actions: (

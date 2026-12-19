@@ -130,7 +130,7 @@ import {
   type TimelineRow,
 } from "./timelineRowContext";
 import { McpServerIconsProvider } from "./McpServerIconsContext";
-import { TimelineRowTimestamp, ActivityOverlay } from "./TimelineRowParts";
+import { TimelineRowTimestamp } from "./TimelineRowParts";
 import {
   WorkGroupSection,
   WorkingTimelineRow,
@@ -2100,10 +2100,7 @@ function ContextCompactionTimelineRow({
       )}
     >
       <span className={cn("h-px flex-1", row.failed ? "bg-destructive/30" : "bg-border/70")} />
-      <span className="relative min-w-0 overflow-hidden">
-        {content}
-        {row.active ? <ActivityOverlay>{content}</ActivityOverlay> : null}
-      </span>
+      <span className="relative min-w-0 overflow-hidden">{content}</span>
       <span className={cn("h-px flex-1", row.failed ? "bg-destructive/30" : "bg-border/70")} />
     </div>
   );

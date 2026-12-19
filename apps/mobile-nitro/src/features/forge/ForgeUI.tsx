@@ -141,7 +141,13 @@ export function ListMessage(props: {
       layout={{ paddingTop: 96, paddingLeft: 32, paddingRight: 32, alignItems: "center", gap: 8 }}
     >
       <Icon name={props.icon} size={32} color={theme.tertiary} />
-      <Text fontSize={17} fontWeight="semibold" color={theme.foreground} layout={{ marginTop: 8 }}>
+      <Text
+        font="serif"
+        fontSize={17}
+        fontWeight="semibold"
+        color={theme.foreground}
+        layout={{ marginTop: 8 }}
+      >
         {props.title}
       </Text>
       {props.detail ? (

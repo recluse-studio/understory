@@ -16,8 +16,6 @@ import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { m, type MessageResolver } from "../../i18n/messages";
 
-const UNDRSTRY_CONNECT_NAME = "Undrstry Connect";
-
 export function formatDesktopSshTarget(target: DesktopSshEnvironmentTarget): string {
   const host =
     target.port && target.hostname.includes(":") ? `[${target.hostname}]` : target.hostname;
@@ -44,8 +42,8 @@ export function environmentTransportLabel(
       ? connectionRouteLabelText(routes[0]!, resolve)
       : resolve(msg`via ${{ route: connectionRouteLabelText(active, resolve) }}`);
   }
-  if (environment.relayManaged) return UNDRSTRY_CONNECT_NAME;
-  if (isDesktopLocalConnectionTarget(entry.target)) return "WSL";
+  if (environment.relayManaged) return resolve(msg("Direct connection needed"));
+  if (isDesktopLocalConnectionTarget(entry.target)) return resolve(msg("Linux"));
   if (
     entry.target._tag === "SshConnectionTarget" &&
     Option.isSome(entry.profile) &&

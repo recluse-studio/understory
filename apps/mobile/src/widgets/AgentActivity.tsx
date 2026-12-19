@@ -64,6 +64,7 @@ export interface AgentActivityText {
 }
 
 export interface AgentActivityProps {
+  readonly appearance?: "light" | "dark";
   readonly text?: AgentActivityText;
   readonly title: string;
   readonly subtitle: string;
@@ -84,34 +85,14 @@ function AgentActivity(
   type Foreground = Parameters<typeof foregroundStyle>[0];
   const primaryForeground = { type: "hierarchical", style: "primary" } as const;
   const secondaryForeground = { type: "hierarchical", style: "secondary" } as const;
-  const monochrome =
-    environment.widgetRenderingMode === "accented" || environment.widgetRenderingMode === "vibrant";
-
-  // iPhone uses dark Live Activity material, macOS light; choose the web palette variant by color scheme.
-  const isLightScheme = environment.colorScheme === "light";
   const phaseTint = (phase: AgentActivityPhase | undefined): Foreground => {
-    if (environment.isLuminanceReduced) {
-      return secondaryForeground;
+    if (environment.isLuminanceReduced) return secondaryForeground;
+    if (environment.widgetRenderingMode !== "fullColor") return primaryForeground;
+    if (phase === "stale") return secondaryForeground;
+    if (phase === "waiting_for_approval" || phase === "waiting_for_input" || phase === "failed") {
+      return environment.colorScheme === "light" ? "#0b0b0e" : "#ecebe6";
     }
-    if (monochrome) {
-      return primaryForeground;
-    }
-    switch (phase) {
-      case "waiting_for_approval":
-        return isLightScheme ? "#d97706" : "#fcd34d";
-      case "waiting_for_input":
-        return isLightScheme ? "#4f46e5" : "#a5b4fc";
-      case "failed":
-        return isLightScheme ? "#dc2626" : "#fca5a5";
-      case "completed":
-        return isLightScheme ? "#059669" : "#6ee7b7";
-      case "stale":
-        return secondaryForeground;
-      case "starting":
-      case "running":
-      default:
-        return isLightScheme ? "#0284c7" : "#7dd3fc";
-    }
+    return primaryForeground;
   };
 
   const phasePriority = (phase: AgentActivityPhase): number => {
@@ -220,10 +201,10 @@ function AgentActivity(
   );
 
   const renderCompactRow = (row: AgentActivityRowProps) => (
-    <HStack spacing={7} alignment="center">
+    <HStack spacing={8} alignment="center">
       <Text
         modifiers={[
-          font({ weight: "semibold", size: 13 }),
+          font({ family: "IowanOldStyle-Bold", size: 16, textStyle: "body" }),
           foregroundStyle(primaryForeground),
           lineLimit(1),
         ]}
@@ -231,13 +212,19 @@ function AgentActivity(
         {row.threadTitle}
       </Text>
       {/* Bare texts share shrinkage proportionally; project frames or layoutPriority would prevent balanced truncation. */}
-      <Text modifiers={[font({ size: 11 }), foregroundStyle(secondaryForeground), lineLimit(1)]}>
+      <Text
+        modifiers={[
+          font({ design: "monospaced", textStyle: "caption" }),
+          foregroundStyle(secondaryForeground),
+          lineLimit(1),
+        ]}
+      >
         {row.projectTitle}
       </Text>
       <Spacer minLength={8} />
       <Text
         modifiers={[
-          font({ weight: "semibold", size: 11 }),
+          font({ design: "monospaced", weight: "semibold", textStyle: "caption" }),
           foregroundStyle(phaseTint(row.phase)),
           layoutPriority(1),
         ]}
@@ -263,9 +250,9 @@ function AgentActivity(
     banner: (
       <VStack
         alignment="leading"
-        spacing={6}
+        spacing={4}
         modifiers={[
-          padding({ all: 14 }),
+          padding({ all: 12 }),
           // A clear tint reveals iOS 26's glass material; older hosts keep the standard surface.
           activityBackgroundTint(environment.isLiquidGlassAvailable ? "clear" : null),
           ...(deepLink ? [widgetURL(deepLink)] : []),
@@ -276,11 +263,11 @@ function AgentActivity(
             {renderLogo(13, primaryForeground)}
             <Spacer minLength={0} />
           </HStack>
-          <HStack spacing={6} alignment="center">
+          <HStack spacing={4} alignment="center">
             <Spacer minLength={0} />
             <Text
               modifiers={[
-                font({ weight: "semibold", size: 13 }),
+                font({ design: "monospaced", weight: "semibold", textStyle: "footnote" }),
                 foregroundStyle(allDone ? headerTint : primaryForeground),
                 lineLimit(1),
               ]}
@@ -288,12 +275,19 @@ function AgentActivity(
               {agentsLabel}
             </Text>
             {attentionSuffix ? (
-              <Text modifiers={[font({ size: 13 }), foregroundStyle(secondaryForeground)]}>·</Text>
+              <Text
+                modifiers={[
+                  font({ design: "monospaced", textStyle: "footnote" }),
+                  foregroundStyle(secondaryForeground),
+                ]}
+              >
+                ·
+              </Text>
             ) : null}
             {attentionSuffix ? (
               <Text
                 modifiers={[
-                  font({ weight: "semibold", size: 13 }),
+                  font({ design: "monospaced", weight: "semibold", textStyle: "footnote" }),
                   foregroundStyle(headerTint),
                   lineLimit(1),
                 ]}
@@ -312,12 +306,12 @@ function AgentActivity(
       </VStack>
     ),
     bannerSmall: (
-      <VStack alignment="leading" spacing={5} modifiers={[padding({ all: 10 })]}>
-        <HStack spacing={7} alignment="center">
+      <VStack alignment="leading" spacing={4} modifiers={[padding({ all: 12 })]}>
+        <HStack spacing={8} alignment="center">
           {renderLogo(14, primaryForeground)}
           <Text
             modifiers={[
-              font({ weight: "bold", size: 13 }),
+              font({ design: "monospaced", weight: "bold", textStyle: "footnote" }),
               foregroundStyle(headerTint),
               lineLimit(1),
             ]}
@@ -327,10 +321,10 @@ function AgentActivity(
           <Spacer minLength={6} />
         </HStack>
         {row0 ? (
-          <HStack spacing={7} alignment="center">
+          <HStack spacing={8} alignment="center">
             <Text
               modifiers={[
-                font({ weight: "semibold", size: 12 }),
+                font({ family: "IowanOldStyle-Bold", size: 16, textStyle: "body" }),
                 foregroundStyle(primaryForeground),
                 lineLimit(1),
               ]}
@@ -338,7 +332,12 @@ function AgentActivity(
               {row0.threadTitle}
             </Text>
             <Spacer minLength={6} />
-            <Text modifiers={[font({ size: 11 }), foregroundStyle(phaseTint(row0.phase))]}>
+            <Text
+              modifiers={[
+                font({ design: "monospaced", textStyle: "caption" }),
+                foregroundStyle(phaseTint(row0.phase)),
+              ]}
+            >
               {row0.status}
             </Text>
           </HStack>
@@ -362,7 +361,7 @@ function AgentActivity(
     ) : (
       <Text
         modifiers={[
-          font({ weight: "semibold", size: 11 }),
+          font({ design: "monospaced", weight: "semibold", textStyle: "caption" }),
           foregroundStyle(tint),
           lineLimit(1),
           minimumScaleFactor(0.5),
@@ -385,9 +384,14 @@ function AgentActivity(
       ? renderGlyph(phaseSymbol(heroRow.phase), 13, phaseTint(heroRow.phase), linkModifiers)
       : renderLogo(11, tint, linkModifiers),
     expandedLeading: (
-      <HStack spacing={5} alignment="center" modifiers={[padding({ leading: 4, vertical: 4 })]}>
+      <HStack spacing={4} alignment="center" modifiers={[padding({ leading: 4, vertical: 4 })]}>
         {renderLogo(15, tint)}
-        <Text modifiers={[font({ weight: "bold", size: 13 }), foregroundStyle(tint)]}>
+        <Text
+          modifiers={[
+            font({ design: "monospaced", weight: "bold", textStyle: "footnote" }),
+            foregroundStyle(tint),
+          ]}
+        >
           {allDone || environment.isStale ? activeLabel : `${props.activeCount}`}
         </Text>
       </HStack>
@@ -397,7 +401,7 @@ function AgentActivity(
     expandedBottom: (
       <VStack
         alignment="leading"
-        spacing={5}
+        spacing={4}
         modifiers={
           deepLink
             ? [padding({ vertical: 2, horizontal: 8 }), widgetURL(deepLink)]

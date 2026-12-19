@@ -1,7 +1,3 @@
-import {
-  undrstryConnectTroubleshootingUrl,
-  type UndrstryConnectTroubleshootingSection,
-} from "@undrstrytools/contracts";
 import type { RelayEnvironmentStatusResponse } from "@undrstrytools/contracts/relay";
 import * as DateTime from "effect/DateTime";
 
@@ -23,12 +19,10 @@ export interface ConnectionDiagnosisHop {
 }
 
 export interface ConnectionDiagnosis {
-  /** Names the part that failed, e.g. "Mac mini's tunnel is offline". */
   readonly headline: string;
   readonly hops: ReadonlyArray<ConnectionDiagnosisHop>;
   readonly steps: ReadonlyArray<string>;
   readonly facts: ReadonlyArray<readonly [label: string, value: string]>;
-  /** The troubleshooting guide section for this failure. Null for direct routes, except a pending Undrstry Connect sign-in. */
   readonly moreInfoUrl: string | null;
 }
 
@@ -59,11 +53,6 @@ interface Located {
   readonly guessed?: true;
 }
 
-const NOT_ANSWERING: ReadonlySet<ConnectionFailureCause> = new Set([
-  "origin_unreachable",
-  "invalid_response",
-]);
-
 function locate(input: ConnectionDiagnosisInput): Located | null {
   const failure = input.state.lastFailure;
   if (input.state.network === "offline" || input.state.phase === "offline") {
@@ -75,26 +64,10 @@ function locate(input: ConnectionDiagnosisInput): Located | null {
   if (failure?.reason === "session-pending") {
     return { hop: "device", cause: "session_pending" };
   }
-  if (failure?.hop !== undefined) {
+  if (failure?.hop === "device" || failure?.hop === "server") {
     return { hop: failure.hop, cause: failure.failureCause ?? null };
   }
-  if (failure !== null) {
-    const unreachable =
-      failure.reason === "network" ||
-      failure.reason === "timeout" ||
-      failure.reason === "transport";
-    const via = failure.via ?? input.via;
-    return {
-      hop: unreachable && via === "relay" ? "tunnel" : "server",
-      cause: null,
-      guessed: true,
-    };
-  }
-  const status = input.relayStatus;
-  if (status?.status !== "offline") return null;
-  if (status.offlineReason === "tunnel_released") return { hop: "tunnel", cause: "released" };
-  const cause = status.endpointFailure ?? null;
-  return { hop: cause !== null && NOT_ANSWERING.has(cause) ? "server" : "tunnel", cause };
+  return failure === null ? null : { hop: "server", cause: null, guessed: true };
 }
 
 function headline(
@@ -107,34 +80,28 @@ function headline(
     case "offline":
       return resolve(msg("This device is offline"));
     case "session_pending":
-      return resolve(msg("This device is still loading its Undrstry Connect sign-in"));
     case "approval_pending":
-      return resolve(msg`${{ host }} is waiting for someone to approve this device`);
+      return resolve(msg("Waiting for this device to connect"));
     case "outdated":
       return resolve(msg`${{ host }} runs an older Understory`);
     case "clock_skew":
       return resolve(msg("This device's clock is off"));
     case "not_linked":
-      return resolve(msg`${{ host }} is not linked to your Undrstry Connect account`);
     case "relay_error":
-      return resolve(msg("Undrstry Connect returned an error"));
     case "tunnel_pending":
-      return resolve(msg`${{ host }}'s tunnel is still being set up`);
     case "tunnel_not_enabled":
-      return resolve(msg`Undrstry Connect is not turned on for ${{ host }}`);
     case "released":
     case "tunnel_down":
-      return resolve(msg`${{ host }}'s tunnel is offline`);
     case "origin_unreachable":
-      return resolve(msg`Tunnel works, but Understory on ${{ host }} did not answer`);
+      return resolve(msg`Understory on ${{ host }} did not answer`);
     case "invalid_response":
       return resolve(msg`Understory on ${{ host }} sent an unexpected answer`);
     case "dns":
-      return resolve(msg`${{ host }}'s tunnel address did not resolve`);
+      return resolve(msg`The address for ${{ host }} did not resolve`);
     case "tls":
-      return resolve(msg`Secure connection to ${{ host }}'s tunnel failed`);
+      return resolve(msg`Secure connection to ${{ host }} failed`);
     case "refused":
-      return resolve(msg`${{ host }}'s tunnel refused the connection`);
+      return resolve(msg`${{ host }} refused the connection`);
     case "timeout":
       return resolve(msg`${{ host }} did not answer in time`);
     case "unknown":
@@ -145,16 +112,7 @@ function headline(
     case "device":
       return resolve(msg("This device could not prepare the connection"));
     case "relay":
-      return failure?.reason === "authentication"
-        ? resolve(msg("Undrstry Connect did not accept this device's sign-in"))
-        : resolve(msg("This device can't reach Undrstry Connect"));
     case "tunnel":
-      // The relay already reached the host when this device fails on its own.
-      return failure?.reason === "network" ||
-        failure?.reason === "transport" ||
-        failure?.reason === "timeout"
-        ? resolve(msg`This device can't reach ${{ host }}'s tunnel`)
-        : resolve(msg`Undrstry Connect could not reach ${{ host }}'s tunnel`);
     case "server":
       return failure?.reason === "authentication" || failure?.reason === "permission"
         ? resolve(msg`Understory on ${{ host }} did not accept this device`)
@@ -169,34 +127,18 @@ function steps(
   resolve: M,
 ): string[] {
   const checkHost = resolve(
-    msg`On ${{ host }}, check Settings > Sharing & access or run \`undrstry connect status\`.`,
+    msg`On ${{ host }}, check Settings > Sharing & access and confirm the address.`,
   );
   switch (located.cause) {
     case "offline":
       return [
-        resolve(msg("Connect this device to the internet. Understory reconnects on its own.")),
-      ];
-    case "session_pending":
-      return [
-        resolve(msg("Wait a moment. Understory retries on its own.")),
-        resolve(msg("If it keeps waiting, reload or restart Understory on this device.")),
-      ];
-    case "approval_pending": {
-      const code =
-        failure?._tag === "ConnectionTransientError" ? failure.verificationCode : undefined;
-      return [
-        code
-          ? resolve(
-              msg`On a device already connected to ${{ host }}, open Settings > Sharing & access and approve the device showing ${{ code }}.`,
-            )
-          : resolve(
-              msg`On a device already connected to ${{ host }}, open Settings > Sharing & access and approve this device.`,
-            ),
         resolve(
-          msg`Or run \`undrstry auth connect-device approve ${{ code: code ?? "<code>" }}\` on ${{ host }}.`,
+          msg("Check this device’s network connection. Understory will reconnect automatically."),
         ),
       ];
-    }
+    case "session_pending":
+    case "approval_pending":
+      return [resolve(msg("Wait a moment. Understory retries on its own."))];
     case "outdated":
       return [resolve(msg`Update Understory on ${{ host }}.`)];
     case "clock_skew":
@@ -206,42 +148,14 @@ function steps(
         ),
       ];
     case "not_linked":
-      return [
-        resolve(
-          msg(
-            "Check that this device is signed in to the same Undrstry Connect account as the host.",
-          ),
-        ),
-        resolve(
-          msg`On ${{ host }}, open Settings > Sharing & access and turn Undrstry Connect on.`,
-        ),
-      ];
     case "tunnel_pending":
-      return [resolve(msg("Wait a minute. Understory retries on its own.")), checkHost];
     case "relay_error":
-      return [
-        resolve(msg("Wait a few minutes. Understory retries on its own.")),
-        resolve(msg("If it keeps failing, copy the diagnostics and report it.")),
-      ];
     case "tunnel_not_enabled":
-      return [
-        resolve(
-          msg`On ${{ host }}, open Settings > Sharing & access and turn Undrstry Connect on.`,
-        ),
-      ];
     case "released":
     case "tunnel_down":
-      return [
-        resolve(msg`Make sure ${{ host }} is awake and Understory is running on it.`),
-        checkHost,
-        resolve(
-          msg`A VPN or Tailscale exit node on ${{ host }} can block the tunnel (port 7844). Turn it off or allow the tunnel.`,
-        ),
-      ];
     case "origin_unreachable":
     case "invalid_response":
       return [resolve(msg`Open or restart Understory on ${{ host }}.`), checkHost];
-    // The relay saw these on its way to the host, so the fix is on the host.
     case "dns":
     case "tls":
     case "refused":
@@ -258,23 +172,7 @@ function steps(
         resolve(msg`If it keeps failing, remove ${{ host }} from this device and add it again.`),
       ];
     case "relay":
-      return failure?.reason === "authentication"
-        ? [resolve(msg("Sign out of Undrstry Connect and sign in again."))]
-        : [
-            resolve(msg("Check this device's internet connection.")),
-            resolve(
-              msg("A VPN, firewall, or ad blocker on this device can block Undrstry Connect."),
-            ),
-          ];
     case "tunnel":
-      return failure?.reason === "network" ||
-        failure?.reason === "transport" ||
-        failure?.reason === "timeout"
-        ? [
-            resolve(msg("A VPN, firewall, or DNS filter on this device can block the tunnel.")),
-            resolve(msg("Try another network, or add a direct route such as a Tailscale address.")),
-          ]
-        : [resolve(msg`Make sure ${{ host }} is awake and online.`), checkHost];
     case "server":
       return failure?.reason === "authentication"
         ? [
@@ -289,77 +187,12 @@ function steps(
   }
 }
 
-function helpSection(
-  located: Located,
-  failure: ConnectionAttemptError | null,
-): UndrstryConnectTroubleshootingSection {
-  switch (located.cause) {
-    case "offline":
-      return "this-device-cant-reach-undrstry-connect";
-    case "outdated":
-      return "the-host-runs-an-older-undrstry-code";
-    case "clock_skew":
-      return "the-clock-is-off";
-    case "session_pending":
-    case "approval_pending":
-    case "not_linked":
-    case "tunnel_not_enabled":
-      return "sign-in-account-or-link-problems";
-    case "relay_error":
-      return "undrstry-connect-returned-an-error";
-    case "released":
-    case "tunnel_down":
-    case "tunnel_pending":
-      return "the-hosts-tunnel-is-offline";
-    case "origin_unreachable":
-    case "invalid_response":
-      return "the-tunnel-works-but-undrstry-code-does-not-answer";
-    case "dns":
-    case "tls":
-    case "refused":
-    case "timeout":
-    case "unknown":
-      return "the-undrstry-connect-address-does-not-resolve-or-answer";
-    case null:
-      break;
-  }
-  const onThisDevice =
-    failure?.reason === "network" ||
-    failure?.reason === "transport" ||
-    failure?.reason === "timeout";
-  switch (located.hop) {
-    case "device":
-      return "this-device-cant-reach-undrstry-connect";
-    case "relay":
-      return failure?.reason === "authentication"
-        ? "sign-in-account-or-link-problems"
-        : "this-device-cant-reach-undrstry-connect";
-    case "tunnel":
-      return onThisDevice
-        ? "this-device-cant-reach-undrstry-connect"
-        : "the-hosts-tunnel-is-offline";
-    case "server":
-      return failure?.reason === "authentication" || failure?.reason === "permission"
-        ? "sign-in-account-or-link-problems"
-        : "the-tunnel-works-but-undrstry-code-does-not-answer";
-  }
-}
-
-const UNDRSTRY_CONNECT_NAME = "Undrstry Connect";
-
-const HOP_ORDER = {
-  relay: ["device", "relay", "tunnel", "server"],
-  direct: ["device", "server"],
-} as const;
-
 function hopLabel(hop: ConnectionHop, host: string, resolve: M): string {
   switch (hop) {
     case "device":
       return resolve(msg("This device"));
     case "relay":
-      return UNDRSTRY_CONNECT_NAME;
     case "tunnel":
-      return resolve(msg`${{ host }} tunnel`);
     case "server":
       return resolve(msg`Understory on ${{ host }}`);
   }
@@ -373,16 +206,29 @@ export function presentConnectionDiagnosis(
   input: ConnectionDiagnosisInput,
   resolve: M = mFallback,
 ): ConnectionDiagnosis | null {
-  const located = locate(input);
-  if (located === null) return null;
   const host = input.hostLabel;
   const failure = input.state.lastFailure;
-  const relayPath =
-    located.hop === "relay" ||
-    located.hop === "tunnel" ||
-    (failure === null && input.relayStatus?.status === "offline") ||
-    (failure?.via ?? input.via) === "relay";
-  const order: ReadonlyArray<ConnectionHop> = HOP_ORDER[relayPath ? "relay" : "direct"];
+  if (
+    input.via === "relay" ||
+    failure?.via === "relay" ||
+    failure?.hop === "relay" ||
+    failure?.hop === "tunnel"
+  ) {
+    return {
+      headline: resolve(msg`Pair directly with ${{ host }}`),
+      steps: [
+        resolve(
+          msg`Use a pairing link from Settings > Sharing & access on ${{ host }}, or remove this saved computer.`,
+        ),
+      ],
+      facts: [],
+      hops: [],
+      moreInfoUrl: null,
+    };
+  }
+  const located = locate(input);
+  if (located === null) return null;
+  const order: ReadonlyArray<ConnectionHop> = ["device", "server"];
   const failedIndex = order.indexOf(located.hop);
   const hops = order.map((hop, index): ConnectionDiagnosisHop => ({
     hop,
@@ -395,8 +241,7 @@ export function presentConnectionDiagnosis(
           : "unchecked",
   }));
 
-  // The relay health check only explains the state when no attempt has failed yet.
-  const httpStatus = failure !== null ? failure.httpStatus : input.relayStatus?.endpointStatus;
+  const httpStatus = failure?.httpStatus;
   const facts: Array<readonly [string, string]> = [];
   const add = (label: string, value: string | number | null | undefined) => {
     if (value !== null && value !== undefined && value !== "") facts.push([label, String(value)]);
@@ -418,7 +263,7 @@ export function presentConnectionDiagnosis(
   );
   add(
     resolve(msg({ context: "diagnostics field label" })`Route`),
-    relayPath ? "Undrstry Connect" : resolve(msg({ context: "connection route" })`Direct`),
+    resolve(msg({ context: "connection route" })`Direct`),
   );
   add(resolve(msg("App version")), input.clientVersion);
   add(resolve(msg("Host version")), input.serverVersion);
@@ -430,10 +275,7 @@ export function presentConnectionDiagnosis(
     hops,
     steps: steps(host, located, failure, resolve),
     facts,
-    moreInfoUrl:
-      relayPath || located.cause === "session_pending"
-        ? undrstryConnectTroubleshootingUrl(helpSection(located, failure))
-        : null,
+    moreInfoUrl: null,
   };
 }
 

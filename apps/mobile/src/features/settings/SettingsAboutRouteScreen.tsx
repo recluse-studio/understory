@@ -48,7 +48,6 @@ function AppSettingsSection() {
         label={gt`Open source licenses`}
         target="SettingsOpenSourceLicenses"
       />
-      <SettingsRow icon="doc.text" label={gt`Legal`} fullScreenTarget="SettingsLegal" />
       <ListRowLayout icon="info.circle" label={gt`Version`} detail={versionLabel} />
     </SettingsSection>
   );

@@ -1,13 +1,12 @@
 import { useAppearancePreferences } from "../../features/settings/appearance/AppearancePreferencesProvider";
 
+import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
+
 export function useControlTheme() {
-  const { themeId, themeAppearance, themeVariables, systemColorsActive, appearance } =
-    useAppearancePreferences();
+  const { themeAppearance, themeVariables } = useAppearancePreferences();
   return {
-    themeId,
     colorScheme: themeAppearance,
     colors: themeVariables,
-    systemColorsActive,
-    fontSize: appearance.baseFontSize,
+    fontSize: MOBILE_TYPOGRAPHY.body.fontSize,
   };
 }

@@ -1,3 +1,4 @@
+import { waitingChoices } from "@undrstrytools/client-runtime/state/waiting-choice";
 import { useAtomValue } from "@effect/atom-react";
 import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@undrstrytools/contracts";
 import type { ChildThreadApproval } from "@undrstrytools/client-runtime/state/thread-requests";
@@ -15,7 +16,7 @@ import { childThreadApprovalsAtom, threadEnvironment } from "../../state/threads
 import { useAtomCommand } from "../../state/use-atom-command";
 import { PendingApprovalCard } from "./PendingApprovalCard";
 
-function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
+function ChildApproval({ entry, online }: { entry: ChildThreadApproval; online: boolean }) {
   const gt = useGT();
   const canRespond = useEnvironmentScope(entry.thread.environmentId, AuthOrchestrationOperateScope);
   const respond = useAtomCommand(threadEnvironment.respondToApproval, { reportFailure: false });
@@ -29,6 +30,7 @@ function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
         </T>
       </AppText>
       <PendingApprovalCard
+        online={online}
         canOperateThread={canRespond}
         approval={entry.approval}
         respondingApprovalId={responding ? entry.approval.requestId : null}
@@ -65,9 +67,11 @@ function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
 
 export function ChildThreadApprovals({
   threadRef,
+  online,
   maxHeight,
 }: {
   threadRef: ScopedThreadRef | null;
+  online: boolean;
   maxHeight: DerivedValue<number>;
 }) {
   const approvals = useAtomValue(childThreadApprovalsAtom(threadRef));
@@ -75,7 +79,13 @@ export function ChildThreadApprovals({
   if (approvals.length === 0) return null;
   return (
     <Animated.View style={heightStyle} className="overflow-hidden">
-      <ScrollView keyboardShouldPersistTaps="handled" nestedScrollEnabled style={{ flexShrink: 1 }}>
+      <ScrollView
+        onScroll={waitingChoices.interrupt}
+        scrollEventThrottle={100}
+        keyboardShouldPersistTaps="handled"
+        nestedScrollEnabled
+        style={{ flexShrink: 1 }}
+      >
         {approvals.map((entry) => (
           <ChildApproval
             key={JSON.stringify([
@@ -84,6 +94,7 @@ export function ChildThreadApprovals({
               entry.approval.requestId,
             ])}
             entry={entry}
+            online={online}
           />
         ))}
       </ScrollView>

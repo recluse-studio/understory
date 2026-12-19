@@ -16,7 +16,7 @@ import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { AppText as Text } from "../../components/ui/AppText";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
 import { Sheet } from "../../components/ui/Sheet";
-import { ShimmeringWorkContent } from "./thread-work-log";
+import { WorkSummary } from "./thread-work-log";
 import { useVisibleSecondClock } from "./use-visible-second-clock";
 import { worktreeSetupCardMode } from "./worktree-setup-state";
 
@@ -265,12 +265,7 @@ function HeaderLabel({
   failed?: boolean;
 }) {
   return active ? (
-    <ShimmeringWorkContent
-      icon="clock"
-      iconSubtleColor="transparent"
-      label={label}
-      showIcon={false}
-    />
+    <WorkSummary icon="clock" iconSubtleColor="transparent" label={label} showIcon={false} />
   ) : (
     <Text
       numberOfLines={1}
@@ -407,12 +402,7 @@ function StageRow({
         )}
       </View>
       {stage.status === "running" && animate ? (
-        <ShimmeringWorkContent
-          icon="clock"
-          iconSubtleColor="transparent"
-          label={label}
-          showIcon={false}
-        />
+        <WorkSummary icon="clock" iconSubtleColor="transparent" label={label} showIcon={false} />
       ) : (
         <Text
           numberOfLines={1}

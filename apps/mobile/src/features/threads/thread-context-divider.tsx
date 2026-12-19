@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Pressable, View, type ColorValue } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
-import { ShimmeringWorkContent } from "./thread-work-log";
+import { WorkSummary } from "./thread-work-log";
 
 export function ThreadContextDivider(props: {
   label: string;
@@ -22,7 +22,7 @@ export function ThreadContextDivider(props: {
             <SymbolView name={props.icon} size={12} tintColor={props.iconColor} type="monochrome" />
           ) : null}
           {props.active ? (
-            <ShimmeringWorkContent
+            <WorkSummary
               className="flex-none"
               textClassName="font-undrstry-medium"
               compact

@@ -31,7 +31,7 @@ import {
 } from "../../components/ComposerToolbar";
 import { AppText as Text } from "../../components/ui/AppText";
 import { Menu } from "../../components/ui/Menu";
-import { useComposerTextRole } from "../settings/appearance/useScaledTextRole";
+import { useComposerTextRole } from "../../lib/useComposerTextRole";
 import {
   ComposerDictationCancelAction,
   ComposerDictationDraftContent,

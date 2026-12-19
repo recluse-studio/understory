@@ -17,12 +17,11 @@ import {
 import { useState } from "react";
 
 import { Button } from "~/components/ui/button";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { MiddleTruncate } from "../ui/middle-truncate";
 import { cn } from "~/lib/utils";
 import { useNowSecond } from "~/hooks/useNowSecond";
 import { WorkLogRow } from "./WorkLog";
-import { ActivityOverlay } from "./TimelineRowParts";
 
 interface WorktreeSetupCardProps {
   snapshot: WorktreeSetupSnapshot;
@@ -70,7 +69,7 @@ function StageIcon({ status }: { status: WorktreeSetupStage["status"] }) {
     case "done":
       return <CheckIcon aria-hidden className={className} />;
     case "running":
-      return <Spinner size="md" className="shrink-0" />;
+      return <BusyMark size="md" className="shrink-0" />;
     case "failed":
       return <XIcon aria-hidden className={className} />;
     case "warning":
@@ -134,7 +133,6 @@ function SetupHeaderRow({ snapshot }: { snapshot: WorktreeSetupSnapshot }) {
       >
         <span className="relative min-w-0 shrink overflow-hidden whitespace-nowrap">
           <span className="block truncate">{text}</span>
-          {running ? <ActivityOverlay>{text}</ActivityOverlay> : null}
         </span>
         <span className="ml-auto shrink-0 text-xs text-muted-foreground empty:hidden">
           <Elapsed startedAt={snapshot.startedAt} endedAt={snapshot.endedAt} live={running} />
@@ -180,7 +178,6 @@ function StageRow({
       label={
         <span className={cn("relative block truncate", stageRowClassName(stage.status))}>
           {label}
-          {running ? <ActivityOverlay>{label}</ActivityOverlay> : null}
         </span>
       }
       trailing={

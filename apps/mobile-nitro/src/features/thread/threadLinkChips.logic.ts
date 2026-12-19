@@ -26,7 +26,7 @@ export const threadLinkKey = (ref: ScopedThreadRef) =>
 
 /**
  * apps/mobile's useLiveThreadLinkLabels: every thread link written with its thread's current
- * title, and a link to a thread nobody can name as plain text.
+ * title, and a local thread that is gone as plain text.
  */
 export function liveThreadLinkMarkdown(
   markdown: string,

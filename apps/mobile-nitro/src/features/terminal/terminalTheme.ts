@@ -1,9 +1,5 @@
-import {
-  getMobileThemeColors,
-  getMobileThemeVariables,
-  themeColorToNativeColor,
-  type MobileThemeId,
-} from "@undrstrytools/shared/mobileTheme";
+import { APPEARANCE_COLORS } from "@undrstrytools/shared/themePalettes";
+import { getMobileThemeVariables } from "@undrstrytools/shared/mobileTheme";
 
 export type TerminalAppearanceScheme = "light" | "dark";
 
@@ -94,22 +90,18 @@ function getPierreTerminalTheme(scheme: TerminalAppearanceScheme): TerminalTheme
   return scheme === "light" ? PIERRE_LIGHT_THEME : PIERRE_DARK_THEME;
 }
 
-export function getMobileTerminalTheme(
-  themeId: MobileThemeId,
-  scheme: TerminalAppearanceScheme,
-): TerminalTheme {
+export function getMobileTerminalTheme(scheme: TerminalAppearanceScheme): TerminalTheme {
   const base = getPierreTerminalTheme(scheme);
-  const paletteId = themeId === "material-you" ? "undrstry-code" : themeId;
-  const palette = getMobileThemeColors(paletteId, scheme);
-  const colors = getMobileThemeVariables(paletteId, scheme);
-  const background = themeColorToNativeColor(palette.terminalBackground);
+  const palette = APPEARANCE_COLORS[scheme];
+  const colors = getMobileThemeVariables(scheme);
+  const background = palette.terminalBackground;
   return {
     ...base,
     background,
-    foreground: themeColorToNativeColor(palette.terminalForeground),
+    foreground: palette.terminalForeground,
     mutedForeground: colors["--color-foreground-muted"],
     border: colors["--color-border"],
-    cursorForeground: themeColorToNativeColor(palette.terminalCursor),
+    cursorForeground: palette.terminalCursor,
     cursorBackground: background,
   };
 }

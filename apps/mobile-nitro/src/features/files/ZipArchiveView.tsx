@@ -563,7 +563,7 @@ function ZipEntryPreview(props: {
           <Text fontSize={14} fontWeight="medium" color={theme.foreground} numberOfLines={1}>
             {entry.name}
           </Text>
-          <Text fontSize={11} color={theme.muted} numberOfLines={1}>
+          <Text fontSize={12} color={theme.muted} numberOfLines={1}>
             {`${props.archiveName} · ${formatAttachmentSize(entry.sizeBytes, m, locale)}`}
           </Text>
         </View>

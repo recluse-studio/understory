@@ -18,7 +18,7 @@ const layerDisabledDpopSigner = Layer.succeed(
     thumbprint: Effect.fail(
       new ManagedRelay.ManagedRelayDpopKeyLoadError({
         keyStore: "indexed-db",
-        cause: new Error("Undrstry Connect is disabled in this build."),
+        cause: new Error("Pair this computer directly to reconnect."),
       }),
     ),
     createProof: Effect.fn("ManagedRelayDpopSigner.createProof")(({ method, url }) =>
@@ -26,7 +26,7 @@ const layerDisabledDpopSigner = Layer.succeed(
         new ManagedRelay.ManagedRelayDpopProofCreationError({
           method,
           url,
-          cause: new Error("Undrstry Connect is disabled in this build."),
+          cause: new Error("Pair this computer directly to reconnect."),
         }),
       ),
     ),

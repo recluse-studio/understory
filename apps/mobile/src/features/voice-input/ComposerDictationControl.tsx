@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import type { VoiceInputPhase, VoiceInputState } from "@undrstrytools/client-runtime/voice-input";
 import { useGT } from "@undrstrytools/client-runtime/en";
 import { memo, useEffect, useEffectEvent, useRef, useState, type ReactNode, type Ref } from "react";
@@ -312,14 +313,13 @@ export const VoiceWaveform = memo(function VoiceWaveform(props: {
   );
 });
 
-/** Use system tabular figures; DM Sans lacks them and would jitter. */
 export function DictationElapsedTime(props: {
   readonly seconds: number;
   readonly className?: string;
 }) {
   return (
     <SystemText
-      className={cn("text-xs", props.className)}
+      className={cn("font-mono text-xs", props.className)}
       numberOfLines={1}
       style={{ fontVariant: ["tabular-nums"] }}
     >
@@ -344,11 +344,8 @@ function VoiceActionButton({
   const { scale } = useAndroidControlSizing();
   const variant = props.variant ?? "plain";
   const loading = props.loading === true;
-  const large = props.size === "large";
-  const circleSize = Math.round((large ? 44 : 30) * scale);
-  const iconSize = Math.round(
-    (variant === "primary" ? (large ? 20 : 16) : large ? 24 : 20) * scale,
-  );
+  const circleSize = WORKSPACE.control;
+  const iconSize = Math.round(WORKSPACE.icon * scale);
   const primaryStyle = useAnimatedStyle(() => ({
     opacity: withTiming(loading ? 0 : 1, DICTATION_TIMING),
   }));
@@ -360,7 +357,7 @@ function VoiceActionButton({
       accessibilityRole="button"
       accessibilityState={{ busy: props.loading, disabled: props.disabled && !loading }}
       className={cn(
-        "size-[44px] shrink-0 items-center justify-center",
+        "size-touch shrink-0 items-center justify-center rounded-full",
         !props.disabled && "active:opacity-70",
       )}
       // A busy control stays enabled for screen readers so focus can rest on it; presses still no-op.
@@ -368,9 +365,6 @@ function VoiceActionButton({
       onPress={props.disabled ? undefined : props.onPress}
       style={{
         opacity: props.disabled && !props.loading ? 0.4 : 1,
-        // Matches ComposerActionButton so the circle stays concentric with the large composer corner.
-        // An undefined width would still override the class's 44px width.
-        ...(variant === "primary" && large ? { width: 62 } : null),
       }}
     >
       <View
@@ -420,7 +414,7 @@ export function ComposerDictationError(props: {
       <Pressable
         accessibilityLabel={gt`Dismiss voice input error`}
         accessibilityRole="button"
-        className="size-7 items-center justify-center active:opacity-70"
+        className="size-touch items-center justify-center rounded-full active:opacity-70"
         hitSlop={8}
         onPress={props.onDismiss}
       >
@@ -485,7 +479,7 @@ export function ComposerDictationCancelAction(props: {
   return (
     <VoiceActionButton
       size={props.size}
-      accessibilityLabel={gt`Cancel dictation`}
+      accessibilityLabel={gt`Discard voice input`}
       icon="xmark"
       onPress={props.onCancel}
     />
@@ -514,7 +508,7 @@ export function ComposerDictationPrimaryAction({
         size={props.size}
         accessibilityLabel={
           props.presentation.confirmationEnabled
-            ? gt`Finish dictation`
+            ? gt`Stop and transcribe`
             : (props.presentation.statusLabel ?? gt`Preparing voice input`)
         }
         disabled={!props.presentation.confirmationEnabled}

@@ -93,7 +93,7 @@ export function WorkflowChip(props: { readonly name: string }) {
       layout={{ width: 24, height: 20, alignItems: "center", justifyContent: "center" }}
       style={{ background: tone.surface, cornerRadius: 6 }}
     >
-      <Text fontSize={10} fontWeight="bold" color={tone.text}>
+      <Text fontSize={12} fontWeight="bold" color={tone.text}>
         {chip.letters}
       </Text>
     </View>

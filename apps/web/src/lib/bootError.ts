@@ -1,15 +1,11 @@
-import type { DesktopBridge, DesktopUpdateState } from "@undrstrytools/contracts";
+import type { DesktopBridge } from "@undrstrytools/contracts";
 
 const FALLBACK_TRIAGE_COMMAND = "npx undrstry triage";
-const DOWNLOAD_URL = "https://undrstry.codes/download";
-const ISSUE_URL = "https://github.com/pingdotgg/undrstrycode/issues/new";
 const LAST_FAILURE_KEY = "undrstrycode:boot-failed-at";
 const REPEAT_FAILURE_MS = 5 * 60_000;
 const MAX_CAUSES = 3;
 const MAX_ERROR_CHARS = 6_000;
 const COPY_BLOCKED = "Copy was blocked. The text is selected so you can copy it manually.";
-const UPDATE_DOWNLOAD_FAILED = "The update download failed. Try Download update again.";
-const UPDATE_INSTALL_FAILED = "The update install failed. Try Restart to update again.";
 
 /** The Windows launcher is a `.cmd` run from PowerShell, which needs `&` to run a quoted path. */
 function launcherCommand(launcherPath: string) {
@@ -35,20 +31,6 @@ export async function resolveTriageCommand(bridge: DesktopBridge | undefined) {
     console.warn("Could not read the desktop CLI state.", error);
   }
   return FALLBACK_TRIAGE_COMMAND;
-}
-
-/** The update button only appears when the desktop updater has a newer build to offer. */
-function updateActionFor(state: DesktopUpdateState | null | undefined) {
-  switch (state?.status) {
-    case "available":
-      return { kind: "download" } as const;
-    case "downloading":
-      return { kind: "downloading", percent: Math.round(state.downloadPercent ?? 0) } as const;
-    case "downloaded":
-      return { kind: "install" } as const;
-    default:
-      return null;
-  }
 }
 
 function safeString(value: unknown) {
@@ -201,62 +183,6 @@ function copyText(target: HTMLElement, onCopied: () => void, onBlocked: (hint: s
   clipboard.writeText(target.textContent ?? "").then(onCopied, fallback);
 }
 
-function mountUpdateButton(
-  bridge: DesktopBridge,
-  button: HTMLButtonElement,
-  note: HTMLParagraphElement,
-  announce: (text: string) => void,
-) {
-  let action: ReturnType<typeof updateActionFor> = null;
-  const render = (state: DesktopUpdateState) => {
-    action = updateActionFor(state);
-    button.hidden = action === null;
-    // aria-disabled keeps keyboard focus on the button while the download runs.
-    button.setAttribute("aria-disabled", String(action?.kind === "downloading"));
-    if (action?.kind === "download") button.textContent = "Download update";
-    if (action?.kind === "downloading")
-      button.textContent = `Downloading update (${action.percent}%)`;
-    if (action?.kind === "install") button.textContent = "Restart to update";
-    const failure = !action
-      ? ""
-      : state.errorContext === "download"
-        ? UPDATE_DOWNLOAD_FAILED
-        : state.errorContext === "install"
-          ? UPDATE_INSTALL_FAILED
-          : "";
-    if (failure === note.textContent) return;
-    note.textContent = failure;
-    note.hidden = !failure;
-    if (failure) announce(failure);
-  };
-  button.addEventListener("click", () => {
-    const run =
-      action?.kind === "install"
-        ? bridge.installUpdate()
-        : action?.kind === "download"
-          ? bridge.downloadUpdate()
-          : undefined;
-    run?.then(
-      (result) => render(result.state),
-      (error: unknown) => console.warn("Could not update Understory.", error),
-    );
-  });
-  // A pushed state is newer than the initial read, so the read must not overwrite it.
-  let pushed = false;
-  try {
-    bridge.onUpdateState((state) => {
-      pushed = true;
-      render(state);
-    });
-    bridge.getUpdateState().then(
-      (state) => pushed || render(state),
-      (error: unknown) => console.warn("Could not read the desktop update state.", error),
-    );
-  } catch (error) {
-    console.warn("Could not read the desktop update state.", error);
-  }
-}
-
 export function showBootError(error: unknown) {
   console.error("Understory failed to start.", error);
   const bootShell = document.getElementById("boot-shell");
@@ -292,9 +218,6 @@ export function showBootError(error: unknown) {
     textContent: "Reload",
   });
   reload.addEventListener("click", () => window.location.reload());
-  const update = element("button", { id: "boot-error-update", type: "button", hidden: true });
-  const updateNote = element("p", { id: "boot-error-update-note", hidden: true });
-  if (bridge) mountUpdateButton(bridge, update, updateNote, announce);
 
   const command = element("code", { textContent: FALLBACK_TRIAGE_COMMAND });
   const copyCommand = element("button", {
@@ -350,32 +273,12 @@ export function showBootError(error: unknown) {
     ),
   );
 
-  const issue = new URL(ISSUE_URL);
-  issue.searchParams.set("template", "bug_report.yml");
-  issue.searchParams.set("title", "Understory failed to start");
-  issue.searchParams.set("area", "apps/web");
-  issue.searchParams.set("version", `${environment.version} (${environment.channel})`);
-  issue.searchParams.set("environment", `${environment.surface}, ${environment.platform}`);
-  const link = (href: string, textContent: string) =>
-    element("a", { href, textContent, target: "_blank", rel: "noreferrer" });
-  const nightly = environment.channel === "nightly";
-
   const more = element("details", { open: isRepeatFailure(Date.now()) }, [
     element("summary", { textContent: "More options if it keeps failing" }),
-    ...(bridge
-      ? [
-          link(
-            nightly ? `${DOWNLOAD_URL}?channel=nightly` : DOWNLOAD_URL,
-            nightly
-              ? "Download and reinstall the latest nightly build"
-              : "Download and reinstall Understory",
-          ),
-        ]
-      : []),
     element("div", {}, [
       element("p", {
         textContent:
-          "Run this on the computer that runs Understory. Your agent can check the local logs and help you file a bug report.",
+          "Run this command on the computer running Understory to check the local logs with an agent.",
       }),
       element("div", { id: "boot-error-command" }, [command, copyCommand]),
     ]),
@@ -384,18 +287,14 @@ export function showBootError(error: unknown) {
       element("p", {
         textContent: "Details may include local file paths and names. Check before sharing.",
       }),
-      element("div", { id: "boot-error-report" }, [
-        copyDetails,
-        link(issue.href, "File a bug report on GitHub"),
-      ]),
+      element("div", { id: "boot-error-report" }, [copyDetails]),
     ]),
   ]);
 
   bootShell.replaceChildren(
     element("div", { id: "boot-error" }, [
       message,
-      element("div", { id: "boot-error-actions" }, [reload, update]),
-      updateNote,
+      element("div", { id: "boot-error-actions" }, [reload]),
       more,
       status,
     ]),

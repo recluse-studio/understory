@@ -614,6 +614,7 @@ function UserMessageReviewCommentCard({ comment }: { comment: ReviewCommentConte
       {comment.text.length > 0 && (
         <div className="wrap-break-word text-sm">
           <ChatMarkdown
+            className="markdown-comment"
             text={comment.text}
             cwd={ctx.markdownCwd}
             threadRef={ctx.threadRef ?? undefined}

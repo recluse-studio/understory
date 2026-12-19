@@ -27,11 +27,9 @@ import type {
   IssueEvent,
   IssueEventReference,
   IssueLabelCandidate,
-  IssueLinkedPullRequest,
   IssueListEntry,
   IssueReaction,
   IssueRef,
-  PullRequestRef,
   ScopedThreadRef,
 } from "@undrstrytools/contracts";
 import {
@@ -78,7 +76,6 @@ import {
   PullRequestActorLabel,
   PullRequestLabelChip,
   PullRequestMetaLine,
-  PullRequestStateGlyph,
 } from "../forge/pullRequestPresentation";
 import { IssueCommentComposer } from "./IssueCommentComposer";
 import { IssueDetailGhost } from "./IssueDetailGhost";
@@ -360,46 +357,6 @@ type TimelineItem =
   | { kind: "comment"; at: string; comment: IssueComment }
   | { kind: "event"; at: string; event: IssueEvent };
 
-function LinkedPullRequestRow({
-  link,
-  scope,
-  onSelect,
-}: {
-  link: IssueLinkedPullRequest;
-  /** The issue's own repository, left off a pull request that lives in it. */
-  scope: string;
-  onSelect: (() => void) | null;
-}) {
-  const body = (
-    <>
-      <PullRequestStateGlyph state={link.state} isDraft={link.isDraft} />
-      <span className="min-w-0 flex-1 truncate text-sm">{link.title}</span>
-      <PullRequestMetaLine className="shrink-0 text-xs text-muted-foreground">
-        {link.closesIssue ? (
-          <span>
-            <T>Closes this issue</T>
-          </span>
-        ) : null}
-        <span className="tabular-nums">
-          {link.repository.toLowerCase() === scope.toLowerCase() ? "" : link.repository}#
-          {link.number}
-        </span>
-      </PullRequestMetaLine>
-    </>
-  );
-  const className =
-    "flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-accent";
-  return onSelect ? (
-    <button type="button" className={className} onClick={onSelect}>
-      {body}
-    </button>
-  ) : (
-    <a href={link.url} target="_blank" rel="noopener noreferrer" className={className}>
-      {body}
-    </a>
-  );
-}
-
 /** The sentence for an event, its source shown as a link where the tracker named one. */
 function IssueEventText({
   event,
@@ -438,7 +395,6 @@ export function IssueDetailPanel({
   reference,
   threadRef = null,
   listEntry = null,
-  onSelectPullRequest,
   onSelectIssue,
 }: {
   environmentId: EnvironmentId;
@@ -447,7 +403,6 @@ export function IssueDetailPanel({
   listEntry?: IssueListEntry | null;
   threadRef?: ScopedThreadRef | null;
   /** Opens a linked change request beside this one; absent, the link goes to the host. */
-  onSelectPullRequest?: ((reference: PullRequestRef) => void) | undefined;
   /** Opens a referenced issue beside this one; absent, the link goes to the host. */
   onSelectIssue?: ((reference: IssueRef & { readonly url: string }) => void) | undefined;
 }) {
@@ -533,16 +488,7 @@ export function IssueDetailPanel({
 
   const host = reference.host === undefined ? {} : { host: reference.host };
   const openEventSource = (source: IssueEventReference) => {
-    if (source.kind === "pull-request") {
-      if (!onSelectPullRequest) return false;
-      onSelectPullRequest({
-        projectId: reference.projectId,
-        ...host,
-        repository: source.repository,
-        number: source.number,
-      });
-      return true;
-    }
+    if (source.kind === "pull-request") return false;
     if (!onSelectIssue) return false;
     onSelectIssue({
       projectId: reference.projectId,
@@ -901,7 +847,6 @@ export function IssueDetailPanel({
                 environmentId={environmentId}
                 threadRef={threadRef}
                 label={gt`Description`}
-                completionScope={null}
                 saving={saving}
                 allowEmpty
                 onSave={(next) => void save({ body: next })}
@@ -925,35 +870,6 @@ export function IssueDetailPanel({
             ) : null}
           </div>
         </PullRequestSection>
-
-        {detail.linkedPullRequests.length > 0 ? (
-          <PullRequestSection
-            key={`linked:${detail.url}`}
-            openKey={`${scrollKey}:linked`}
-            title={gt`Linked pull requests`}
-          >
-            <div className="flex flex-col gap-1">
-              {detail.linkedPullRequests.map((link) => (
-                <LinkedPullRequestRow
-                  key={`${link.repository}#${link.number}`}
-                  link={link}
-                  scope={detail.scope}
-                  onSelect={
-                    onSelectPullRequest
-                      ? () =>
-                          onSelectPullRequest({
-                            projectId: reference.projectId,
-                            ...(reference.host === undefined ? {} : { host: reference.host }),
-                            repository: link.repository,
-                            number: link.number,
-                          })
-                      : null
-                  }
-                />
-              ))}
-            </div>
-          </PullRequestSection>
-        ) : null}
 
         <PullRequestSection
           key={`activity:${detail.url}`}

@@ -27,7 +27,6 @@ import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { SliderRow } from "../../components/ui/SliderRow";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
-import { MOBILE_THEME_IDS } from "../../lib/mobileTheme";
 
 const CHOICES = [
   { value: "overview", label: "Overview" },
@@ -66,19 +65,7 @@ export function ComponentCatalogScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View className="gap-3">
-          <AppText className="text-sm text-foreground-muted">Theme preview</AppText>
-          <View className="flex-row flex-wrap gap-2">
-            {MOBILE_THEME_IDS.filter(
-              (id) => id !== "material-you" || appearance.systemColorsAvailable,
-            ).map((id) => (
-              <Chip
-                key={id}
-                label={id}
-                selected={appearance.themeId === id}
-                onPress={() => appearance.setThemeIdForBothAppearances(id)}
-              />
-            ))}
-          </View>
+          <AppText className="text-sm text-foreground-muted">Appearance</AppText>
           <SegmentedControl
             options={[
               { value: "light", label: "Light" },

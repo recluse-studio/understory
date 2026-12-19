@@ -9,7 +9,7 @@ import { executeAtomQuery } from "@undrstrytools/client-runtime/state/runtime";
 import { fileBasename } from "@undrstrytools/shared/path";
 import { AsyncResult } from "effect/reactivity";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { Platform } from "nitro-ui-core";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import {
   createListDataSource,
@@ -86,7 +86,7 @@ function EntryRow(props: Rows["entry"]) {
           flexDirection: "row",
           alignItems: "center",
           gap: 8,
-          minHeight: Platform.OS === "android" ? 48 : 46,
+          minHeight: WORKSPACE.touch,
           paddingLeft: 8 + depth * 18,
           paddingRight: 8,
         }}
@@ -503,7 +503,7 @@ function ThreadFilesBrowser(props: {
         <List
           dataSource={rows}
           renderers={renderers}
-          estimatedItemSize={Platform.OS === "android" ? 48 : 46}
+          estimatedItemSize={WORKSPACE.touch}
           contentPadding={{ left: insets.left, right: insets.right, top: 8, bottom: 16 }}
           refreshControl={{ refreshing: false, onRefresh: refresh }}
           layout={{ flex: 1 }}

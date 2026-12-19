@@ -92,6 +92,7 @@ vi.mock("expo-constants", () => ({
 }));
 
 vi.mock("react-native", () => ({
+  Appearance: { getColorScheme: () => "dark" },
   AppState: {
     currentState: "active",
     addEventListener: vi.fn(() => ({ remove: vi.fn() })),
@@ -110,31 +111,35 @@ describe("mobile connection storage", () => {
   });
 
   it("persists tab order locally and retains it when another preference changes", async () => {
-    const navigationTabOrder = ["usage", "threads", "pullRequests"];
+    const navigationTabOrder = ["usage", "threads"];
     const hiddenNavigationTabs = ["issues", "home"];
     await savePreferencesPatch({ navigationTabOrder, hiddenNavigationTabs });
-    await savePreferencesPatch({ baseFontSize: 19 });
+    await savePreferencesPatch({ codeWordBreak: true });
     await expect(loadPreferences()).resolves.toEqual({
       navigationTabOrder,
       hiddenNavigationTabs,
-      baseFontSize: 19,
+      codeWordBreak: true,
+      themeMode: "dark",
     });
   });
 
   it("falls back to secure storage when SQLite cannot save preferences", async () => {
     mocks.setDatabaseFailures(true, true);
-    await expect(savePreferencesPatch({ baseFontSize: 19 })).resolves.toEqual({ baseFontSize: 19 });
+    await expect(savePreferencesPatch({ codeWordBreak: true })).resolves.toEqual({
+      themeMode: "dark",
+      codeWordBreak: true,
+    });
     const fallback = JSON.parse(
       mocks.getStoredValue("undrstrycode.preferences.fallback") ?? "",
     ) as {
       readonly payload: string;
       readonly updatedAt: number;
     };
-    expect(JSON.parse(fallback.payload)).toEqual({ baseFontSize: 19 });
+    expect(JSON.parse(fallback.payload)).toEqual({ themeMode: "dark", codeWordBreak: true });
     expect(fallback.updatedAt).toEqual(expect.any(Number));
   });
 
-  it("discards malformed saved PR and issue views without discarding other preferences", async () => {
+  it("ignores retired fonts and pull requests while retaining valid issue views", async () => {
     const validView = {
       id: "reviewing",
       name: "Review queue",
@@ -169,17 +174,22 @@ describe("mobile connection storage", () => {
       10,
     );
     expect(await loadPreferences()).toEqual({
-      baseFontSize: 17,
-      pullRequestSavedViews: [validView],
+      themeMode: "dark",
       issueSavedViews: [validIssueView],
     });
   });
 
   it("keeps SQLite authoritative when stale legacy preferences remain", async () => {
-    mocks.setPreferencesJson(JSON.stringify({ baseFontSize: 21 }), 30);
-    await mocks.setItemAsync("undrstrycode.preferences", JSON.stringify({ baseFontSize: 19 }));
+    mocks.setPreferencesJson(JSON.stringify({ themeMode: "dark", codeWordBreak: false }), 30);
+    await mocks.setItemAsync(
+      "undrstrycode.preferences",
+      JSON.stringify({ themeMode: "dark", codeWordBreak: true }),
+    );
 
-    await expect(loadPreferences()).resolves.toEqual({ baseFontSize: 21 });
-    expect(JSON.parse(mocks.getPreferencesJson() ?? "")).toEqual({ baseFontSize: 21 });
+    await expect(loadPreferences()).resolves.toEqual({ themeMode: "dark", codeWordBreak: false });
+    expect(JSON.parse(mocks.getPreferencesJson() ?? "")).toEqual({
+      themeMode: "dark",
+      codeWordBreak: false,
+    });
   });
 });

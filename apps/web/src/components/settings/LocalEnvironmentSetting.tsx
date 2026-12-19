@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
 } from "../ui/alert-dialog";
 import { Button } from "../ui/button";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { Switch } from "../ui/switch";
 import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
@@ -94,7 +94,7 @@ export function LocalEnvironmentSetting() {
             >
               {isUpdating ? (
                 <>
-                  <Spinner size="sm" />
+                  <BusyMark size="sm" />
                   <T>Restarting…</T>
                 </>
               ) : enabled ? (

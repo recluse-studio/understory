@@ -1,3 +1,5 @@
+import { CONTACT_MS } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useState, type ReactNode } from "react";
 import { I18nManager, Platform, type ViewStyle } from "react-native";
 import Animated, {
@@ -14,22 +16,21 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAdaptiveWorkspaceLayout } from "../features/layout/AdaptiveWorkspaceLayout";
 import { useSidebarWorkspaceTabs } from "../features/layout/workspace/useSystemWorkspaceTabBar";
-import { useAndroidFloatingTabs } from "../features/settings/appearance/AppearancePreferencesProvider";
+import { hasFloatingAndroidTabs } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { compactEditorInsets } from "../features/threads/compactEditorInsets";
 import {
   useDeviceType,
   useDuoBottomBarInset,
   useNativeLayoutMetrics,
 } from "../native/native-layout-metrics";
-import type { ScaledTextRole } from "../features/settings/appearance/useScaledTextRole";
+import type { ScaledTextRole } from "../lib/typography";
 import { MOBILE_TYPOGRAPHY } from "../lib/typography";
 import { useUniwindTheme } from "../lib/useUniwindTheme";
 import { GlassSurface } from "./ui/GlassSurface";
 
-const COLLAPSED_EDITOR_DEFAULT_INSET = 6;
-// iOS puts line-height slack above glyphs. DM Sans's lowercase midline is
-// descender (0.31em) + half x-height (0.504em) above the line bottom.
-const LOWERCASE_MIDLINE_EM = 0.562;
+const COLLAPSED_EDITOR_DEFAULT_INSET = 8;
+// iOS adds line-height slack above the glyphs. Iowan's descender plus half its x-height is 0.572 em.
+const LOWERCASE_MIDLINE_EM = 0.572;
 
 function lowercaseMidline(text: ScaledTextRole): number {
   return text.lineHeight - LOWERCASE_MIDLINE_EM * text.fontSize;
@@ -40,9 +41,9 @@ function collapsedEditorInset(text: ScaledTextRole): number {
   return Math.max(0, Math.round(COLLAPSED_EDITOR_DEFAULT_INSET - shift));
 }
 
-const EXPANDED_EDITOR_INSET = 14;
+const EXPANDED_EDITOR_INSET = WORKSPACE.gutter;
 // Room under the expanded editor for the toolbar row.
-const EXPANDED_EDITOR_BOTTOM = 52;
+const EXPANDED_EDITOR_BOTTOM = WORKSPACE.touch + WORKSPACE.grid;
 
 export function useCompactComposerEditor(text: ScaledTextRole, value: string, animate: boolean) {
   const [contentSize, setContentSize] = useState({ width: 0, height: 0 });
@@ -64,7 +65,7 @@ export function useCompactComposerEditor(text: ScaledTextRole, value: string, an
     value.length > 0 &&
     (contentHeight > text.lineHeight * 1.5 ||
       (compactWidth > 0 && contentSize.width > compactWidth));
-  const compactRowHeight = Math.max(44, minimum);
+  const compactRowHeight = Math.max(WORKSPACE.touch, minimum);
   const compactBottom = (compactRowHeight - minimum) / 2;
   const isRTL = I18nManager.isRTL;
   const expandedRowHeight = height + EXPANDED_EDITOR_BOTTOM;
@@ -139,7 +140,7 @@ export function useCompactComposerEditor(text: ScaledTextRole, value: string, an
   };
 }
 
-export const COMPOSER_TRANSITION_DURATION_MS = 220;
+const COMPOSER_TRANSITION_DURATION_MS = CONTACT_MS;
 // Side panes animate dock width; nested horizontal transitions would make the surface trail the toolbar.
 const composerHeightTransition: LayoutAnimationFunction = (values) => {
   "worklet";
@@ -165,7 +166,7 @@ const composerHeightTransition: LayoutAnimationFunction = (values) => {
 const COMPOSER_LAYOUT_TRANSITION = Platform.OS === "android" ? undefined : composerHeightTransition;
 // Share of the one-row composer the draft keeps; a long model name truncates first.
 export const INLINE_EDITOR_MIN_WIDTH = "40%";
-const INLINE_EDITOR_HEIGHT = 36;
+const INLINE_EDITOR_HEIGHT = WORKSPACE.touch;
 
 const AnimatedGlassSurface = Animated.createAnimatedComponent(GlassSurface);
 
@@ -214,7 +215,7 @@ export function ComposerSurface(props: {
         fallbackClassName="border border-composer-border"
         glassEffectStyle="regular"
         pointerEvents="none"
-        tintColor="transparent"
+        tintColor={colors["--color-wash-lift"]}
         layout={layoutTransition}
         style={[{ position: "absolute", inset: 0 }, animatedShapeStyle]}
       >
@@ -233,20 +234,20 @@ export function ComposerSurface(props: {
 }
 
 /** Space below the composer pill, inside the bottom inset it is given. */
-export const COMPOSER_BOTTOM_GUTTER = 6;
+export const COMPOSER_BOTTOM_GUTTER = 8;
 
-/** Control size and pill shape: larger beside a sidebar tab picker and on iPad. */
+/** Give the larger sidebar controls on iPad and foldables more room. */
 export function useComposerChrome() {
   const { layout } = useAdaptiveWorkspaceLayout();
-  const floatingSidebarComposer = useAndroidFloatingTabs() && layout.usesSplitView;
+  const floatingSidebarComposer = hasFloatingAndroidTabs && layout.usesSplitView;
   const sidebarWorkspaceTabs = useSidebarWorkspaceTabs();
   const deviceType = useDeviceType();
   const usesLargeControls = sidebarWorkspaceTabs === "picker" || deviceType === "pad";
   return {
     usesLargeControls,
     controlSize: usesLargeControls ? ("large" as const) : ("regular" as const),
-    borderRadius: usesLargeControls ? 31 : 27,
-    paddingVertical: usesLargeControls ? 9 : floatingSidebarComposer ? 6 : 2,
+    borderRadius: WORKSPACE.radius.composer,
+    paddingVertical: usesLargeControls || floatingSidebarComposer ? 8 : WORKSPACE.grid,
   };
 }
 

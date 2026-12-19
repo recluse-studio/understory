@@ -47,7 +47,7 @@ import Animated, {
 import { AppText as Text } from "../../components/ui/AppText";
 import type { MessageResolver } from "../../i18n/messages";
 import { setListScrolling } from "../../lib/list-scroll-activity";
-import { useScaledTextRole } from "../settings/appearance/useScaledTextRole";
+import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import { SwipeRowActivationContext, type SwipeRowActivation } from "./swipe-row-activation";
 import { registerThreadDismissal } from "./thread-dismissal";
 
@@ -501,7 +501,7 @@ export function ThreadSwipeable(props: ThreadSwipeableProps) {
     if (swipeableRef.current) onSwipeableClose?.(swipeableRef.current);
   }, [onSwipeableClose]);
   const { fontScale } = useWindowDimensions();
-  const fullActionsHeight = fullActionStackHeight(useScaledTextRole("micro").lineHeight, fontScale);
+  const fullActionsHeight = fullActionStackHeight(MOBILE_TYPOGRAPHY.micro.lineHeight, fontScale);
   const [measuredRowHeight, setMeasuredRowHeight] = useState(0);
   // A shared value write from JS schedules UI work even when the dimension is unchanged.
   const lastLayout = useRef({ height: 0, width: props.fullSwipeWidth });
@@ -666,7 +666,7 @@ function SwipeActionButton(props: {
     props.compact && props.rowHeight > 0
       ? (props.rowHeight - circleSize) / Math.min(fontScale, ACTION_LABEL_MAX_FONT_SCALE)
       : Infinity;
-  const labelLineHeight = Math.min(useScaledTextRole("micro").lineHeight, labelRoom);
+  const labelLineHeight = Math.min(MOBILE_TYPOGRAPHY.micro.lineHeight, labelRoom);
   // Android scales lineHeight by the full font scale, past maxFontSizeMultiplier.
   const labelTextStyle = {
     lineHeight:

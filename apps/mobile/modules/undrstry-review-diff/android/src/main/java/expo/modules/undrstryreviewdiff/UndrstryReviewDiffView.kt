@@ -698,8 +698,8 @@ internal data class DiffStyle(
       fileHeaderSubtextFontSizePx = 11f * density,
       fileHeaderSubtextFontWeight = "medium",
       codeFontFamily = "monospace",
-      uiFontFamily = "sans-serif",
-      uiBoldFontFamily = "sans-serif",
+      uiFontFamily = "monospace",
+      uiBoldFontFamily = "monospace",
     )
 
     fun fromJson(value: String, fallback: DiffStyle, density: Float): DiffStyle = try {

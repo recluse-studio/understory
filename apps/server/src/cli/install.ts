@@ -58,18 +58,16 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   const runtime = yield* standaloneRuntime;
   const windows = platform === "win32";
   if (Option.isNone(runtime)) {
-    const script = windows
-      ? "irm https://undrstry.codes/install.ps1 | iex"
-      : "curl -fsSL https://undrstry.codes/install.sh | sh";
     return yield* new CliInstallError({
-      reason: `Only the standalone undrstry can install itself. Use \`${script}\`, or Settings in the desktop app.`,
+      reason:
+        "Only a standalone build can install its own command. In the desktop app, open Settings → About → undrstry command.",
     });
   }
   const { executable, versionsDir, runtimeDir } = runtime.value;
   // cmd.exe expands `%` and reads the shim in the OEM code page, so such a path would not run.
   if (windows && /[%\u0080-\uffff]/.test(executable)) {
     return yield* new CliInstallError({
-      reason: `A undrstry.cmd cannot run ${executable}, because the path has % or non-ASCII characters. Keep using npx undrstry.`,
+      reason: `The Windows command launcher cannot use this path because it contains % or non-ASCII characters. Run ${executable} directly.`,
     });
   }
   // Absolute, so the PATH hint never adds a folder that changes with the working directory.

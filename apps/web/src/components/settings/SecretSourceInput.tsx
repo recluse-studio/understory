@@ -22,7 +22,7 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { Button } from "../ui/button";
 import { DraftInput } from "../ui/draft-input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { SecretInput } from "./SecretInput";
 import { classifySecretProvider } from "./SecretProviderDialog.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -192,7 +192,7 @@ function SecretCheckButton(props: {
             }
           >
             {state?.status === "checking" ? (
-              <Spinner />
+              <BusyMark />
             ) : state?.status === "resolved" ? (
               <CheckIcon className="text-success-foreground" />
             ) : state?.status === "failed" ? (

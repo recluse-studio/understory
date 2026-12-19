@@ -219,17 +219,7 @@ function AddProjectShell(props: { readonly children: ReactNode; readonly title: 
 }
 
 function ListSection(props: { readonly children: ReactNode }) {
-  return (
-    <View
-      className={
-        Platform.OS === "android"
-          ? "overflow-hidden rounded-[28px] bg-grouped-card"
-          : "overflow-hidden rounded-[24px] bg-grouped-card"
-      }
-    >
-      {props.children}
-    </View>
-  );
+  return <View className={"overflow-hidden rounded-xl bg-grouped-card"}>{props.children}</View>;
 }
 
 function EnvironmentOptionRow(
@@ -307,7 +297,9 @@ function ListRow(props: {
           {props.icon}
         </View>
         <View className="flex-1 gap-0.5">
-          <Text className="text-base leading-snug font-undrstry-bold">{props.title}</Text>
+          <Text className="font-prose text-base leading-snug font-undrstry-bold">
+            {props.title}
+          </Text>
           {props.subtitle ? (
             <Text className="text-sm leading-snug text-foreground-muted" numberOfLines={2}>
               {props.subtitle}
@@ -347,7 +339,7 @@ function ProjectPathInput(props: {
   return (
     <TextInput
       accessibilityLabel={gt`Folder path`}
-      className="rounded-[24px] px-4 py-0 text-base leading-snug"
+      className="min-h-touch rounded-lg px-3 py-0 text-base leading-snug"
       value={props.value}
       onChangeText={(text) => props.onChangeText(resolvePastedPath(props.value, text))}
       autoCapitalize="none"
@@ -550,7 +542,7 @@ function EmptyEnvironmentState() {
 
   return (
     <View className="items-center gap-3 rounded-2xl bg-grouped-card px-5 py-8">
-      <Text className="text-center text-lg font-undrstry-bold">{gt`Environment unavailable`}</Text>
+      <Text className="font-prose text-center text-lg font-undrstry-bold">{gt`Environment unavailable`}</Text>
       <Text className="text-center text-sm leading-normal text-foreground-muted">
         {gt`Start or reconnect an environment before adding a project.`}
       </Text>
@@ -1080,7 +1072,7 @@ export function AddProjectRepositoryScreen(props: {
       {environment ? (
         <>
           <TextInput
-            className="h-12 min-h-12 rounded-[24px] px-4 py-0 text-base leading-snug"
+            className="min-h-touch rounded-lg px-3 py-0 text-base leading-snug"
             value={repositoryInput}
             onChangeText={changeRepositoryInput}
             autoCapitalize="none"
@@ -1389,7 +1381,7 @@ export function AddProjectNewScreen(props: { readonly environmentId?: string | s
       {environment ? (
         <>
           <TextInput
-            className="h-12 min-h-12 rounded-[24px] px-4 py-0 text-base leading-snug"
+            className="min-h-touch rounded-lg px-3 py-0 text-base leading-snug"
             value={name}
             onChangeText={setName}
             autoCorrect={false}
@@ -1804,8 +1796,8 @@ export function AddProjectDestinationScreen(props: {
     <AddProjectShell title={gt`Clone destination`}>
       {error ? <ErrorBanner message={error} /> : null}
       {repositoryTitle ? (
-        <View className="rounded-[24px] bg-grouped-card px-4 py-3">
-          <Text className="text-base font-undrstry-bold">{repositoryTitle}</Text>
+        <View className="rounded-xl bg-grouped-card px-4 py-3">
+          <Text className="font-prose text-base font-undrstry-bold">{repositoryTitle}</Text>
           <Text className="mt-0.5 text-xs text-foreground-muted" numberOfLines={2}>
             {remoteUrl}
           </Text>

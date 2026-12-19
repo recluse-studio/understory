@@ -183,7 +183,7 @@ const ListRowLabelSlot = memo(function ListRowLabelSlot(props: {
         style={visible && styles ? styles.dot : undefined}
       />
       <Text
-        fontSize={11}
+        fontSize={12}
         fontWeight="medium"
         color={theme.secondary}
         numberOfLines={1}
@@ -253,11 +253,12 @@ export const ForgeListRow = memo(function ForgeListRow(props: {
             )}
           </View>
           {props.meta}
-          <Text fontSize={11} color={theme.tertiary} layout={AGE_TEXT_LAYOUT}>
+          <Text fontSize={12} color={theme.tertiary} layout={AGE_TEXT_LAYOUT}>
             {relativeTime(props.updatedAt, props.nowMs)}
           </Text>
         </View>
         <Text
+          font="serif"
           fontSize={16}
           fontWeight="medium"
           color={theme.foreground}
@@ -271,7 +272,7 @@ export const ForgeListRow = memo(function ForgeListRow(props: {
             <ListRowLabelSlot label={labels[0]} />
             <ListRowLabelSlot label={labels[1]} gapBefore />
             <Text
-              fontSize={11}
+              fontSize={12}
               color={theme.tertiary}
               layout={labels.length > 2 ? MARGIN_LEFT_4_LAYOUT : COLLAPSED_LAYOUT}
             >

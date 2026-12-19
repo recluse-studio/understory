@@ -1,4 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off globalTimers:off - Native loopback helper uses a bounded Node listener with AbortController cleanup.
+import { READING_FONT_STACK } from "./typography.ts";
 import * as Schema from "effect/Schema";
 import * as NodeHttp from "node:http";
 import {
@@ -61,7 +62,7 @@ export async function receiveCodexAuthCallback(
         response
           .writeHead(200, { "content-type": "text/html; charset=utf-8" })
           .end(
-            '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Understory</title><style>body{font-family:system-ui;display:grid;place-items:center;min-height:90vh;margin:0}main{max-width:360px;padding:32px}h1{font-size:24px}p{line-height:1.6;opacity:.7}</style></head><body><main><h1>Return to Understory</h1><p>Your sign-in response has been received. Understory is finishing the connection. You can close this tab.</p></main></body></html>',
+            `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Understory</title><style>body{font-family:${READING_FONT_STACK};font-size:max(16px,1rem);display:grid;place-items:center;min-height:90vh;margin:0}main{max-width:360px;padding:32px}h1{font-size:24px}p{line-height:1.6;opacity:.7}</style></head><body><main><h1>Return to Understory</h1><p>Your sign-in response has been received. Understory is finishing the connection. You can close this tab.</p></main></body></html>`,
           );
       }
       callback.resolve(url);

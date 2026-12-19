@@ -35,7 +35,6 @@ export default function ProviderAuthTerminal({
     let created: GhosttyTerminalSurface | null = null;
     void GhosttyTerminalSurface.create(element, {
       theme: terminalThemeFromApp(element),
-      font: { size: 13 },
       onData: (data) => respond({ type: "terminal", data }),
       onBinary: (data) => respond({ type: "terminal", data, binary: true }),
       onReply: (data) => respond({ type: "terminal", data }),

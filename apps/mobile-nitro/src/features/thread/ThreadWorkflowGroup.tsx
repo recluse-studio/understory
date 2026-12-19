@@ -296,18 +296,18 @@ function WorkflowMemberRow(props: {
         </View>
         {labels.length > 0 || metadata.speed !== null ? (
           <View layout={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-            <Text fontSize={11} color={theme.muted} numberOfLines={1} layout={{ flexShrink: 1 }}>
+            <Text fontSize={12} color={theme.muted} numberOfLines={1} layout={{ flexShrink: 1 }}>
               {[...labels, ...(metadata.speed !== null ? [metadata.speed] : [])].join(" · ")}
             </Text>
           </View>
         ) : null}
         {detail ? (
-          <Text fontSize={11} color={theme.muted} numberOfLines={1}>
+          <Text fontSize={12} color={theme.muted} numberOfLines={1}>
             {detail}
           </Text>
         ) : null}
         {error ? (
-          <Text fontSize={11} color={theme.danger} numberOfLines={1}>
+          <Text fontSize={12} color={theme.danger} numberOfLines={1}>
             {error}
           </Text>
         ) : null}

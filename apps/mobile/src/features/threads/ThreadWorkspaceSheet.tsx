@@ -162,7 +162,7 @@ export function ThreadWorkspaceSheet({ route }: StaticScreenProps<WorkspaceTarge
                   : "rounded-xl border border-subtle-strong p-3"
               }
             >
-              <Text className="font-undrstry-medium">{project.title}</Text>
+              <Text className="font-prose text-base font-undrstry-medium">{project.title}</Text>
               <Text className="font-mono text-xs text-foreground-secondary">
                 {project.workspaceRoot}
               </Text>

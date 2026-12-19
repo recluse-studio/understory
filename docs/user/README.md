@@ -1,15 +1,10 @@
----
-# Publishes this page at undrstry.codes/docs.
-slug: index
----
-
 # Understory User Guide
 
 Welcome to Understory. This guide explains how Understory works, what you need before starting, what to expect, and where to find documentation for every feature.
 
 ## How Understory works
 
-Understory is an open-source control plane for coding agents. It gives the coding agents already installed on your computer (or server) one fast, unified interface across **desktop**, **web** (`app.undrstry.codes` or local), and **mobile** (iOS and Android).
+Understory is an open-source control plane for coding agents. It gives the coding agents already installed on your computer (or server) one fast, unified interface across **desktop**, **web** (served by your host), and **mobile** (iOS and Android).
 
 ![Desktop, web, and phone clients connect to the Understory server on your host, which drives the coding agents installed there; agents talk directly to your provider](./images/how-it-works.svg)
 
@@ -25,17 +20,17 @@ Understory is an open-source control plane for coding agents. It gives the codin
 
 - **Bring your own subscription or API keys**: Understory does not resell tokens. You need at least **one installed, authenticated provider** on the host machine before starting a thread (Codex via ChatGPT and Google Antigravity can install and sign in directly from Understory).
 - **Code stays on your machine**: Your code and prompts go directly from your host machine to your chosen provider—never through Understory servers.
-- **Your host must stay awake**: Your phone and `app.undrstry.codes` are remote controls. If the host machine sleeps or shuts down, agents pause until it wakes. Use the [background service](./background-service.md) for always-on hosts.
+- **Your host must stay awake**: Your phone and browser are remote controls. If the host machine sleeps or shuts down, agents pause until it wakes. Use the [background service](./background-service.md) for always-on hosts.
 - **Git is optional but unlocks the best features**: Branching, isolated worktrees, turn diffs, and one-click PRs require a Git repository (and a signed-in host CLI or token for PRs/issues).
 - **No local-model focus**: Understory is designed for frontier coding agents (though OpenAI-compatible local endpoints like Ollama can be used for lightweight [text generation](./text-generation.md) like thread titles).
-- **Device vs. server settings**: Appearance, keybinding preferences, and saved PR views live per device; provider configs, thread rules, worktree cleanup, and scheduled tasks live on each server environment (with per-project overrides).
+- **Device vs. server settings**: Appearance, keybinding preferences, and saved issue views live per device; provider configs, thread rules, worktree cleanup, and scheduled tasks live on each server environment (with per-project overrides).
 
 ## Quickstart
 
 1. **Install Understory** on the machine where your agents will run ([Install Understory](./install.md)).
 2. **Set up at least one agent** via the [Welcome page](./welcome-page.md) or **Settings → Providers** (for example, `claude auth login` or `codex login`).
 3. **Open or clone a project** and start a thread ([Working with threads](./thread-sidebar.md)).
-4. **Optional — connect your phone or another computer**: Run `undrstry up` on the host or enable **Undrstry Connect** in **Settings → Sharing & access** ([Remote access](./remote-access.md)).
+4. To pair a phone or another computer, open **Settings → Sharing & access** and [create a pairing link](./remote-access.md#pair-over-a-lan-or-private-network).
 
 ---
 
@@ -43,7 +38,7 @@ Understory is an open-source control plane for coding agents. It gives the codin
 
 ### Getting started
 
-- [Install Understory](./install.md) — Desktop app, `undrstry` CLI, mobile app, WSL, and provider setup.
+- [Install Understory](./install.md) — Source builds, desktop, command line, mobile pairing and provider setup.
 - [Welcome page](./welcome-page.md) — First-run setup and importing existing Claude, Codex, and Pi sessions.
 - [FAQ](./faq.md) — Common questions on pricing, subscriptions, privacy, limits, and troubleshooting.
 - [Threads from older Understory versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
@@ -51,10 +46,10 @@ Understory is an open-source control plane for coding agents. It gives the codin
 ### Everyday workflow
 
 - [Working with threads](./thread-sidebar.md) — Starting threads, scratch threads, pinning, settling, snoozing, archiving, and side chats.
-- [Messages and context](./composer.md) — Composer formatting, attachments, queueing/steering, `@` threads/models, `#` PRs, `/goal`, stash, and rewind.
+- [Messages and context](./composer.md) — Composer formatting, attachments, queueing/steering, `@` threads/models, `/goal`, stash, and rewind.
 - [Permission modes](./permission-modes.md) — Supervised, Auto-accept edits, Auto, Full access, push-hook prompts, and provider differences.
 - [Diffs and workspace files](./diffs.md) — Turn diffs, branch comparisons, commits view, file editor, and inline review comments.
-- [Source control](./source-control.md) — GitHub, GitLab, Forgejo/Gitea, Bitbucket, Azure DevOps, GitCafe, Cursor Origin, Linear issues, PR review guides, stacks, and PR watching.
+- [Source control](./source-control.md) — GitHub, Cursor Origin, local Git, turn diffs and issues in GitHub or Linear.
 - [Activity log](./activity-log.md) — Inspecting tool calls, hiding work logs / Zen mode, and screen reader announcements.
 - [Subagents and delegation](./subagents.md) — Parallel Undrstry-delegated and provider-native subagents.
 - [Context in portable handoffs](./portable-handoffs.md) — How conversation context transfers across provider switches and forks.
@@ -70,7 +65,6 @@ Understory is an open-source control plane for coding agents. It gives the codin
 - [Visual replies and MCP apps](./html-renders.md) — Inline HTML charts/diagrams/mockups and interactive MCP Apps.
 - [SnapShots](./snap-shot.md) — Desktop window capture with accessibility text attached to drafts.
 - [Voice input](./voice-input.md) — On-device, environment, and cloud speech-to-text dictation and transcript cleanup.
-- [Prompt links](./prompt-links.md) — Shareable prefilled draft links and thread links.
 
 ### Projects, automation & customization
 
@@ -80,7 +74,7 @@ Understory is an open-source control plane for coding agents. It gives the codin
 - [Workflows](./workflows.md) — Durable multi-stage TypeScript workflows (Labs) with schedules, webhooks, and approvals.
 - [Text generation models](./text-generation.md) — Fast/cheap API models for titles, commits, PR descriptions, and voice cleanup.
 - [MCP servers and skills](./tools.md) — Adding MCP servers to agent sessions and hiding skills, in `settings.json`.
-- [Appearance and themes](./appearance.md) — Built-in themes, custom palettes/CSS, background images, LaTeX math, and environment themes.
+- [Appearance](./appearance.md) — Light and Dark, composer context, math and motion.
 - [Keybindings](./keybindings.md) — Shortcuts, `keybindings.json` syntax, `when` conditions, and hardware keyboards.
 - [Keyboard focus](./keyboard-focus.md) — Full keyboard workspace navigation (`F6`, sidebar, and settings).
 
@@ -96,10 +90,8 @@ Understory is an open-source control plane for coding agents. It gives the codin
 
 ### Remote, mobile & integrations
 
-- [Remote access](./remote-access.md) — Undrstry Connect, LAN/Tailscale pairing, desktop SSH, multi-route failover, load balancing, and linked environments.
-- [Undrstry Connect troubleshooting](./undrstry-connect-troubleshooting.md) — Diagnosing tunnel, port 7844, DNS, clock, and account errors.
-- [Mobile notifications](./mobile-notifications.md) — Alerts while connected, iOS Live Activities and the Agent Activity widget.
-- [Guest links](./guest-links.md) — Sharing a live thread with a teammate in their browser (no account needed).
+- [Remote access](./remote-access.md) — Pairing over LAN or Tailscale, desktop SSH, multiple routes and linked environments.
+- [Mobile notifications](./mobile-notifications.md) — Alerts on a connected phone.
 - [Outside agents](./outside-agents.md) — Connecting Claude Code, Codex, ChatGPT, or bots to Understory over MCP, plus `undrstry thread` host scripting.
 - [Secrets](./secrets.md) — 1Password CLI references and private in-thread agent secret cards.
 - [1Password service account](./secrets-1password-service-account.md) — Headless 1Password setup with a service account token.
@@ -108,11 +100,10 @@ Understory is an open-source control plane for coding agents. It gives the codin
 ### Operations, monitoring & admin
 
 - [Running Understory in the background](./background-service.md) — Background user service, `service.env`, Linux OOM protection, and `undrstry doctor`.
-- [Updating Understory](./updating.md) — Updating desktop, servers, providers, Stable/Nightly tracks, and restart continuation.
+- [Updating Understory](./updating.md) — Build versions, provider updates and thread recovery.
 - [Usage and limits](./usage.md) — Token/cost tracking, custom model pricing, pooled subscription quotas, CLIProxyAPI hubs, and HTTP quota sources.
 - [Maintenance, power, and diagnostics](./diagnostics.md) — Background activity profiles, keep awake, Diagnostics UI, and `undrstry trace`.
 - [CLI reference (`undrstry`)](./cli.md) — Complete overview of `undrstry` subcommands.
 - [Product usage data and diagnostics](./telemetry.md) — Telemetry opt-outs, agent feedback, mobile diagnostics, and OTLP export.
 - [Triage an issue](./triage.md) — Letting an agent investigate an Understory bug and draft an issue.
-- [Managed policy](./managed-policy.md) — Machine-wide enterprise configuration via JSON, macOS profiles, and Windows GPO/registry.
 - [Open source licenses](./open-source-licenses.md) — Viewing third-party license notices in the app.

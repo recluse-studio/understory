@@ -13,7 +13,7 @@ import {
   environmentThreadShells,
   projectAtomOrNone,
 } from "../../state/threads.ts";
-import { useAppearanceTypography } from "../../ui/fonts.ts";
+import { monoFontFamily } from "../../ui/fonts.ts";
 import { useTheme } from "../../ui/theme.ts";
 import {
   mentionCandidates,
@@ -118,7 +118,6 @@ export function useMentionLinks(
   readonly target: (url: string) => MentionLinkTarget | null;
 } {
   const theme = useTheme();
-  const typography = useAppearanceTypography();
   const { environmentId, threadId } = threadRef;
   const candidates = mentionCandidates(text);
   const sources = useMemo(
@@ -131,7 +130,6 @@ export function useMentionLinks(
   const models = useAtomValue(
     sources.length > 0 ? modelMentionsAtom([environmentId, ...sources].join("\n")) : noModelsAtom,
   );
-  const { regular, medium } = typography.nativeUiFonts;
   return useMemo(() => {
     const skills = mentionedSkills(text, threadSkills);
     const body = flattenThemeColor(
@@ -141,9 +139,9 @@ export function useMentionLinks(
     return {
       linksJson: mentionLinksJson(skills, models, {
         color: (accent) => (accent === undefined ? body : messageChipColor(theme, accent)),
-        fontFamily: medium === regular ? "" : medium,
+        fontFamily: monoFontFamily,
       }),
       target: (url: string) => mentionLinkTarget(url, skills, models),
     };
-  }, [text, threadSkills, models, theme, regular, medium]);
+  }, [text, threadSkills, models, theme]);
 }

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { CollapsibleUserMessageBody } from "./CollapsibleUserMessageBody";
 import { msg, T, useGT, useLocale, useMessages } from "@undrstrytools/client-runtime/en";
 import { m } from "../../i18n/messages";
@@ -13,7 +14,6 @@ import {
 } from "../read-aloud/readAloudFollow";
 import { resolveWorktreeSetupAnchorIndex } from "./worktree-setup-state";
 import { formatDuration } from "@undrstrytools/shared/orchestrationTimingCopy";
-import { proseFontFamily } from "@undrstrytools/shared/understoryMobile";
 import { Sheet } from "../../components/ui/Sheet";
 import { ListActionRow } from "../../components/ui/ListActionRow";
 import { ListSection } from "../../components/ui/ListSection";
@@ -101,7 +101,7 @@ import type { ToolCallVisibility } from "@undrstrytools/contracts/settings";
 import { encodeComposerContextFragment } from "@undrstrytools/shared/composerContextClipboard";
 import {
   hasThreadLinks,
-  hostedThreadLink,
+  threadLinkHref,
   parseThreadLinkHref,
   threadLinkRefs,
 } from "@undrstrytools/shared/threadLinks";
@@ -258,7 +258,8 @@ import {
   type LayoutVariant,
 } from "../../lib/layout";
 import { uuidv4 } from "../../lib/uuid";
-import { resolveNativeMarkdownTypography } from "../../lib/appearancePreferences";
+import { nativeMarkdownTypography } from "../../lib/typography";
+import { monoFontFamily, readingFontFamily } from "../../lib/fontFamilies";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { PierreEntryIcon } from "../../components/PierreEntryIcon";
 import {
@@ -500,8 +501,8 @@ function UserMessageCopyButton(props: {
       onBeforeCopy={props.onBeforeCopy}
       onCopy={props.onCopy}
       tintColor={props.tintColor}
-      buttonSize={28}
-      iconSize={13}
+      buttonSize={WORKSPACE.touch}
+      iconSize={WORKSPACE.icon}
     />
   );
 }
@@ -578,12 +579,8 @@ function AssistantForkButton(props: {
           })
           .finally(() => setBusy(false));
       }}
-      className="h-7 w-7 items-center justify-center disabled:opacity-40"
-      style={
-        Platform.OS === "android"
-          ? { width: props.buttonSize, height: props.buttonSize }
-          : undefined
-      }
+      className="items-center justify-center rounded-full disabled:opacity-40"
+      style={{ width: props.buttonSize, height: props.buttonSize }}
     >
       {busy ? (
         <AppActivityIndicator size="small" />
@@ -618,12 +615,8 @@ function AssistantShareButton(props: {
           console.error("Failed to share response.", cause),
         );
       }}
-      className="h-7 w-7 items-center justify-center"
-      style={
-        Platform.OS === "android"
-          ? { width: props.buttonSize, height: props.buttonSize }
-          : undefined
-      }
+      className="items-center justify-center rounded-full"
+      style={{ width: props.buttonSize, height: props.buttonSize }}
     >
       <SymbolView
         name="square.and.arrow.up"
@@ -982,7 +975,7 @@ function MessageAttachmentFile(props: {
             accessibilityLabel={gt`Download ${{ name: attachment.name }}`}
             accessibilityState={{ disabled, busy: opening }}
             disabled={disabled}
-            className="mr-1 min-h-11 w-11 items-center justify-center rounded-lg active:bg-subtle disabled:opacity-40"
+            className="mr-1 min-h-touch w-touch items-center justify-center rounded-lg active:bg-subtle disabled:opacity-40"
             onPress={() => shareFile(sourceIdentifier)}
           >
             <SymbolView name="arrow.down" size={16} tintColorClassName="accent-foreground-muted" />
@@ -1084,7 +1077,7 @@ function UserMessageMedia(props: {
   ];
   return collage ? (
     <View
-      className="overflow-hidden rounded-[20px] bg-border"
+      className="overflow-hidden rounded-xl bg-border"
       style={{ width: 320, maxWidth: "100%", alignSelf: "flex-end", gap: StyleSheet.hairlineWidth }}
     >
       {media.length === 3 ? (
@@ -1110,7 +1103,7 @@ function UserMessageMedia(props: {
             </View>
           ))
       )}
-      <View pointerEvents="none" className="absolute inset-0 rounded-[20px] border border-border" />
+      <View pointerEvents="none" className="absolute inset-0 rounded-xl border border-border" />
     </View>
   ) : (
     <View className="items-end gap-2">
@@ -1118,14 +1111,11 @@ function UserMessageMedia(props: {
         <View
           // oxlint-disable-next-line react/no-array-index-key -- delivery re-ids attachments; a new key would remount the media
           key={index}
-          className="overflow-hidden rounded-[20px]"
+          className="overflow-hidden rounded-xl"
           style={{ width: item.image ? undefined : 320, maxWidth: "100%" }}
         >
           {item.content}
-          <View
-            pointerEvents="none"
-            className="absolute inset-0 rounded-[20px] border border-border"
-          />
+          <View pointerEvents="none" className="absolute inset-0 rounded-xl border border-border" />
         </View>
       ))}
     </View>
@@ -1227,7 +1217,7 @@ function UserMessageVideo(props: {
       source={source}
       thumbnailKey={JSON.stringify(["user-message-video", props.messageId, props.index])}
       onPlaybackStart={props.onPlaybackStart}
-      borderRadius={20}
+      borderRadius={WORKSPACE.radius.panel}
     />
   );
 }
@@ -1622,7 +1612,7 @@ function MarkdownDetailsFold(props: {
         accessibilityLabel={props.summary}
         accessibilityState={{ expanded }}
         hitSlop={4}
-        className="min-h-10 flex-row items-center gap-2 py-2"
+        className="min-h-touch flex-row items-center gap-2 py-2"
         onPress={() => {
           void Haptics.selectionAsync();
           setExpanded((value) => !value);
@@ -1644,8 +1634,6 @@ function MarkdownDetailsFold(props: {
 }
 
 function useMarkdownStyles(): MarkdownStyleSets {
-  const { appearance, fontFamilies, monoFontFamily } = useAppearancePreferences();
-  const nativeMarkdownTypography = resolveNativeMarkdownTypography(appearance.baseFontSize);
   const theme = useUniwindTheme();
   const markdownBodyColor = theme["--color-md-body"];
   const markdownStrongColor = theme["--color-md-strong"];
@@ -1665,10 +1653,6 @@ function useMarkdownStyles(): MarkdownStyleSets {
   const markdownUserCodeText = theme["--color-md-user-code-text"];
   const markdownUserInlineCodeText = theme["--color-user-bubble-foreground-muted"];
   const markdownUserFenceBg = theme["--color-md-user-fence-bg"];
-  const regularFontFamily = fontFamilies.regular;
-  const boldFontFamily = fontFamilies.bold;
-  // Agent prose is set in the serif; the user's own messages keep the interface font.
-  const proseFamily = proseFontFamily(Platform.OS);
 
   return {
     user: {
@@ -1688,9 +1672,9 @@ function useMarkdownStyles(): MarkdownStyleSets {
         fontSize: nativeMarkdownTypography.fontSize,
         lineHeight: nativeMarkdownTypography.lineHeight,
         headingFontSizes: nativeMarkdownTypography.headingFontSizes,
-        fontFamily: regularFontFamily,
-        headingFontFamily: boldFontFamily,
-        boldFontFamily,
+        fontFamily: readingFontFamily,
+        headingFontFamily: readingFontFamily,
+        boldFontFamily: readingFontFamily,
         monoFontFamily,
       },
     },
@@ -1711,9 +1695,9 @@ function useMarkdownStyles(): MarkdownStyleSets {
         fontSize: nativeMarkdownTypography.fontSize,
         lineHeight: nativeMarkdownTypography.lineHeight,
         headingFontSizes: nativeMarkdownTypography.headingFontSizes,
-        fontFamily: proseFamily,
-        headingFontFamily: proseFamily,
-        boldFontFamily: proseFamily,
+        fontFamily: readingFontFamily,
+        headingFontFamily: readingFontFamily,
+        boldFontFamily: readingFontFamily,
         monoFontFamily,
       },
     },
@@ -1745,7 +1729,7 @@ function AgentMessageFoldHeader(props: {
       }
       accessibilityState={{ expanded: props.expanded }}
       hitSlop={4}
-      className="min-h-10 flex-row items-center gap-1.5 px-3.5 py-2"
+      className="min-h-touch flex-row items-center gap-1.5 px-3.5 py-2"
       onPress={() => {
         void Haptics.selectionAsync();
         props.onToggle();
@@ -1837,7 +1821,7 @@ function ThreadAutomationMessageRow(props: {
   return (
     <View className="mb-2 items-end">
       <View
-        className="min-w-0 rounded-[20px]"
+        className="min-w-0 rounded-xl"
         style={{
           backgroundColor: props.bubbleColor,
           maxWidth: props.bubbleMaxWidth,
@@ -1852,7 +1836,7 @@ function ThreadAutomationMessageRow(props: {
           }
           accessibilityState={{ expanded: props.expanded }}
           hitSlop={4}
-          className="min-h-10 flex-row items-center gap-1.5 px-3.5 py-2"
+          className="min-h-touch flex-row items-center gap-1.5 px-3.5 py-2"
           onPress={() => {
             void Haptics.selectionAsync();
             props.onToggle();
@@ -1959,7 +1943,7 @@ function RunFoldWorking(props: {
   const messages = useMessages();
   return (
     <View
-      className="min-h-11 min-w-0 flex-1 flex-row items-center"
+      className="min-h-touch min-w-0 flex-1 flex-row items-center"
       style={{ minHeight: Math.max(TURN_FOLD_HEIGHT - 3.5, props.rowSizing.estimatedRowHeight) }}
     >
       <Text
@@ -2027,7 +2011,7 @@ function RunFoldButton({
         accessibilityState={{ expanded: entry.expanded, busy: loading }}
         onPress={toggle}
         hitSlop={4}
-        className="min-h-11 min-w-0 flex-1 flex-row items-center gap-2"
+        className="min-h-touch min-w-0 flex-1 flex-row items-center gap-2"
         style={{ minHeight: Math.max(TURN_FOLD_HEIGHT - 3.5, rowSizing.estimatedRowHeight) }}
       >
         <Text
@@ -2129,7 +2113,7 @@ function renderFeedEntry(
     return (
       <View className="mb-1 flex-row items-center border-b border-border-subtle px-2">
         <View
-          className="min-h-11 min-w-0 flex-1 flex-row items-center"
+          className="min-h-touch min-w-0 flex-1 flex-row items-center"
           style={{
             minHeight: Math.max(TURN_FOLD_HEIGHT - 3.5, props.workRowSizing.estimatedRowHeight),
           }}
@@ -2274,7 +2258,6 @@ function renderFeedEntry(
         toolSourceKey={entry.toolSourceKey}
         summaryToolIcon={entry.summaryToolIcon}
         hasFailure={entry.hasFailure}
-        shimmer={entry.shimmer}
         thought={entry.thought}
         onToggle={() => props.onToggleWorkGroup(entry.groupId, entry.id)}
       />
@@ -2555,7 +2538,7 @@ function renderFeedEntry(
           ) : null}
           {hasBubble ? (
             <View
-              className="min-w-0 rounded-[20px]"
+              className="min-w-0 rounded-xl"
               style={{
                 backgroundColor: userBubbleColor,
                 maxWidth: props.duoColumns ? "85%" : props.userBubbleMaxWidth,
@@ -2734,14 +2717,14 @@ function renderFeedEntry(
                   accessibilityRole="button"
                   accessibilityLabel={m(msg("Edit pending message"))}
                   hitSlop={8}
-                  className="size-7 items-center justify-center"
+                  className="size-touch items-center justify-center rounded-full"
                   onPress={() => {
                     if (entry.pendingMessage && props.onEditPendingMessage) {
                       props.onEditPendingMessage(entry.pendingMessage);
                     }
                   }}
                 >
-                  <SymbolView name="pencil" size={14} tintColor={iconSubtleColor} />
+                  <SymbolView name="pencil" size={WORKSPACE.icon} tintColor={iconSubtleColor} />
                 </Pressable>
               ) : null}
               {presentation.text.trim().length > 0 ? (
@@ -3103,7 +3086,7 @@ function ThreadFeedPlaceholder(props: {
       }}
     >
       <View className="max-w-[320px] items-center gap-2">
-        <Text className="text-center font-undrstry-bold text-lg text-foreground">
+        <Text className="font-prose text-center font-undrstry-bold text-lg text-foreground">
           {props.title}
         </Text>
         <Text className="text-center text-sm leading-normal text-foreground-secondary">
@@ -3291,9 +3274,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
   const workRowCopyRef = useRef<WorkRowCopyCoordinator | null>(null);
   const headerMaterialVisibleRef = useRef(false);
   const { width: windowWidth, fontScale } = useWindowDimensions();
-  const { appearance } = useAppearancePreferences();
   const workRowSizing = deriveThreadWorkLogSizing({
-    baseFontSize: appearance.baseFontSize,
     fontScale,
   });
   const settledPaneWidth = useWorkspaceSettledContentWidth();
@@ -3438,13 +3419,12 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
 
   const theme = useUniwindTheme();
   const iconSubtleColor = theme["--color-icon-subtle"];
-  const { buttonSize: androidButtonSize, smallIconSize: androidIconSize } =
-    useAndroidControlSizing();
+  const { buttonSize: androidButtonSize, iconSize: androidIconSize } = useAndroidControlSizing();
   const replyActionSize = useMemo(
     () =>
       Platform.OS === "android"
         ? { button: androidButtonSize, icon: androidIconSize }
-        : { button: 28, icon: 13 },
+        : { button: WORKSPACE.touch, icon: WORKSPACE.icon },
     [androidButtonSize, androidIconSize],
   );
   const screenColor = theme["--color-screen"];
@@ -3756,7 +3736,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
         if (actionId === "open-thread") onMarkdownLinkPress(href);
         else if (actionId === "copy-thread-link") {
           cancelPendingWorkRowCopy();
-          copyTextWithHaptic(hostedThreadLink(thread));
+          copyTextWithHaptic(threadLinkHref(thread));
         }
         return;
       }

@@ -13,10 +13,6 @@ export const PIERRE_TREE_UNSAFE_CSS = `
   [data-truncate-marker] { display: none; }
   button[data-type='item'], button[data-type='item']::before { border-radius: var(--radius-md); }
   svg[data-icon-name='undrstry-tree-icon-loading'] { opacity: 0.6; }
-  @media (prefers-reduced-motion: no-preference) {
-    svg[data-icon-name='undrstry-tree-icon-loading'] { animation: undrstry-tree-spin 1s linear infinite; }
-  }
-  @keyframes undrstry-tree-spin { to { transform: rotate(360deg); } }
 `;
 
 export function pierreTreeStyle(colorScheme: "light" | "dark"): CSSProperties {

@@ -1,3 +1,4 @@
+import { providerClients } from "@undrstrytools/client-runtime/provider-clients";
 import { useAtomValue } from "@effect/atom-react";
 import type {
   AgentSessionProjectCandidate,
@@ -46,11 +47,9 @@ import {
 } from "@undrstrytools/client-runtime/en";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 
-import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
 import { isElectron } from "../../env";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
-import { PRIVACY_POLICY_URL } from "../../legalLinks";
 import { workspaceAreaProps } from "../../lib/workspaceFocus";
 import { completeOnboarding } from "../../onboarding/firstRun";
 import {
@@ -109,7 +108,6 @@ import {
   SetupAgentRow,
   useWelcomeSetup,
 } from "./WelcomeAgentSetup";
-import { ACPRegistryIcon } from "../Icons";
 import { Button, InlineButton } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
@@ -399,16 +397,8 @@ function TelemetryNotice() {
   return (
     <p className="mt-auto pt-12 text-2xs leading-relaxed text-muted-foreground/70">
       <T>
-        Understory collects pseudonymous product usage data to improve the app. To opt out, see the{" "}
-        <a
-          className="underline decoration-current/40 underline-offset-2 hover:text-muted-foreground"
-          href={PRIVACY_POLICY_URL}
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          privacy policy
-        </a>
-        .
+        Understory collects pseudonymous usage data to improve the app. To opt out, set{" "}
+        <code>DO_NOT_TRACK=1</code> on the computer running Understory before starting it.
       </T>
     </p>
   );
@@ -425,7 +415,7 @@ function WelcomeSection({
   return (
     <section className="grid gap-x-10 border-b border-border/60 py-4 sm:grid-cols-[6rem_minmax(0,1fr)]">
       <div className="flex items-center justify-between gap-2 sm:flex-col sm:items-start sm:justify-start">
-        <h2 className="text-sm leading-10 text-muted-foreground">{title}</h2>
+        <h2 className="text-base leading-10 text-muted-foreground">{title}</h2>
       </div>
       <div className="min-w-0">{children}</div>
     </section>
@@ -463,7 +453,12 @@ function useWelcomeAgents(environmentId: EnvironmentId) {
   return {
     providers,
     serverConfig,
-    ...groupWelcomeAgents(providers, serverConfig?.settings, agentName, () => true),
+    ...groupWelcomeAgents(
+      providers,
+      serverConfig?.settings,
+      agentName,
+      (provider) => providerClients.get(provider.driver) !== undefined,
+    ),
   };
 }
 
@@ -508,7 +503,6 @@ function AgentsSection({
     setMoreOpen(true);
   }
   const showMore = moreOpen ?? false;
-  const acpAllowed = true;
   const settings = serverConfig?.settings;
   const stateOf = (provider: ServerProvider) => welcomeAgentState(provider, settings);
   const stepOf = (provider: ServerProvider) => {
@@ -678,9 +672,7 @@ function AgentsSection({
       ? gt`This connection cannot control terminals.`
       : null,
     !canManageProviders &&
-    (acpAllowed ||
-      toSetUp.length > 0 ||
-      everyAgent.some((provider) => stateOf(provider) === "disabled"))
+    (toSetUp.length > 0 || everyAgent.some((provider) => stateOf(provider) === "disabled"))
       ? gt`This connection cannot manage agents.`
       : null,
   ].filter((note) => note !== null);
@@ -752,7 +744,7 @@ function AgentsSection({
             </p>
           ))}
           <Collapsible open={showMore} onOpenChange={setMoreOpen}>
-            <CollapsibleTrigger className="group flex min-h-10 w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+            <CollapsibleTrigger className="group flex w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
               <RowIcon>
                 <PlusIcon className="size-4" />
               </RowIcon>
@@ -764,7 +756,7 @@ function AgentsSection({
               >
                 {listsAgents ? gt`Add more agents` : gt`Set up an agent`}
               </span>
-              {showMore ? null : <AgentLogoStack providers={available} acp={acpAllowed} />}
+              {showMore ? null : <AgentLogoStack providers={available} />}
               <ChevronDownIcon className="ml-auto size-4 text-muted-foreground group-data-panel-open:rotate-180" />
             </CollapsibleTrigger>
             <CollapsiblePanel>
@@ -779,23 +771,11 @@ function AgentsSection({
                   />
                 ))}
               </div>
-              {acpAllowed ? (
-                <div className="flex min-h-9 items-center gap-3">
-                  <RowIcon>
-                    <ACPRegistryIcon className="size-4" />
-                  </RowIcon>
-                  <span className="min-w-0 flex-1 text-sm text-muted-foreground">
-                    <T>More agents in the ACP Registry</T>
-                  </span>
-                  <Button
-                    size="xs"
-                    variant="outline"
-                    disabled={!canManageProviders}
-                    onClick={() => setAddingProvider(true)}
-                  >
-                    <T>Browse</T>
-                  </Button>
-                </div>
+              {canManageProviders ? (
+                <Button size="xs" variant="outline" onClick={() => setAddingProvider(true)}>
+                  <PlusIcon className="size-3.5" />
+                  <T>Add provider</T>
+                </Button>
               ) : null}
             </CollapsiblePanel>
           </Collapsible>
@@ -818,7 +798,6 @@ function AgentsSection({
               open
               environmentId={environmentId}
               environmentLabel={label}
-              showMoreProviders
               onOpenChange={setAddingProvider}
               offerChatGptAccount={false}
               onCreated={(_instanceId, driver) => {
@@ -835,14 +814,8 @@ function AgentsSection({
 }
 
 // A quiet preview of what the fold holds; the names are inside it.
-function AgentLogoStack({
-  providers,
-  acp,
-}: {
-  readonly providers: ReadonlyArray<ServerProvider>;
-  readonly acp: boolean;
-}) {
-  if (providers.length === 0 && !acp) return null;
+function AgentLogoStack({ providers }: { readonly providers: ReadonlyArray<ServerProvider> }) {
+  if (providers.length === 0) return null;
   return (
     <span className="flex items-center gap-2 opacity-60 grayscale" aria-hidden>
       {providers.slice(0, 6).map((provider) => (
@@ -853,7 +826,6 @@ function AgentLogoStack({
           iconClassName="size-3.5"
         />
       ))}
-      {acp ? <ACPRegistryIcon className="size-3.5" /> : null}
     </span>
   );
 }
@@ -1216,11 +1188,6 @@ function AgentInstallTerminal({
   const { agent, command, cwd, environmentId, keybindings, providerInstanceId } = session;
   const canOperateTerminal = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
   const gt = useGT();
-  const [advancedTypography] = useLocalStorage(
-    TYPOGRAPHY_ADVANCED_STORAGE_KEY,
-    false,
-    Schema.Boolean,
-  );
   const openTerminal = useAtomCommand(terminalEnvironment.open, { reportFailure: false });
   const writeTerminal = useAtomCommand(terminalEnvironment.write, { reportFailure: false });
   const closeTerminal = useAtomCommand(terminalEnvironment.close, { reportFailure: false });
@@ -1375,7 +1342,6 @@ function AgentInstallTerminal({
             terminalLabel={gt`Set up ${{ agent }}`}
             cwd={cwd}
             providerInstanceId={providerInstanceId}
-            advancedTypography={advancedTypography}
             onSessionExited={onClose}
             autoFocus
             visible

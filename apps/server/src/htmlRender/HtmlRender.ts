@@ -7,7 +7,6 @@ import {
   clampHtmlRenderHeight,
   HTML_RENDER_COLUMN_WIDTH,
   HTML_RENDER_MAX_TITLE_LENGTH,
-  HTML_RENDER_MEASURE_FONTS,
   HTML_RENDER_MEASURE_WIDTHS,
   htmlRenderTheme,
   htmlRenderThemeFragment,
@@ -474,7 +473,7 @@ const MAX_CONCURRENT_BROWSERS = 2;
 const MEASURE_TIMEOUT = "6 seconds";
 
 const MEASURE_FRAGMENT = htmlRenderThemeFragment(
-  htmlRenderTheme(UNDRSTRY_CODE_DARK_THEME_COLORS, "dark", HTML_RENDER_MEASURE_FONTS),
+  htmlRenderTheme(UNDRSTRY_CODE_DARK_THEME_COLORS, "dark"),
 );
 
 const make = Effect.gen(function* () {
@@ -697,7 +696,6 @@ const make = Effect.gen(function* () {
     const baseTheme = htmlRenderTheme(
       appearance === "light" ? UNDRSTRY_CODE_LIGHT_THEME_COLORS : UNDRSTRY_CODE_DARK_THEME_COLORS,
       appearance,
-      HTML_RENDER_MEASURE_FONTS,
     );
     const theme =
       viewerTheme?.appearance === appearance

@@ -21,7 +21,7 @@ import {
   DialogPopup,
   DialogTitle,
 } from "../ui/dialog";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import {
   initialWizardStep,
   initialTargetSelection,
@@ -157,11 +157,8 @@ export function BrowserImportWizard({
           <BlockedStep
             source={source}
             reason={step.reason}
-            message={step.message}
             onClose={onClose}
-            onRetry={
-              step.message === undefined && isRetryableReason(step.reason) ? runImport : undefined
-            }
+            onRetry={isRetryableReason(step.reason) ? runImport : undefined}
           />
         ) : (
           <ConfigureStep
@@ -503,7 +500,7 @@ function ImportingStep() {
       </DialogHeader>
       <DialogPanel>
         <div className="flex items-center gap-3 py-2">
-          <Spinner size="md" tone="muted" />
+          <BusyMark size="md" tone="muted" />
           <span className="text-sm text-muted-foreground">
             <T>Importing…</T>
           </span>
@@ -537,7 +534,7 @@ function CheckingStep({
       </DialogHeader>
       <DialogPanel>
         <div className="flex items-center gap-3 py-2">
-          <Spinner size="md" tone="muted" />
+          <BusyMark size="md" tone="muted" />
           <span className="text-sm text-muted-foreground">
             {check === "fullDiskAccess" ? gt`Checking access…` : gt`Checking…`}
           </span>
@@ -623,13 +620,11 @@ function DoneStep({
 function BlockedStep({
   source,
   reason,
-  message,
   onClose,
   onRetry,
 }: {
   readonly source: BrowserImportSource;
   readonly reason: keyof typeof BROWSER_IMPORT_FAILURE_COPY;
-  readonly message: string | undefined;
   readonly onClose: () => void;
   readonly onRetry: (() => void) | undefined;
 }) {
@@ -642,9 +637,7 @@ function BlockedStep({
             Couldn&rsquo;t import from <Var>{source.name}</Var>
           </T>
         </DialogTitle>
-        <DialogDescription>
-          {message ?? browserImportFailureMessage(reason, messages)}
-        </DialogDescription>
+        <DialogDescription>{browserImportFailureMessage(reason, messages)}</DialogDescription>
       </DialogHeader>
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>

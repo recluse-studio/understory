@@ -19,42 +19,20 @@ import {
   type GhosttyCellMetrics,
 } from "./renderer";
 import symbolsFontUrl from "./fonts/SymbolsNerdFontMono-Regular.woff2?url";
-import { isMonospaceFamily } from "../../appearanceFonts";
 import { observeResize } from "../../lib/observeResize";
 import { msg, onCurrentMessagesChange } from "@undrstrytools/client-runtime/en";
 import { m } from "../../i18n/messages";
 
-const DEFAULT_TERMINAL_FONT_SIZE = 12;
-const MIN_TERMINAL_FONT_SIZE = 6;
-const MAX_TERMINAL_FONT_SIZE = 32;
-const TERMINAL_GLYPH_FALLBACKS =
-  '"Symbols Nerd Font Mono", "Symbols Nerd Font", "JetBrainsMono Nerd Font", ' +
-  '"JetBrainsMono NF", "FiraCode Nerd Font", "Hack Nerd Font", "MesloLGS NF", ' +
-  '"CaskaydiaCove Nerd Font", "PowerlineSymbols", monospace';
-// The platform's own monospace faces; concrete names only, because an
-// unknown keyword (like ui-monospace) makes canvas font shorthand parsing
-// reject the whole string.
-const DEFAULT_TERMINAL_FONT_FAMILY =
-  '"SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", ' + TERMINAL_GLYPH_FALLBACKS;
+// Canvas rejects some generic family keywords. Keep the concrete platform faces first
+// and use the symbol-only font for private-use terminal glyphs.
+const TERMINAL_FONT_FAMILY =
+  '"SF Mono", SFMono-Regular, Menlo, Consolas, "Symbols Nerd Font Mono", monospace';
 const CONTENT_PADDING = 4;
 const MIN_SCROLLBAR_THUMB_HEIGHT = 18;
 const CURSOR_BLINK_INTERVAL_MS = 500;
 const TERMINAL_LINK_HOVER_DELAY_MS = 250;
 /** End an unterminated synchronized update instead of freezing the last frame. */
 const SYNCHRONIZED_OUTPUT_RENDER_TIMEOUT_MS = 500;
-const TERMINAL_FONT_LOAD_TEXT = "iMW0@# .";
-const TERMINAL_FONT_LOAD_VARIANTS = [
-  "normal 400",
-  "normal 700",
-  "italic 400",
-  "italic 700",
-] as const;
-
-export interface GhosttyTerminalFont {
-  readonly family?: string;
-  readonly size?: number;
-}
-
 let symbolsFontLoad: Promise<void> | null = null;
 
 function ensureTerminalSymbolsFont(): Promise<void> {
@@ -63,65 +41,15 @@ function ensureTerminalSymbolsFont(): Promise<void> {
     try {
       const face = new FontFace("Symbols Nerd Font Mono", `url(${symbolsFontUrl})`);
       document.fonts.add(await face.load());
-    } catch {}
+    } catch (error) {
+      console.warn("Could not load terminal symbols", error);
+    }
   })();
   return symbolsFontLoad;
 }
 
-function quoteTerminalFontFamilies(list: string): string {
-  return list
-    .split(",")
-    .map((name) => {
-      const bare = name.trim();
-      if (bare.length === 0) return "";
-      if (/^(['"]).*\1$/.test(bare)) return bare;
-      if (/^[a-zA-Z][a-zA-Z0-9-]*$/.test(bare)) return bare;
-      return `"${bare.replaceAll('"', "")}"`;
-    })
-    .filter((name) => name.length > 0)
-    .join(", ");
-}
-
-function uncheckedTerminalFontFamily(family?: string): string {
-  const custom = family === undefined ? "" : quoteTerminalFontFamilies(family);
-  return custom.length === 0
-    ? DEFAULT_TERMINAL_FONT_FAMILY
-    : `${custom}, ${TERMINAL_GLYPH_FALLBACKS}`;
-}
-
-function terminalFontFamily(family?: string): string {
-  // Quote non-ident names ("3270 Nerd Font", "M+ 1m"): an unquoted one makes
-  // the whole canvas font string invalid and the assignment silently no-ops.
-  const custom = family === undefined ? "" : quoteTerminalFontFamilies(family);
-  if (custom.length === 0) return DEFAULT_TERMINAL_FONT_FAMILY;
-  if (!isMonospaceFamily(custom)) return DEFAULT_TERMINAL_FONT_FAMILY;
-  return uncheckedTerminalFontFamily(custom);
-}
-
-async function loadTerminalFontFamily(
-  family: string | undefined,
-  size: number,
-  environment?: {
-    readonly load: (font: string, text: string) => Promise<unknown>;
-    readonly resolve: (family: string | undefined) => string;
-  },
-): Promise<string> {
-  const candidate = uncheckedTerminalFontFamily(family);
-  const load =
-    environment?.load ?? ((font: string, text: string) => document.fonts.load(font, text));
-  try {
-    await Promise.all(
-      TERMINAL_FONT_LOAD_VARIANTS.map((variant) =>
-        load(`${variant} ${size}px ${candidate}`, TERMINAL_FONT_LOAD_TEXT),
-      ),
-    );
-  } catch {}
-  return (environment?.resolve ?? terminalFontFamily)(family);
-}
-
-function terminalFontSize(size?: number): number {
-  if (size === undefined || !Number.isFinite(size)) return DEFAULT_TERMINAL_FONT_SIZE;
-  return Math.max(MIN_TERMINAL_FONT_SIZE, Math.min(MAX_TERMINAL_FONT_SIZE, Math.round(size)));
+function terminalFontSize(reference: HTMLElement): number {
+  return Math.max(12, Number.parseFloat(getComputedStyle(reference).fontSize) || 14);
 }
 
 function shouldBlinkTerminalCursor(state: {
@@ -542,7 +470,6 @@ export interface GhosttySelectionPosition {
 
 export interface GhosttyTerminalSurfaceOptions {
   readonly theme: GhosttyTheme;
-  readonly font?: GhosttyTerminalFont;
   /** Read after font and WASM loading. */
   readonly visible?: boolean;
   readonly onData: (data: string) => void;
@@ -583,11 +510,7 @@ export class GhosttyTerminalSurface {
   private visible: boolean;
   private hasSize = false;
   private metrics: GhosttyCellMetrics;
-  private fontFamily: string;
-  private requestedFontFamily: string | undefined;
   private fontSize: number;
-  private fontEpoch = 0;
-  private pendingFontEpoch: number | null = null;
   private readonly stopObservingResize: () => void;
   private readonly scrollbarThumb: HTMLDivElement;
   private snapshot: GhosttySnapshot | null = null;
@@ -678,13 +601,14 @@ export class GhosttyTerminalSurface {
   private constructor(
     mount: HTMLElement,
     canvas: HTMLCanvasElement,
+    fontReference: HTMLSpanElement,
     input: HTMLTextAreaElement,
     scrollbar: HTMLDivElement,
     scrollbarThumb: HTMLDivElement,
     context: CanvasRenderingContext2D,
     core: GhosttyTerminalCore,
     metrics: GhosttyCellMetrics,
-    fontFamily: string,
+    fontSize: number,
     options: GhosttyTerminalSurfaceOptions,
     private readonly stopObservingI18n: () => void,
   ) {
@@ -700,16 +624,25 @@ export class GhosttyTerminalSurface {
     this.options = options;
     this.visible = options.visible ?? true;
     this.theme = options.theme;
-    this.fontFamily = fontFamily;
-    this.requestedFontFamily = options.font?.family;
-    this.fontSize = terminalFontSize(options.font?.size);
+    this.fontSize = fontSize;
     this.installEvents();
     // The input is mounted before the core loads, so focus can land before the listeners.
     this.focused = document.activeElement === input;
     this.watchDevicePixelRatio();
     this.reducedMotionMedia?.addEventListener("change", this.onReducedMotionChange);
     document.fonts.addEventListener("loadingdone", this.onFontsLoaded);
-    this.stopObservingResize = observeResize(mount, () => this.fit());
+    const stopObserving = observeResize([mount, fontReference], () => {
+      const size = terminalFontSize(fontReference);
+      if (size === this.fontSize) this.fit();
+      else {
+        this.fontSize = size;
+        this.applyFontMetrics();
+      }
+    });
+    this.stopObservingResize = () => {
+      stopObserving();
+      fontReference.remove();
+    };
   }
 
   static async create(
@@ -745,7 +678,11 @@ export class GhosttyTerminalSurface {
       scrollbar.setAttribute("aria-label", m(msg("Terminal scrollback")));
     };
     updateAccessibleNames();
-    mount.replaceChildren(canvas, input, scrollbar);
+    // Text-only zoom can change a cell's size without resizing the terminal pane.
+    const fontReference = document.createElement("span");
+    fontReference.style.cssText =
+      "position:absolute;top:0;left:0;visibility:hidden;font-size:var(--font-size-code,0.875rem);width:1em;height:0;";
+    mount.replaceChildren(canvas, input, scrollbar, fontReference);
 
     const context = canvas.getContext("2d", { alpha: false });
     if (!context) throw new Error("Canvas 2D is unavailable");
@@ -753,13 +690,9 @@ export class GhosttyTerminalSurface {
     context.fillRect(0, 0, canvas.width, canvas.height);
     const stopObservingI18n = onCurrentMessagesChange(updateAccessibleNames);
     try {
-      const fontSize = terminalFontSize(options.font?.size);
-      try {
-        // Load bundled fonts before measuring; fallback metrics would size the wrong grid.
-        await ensureTerminalSymbolsFont();
-      } catch {}
-      const fontFamily = await loadTerminalFontFamily(options.font?.family, fontSize);
-      const metrics = measureGhosttyCell(context, fontSize, fontFamily);
+      await ensureTerminalSymbolsFont();
+      const fontSize = terminalFontSize(fontReference);
+      const metrics = measureGhosttyCell(context, fontSize, TERMINAL_FONT_FAMILY);
       const grid = terminalGridSize(
         mount.clientWidth,
         mount.clientHeight,
@@ -777,13 +710,14 @@ export class GhosttyTerminalSurface {
       const surface = new GhosttyTerminalSurface(
         mount,
         canvas,
+        fontReference,
         input,
         scrollbar,
         scrollbarThumb,
         context,
         core,
         metrics,
-        fontFamily,
+        fontSize,
         options,
         stopObservingI18n,
       );
@@ -856,23 +790,8 @@ export class GhosttyTerminalSurface {
     return Math.ceil(rows * this.metrics.height + CONTENT_PADDING * 2);
   }
 
-  async setFont(font: GhosttyTerminalFont): Promise<void> {
-    if (this.disposed) return;
-    const fontSize = terminalFontSize(font.size);
-    // Commit fields with loaded metrics; the epoch makes the newest overlapping call win.
-    const epoch = ++this.fontEpoch;
-    this.pendingFontEpoch = epoch;
-    const fontFamily = await loadTerminalFontFamily(font.family, fontSize);
-    if (this.disposed || epoch !== this.fontEpoch) return;
-    this.pendingFontEpoch = null;
-    this.fontFamily = fontFamily;
-    this.requestedFontFamily = font.family;
-    this.fontSize = fontSize;
-    this.applyFontMetrics();
-  }
-
   private applyFontMetrics(): void {
-    this.metrics = measureGhosttyCell(this.context, this.fontSize, this.fontFamily);
+    this.metrics = measureGhosttyCell(this.context, this.fontSize, TERMINAL_FONT_FAMILY);
     this.core.resize(this.cols, this.rows, this.metrics.width, this.metrics.height);
     this.inputLeft = -1;
     this.inputTop = -1;
@@ -891,15 +810,7 @@ export class GhosttyTerminalSurface {
 
   private readonly onFontsLoaded = () => {
     if (this.disposed) return;
-    // Explicit loads validate and apply the newest request; ignore their events for the old face.
-    if (this.pendingFontEpoch !== null) return;
-    const fontFamily = terminalFontFamily(this.requestedFontFamily);
-    if (fontFamily !== this.fontFamily) {
-      this.fontFamily = fontFamily;
-      this.applyFontMetrics();
-      return;
-    }
-    const metrics = measureGhosttyCell(this.context, this.fontSize, this.fontFamily);
+    const metrics = measureGhosttyCell(this.context, this.fontSize, TERMINAL_FONT_FAMILY);
     if (
       metrics.width === this.metrics.width &&
       metrics.height === this.metrics.height &&
@@ -2142,7 +2053,7 @@ export class GhosttyTerminalSurface {
       snapshot: this.snapshot,
       metrics: this.metrics,
       fontSize: this.fontSize,
-      fontFamily: this.fontFamily,
+      fontFamily: TERMINAL_FONT_FAMILY,
       padding: CONTENT_PADDING,
       originY: this.originY,
       forceFull: this.forceFullRender,

@@ -146,12 +146,18 @@ class UndrstryReviewDiffView(context: Context) : FrameLayout(context) {
 
   fun setStyleJson(value: String) {
     if (value.isBlank()) return
-    canvasView.style = DiffStyle.fromJson(value, canvasView.style, resources.displayMetrics.density)
+    canvasView.style = DiffStyle.fromJson(
+      value,
+      canvasView.style,
+      resources.displayMetrics.density,
+      resources.configuration.fontScale,
+    )
   }
 
   fun setRowHeight(value: Float) {
     if (value <= 0f) return
-    canvasView.style = canvasView.style.copy(rowHeightPx = dp(value))
+    val height = dp(value) * resources.configuration.fontScale
+    canvasView.style = canvasView.style.copy(rowHeightPx = height)
   }
 
   fun setContentInsetTop(value: Float) {
@@ -696,55 +702,65 @@ internal data class DiffStyle(
       fileHeaderHorizontalPaddingPx = 10f * density,
       codeFontSizePx = 12f * density,
       codeFontWeight = "regular",
-      lineNumberFontSizePx = 10f * density,
+      lineNumberFontSizePx = 12f * density,
       lineNumberFontWeight = "regular",
-      hunkFontSizePx = 11f * density,
+      hunkFontSizePx = 12f * density,
       hunkFontWeight = "medium",
-      fileHeaderFontSizePx = 11f * density,
+      fileHeaderFontSizePx = 12f * density,
       fileHeaderFontWeight = "semibold",
-      fileHeaderMetaFontSizePx = 10f * density,
+      fileHeaderMetaFontSizePx = 12f * density,
       fileHeaderMetaFontWeight = "semibold",
-      fileHeaderSubtextFontSizePx = 11f * density,
+      fileHeaderSubtextFontSizePx = 12f * density,
       fileHeaderSubtextFontWeight = "medium",
       codeFontFamily = "monospace",
-      uiFontFamily = "sans-serif",
-      uiBoldFontFamily = "sans-serif",
+      uiFontFamily = "monospace",
+      uiBoldFontFamily = "monospace",
     )
 
-    fun fromJson(value: String, fallback: DiffStyle, density: Float): DiffStyle = try {
+    fun fromJson(
+      value: String,
+      fallback: DiffStyle,
+      density: Float,
+      fontScale: Float
+    ): DiffStyle = try {
+      val textDensity = density * fontScale
       val json = JSONObject(value)
       DiffStyle(
         wordWrap = json.optBoolean("wordWrap", fallback.wordWrap),
-        rowHeightPx = json.floatDp("rowHeight", fallback.rowHeightPx, density),
-        gutterWidthPx = json.floatDp("gutterWidth", fallback.gutterWidthPx, density),
+        rowHeightPx = json.floatDp("rowHeight", fallback.rowHeightPx, textDensity),
+        gutterWidthPx = json.floatDp("gutterWidth", fallback.gutterWidthPx, textDensity),
         codePaddingPx = json.floatDp("codePadding", fallback.codePaddingPx, density),
         changeBarWidthPx = json.floatDp("changeBarWidth", fallback.changeBarWidthPx, density),
-        fileHeaderHeightPx = json.floatDp("fileHeaderHeight", fallback.fileHeaderHeightPx, density),
+        fileHeaderHeightPx = json.floatDp(
+          "fileHeaderHeight",
+          fallback.fileHeaderHeightPx,
+          textDensity,
+        ),
         fileHeaderHorizontalPaddingPx = json.floatDp(
           "fileHeaderHorizontalPadding",
           fallback.fileHeaderHorizontalPaddingPx,
           density,
         ),
-        codeFontSizePx = json.floatSp("codeFontSize", fallback.codeFontSizePx, density),
+        codeFontSizePx = json.floatSp("codeFontSize", fallback.codeFontSizePx, textDensity),
         codeFontWeight = json.optString("codeFontWeight", fallback.codeFontWeight),
         lineNumberFontSizePx = json.floatSp(
           "lineNumberFontSize",
           fallback.lineNumberFontSizePx,
-          density,
+          textDensity,
         ),
         lineNumberFontWeight = json.optString("lineNumberFontWeight", fallback.lineNumberFontWeight),
-        hunkFontSizePx = json.floatSp("hunkFontSize", fallback.hunkFontSizePx, density),
+        hunkFontSizePx = json.floatSp("hunkFontSize", fallback.hunkFontSizePx, textDensity),
         hunkFontWeight = json.optString("hunkFontWeight", fallback.hunkFontWeight),
         fileHeaderFontSizePx = json.floatSp(
           "fileHeaderFontSize",
           fallback.fileHeaderFontSizePx,
-          density,
+          textDensity,
         ),
         fileHeaderFontWeight = json.optString("fileHeaderFontWeight", fallback.fileHeaderFontWeight),
         fileHeaderMetaFontSizePx = json.floatSp(
           "fileHeaderMetaFontSize",
           fallback.fileHeaderMetaFontSizePx,
-          density,
+          textDensity,
         ),
         fileHeaderMetaFontWeight = json.optString(
           "fileHeaderMetaFontWeight",
@@ -753,7 +769,7 @@ internal data class DiffStyle(
         fileHeaderSubtextFontSizePx = json.floatSp(
           "fileHeaderSubtextFontSize",
           fallback.fileHeaderSubtextFontSizePx,
-          density,
+          textDensity,
         ),
         fileHeaderSubtextFontWeight = json.optString(
           "fileHeaderSubtextFontWeight",
@@ -879,7 +895,7 @@ private class DiffCanvasView(context: Context) : View(context) {
       invalidate()
     }
 
-  var style: DiffStyle = DiffStyle.defaults(density)
+  var style: DiffStyle = DiffStyle.defaults(density * resources.configuration.fontScale)
     set(value) {
       field = value
       headerCounts.clear()

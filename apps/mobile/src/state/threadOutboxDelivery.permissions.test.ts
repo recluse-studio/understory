@@ -274,51 +274,13 @@ describe("queued PR checkout", () => {
         pullRequestReference: "https://github.com/acme/repo/pull/123",
       },
     });
-  const preparedCheckout = {
-    branch: "pr-123",
-    worktreePath: "/repo/.undrstry/worktrees/pr-123",
-    isOnPullRequestHead: true,
-  };
-
-  it("waits for the provider's PR checkout and launches in that worktree", async () => {
+  it("returns a legacy checkout to drafts before starting any work", async () => {
     setOperateGrant("secondary", true);
     await state.manager.enqueue(queuedPullRequest());
-    const started = Promise.withResolvers<void>();
-    const checkout =
-      Promise.withResolvers<AsyncResult.AsyncResult<typeof preparedCheckout, Error>>();
-    state.checkout.mockImplementationOnce(() => {
-      started.resolve();
-      return checkout.promise;
-    });
-    const drained = runDrain();
-    await started.promise;
-    expect(state.start).not.toHaveBeenCalled();
-    expect(state.checkout).toHaveBeenCalledWith({
-      environmentId: "secondary",
-      input: { cwd: "/repo", reference: "https://github.com/acme/repo/pull/123", mode: "worktree" },
-    });
-    checkout.resolve(AsyncResult.success(preparedCheckout));
-    await drained;
-    expect(state.start).toHaveBeenCalledOnce();
-    const bootstrap = state.start.mock.calls[0]?.[0].input.bootstrap;
-    expect(bootstrap.createThread).toMatchObject({
-      branch: "pr-123",
-      worktreePath: preparedCheckout.worktreePath,
-    });
-    expect(bootstrap.prepareWorktree).toBeUndefined();
-    expect(remaining()).toEqual([]);
-  });
-
-  it("keeps the PR source queued on a transport failure without starting the agent", async () => {
-    setOperateGrant("secondary", true);
-    const queued = queuedPullRequest();
-    await state.manager.enqueue(queued);
-    state.checkout.mockResolvedValueOnce(
-      AsyncResult.failure(Cause.fail(new Error("Socket is not connected"))),
-    );
     await runDrain();
+    expect(state.checkout).not.toHaveBeenCalled();
     expect(state.start).not.toHaveBeenCalled();
-    expect(remaining()).toEqual([queued]);
+    expect(remaining()).toEqual([]);
   });
 });
 afterEach(() => {

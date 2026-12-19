@@ -21,7 +21,7 @@ import { DiscoveryList } from "~/components/ui/discovery-list";
 import { Dialog } from "~/components/ui/dialog";
 import { Popover, PopoverPopup, PopoverTrigger } from "~/components/ui/popover";
 import { WizardPopup } from "~/components/ui/wizard";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
 import { cn } from "~/lib/utils";
 import { focusPanelTerminalAfterClose } from "~/lib/terminalFocus";
@@ -405,7 +405,7 @@ export function DevicePanel(props: {
                                       />
                                     }
                                   >
-                                    {isStopping(device) ? <Spinner size="xs" /> : <Square />}
+                                    {isStopping(device) ? <BusyMark size="xs" /> : <Square />}
                                   </TooltipTrigger>
                                   <TooltipPopup>
                                     {gt({ context: "verb, powers off a running device" })`Stop`}
@@ -424,7 +424,7 @@ export function DevicePanel(props: {
                                 onClick={() => void selectDevice(deviceKey(device))}
                               >
                                 {pendingDeviceKey === deviceKey(device) ? (
-                                  <Spinner size="xs" />
+                                  <BusyMark size="xs" />
                                 ) : device.booted ? (
                                   <ArrowUpRight />
                                 ) : (

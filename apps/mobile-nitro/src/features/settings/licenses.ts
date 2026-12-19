@@ -3,7 +3,7 @@ import { msg, type Msg } from "@undrstrytools/shared/en";
 import type { MessageResolver } from "../../i18n/messages.ts";
 
 /**
- * The Nitro app's direct JS dependencies, bundled native libraries, and bundled fonts.
+ * The Nitro app's direct JS dependencies and bundled native libraries.
  * Update this list when a direct dependency or bundled native package changes.
  */
 export interface LicenseEntry {
@@ -40,18 +40,6 @@ function apacheNotice(copyright: string): string {
     "http://www.apache.org/licenses/LICENSE-2.0",
     "",
     'Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.',
-  ].join("\n");
-}
-
-function oflNotice(copyright: string): string {
-  return [
-    "SIL Open Font License, Version 1.1",
-    "",
-    copyright,
-    "",
-    "Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the SIL Open Font License 1.1 conditions.",
-    "",
-    "Full text: https://openfontlicense.org/open-font-license-official-text/",
   ].join("\n");
 }
 
@@ -154,24 +142,6 @@ export const NITRO_LICENSES: ReadonlyArray<LicenseEntry> = [
       "2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.",
       "3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.",
     ].join("\n"),
-  },
-  {
-    key: "dm-sans",
-    name: "DM Sans",
-    version: "Google Fonts",
-    license: "OFL-1.1",
-    source: "https://github.com/googlefonts/dm-fonts",
-    noticeText: oflNotice("Copyright 2014-2023 The DM Sans Project Authors (Colophon Foundry)."),
-  },
-  {
-    key: "meslolgs-nf",
-    name: "MesloLGS NF",
-    version: "Nerd Fonts",
-    license: "Apache-2.0",
-    source: "https://github.com/romkatv/powerlevel10k",
-    noticeText: apacheNotice(
-      "Copyright 2009 André Berg, Roman Perepelitsa, and Nerd Fonts contributors.",
-    ),
   },
   {
     key: "androidx-material",

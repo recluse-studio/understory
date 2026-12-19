@@ -1,14 +1,11 @@
 import { Atom } from "effect/reactivity";
-import { Platform } from "nitro-ui-core";
 import { Appearance } from "nitro-ui-renderer";
 
 import { undrstryPlatform } from "../platform/native.ts";
-import { setAndroidNavigationStyle } from "../ui/uikit.ts";
 import {
-  decodePreferences,
+  readPreferencesFile,
   DEFAULT_PREFERENCES,
   encodePreferences,
-  resolveAndroidNavigationStyle,
   type Preferences,
 } from "./preferences.logic.ts";
 import { appAtomRegistry } from "./registry.ts";
@@ -31,33 +28,47 @@ export const preferencesLoadedAtom = Atom.make(false).pipe(
 
 let loaded: Promise<void> | undefined;
 let writes: Promise<void> = Promise.resolve();
-let changedBeforeLoad = false;
+let otherFields: Readonly<Record<string, unknown>> = {};
 
-function applyAndroidNav(preference: Preferences["androidNavigationStyle"]): void {
-  if (Platform.OS !== "android") return;
+function persist(payload: string): Promise<void> {
+  writes = writes
+    .then(() => undrstryPlatform().writeCacheFile(PREFERENCES_FILE, payload))
+    .catch((error: unknown) => console.warn("Could not save preferences", error));
+  return writes;
+}
+
+function applyAppearance(theme: Preferences["theme"]) {
+  Appearance.setColorScheme(theme);
   try {
-    const manufacturer = undrstryPlatform().deviceManufacturer();
-    setAndroidNavigationStyle(resolveAndroidNavigationStyle(preference, manufacturer));
-  } catch {
-    // Non-fatal on stub or non-Android runtimes.
+    undrstryPlatform().setLaunchAppearance(theme === "light");
+  } catch (error) {
+    console.warn("Could not save the launch appearance", error);
   }
 }
 
-/** Reads the saved preferences and applies the theme. Call once at app start. */
+async function restorePreferences(): Promise<void> {
+  let raw: string | undefined;
+  let readable = true;
+  try {
+    raw = await undrstryPlatform().readCacheFile(PREFERENCES_FILE);
+  } catch (error) {
+    readable = false;
+    console.warn("Could not load preferences", error);
+  }
+  const {
+    preferences,
+    upgrade,
+    otherFields: extras,
+  } = readPreferencesFile(raw, () => Appearance.getColorScheme());
+  otherFields = extras;
+  applyAppearance(preferences.theme);
+  appAtomRegistry.set(preferencesAtom, preferences);
+  appAtomRegistry.set(preferencesLoadedAtom, true);
+  if (readable && upgrade) await persist(JSON.stringify(upgrade));
+}
+
 export function loadPreferences(): Promise<void> {
-  loaded ??= undrstryPlatform()
-    .readCacheFile(PREFERENCES_FILE)
-    .catch(() => undefined)
-    .then((raw) => {
-      if (!changedBeforeLoad) {
-        const preferences = raw === undefined ? DEFAULT_PREFERENCES : decodePreferences(raw);
-        if (preferences !== DEFAULT_PREFERENCES) appAtomRegistry.set(preferencesAtom, preferences);
-        Appearance.setColorScheme(preferences.theme);
-        applyAndroidNav(preferences.androidNavigationStyle);
-      }
-      appAtomRegistry.set(preferencesLoadedAtom, true);
-    });
-  return loaded;
+  return (loaded ??= restorePreferences());
 }
 
 export function readPreferences(): Preferences {
@@ -65,16 +76,10 @@ export function readPreferences(): Preferences {
 }
 
 /** Applies `patch` now and writes the file after any earlier save. */
-export function savePreferences(patch: Partial<Preferences>): Promise<void> {
-  changedBeforeLoad = true;
+export async function savePreferences(patch: Partial<Preferences>): Promise<void> {
+  if (!appAtomRegistry.get(preferencesLoadedAtom)) await loadPreferences();
   const next = { ...readPreferences(), ...patch };
   appAtomRegistry.set(preferencesAtom, next);
-  if (patch.theme !== undefined) Appearance.setColorScheme(patch.theme);
-  if (patch.androidNavigationStyle !== undefined) {
-    applyAndroidNav(patch.androidNavigationStyle);
-  }
-  writes = writes
-    .catch(() => undefined)
-    .then(() => undrstryPlatform().writeCacheFile(PREFERENCES_FILE, encodePreferences(next)));
-  return writes;
+  if (patch.theme !== undefined) applyAppearance(patch.theme);
+  return persist(encodePreferences(next, otherFields));
 }

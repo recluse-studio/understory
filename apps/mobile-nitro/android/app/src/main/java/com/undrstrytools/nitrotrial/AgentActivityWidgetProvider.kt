@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.content.res.Configuration
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -36,12 +35,11 @@ class AgentActivityWidgetProvider : AppWidgetProvider() {
     val raw = context.getSharedPreferences("undrstry-widgets", Context.MODE_PRIVATE)
       .getString("AgentActivity", null)
     val payload = raw?.let { runCatching { JSONObject(it) }.getOrNull() }
-    val isDark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-      Configuration.UI_MODE_NIGHT_YES
+    val isDark = payload?.optString("appearance") != "light"
 
-    val bgColor = Color.parseColor(if (isDark) "#1C1C1E" else "#FFFFFF")
-    val primaryColor = Color.parseColor(if (isDark) "#FFFFFF" else "#111827")
-    val secondaryColor = Color.parseColor(if (isDark) "#AEAEB2" else "#6B7280")
+    val bgColor = Color.parseColor(if (isDark) "#151518" else "#E2E1DC")
+    val primaryColor = Color.parseColor(if (isDark) "#C9C7C1" else "#26262D")
+    val secondaryColor = Color.parseColor(if (isDark) "#ACABA6" else "#444449")
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       views.setColorStateList(
@@ -108,7 +106,13 @@ class AgentActivityWidgetProvider : AppWidgetProvider() {
       else -> "Understory"
     }
 
-    val summaryColor = rows.firstOrNull()?.let { phaseColor(it.phase, isDark) } ?: primaryColor
+    fun phaseColor(phase: String?): Int = when (phase) {
+      "waiting_for_approval", "waiting_for_input", "failed" ->
+        Color.parseColor(if (isDark) "#ECEBE6" else "#0B0B0E")
+      "stale" -> secondaryColor
+      else -> primaryColor
+    }
+    val summaryColor = phaseColor(rows.firstOrNull()?.phase)
     views.setTextViewText(R.id.activity_widget_summary, summary)
     views.setTextColor(R.id.activity_widget_summary, summaryColor)
 
@@ -122,7 +126,7 @@ class AgentActivityWidgetProvider : AppWidgetProvider() {
         rowView.setTextViewText(R.id.activity_row_project, row.projectTitle)
         rowView.setTextColor(R.id.activity_row_project, secondaryColor)
         rowView.setTextViewText(R.id.activity_row_status, row.status)
-        rowView.setTextColor(R.id.activity_row_status, phaseColor(row.phase, isDark))
+        rowView.setTextColor(R.id.activity_row_status, phaseColor(row.phase))
         views.addView(R.id.activity_widget_rows, rowView)
       }
     } else {
@@ -174,17 +178,6 @@ class AgentActivityWidgetProvider : AppWidgetProvider() {
     "running", "starting" -> 2
     else -> 3
   }
-
-  private fun phaseColor(phase: String, isDark: Boolean): Int = Color.parseColor(
-    when (phase) {
-      "waiting_for_approval" -> if (isDark) "#FCD34D" else "#D97706"
-      "waiting_for_input" -> if (isDark) "#A5B4FC" else "#4F46E5"
-      "failed" -> if (isDark) "#FCA5A5" else "#DC2626"
-      "completed" -> if (isDark) "#6EE7B7" else "#059669"
-      "stale" -> if (isDark) "#94A3B8" else "#64748B"
-      else -> if (isDark) "#7DD3FC" else "#0284C7"
-    },
-  )
 
   companion object {
     private const val STALE_AFTER_MS = 10 * 60 * 1000L

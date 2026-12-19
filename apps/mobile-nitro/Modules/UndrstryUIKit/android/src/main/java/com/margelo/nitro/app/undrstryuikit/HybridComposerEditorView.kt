@@ -73,13 +73,6 @@ private constructor(
       editor.reapplyCurrentChips()
     }
 
-  override var fontAsset: String = ""
-    set(value) {
-      if (field == value) return
-      field = value
-      editor.typeface = loadFontAsset(editor.context, value) ?: Typeface.DEFAULT
-    }
-
   override var lineHeight: Double = 22.0
   override var contentInsetVertical: Double = 0.0
     set(value) {
@@ -342,7 +335,7 @@ internal class ComposerChipSpan(
   private val maxWidthPx: Float,
   private val chipColor: Int,
 ) : ReplacementSpan() {
-  private val chipTypeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+  private val chipTypeface = Typeface.MONOSPACE
   private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     color = Color.argb(30, Color.red(chipColor), Color.green(chipColor), Color.blue(chipColor))
   }
@@ -443,6 +436,7 @@ class ComposerEditText(context: Context) : EditText(context) {
         InputType.TYPE_TEXT_FLAG_MULTI_LINE or
         InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
     setSingleLine(false)
+    typeface = Typeface.SERIF
     setHorizontallyScrolling(false)
 
     ViewCompat.setOnReceiveContentListener(this, arrayOf("image/*", "text/plain")) { _, payload ->

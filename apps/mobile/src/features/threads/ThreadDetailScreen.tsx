@@ -1,3 +1,9 @@
+import { approvalSendNotice } from "@undrstrytools/client-runtime/state/thread-requests";
+import {
+  CONTACT_MS,
+  SETTLE_MS,
+  waitingChoices,
+} from "@undrstrytools/client-runtime/state/waiting-choice";
 import { ChildThreadApprovals } from "./ChildThreadApprovals";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import { useOpenThreadInspector } from "./thread-inspector-navigation";
@@ -122,7 +128,7 @@ import {
 } from "react-native-keyboard-controller";
 import Animated, {
   Easing,
-  FadeInDown,
+  FadeIn,
   FadeOut,
   ReduceMotion,
   useAnimatedReaction,
@@ -217,7 +223,6 @@ import type { ThreadStatusLineModel } from "./thread-context-divider";
 import {
   derivePendingUserInputMaxHeight,
   ESTIMATED_KEYBOARD_HEIGHT,
-  USER_INPUT_TOGGLE_DURATION_MS,
 } from "./pendingUserInputLayout";
 import { useComposerBottomInset } from "../../components/ComposerSurface";
 import {
@@ -388,11 +393,6 @@ function ColumnWidth(props: { readonly width: number | null; readonly children: 
 const USAGE_LIMITS_PANEL_GAP = 12;
 const FEED_END_GAP = 12;
 const USAGE_LIMITS_PANEL_MIN_HEIGHT = 44;
-
-const USER_INPUT_TOGGLE_TIMING = {
-  duration: USER_INPUT_TOGGLE_DURATION_MS,
-  easing: Easing.out(Easing.cubic),
-};
 
 // A scheduled wake can happen without a newer server update, so the tracker
 // is told when one takes effect. The shell's updatedAt ticks while a run
@@ -1190,26 +1190,6 @@ function ThreadDetailBody(
         USAGE_LIMITS_PANEL_GAP * 2,
     ),
   );
-  // A toggle animates the card; a new request starts expanded at once.
-  const userInputMotion = !userInputToggled
-    ? "fresh"
-    : userInputCollapsed
-      ? "collapsed"
-      : "expanded";
-  const userInputCardProgress = useDerivedValue<number>(
-    () =>
-      userInputMotion === "fresh"
-        ? 1
-        : withTiming(userInputMotion === "collapsed" ? 0 : 1, USER_INPUT_TOGGLE_TIMING),
-    [userInputMotion],
-  );
-  // Collapsing the inset is instant: the sinking card still covers the strip
-  // being revealed, and animating the inset downward drifted the short-content
-  // end anchor.
-  const userInputInsetProgress = useDerivedValue<number>(() => {
-    if (userInputMotion === "collapsed") return 0;
-    return userInputMotion === "fresh" ? 1 : withTiming(1, USER_INPUT_TOGGLE_TIMING);
-  }, [userInputMotion]);
   const userInputCardCoverage = useSharedValue(0);
   // The control already sits above every panel row, so it lifts only by how far the iOS card rises past the top of the panels.
   const userInputPanelsTop = useSharedValue(0);
@@ -1219,7 +1199,11 @@ function ThreadDetailBody(
   const reduceMotion = useReducedMotion();
   const floatingCoverageTarget = showFloatingStatus ? FLOATING_WORKING_CONTROL_COVERAGE : 0;
   const floatingControlCoverage = useDerivedValue(
-    () => withTiming(floatingCoverageTarget, { duration: 180, reduceMotion: ReduceMotion.System }),
+    () =>
+      withTiming(floatingCoverageTarget, {
+        duration: CONTACT_MS,
+        reduceMotion: ReduceMotion.System,
+      }),
     [floatingCoverageTarget],
   );
   const userInputCoverageApplies = Platform.OS === "ios" && activeUserInputRequestId !== null;
@@ -1232,31 +1216,27 @@ function ThreadDetailBody(
         : contentInsetEndAdjustment.value +
           // The feed's last row keeps a gap above the composer; the status row grows from it.
           Math.max(FEED_END_GAP, floatingControlCoverage.value) +
-          (userInputCoverageApplies
-            ? userInputInsetProgress.value * userInputCardCoverage.value
-            : 0),
+          (userInputCoverageApplies && !userInputCollapsed ? userInputCardCoverage.value : 0),
     (value) => {
       combinedContentInsetEndAdjustment.set(value);
     },
-    [questionInFlow, userInputCoverageApplies],
+    [questionInFlow, userInputCoverageApplies, userInputCollapsed],
   );
   const composerPopoverLift = useDerivedValue(() =>
     withTiming(
       !composerSlotHidden && composerPopoverHeight.value > 0 ? composerPopoverHeight.value + 8 : 0,
-      { duration: 180, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.System },
+      { duration: CONTACT_MS, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.System },
     ),
   );
   const floatingControlLift = useDerivedValue(
     () =>
       Math.max(
-        userInputCoverageApplies
-          ? userInputCardProgress.value * userInputCardCoverage.value -
-              userInputPanelsTop.value -
-              userInputCardTop.value
+        userInputCoverageApplies && !userInputCollapsed
+          ? userInputCardCoverage.value - userInputPanelsTop.value - userInputCardTop.value
           : 0,
         composerPopoverLift.value,
       ),
-    [userInputCoverageApplies],
+    [userInputCoverageApplies, userInputCollapsed],
   );
   // A jump this thread never reached lets go when it closes.
   // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- aborts the thread scope, clears its timers and ends a pending message jump when the thread changes
@@ -1361,7 +1341,12 @@ function ThreadDetailBody(
     const declineBeforeDispatch =
       approvalsToDecline.length > 0 && props.activePendingUserInput === null
         ? async (text: string, hasAttachmentsOrContext: boolean) => {
-            if (scope.aborted || stillSendable?.() === false || props.respondingApprovalId !== null)
+            if (
+              props.connectionStateLabel !== "connected" ||
+              scope.aborted ||
+              stillSendable?.() === false ||
+              props.respondingApprovalId !== null
+            )
               return false;
             const feedbackTarget = approvalsToDecline[0];
             if (feedbackTarget?.supportsFeedback) {
@@ -1514,6 +1499,15 @@ function ThreadDetailBody(
   const { themeAppearance } = useAppearancePreferences();
   const isDarkMode = themeAppearance === "dark";
 
+  const touch = useRef(Symbol("thread touch"));
+  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- a navigation gesture can unmount the screen before touch end
+  useEffect(() => {
+    const reason = touch.current;
+    return () => waitingChoices.pause(reason, false);
+  }, []);
+  const updateTouch = (event: GestureResponderEvent) =>
+    waitingChoices.pause(touch.current, event.nativeEvent.touches.length > 0);
+
   const handleFeedTouchStart = (event: GestureResponderEvent) => {
     feedTouchStartRef.current = {
       pageX: event.nativeEvent.pageX,
@@ -1545,7 +1539,13 @@ function ThreadDetailBody(
   };
 
   return (
-    <View className="flex-1" onLayout={handleScreenLayout}>
+    <View
+      className="flex-1"
+      onLayout={handleScreenLayout}
+      onTouchStart={updateTouch}
+      onTouchEnd={updateTouch}
+      onTouchCancel={updateTouch}
+    >
       <ThreadViewEffects threadRef={props.selectedThreadDetailRef} />
       {!usesNativeWorkspaceColumns ? <NativeLayoutObserver onChange={setScreenMetrics} /> : null}
       {props.draftMode ? (
@@ -1776,6 +1776,9 @@ function ThreadDetailBody(
                   />
                   <ComposerPanels
                     className="w-full"
+                    {...(Platform.OS === "android"
+                      ? { onScroll: waitingChoices.interrupt, scrollEventThrottle: 100 }
+                      : {})}
                     style={Platform.OS === "android" ? composerPanelsHeightStyle : undefined}
                     keyboardShouldPersistTaps="handled"
                     nestedScrollEnabled
@@ -1783,7 +1786,7 @@ function ThreadDetailBody(
                     {props.queuedRunEdit !== null ? (
                       <Animated.View
                         className="shrink-0"
-                        entering={FadeInDown.duration(180)}
+                        entering={FadeIn.duration(SETTLE_MS).reduceMotion(ReduceMotion.System)}
                         exiting={FadeOut.duration(120)}
                       >
                         <ComposerQueuedEditBanner
@@ -1811,6 +1814,7 @@ function ThreadDetailBody(
                       environmentId={props.environmentId}
                     />
                     <ChildThreadApprovals
+                      online={props.connectionStateLabel === "connected"}
                       threadRef={props.selectedThreadDetailRef}
                       maxHeight={pendingUserInputMaxHeight}
                     />
@@ -1833,7 +1837,7 @@ function ThreadDetailBody(
                     {composerError !== null ? (
                       <Animated.View
                         className="shrink-0"
-                        entering={FadeInDown.duration(180)}
+                        entering={FadeIn.duration(SETTLE_MS).reduceMotion(ReduceMotion.System)}
                         exiting={FadeOut.duration(120)}
                       >
                         <ComposerErrorNotice
@@ -1847,7 +1851,7 @@ function ThreadDetailBody(
                         className="shrink-0 px-4"
                         style={{ paddingBottom: USAGE_LIMITS_PANEL_GAP }}
                         onLayout={handleUsageLimitsLayout}
-                        entering={FadeInDown.duration(220)}
+                        entering={FadeIn.duration(SETTLE_MS).reduceMotion(ReduceMotion.System)}
                         exiting={FadeOut.duration(140)}
                       >
                         <ComposerUsageLimits
@@ -1862,7 +1866,7 @@ function ThreadDetailBody(
                       <Animated.View
                         className="shrink-0 px-4"
                         style={{ paddingBottom: composerBottomInset }}
-                        entering={FadeInDown.duration(220)}
+                        entering={FadeIn.duration(SETTLE_MS).reduceMotion(ReduceMotion.System)}
                         exiting={FadeOut.duration(140)}
                       >
                         <ThreadCreationFailedCard
@@ -1888,17 +1892,20 @@ function ThreadDetailBody(
                             ? (event) => userInputPanelsTop.set(event.nativeEvent.layout.y)
                             : undefined
                         }
-                        entering={FadeInDown.duration(220)}
+                        entering={FadeIn.duration(SETTLE_MS).reduceMotion(ReduceMotion.System)}
                         exiting={FadeOut.duration(140)}
                       >
                         {props.activePendingApproval ? (
                           <Animated.ScrollView
                             key={props.activePendingApproval.requestId}
                             style={approvalHeightStyle}
+                            onScroll={waitingChoices.interrupt}
+                            scrollEventThrottle={100}
                             keyboardShouldPersistTaps="handled"
                             nestedScrollEnabled
                           >
                             <PendingApprovalCard
+                              online={props.connectionStateLabel === "connected"}
                               canOperateThread={props.canOperateThread}
                               approval={props.activePendingApproval}
                               respondingApprovalId={props.respondingApprovalId}
@@ -1911,13 +1918,13 @@ function ThreadDetailBody(
                             environmentId={props.environmentId}
                             threadId={props.selectedThread.id}
                             workspaceRoot={props.threadCwd}
+                            online={props.connectionStateLabel === "connected"}
                             canOperateThread={props.canOperateThread}
                             pendingUserInput={props.activePendingUserInput}
                             maxHeight={pendingUserInputMaxHeight}
                             collapsed={userInputCollapsed}
                             onToggleCollapsed={handleToggleUserInputCollapsed}
                             onStopThread={props.onStopThread}
-                            cardProgress={userInputCardProgress}
                             cardCoverage={userInputCardCoverage}
                             onLayout={
                               Platform.OS === "ios"
@@ -2019,6 +2026,7 @@ function ThreadDetailBody(
                         serverConfig={props.serverConfig}
                         queueCount={props.selectedThreadQueueCount}
                         activeThreadBusy={props.activeThreadBusy}
+                        approvalNotice={approvalSendNotice(props.activePendingApprovals, m)}
                         redirectsApproval={
                           props.activePendingApprovals.length > 0 &&
                           props.activePendingUserInput === null

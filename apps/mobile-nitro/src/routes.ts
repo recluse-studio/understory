@@ -4,10 +4,6 @@ import type {
   AssetResource,
   EnvironmentId,
   ProjectId,
-  PullRequestActor,
-  PullRequestListEntry,
-  PullRequestReviewPosition,
-  PullRequestSummary,
   SourceControlProviderKind,
   ThreadId,
   TurnItemId,
@@ -66,67 +62,6 @@ export type DetailRoutes = AddProjectRoutes & {
     readonly title: string;
     readonly subtitle: string;
   };
-  PullRequest: {
-    readonly environmentId: EnvironmentId;
-    readonly projectId: ProjectId;
-    readonly host?: string;
-    readonly repository: string;
-    readonly number: number;
-    readonly title: string;
-    readonly initialSummary?: PullRequestListEntry | PullRequestSummary;
-  };
-  /** A pull request's changed files; `PullRequestDiff` shows them, opened at `path`. */
-  PullRequestFiles: DetailRoutes["PullRequest"];
-  PullRequestDiff: DetailRoutes["PullRequest"] & {
-    readonly path?: string;
-    /** A draft line comment written on an older head; the next line pressed moves it there. */
-    readonly replacingDraftId?: string;
-    /** Lines of `path` drawn selected, as a review guide excerpt opens them. */
-    readonly focus?: {
-      readonly side: "old" | "new";
-      readonly start: number;
-      readonly end: number;
-    };
-  };
-  /** One stop of the pull request's review guide, from the guide it was opened in. */
-  PullRequestGuideStop: DetailRoutes["PullRequest"] & {
-    readonly position: number;
-    readonly guideHeadSha: string;
-    readonly guideGeneratedAt: string;
-  };
-  /** A draft line comment of the pending review: new on `position`, or `draftId` edited. */
-  PullRequestInlineComment: DetailRoutes["PullRequest"] & {
-    readonly draftId?: string;
-    readonly path: string;
-    readonly oldPath?: string;
-    readonly position: PullRequestReviewPosition;
-    readonly headSha: string;
-    readonly code: string;
-  };
-  /** apps/mobile's review sheet: a verdict and summary, or one conversation comment. */
-  PullRequestReview: DetailRoutes["PullRequest"] & {
-    readonly mode: "review" | "comment";
-    /** The head the opening screen showed; this screen's own read can run ahead of it. */
-    readonly reviewedHeadSha?: string;
-  };
-  /** One review thread: its comments, a reply box, and resolve. */
-  PullRequestDiscussion: DetailRoutes["PullRequest"] & { readonly discussionId: string };
-  PullRequestEdit: DetailRoutes["PullRequest"] &
-    (
-      | { readonly field: "title" | "body" }
-      | {
-          readonly field: "comment";
-          readonly comment: {
-            readonly id: string;
-            readonly body: string;
-            readonly kind: "issue-comment" | "review-comment";
-            readonly author: PullRequestActor | null;
-            readonly canEdit?: boolean;
-          };
-        }
-    );
-  PullRequestLabels: DetailRoutes["PullRequest"];
-  PullRequestReviewers: DetailRoutes["PullRequest"];
   /** A shell of the thread's workspace; without `terminalId`, its running one or the default. */
   ThreadTerminal: {
     readonly environmentId: EnvironmentId;
@@ -233,10 +168,8 @@ export type DetailRoutes = AddProjectRoutes & {
     readonly threadId: ThreadId;
     readonly confirmAction: DefaultBranchConfirmableAction;
   };
-  /** apps/mobile's thread sheets, pushed: this turn's agents, background work, linked PRs. */
   ThreadAgents: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
   ThreadBackgroundWork: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
-  ThreadPullRequests: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
   ThreadHandoff: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
   ThreadWorkspace: {
     readonly environmentId: EnvironmentId;
@@ -291,15 +224,6 @@ export type DetailRoutes = AddProjectRoutes & {
     readonly step: string;
     readonly title: string;
   };
-  /** Picks a label or author for the PR list by searching the hosts its environments reach. */
-  PullRequestFilterSearch: {
-    readonly kind: "labels" | "authors";
-    /** The list controls' scope: the environment the list is narrowed to, or every one. */
-    readonly environmentId: string | null;
-    readonly environmentIds: readonly string[];
-    readonly suggestions: readonly string[];
-    readonly labelColors: Readonly<Record<string, string>>;
-  };
 };
 
 export type ServerSettingsPage = "threads" | "source-control" | "worktrees" | "maintenance";
@@ -309,7 +233,9 @@ export type SettingsRoutes = {
   Environments: undefined;
   Environment: { readonly environmentId: EnvironmentId };
   /** `pairingUrl` (from a pairing link) fills in the address and code. */
-  AddEnvironment: { readonly pairingUrl?: string } | undefined;
+  AddEnvironment:
+    | { readonly pairingUrl?: string; readonly expectedEnvironmentId?: EnvironmentId }
+    | undefined;
   Notifications: undefined;
   General: undefined;
   Appearance: undefined;
@@ -342,12 +268,10 @@ export type SettingsRoutes = {
   Diagnostics: undefined;
   Licenses: undefined;
   LicenseDetail: { readonly entryKey: string };
-  Legal: undefined;
   Labs: undefined;
   Archive: undefined;
   /** Overflow navigation tabs opened from the top of Settings when not pinned to the tab bar. */
   OverflowChats: undefined;
-  OverflowPullRequests: undefined;
   OverflowIssues: undefined;
   OverflowUsage: undefined;
 };
@@ -362,16 +286,13 @@ export type UsageRoutes = {
   };
 };
 
-/** The Chats, PRs, and Issues tabs' stacks: their root screen, then the details they push. */
 export type TabStackRoutes = {
   Chats: undefined;
-  PullRequestList: undefined;
   IssueList: undefined;
 } & DetailRoutes;
 
 export type TabRoutes = {
   Chats: undefined;
-  PullRequests: undefined;
   IssuesTab: undefined;
   UsageTab: undefined;
   SettingsTab: undefined;

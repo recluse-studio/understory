@@ -29,7 +29,7 @@ import { AndroidIcon, AppleIcon } from "../Icons";
 import { Button, InlineButton } from "../ui/button";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { toastManager } from "../ui/toast";
 import { incompleteListings } from "../device/DeviceSetup";
 import { DeviceHostEditor } from "./DeviceHostEditor";
@@ -716,7 +716,9 @@ function PlatformIcon(props: {
             }
             className={cn(
               "relative grid size-6 shrink-0 place-items-center rounded-md outline-hidden hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-              available ? "text-foreground" : "text-muted-foreground/45",
+              available
+                ? "text-(--poise-ink) selection:bg-(--poise-bone)/15"
+                : "text-muted-foreground/45",
             )}
           />
         }
@@ -865,7 +867,7 @@ function DeviceSourceRow(props: { row: SourceRow }) {
           role="status"
           className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground"
         >
-          <Spinner size="xs" />
+          <BusyMark size="xs" />
           {pending.status.label}
         </span>
       ) : (

@@ -19,7 +19,7 @@ import {
   type Ref,
 } from "react";
 import type { NativeSyntheticEvent, ViewProps } from "react-native";
-import { Platform, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 
 import {
   composerChipSizeSuffix,
@@ -33,7 +33,7 @@ import { useFormattingLocale } from "../i18n/formattingLocale";
 import { contextChipIconUri, modelChipIcon, modelChipIconUri } from "../lib/contextChipIconSource";
 import { MOBILE_TYPOGRAPHY } from "../lib/typography";
 import { useNativePaste } from "../lib/useNativePaste";
-import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
+import { readingFontFamily } from "../lib/fontFamilies";
 import { useUniwindTheme } from "../lib/useUniwindTheme";
 import { createNativeComposerTheme } from "../lib/nativeComposerTheme";
 import {
@@ -313,13 +313,11 @@ export function ComposerEditor({
     },
     [nativeEventSnapshotsRef],
   );
-  const { systemColorsActive, fontFamilies } = useAppearancePreferences();
   const themeJson = JSON.stringify({
     ...createNativeComposerTheme(theme),
-    selection: Platform.OS === "android" || systemColorsActive ? theme["--color-focus"] : null,
+    selection: theme["--color-focus"],
   });
   const resolvedTextStyle = StyleSheet.flatten(textStyle) ?? {};
-  const regularFontFamily = fontFamilies.regular;
   return (
     <TextInputWrapper onPaste={handlePaste} style={[{ minHeight: 0 }, style]}>
       <NativeView
@@ -331,7 +329,7 @@ export function ComposerEditor({
         fontFamily={
           typeof resolvedTextStyle.fontFamily === "string"
             ? resolvedTextStyle.fontFamily
-            : regularFontFamily
+            : readingFontFamily
         }
         fontSize={
           typeof resolvedTextStyle.fontSize === "number"

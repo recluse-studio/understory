@@ -193,7 +193,6 @@ export function HistorySwipeNavigation() {
 function SwipeIndicator({ direction, progress, y, bounds, tracking }: SwipeIndicatorState) {
   const armed = progress >= 1;
   const Icon = direction === "back" ? ArrowLeftIcon : ArrowRightIcon;
-  const hidden = 100 - progress * 50;
   return (
     <div
       aria-hidden="true"
@@ -202,14 +201,13 @@ function SwipeIndicator({ direction, progress, y, bounds, tracking }: SwipeIndic
     >
       <div
         className={cn(
-          "absolute flex size-14 items-center rounded-full bg-muted text-foreground dark:bg-black dark:text-white",
-          direction === "back" ? "left-0 justify-end pr-2" : "right-0 justify-start pl-2",
-          !tracking && "transition-[opacity,transform] duration-200 ease-out",
+          "absolute flex size-14 items-center rounded-full bg-muted text-foreground dark:bg-black dark:text-white motion-reduce:transition-none",
+          direction === "back" ? "-left-7 justify-end pr-2" : "-right-7 justify-start pl-2",
+          !tracking && "transition-opacity ease-out",
         )}
         style={{
           top: `clamp(0px, calc(${y - bounds.top}px - 1.75rem), calc(100% - 3.5rem))`,
-          opacity: tracking ? 1 : 0,
-          transform: `translateX(${direction === "back" ? -hidden : hidden}%)`,
+          opacity: tracking ? Math.min(1, progress * 1.4) : 0,
         }}
       >
         <Icon

@@ -210,7 +210,7 @@ function ProviderHeader(props: {
         )}`}
         accessibilityRole="button"
         accessibilityState={{ expanded: !props.collapsed }}
-        className="mx-4 mt-1 flex-row items-center gap-2 rounded-xl px-1 pt-2 active:opacity-60"
+        className="mx-3 mt-1 flex-row items-center gap-2 rounded-xl px-1 pt-2 active:opacity-60"
         style={{ minHeight: ROW_MIN_HEIGHT.control }}
         onPress={props.onToggle}
       >
@@ -222,7 +222,7 @@ function ProviderHeader(props: {
   return (
     <View
       accessibilityRole="header"
-      className={cn("mx-4 min-h-9 flex-row items-center gap-2 px-1 pt-1", props.nested && "mt-1")}
+      className={cn("mx-3 min-h-9 flex-row items-center gap-2 px-1 pt-1", props.nested && "mt-1")}
     >
       {content}
     </View>
@@ -240,12 +240,12 @@ function DisclosureRow(props: {
       accessibilityRole="button"
       onPress={props.onPress}
       className={cn(
-        "flex-row items-center gap-2 bg-grouped-card px-4 py-2 active:bg-subtle",
+        "flex-row items-center gap-2 bg-grouped-card px-3 py-2 active:bg-subtle",
         !props.isLast && "border-b border-border-subtle",
       )}
       style={{ minHeight: ROW_MIN_HEIGHT.item }}
     >
-      <Text className="text-sm font-undrstry-medium text-foreground">{props.label}</Text>
+      <Text className="shrink text-sm font-undrstry-medium text-foreground">{props.label}</Text>
       <View className="flex-1" />
       {props.value ? (
         <Text className="text-sm text-foreground-muted" numberOfLines={1}>
@@ -271,11 +271,11 @@ function SwitchRow(props: {
   return (
     <View
       className={cn(
-        "min-h-11 flex-row items-center justify-between bg-grouped-card px-4 py-1",
+        "min-h-touch flex-row items-center justify-between bg-grouped-card px-3",
         !props.isLast && "border-b border-border-subtle",
       )}
     >
-      <Text className="text-sm font-undrstry-medium text-foreground">{props.label}</Text>
+      <Text className="shrink text-sm font-undrstry-medium text-foreground">{props.label}</Text>
       <ThemedSwitch
         accessibilityLabel={props.label}
         onValueChange={props.onValueChange}
@@ -1016,7 +1016,7 @@ function ThreadSettingsOptionsItem(props: {
         <T>Options</T>
       </Text>
       <Animated.View
-        className="mx-4 overflow-hidden rounded-2xl bg-grouped-card"
+        className="mx-3 overflow-hidden rounded-xl bg-grouped-card"
         layout={THREAD_SETTINGS_OPTIONS_LAYOUT_TRANSITION}
       >
         {session.displayedDescriptors.map((descriptor) => {
@@ -1080,7 +1080,7 @@ function ThreadSettingsOptionsItem(props: {
       <Text className="px-5 pb-2 pt-7 text-sm font-undrstry-medium text-foreground-muted">
         {gt({ context: "section heading for the model catalog" })`Catalog`}
       </Text>
-      <View className="mx-4 overflow-hidden rounded-2xl bg-grouped-card">
+      <View className="mx-3 overflow-hidden rounded-xl bg-grouped-card">
         <SwitchRow
           label={gt`Manage hidden models`}
           value={session.manageHidden}
@@ -1323,7 +1323,7 @@ function ThreadSettingsChoiceContent(props: {
       contentInsetAdjustmentBehavior="automatic"
       showsVerticalScrollIndicator={false}
     >
-      <View className="overflow-hidden rounded-2xl bg-grouped-card">
+      <View className="overflow-hidden rounded-xl bg-grouped-card">
         {submenuContent.rows.map((row, index) => (
           <ChoiceRow
             key={row.id}

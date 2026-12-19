@@ -404,9 +404,8 @@ export function shouldIncludeBranchPickerItem(input: {
   itemValue: string;
   normalizedQuery: string;
   createBranchItemValue: string | null;
-  checkoutPullRequestItemValue: string | null;
 }): boolean {
-  const { itemValue, createBranchItemValue, checkoutPullRequestItemValue } = input;
+  const { itemValue, createBranchItemValue } = input;
   const normalizedQuery = foldRefSearchText(input.normalizedQuery);
 
   if (normalizedQuery.length === 0) {
@@ -414,10 +413,6 @@ export function shouldIncludeBranchPickerItem(input: {
   }
 
   if (createBranchItemValue && itemValue === createBranchItemValue) {
-    return true;
-  }
-
-  if (checkoutPullRequestItemValue && itemValue === checkoutPullRequestItemValue) {
     return true;
   }
 

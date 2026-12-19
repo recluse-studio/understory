@@ -102,8 +102,8 @@ export const DIFF_VIEW_UNSAFE_CSS = `${DIFF_SURFACE_THEME_UNSAFE_CSS}
   background-color: var(--code-background) !important;
   border-bottom-color: transparent !important;
   align-items: center !important;
-  font-family: var(--font-sans) !important;
-  font-size: 12px !important;
+  font-family: var(--font-mono) !important;
+  font-size: max(12px, 0.75rem) !important;
   line-height: 1 !important;
   /* Collapsed items are never remeasured: the painted header must match diffHeaderHeight.
      Center controls in that height instead of adding padding to their intrinsic height. */
@@ -132,8 +132,8 @@ export const DIFF_VIEW_UNSAFE_CSS = `${DIFF_SURFACE_THEME_UNSAFE_CSS}
 
 :is([data-separator="line-info"], [data-separator="line-info-basic"]) [data-separator-content] {
   color: color-mix(in srgb, var(--code-foreground) 50%, var(--code-background)) !important;
-  font-family: var(--font-sans) !important;
-  font-size: 11px !important;
+  font-family: var(--font-mono) !important;
+  font-size: max(12px, 0.75rem) !important;
   text-decoration: none !important;
 }
 
@@ -171,7 +171,7 @@ export const DIFF_VIEW_UNSAFE_CSS = `${DIFF_SURFACE_THEME_UNSAFE_CSS}
 [data-diffs-header] [data-additions-count],
 [data-diffs-header] [data-deletions-count] {
   font-family: var(--font-mono) !important;
-  font-size: 11px !important;
+  font-size: max(12px, 0.75rem) !important;
   font-variant-numeric: tabular-nums;
   line-height: 1 !important;
 }
@@ -185,7 +185,7 @@ export const DIFF_VIEW_UNSAFE_CSS = `${DIFF_SURFACE_THEME_UNSAFE_CSS}
 [data-title] {
   cursor: pointer;
   transition: color 120ms ease;
-  font-family: var(--font-sans) !important;
+  font-family: var(--font-mono) !important;
 }
 
 [data-title]:hover {
@@ -197,7 +197,7 @@ export const DIFF_VIEW_UNSAFE_CSS = `${DIFF_SURFACE_THEME_UNSAFE_CSS}
    Departing content cuts, the same one-way rule the pull request chrome fold follows. */
 [data-diff],
 [data-file] {
-  transition: opacity 200ms ease-out;
+  transition: opacity 140ms ease-out;
 }
 
 @starting-style {

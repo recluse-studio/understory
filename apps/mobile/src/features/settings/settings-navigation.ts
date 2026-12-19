@@ -10,16 +10,13 @@ import {
 type RootParams = ReactNavigation.RootParamList;
 
 /** Root routes that make up the Settings tab: its list and the pages it opens. */
-export type SettingsRouteName = Exclude<
-  Extract<keyof RootParams, `Settings${string}`>,
-  "SettingsLegal"
->;
+export type SettingsRouteName = Extract<keyof RootParams, `Settings${string}`>;
 
 /** A page in the Settings tab's detail column. */
 export type SettingsPageName = Exclude<SettingsRouteName, "Settings">;
 
 export function isSettingsRoute(name: string): boolean {
-  return name.startsWith("Settings") && name !== "SettingsLegal";
+  return name.startsWith("Settings");
 }
 
 /**

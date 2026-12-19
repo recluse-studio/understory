@@ -1,4 +1,7 @@
 import { WS_METHODS } from "@undrstrytools/contracts";
+import * as Effect from "effect/Effect";
+import { request } from "../rpc/client.ts";
+import { sourceControlClients } from "../sourceControlClients.ts";
 import { Atom } from "effect/reactivity";
 
 import {
@@ -20,6 +23,15 @@ export function createSourceControlEnvironmentAtoms<R, E>(
     discovery: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:server:source-control-discovery",
       tag: WS_METHODS.serverDiscoverSourceControl,
+      execute: (input) =>
+        request(WS_METHODS.serverDiscoverSourceControl, input).pipe(
+          Effect.map((result) => ({
+            ...result,
+            sourceControlProviders: result.sourceControlProviders.filter((item) =>
+              sourceControlClients.find(item.kind),
+            ),
+          })),
+        ),
     }),
     appAccess: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:source-control:app-access",
@@ -29,14 +41,6 @@ export function createSourceControlEnvironmentAtoms<R, E>(
     checkAppAccess: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:source-control:check-app-access",
       tag: WS_METHODS.sourceControlAppAccess,
-    }),
-    checkStarred: createEnvironmentRpcCommand(runtime, {
-      label: "environment-data:source-control:check-starred",
-      tag: WS_METHODS.sourceControlStarred,
-    }),
-    star: createEnvironmentRpcCommand(runtime, {
-      label: "environment-data:source-control:star",
-      tag: WS_METHODS.sourceControlStar,
     }),
     repository: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:source-control:repository",

@@ -106,7 +106,7 @@ function RunRow(props: {
           {state.word}
         </Text>
       </View>
-      <Text className="font-undrstry-medium text-base text-foreground" numberOfLines={1}>
+      <Text className="font-prose font-undrstry-medium text-base text-foreground" numberOfLines={1}>
         {run.title}
       </Text>
       {run.subject === undefined ? null : (

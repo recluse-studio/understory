@@ -302,7 +302,7 @@ function ThreadUnavailableScreen(props: {
     return (
       <ThreadRouteMessage
         title={gt`Environment not added`}
-        detail={gt`Add it to open this thread.`}
+        detail={gt`Connect to ${{ environment }} to open this thread.`}
       >
         <ThreadRouteButton
           tone="primary"
@@ -648,7 +648,10 @@ function LiveThreadRouteController(props: ThreadRouteScreenProps) {
         void navigation.navigate("Connections");
       }}
       onAddEnvironment={() => {
-        void navigation.navigate("ConnectionsNew", { linked: environmentId });
+        void navigation.navigate("ConnectionsNew", {
+          routeFor: environmentId,
+          linked: environmentId,
+        });
       }}
     />,
   );
@@ -1277,7 +1280,8 @@ function ThreadRouteContent(
     }
     Dialog.confirm({
       title: gt`Stop agent?`,
-      message: gt`Stop ${{ label: selectedThread.title }}?`,
+      message: gt`This ends the current turn in “${{ label: selectedThread.title }}”. Your draft stays here.`,
+      cancelText: gt`Keep working`,
       confirmText: gt({ context: "verb, confirm button" })`Stop`,
       destructive: true,
       onConfirm: () => void stopConfirmedRun(stopTarget),

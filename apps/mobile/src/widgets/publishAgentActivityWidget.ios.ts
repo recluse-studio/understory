@@ -6,6 +6,7 @@ import {
   type AgentActivityWidgetSource,
 } from "./agentActivityWidgetTimeline";
 
+let appearance: "light" | "dark" = "dark";
 let last: { readonly source: AgentActivityWidgetSource; readonly publishedAt: number } | null =
   null;
 
@@ -18,8 +19,12 @@ export async function publishAgentActivityWidget(
   await updateTimeline(source, publishedAt, resolve);
 }
 
-/** Re-renders the last published state for a UI language switch, keeping its stale deadline. */
-export async function republishAgentActivityWidget(resolve: MessageResolver) {
+/** Re-renders the last published state for a language or appearance switch, keeping its stale deadline. */
+export async function republishAgentActivityWidget(
+  resolve: MessageResolver,
+  mode: "light" | "dark",
+) {
+  appearance = mode;
   if (last !== null) await updateTimeline(last.source, last.publishedAt, resolve);
 }
 
@@ -30,5 +35,10 @@ async function updateTimeline(
 ) {
   if (!requireOptionalNativeModule("ExpoWidgets")) return;
   const { default: widget } = await import("./AgentActivityWidget");
-  widget.updateTimeline(agentActivityWidgetTimeline(source, publishedAt, resolve));
+  widget.updateTimeline(
+    agentActivityWidgetTimeline(source, publishedAt, resolve).map(({ date, props }) => ({
+      date,
+      props: { ...props, appearance },
+    })),
+  );
 }

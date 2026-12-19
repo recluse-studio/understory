@@ -421,7 +421,74 @@ export function resolvedQuestionDraftKeys(
   return resolved;
 }
 
+type RequestState = Pick<OrchestrationV2RuntimeRequest, "id" | "status" | "decision"> &
+  Partial<Pick<OrchestrationV2RuntimeRequest, "kind">>;
+
+export function requestOutcomeText(request: RequestState, resolve: M = mFallback) {
+  if (request.status === "expired") return resolve(msg("Request expired."));
+  if (request.status === "cancelled" || request.decision === "cancel") {
+    return resolve(
+      request.kind === "user_input" ? msg("Question closed.") : msg("Request cancelled."),
+    );
+  }
+  if (request.kind === "user_input") return resolve(msg("Answer sent."));
+  if (request.decision === "decline") return resolve(msg("Request declined."));
+  if (request.decision === "acceptForSession") return resolve(msg("Approved for this session."));
+  if (request.decision === "acceptAlways") return resolve(msg("Always allowed."));
+  return resolve(request.decision === "accept" ? msg("Request approved.") : msg("Request closed."));
+}
+
+export function approvalSendNotice(
+  approvals: ReadonlyArray<ThreadPendingApproval>,
+  resolve: M = mFallback,
+) {
+  const first = approvals[0];
+  if (!first) return null;
+  if (first.supportsFeedback) {
+    return resolve(
+      msg(
+        "Send declines the first request and gives the agent your feedback. Leave the draft unsent to keep it open.",
+      ),
+    );
+  }
+  const count = approvals.filter((entry) => entry.responseCapability === "live").length;
+  if (!count) return null;
+  return count === 1
+    ? resolve(msg("Send declines this request. Leave the draft unsent to keep it open."))
+    : resolve(msg`Send declines ${{ count }} requests. Leave the draft unsent to keep them open.`);
+}
+
+export function approvalConsequence(approval: ThreadPendingApproval, resolve: M = mFallback) {
+  if (approval.pushHooks)
+    return resolve(
+      msg("Allow the hooks to run before pushing, or decline to keep the push on hold."),
+    );
+  switch (approval.requestKind) {
+    case "command":
+      return resolve(msg("Allow this command to run or decline."));
+    case "file-change":
+      return resolve(
+        msg("Approval lets the agent change these files. Decline to leave them unchanged."),
+      );
+    case "file-read":
+      return resolve(msg("Approval lets the agent read this file. Decline to keep it private."));
+    case "permission":
+    case "mcp-elicitation":
+      return resolve(msg("Approval grants the access shown above. Decline to keep it off."));
+  }
+}
+
+export function safeApprovalOrder(options: ReadonlyArray<ProviderApprovalOption>) {
+  const rank = (option: ProviderApprovalOption) => {
+    if (option.decision === "decline") return 0;
+    if (option.decision === "cancel") return 1;
+    return option.decision === "accept" ? 3 : 2;
+  };
+  return [...options].sort((left, right) => rank(left) - rank(right));
+}
+
 export interface ThreadRequestsResolved {
+  readonly outcomes?: ReadonlyArray<RequestState>;
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
   /** Every request the thread still waits on; drafts for any other request are stale. */
@@ -467,22 +534,31 @@ export function makeThreadRequestsResolvedAnnouncer(
   threadId: ThreadId,
 ) {
   let announced: ReadonlySet<RuntimeRequestId> | null = null;
-  return (
-    runtimeRequests: ReadonlyArray<
-      Pick<OrchestrationV2ThreadProjection["runtimeRequests"][number], "id" | "status">
-    >,
-  ) => {
+  return (runtimeRequests: ReadonlyArray<RequestState>) => {
     const pendingRequestIds = runtimeRequests.flatMap((request) =>
       request.status === "pending" ? [request.id] : [],
     );
     const pending = new Set(pendingRequestIds);
-    const resolvedSome = announced === null || [...announced].some((id) => !pending.has(id));
+    const previous = announced;
+    const resolvedSome = previous === null || [...previous].some((id) => !pending.has(id));
     announced = pending;
     if (!resolvedSome) return;
     const unansweredRequestIds = runtimeRequests.flatMap((request) =>
       request.status === "cancelled" || request.status === "expired" ? [request.id] : [],
     );
+    const outcomes =
+      previous === null
+        ? []
+        : runtimeRequests.filter(
+            (request) =>
+              previous.has(request.id) &&
+              request.status !== "pending" &&
+              request.kind !== undefined &&
+              request.kind !== "dynamic_tool_call" &&
+              request.kind !== "auth_refresh",
+          );
     notifyThreadRequestsResolved({
+      ...(outcomes.length ? { outcomes } : {}),
       environmentId,
       threadId,
       pendingRequestIds,

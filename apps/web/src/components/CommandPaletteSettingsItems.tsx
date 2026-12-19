@@ -1,52 +1,81 @@
-import { useLocation, useNavigate } from "@tanstack/react-router";
-import { mFallback, useGT, useMessages } from "@undrstrytools/client-runtime/en";
+import { useNavigate } from "@tanstack/react-router";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { SettingsIcon } from "lucide-react";
 
 import { ITEM_ICON_CLASS, type CommandPaletteActionItem } from "./CommandPalette.logic";
-import {
-  settingsForThisPlatform,
-  SETTINGS_NAV_LABELS,
-  SETTINGS_SECTION_LABELS,
-} from "./settings/settingsSearch";
-import { useAvailableSettingsSearchItems } from "./settings/useAvailableSettingsSearchItems";
 
 const NO_SETTINGS_ITEMS: ReadonlyArray<CommandPaletteActionItem> = [];
 
 /**
- * Every setting as a palette row, so settings get the palette's word starts and typo
- * tolerance. Its own hook so the compiler keeps the rows across keystrokes. Only a search
- * lists settings, so opening the palette does not translate them.
+ * Minimal Woodland settings entries for the command palette.
  */
 export function useCommandPaletteSettingsItems(
   searching: boolean,
 ): ReadonlyArray<CommandPaletteActionItem> {
   const gt = useGT();
-  const messages = useMessages();
   const navigate = useNavigate();
-  const pathname = useLocation({ select: (location) => location.pathname });
-  const availableSettingsSearchItems = useAvailableSettingsSearchItems();
   if (!searching) return NO_SETTINGS_ITEMS;
-  return settingsForThisPlatform(availableSettingsSearchItems).map((item) => ({
-    kind: "action",
-    value: `setting:${item.id}`,
-    // Matches the English and the displayed language, like the settings search.
-    searchTerms: [
-      item.title,
-      SETTINGS_SECTION_LABELS[item.to],
-      SETTINGS_NAV_LABELS[item.to],
-      ...(item.searchTerms ?? []),
-    ].flatMap((term) => [messages(term), mFallback(term)]),
-    title: messages(item.title),
-    description: gt`Settings · ${{ section: messages(SETTINGS_SECTION_LABELS[item.to]) }}`,
-    ...(item.secondary ? { secondary: true } : {}),
-    icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
-    run: async () => {
-      await navigate({
-        to: item.to,
-        hash: item.targetId ?? item.id,
-        replace: pathname === item.to,
-        hashScrollIntoView: false,
-      });
+
+  const openSettings = async () => {
+    await navigate({ to: "/settings" });
+  };
+
+  return [
+    {
+      kind: "action",
+      value: "setting:woodland-theme",
+      searchTerms: ["theme", "appearance", "light", "dark", "color scheme"],
+      title: gt`Theme`,
+      description: gt`Settings · Light or Dark`,
+      icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
+      run: openSettings,
     },
-  }));
+    {
+      kind: "action",
+      value: "setting:woodland-sound",
+      searchTerms: ["sound", "notifications", "alerts", "tone"],
+      title: gt`Sound & alerts`,
+      description: gt`Settings · Off, one soft tone, or alerts`,
+      icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
+      run: openSettings,
+    },
+    {
+      kind: "action",
+      value: "setting:woodland-commits",
+      searchTerms: ["commits", "git", "conventional", "commit message", "source control"],
+      title: gt`Commit style`,
+      description: gt`Settings · Repo history or Conventional Commits`,
+      icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
+      run: openSettings,
+    },
+    {
+      kind: "action",
+      value: "setting:woodland-github",
+      searchTerms: ["github", "git", "sign in", "connect", "token", "source control"],
+      title: gt`GitHub`,
+      description: gt`Settings · Connect GitHub and check Git`,
+      icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
+      run: openSettings,
+    },
+    {
+      kind: "action",
+      value: "setting:woodland-tools",
+      searchTerms: ["tools", "providers", "codex", "claude", "antigravity", "agents"],
+      title: gt`Your coding tools`,
+      description: gt`Settings · Check or set up coding agents`,
+      icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
+      run: openSettings,
+    },
+    {
+      kind: "action",
+      value: "setting:woodland-guide",
+      searchTerms: ["help", "guide", "how it works", "setup", "getting started"],
+      title: gt`How it works`,
+      description: gt`Guide · Open setup and orientation`,
+      icon: <SettingsIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await navigate({ to: "/setup" });
+      },
+    },
+  ];
 }

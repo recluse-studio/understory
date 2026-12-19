@@ -12,7 +12,7 @@ import { useState } from "react";
 import { I18nManager, Pressable, View, type StyleProp, type ViewStyle } from "react-native";
 import { useAndroidControlSizing } from "./ui/useAndroidControlSizing";
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
-import { resolveScaledTextRole } from "../lib/appearancePreferences";
+import { MOBILE_TYPOGRAPHY } from "../lib/typography";
 
 /** Keep the animated width and icon positioning entirely inside Compose, not Yoga. */
 export function ScrollComposeButton(props: {
@@ -23,8 +23,8 @@ export function ScrollComposeButton(props: {
   readonly style?: StyleProp<ViewStyle>;
 }) {
   const gt = useGT();
-  const { appearance, themeVariables: colors } = useAppearancePreferences();
-  const typography = resolveScaledTextRole("footnote", appearance.baseFontSize);
+  const { themeVariables: colors } = useAppearancePreferences();
+  const typography = MOBILE_TYPOGRAPHY.footnote;
   const { iconSize, fabSize: scaledFabSize } = useAndroidControlSizing();
   const fabSize = props.size ?? scaledFabSize;
   const nativeSize = Math.max(56, fabSize);

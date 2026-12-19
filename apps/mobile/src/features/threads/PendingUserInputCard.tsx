@@ -1,3 +1,7 @@
+import { waitingChoices } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { WaitingWash } from "./WaitingWash";
+import { DELAYED_MS } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { useDelayedStatus } from "../../lib/useDelayedStatus";
 import { Button } from "../../components/ui/Button";
 import { QuestionAttachments } from "./QuestionAttachments";
 import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@undrstrytools/contracts";
@@ -13,7 +17,6 @@ import { useRef } from "react";
 import { Platform, Pressable, ScrollView, View, type LayoutChangeEvent } from "react-native";
 import Animated, {
   useAnimatedStyle,
-  useSharedValue,
   type DerivedValue,
   type SharedValue,
 } from "react-native-reanimated";
@@ -42,13 +45,13 @@ export interface PendingUserInputCardProps {
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
   readonly workspaceRoot: string | null;
+  readonly online: boolean;
   readonly canOperateThread: boolean;
   readonly pendingUserInput: PendingUserInput;
   readonly maxHeight: DerivedValue<number>;
   readonly collapsed: boolean;
   readonly onToggleCollapsed: () => void;
   readonly onStopThread?: () => void;
-  readonly cardProgress: SharedValue<number>;
   readonly cardCoverage: SharedValue<number>;
   readonly onLayout?: (event: LayoutChangeEvent) => void;
   readonly onInputFocusChange?: (focused: boolean) => void;
@@ -127,6 +130,11 @@ export function PendingUserInputCard(props: PendingUserInputCardProps) {
   const canRespond = props.pendingUserInput.responseCapability !== "not_resumable";
   const isResponding = props.respondingUserInputId === props.pendingUserInput.requestId;
   const responseDisabled = !canRespond || isResponding;
+  const delayed = useDelayedStatus(
+    props.pendingUserInput.requestId,
+    isResponding ? true : null,
+    DELAYED_MS,
+  );
   const setDirection = markdownProseDirection(
     props.pendingUserInput.questions
       .flatMap((question) => [
@@ -137,10 +145,9 @@ export function PendingUserInputCard(props: PendingUserInputCardProps) {
       .join(" "),
   );
 
-  const { cardCoverage, cardProgress, maxHeight } = props;
+  const { cardCoverage, collapsed, maxHeight } = props;
   const barHeightRef = useRef(0);
   const cardHeightRef = useRef(0);
-  const cardHeight = useSharedValue(0);
   const notifyCoverage = () => {
     // The card resizes with the keyboard every frame, so easing each sample would leave the
     // feed inset and floating controls trailing it.
@@ -152,24 +159,15 @@ export function PendingUserInputCard(props: PendingUserInputCardProps) {
   };
   const handleCardLayout = (event: LayoutChangeEvent) => {
     cardHeightRef.current = event.nativeEvent.layout.height;
-    cardHeight.set(event.nativeEvent.layout.height);
     notifyCoverage();
   };
-  const cardAnimatedStyle = useAnimatedStyle(() => {
-    const progress = cardProgress.value;
-    const travel = Platform.OS === "android" ? cardCoverage.value : cardHeight.value;
-    return {
-      maxHeight: maxHeight.value,
-      opacity:
-        Platform.OS === "android"
-          ? Math.min(1, (progress * cardHeight.value) / Math.max(1, cardHeight.value - travel))
-          : 1,
-      transform: [{ translateY: (1 - progress) * travel }],
-    };
-  });
+  const cardAnimatedStyle = useAnimatedStyle(() => ({
+    maxHeight: maxHeight.value,
+    opacity: collapsed ? 0 : 1,
+  }));
   // Android hit-tests inside the parent; its height is also the space the card takes below the feed.
   const androidBoundsStyle = useAnimatedStyle(() => ({
-    paddingTop: cardCoverage.value * cardProgress.value,
+    paddingTop: collapsed ? 0 : cardCoverage.value,
   }));
   const overlayHeightStyle = useAnimatedStyle(() => ({ height: maxHeight.value }));
 
@@ -179,7 +177,7 @@ export function PendingUserInputCard(props: PendingUserInputCardProps) {
       icon="stop.fill"
       variant="danger"
       className="h-9 w-9"
-      disabled={!props.canOperateThread}
+      disabled={!props.online || !props.canOperateThread}
       onPress={props.onStopThread}
     />
   ) : null;
@@ -240,6 +238,9 @@ export function PendingUserInputCard(props: PendingUserInputCardProps) {
       className="overflow-hidden gap-2.5 rounded-[20px] border border-border bg-card-alt p-4"
       style={cardAnimatedStyle}
     >
+      {!collapsed && !responseDisabled && props.online && props.canOperateThread ? (
+        <WaitingWash choice={props.pendingUserInput} />
+      ) : null}
       <View className="flex-row items-start gap-2">
         <Pressable
           accessibilityRole="button"
@@ -369,9 +370,14 @@ export function PendingUserInputCard(props: PendingUserInputCardProps) {
                   questions={props.pendingUserInput.questions}
                   disabled={responseDisabled}
                   value={draft?.customAnswer ?? ""}
-                  onChangeText={(value) =>
-                    props.onChangeCustomAnswer(props.pendingUserInput.requestId, question.id, value)
-                  }
+                  onChangeText={(value) => {
+                    waitingChoices.interrupt();
+                    props.onChangeCustomAnswer(
+                      props.pendingUserInput.requestId,
+                      question.id,
+                      value,
+                    );
+                  }}
                   onInputFocusChange={props.onInputFocusChange}
                 />
               ) : null}
@@ -380,23 +386,35 @@ export function PendingUserInputCard(props: PendingUserInputCardProps) {
         })}
       </ScrollView>
       <Button
-        label={gt`Submit answers`}
+        label={
+          isResponding
+            ? delayed
+              ? gt`Still checking. Check your connection.`
+              : gt`Confirming answer…`
+            : gt`Submit answers`
+        }
         fullWidth
         tone={props.answers ? "primary" : "secondary"}
-        disabled={!props.canOperateThread || responseDisabled || props.answers === null}
+        disabled={
+          !props.online || !props.canOperateThread || responseDisabled || props.answers === null
+        }
         onPress={() => void props.onSubmit()}
       />
       {props.pendingUserInput.dismissible ? (
         <Button
           label={gt`Dismiss without answering`}
           tone="text"
-          disabled={isResponding}
+          disabled={!props.online || !props.canOperateThread || isResponding}
           onPress={() => void props.onDismiss()}
         />
       ) : null}
-      {!props.canOperateThread ? (
+      {!props.online || !props.canOperateThread ? (
         <Text className="font-sans text-xs text-foreground-tertiary">
-          <T>This connection cannot submit answers.</T>
+          {props.online ? (
+            <T>This connection cannot submit answers.</T>
+          ) : (
+            <T>Your answers are here. Reconnect to submit them.</T>
+          )}
         </Text>
       ) : null}
     </Animated.View>

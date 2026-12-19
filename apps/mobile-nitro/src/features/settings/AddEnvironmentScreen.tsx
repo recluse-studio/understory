@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { msg } from "@undrstrytools/shared/en";
@@ -9,7 +10,7 @@ import { Text, TextInput, View } from "nitro-ui-renderer";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import { undrstryPlatform } from "../../platform/native.ts";
 import type { SettingsRoutes } from "../../routes.ts";
-import { connectPairingUrl } from "../../state/environments.ts";
+import { connectExpectedPairingUrl, connectPairingUrl } from "../../state/environments.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { Icon } from "../../ui/Icon.tsx";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
@@ -20,10 +21,10 @@ import { useTheme } from "../../ui/theme.ts";
 import { dismissKeyboard, showAlert } from "../../ui/uikit.ts";
 import { buildPairingUrl, extractPairingUrlFromQrPayload, parsePairingUrl } from "./pairing.ts";
 
-const SCAN_CARD_HEIGHT = 250;
-const SCAN_RETICLE_SIZE = 150;
+const SCAN_CARD_HEIGHT = 256;
+const SCAN_RETICLE_SIZE = 152;
 const SCAN_RETICLE_TOP = 36;
-const SCAN_RETICLE_RADIUS = 28;
+const SCAN_RETICLE_RADIUS = WORKSPACE.radius.panel;
 
 function firstError(cause: Cause.Cause<unknown>): string {
   const error = Cause.squash(cause);
@@ -43,8 +44,8 @@ export function AddEnvironmentScreen() {
     };
   }, []);
   // A pairing link (`undrstrynitro://connections/new?pairingUrl=…`) fills the form; it never connects.
-  const linkedPairingUrl =
-    (useRoute().params as SettingsRoutes["AddEnvironment"])?.pairingUrl ?? "";
+  const params = useRoute().params as SettingsRoutes["AddEnvironment"];
+  const linkedPairingUrl = params?.pairingUrl ?? "";
   const [prefilledFrom, setPrefilledFrom] = useState(linkedPairingUrl);
   const [host, setHost] = useState(() => parsePairingUrl(linkedPairingUrl).host);
   const [code, setCode] = useState(() => parsePairingUrl(linkedPairingUrl).code);
@@ -117,23 +118,29 @@ export function AddEnvironmentScreen() {
     dismissKeyboard();
     setConnecting(true);
     setError(null);
-    void runAtomCommand(appAtomRegistry, connectPairingUrl, buildPairingUrl(host, code)).then(
-      (result) => {
-        if (!mountedRef.current) return;
-        setConnecting(false);
-        if (result._tag !== "Success") {
-          setError(firstError(result.cause));
-          return;
-        }
-        if (!navigation.isFocused()) return;
-        navigation.goBack();
-      },
-    );
+    const pairingUrl = buildPairingUrl(host, code);
+    const expectedEnvironmentId = params?.expectedEnvironmentId;
+    const request =
+      expectedEnvironmentId === undefined
+        ? runAtomCommand(appAtomRegistry, connectPairingUrl, pairingUrl)
+        : runAtomCommand(appAtomRegistry, connectExpectedPairingUrl, {
+            pairingUrl,
+            expectedEnvironmentId,
+          });
+    void request.then((result) => {
+      if (!mountedRef.current) return;
+      setConnecting(false);
+      if (result._tag !== "Success") {
+        setError(firstError(result.cause));
+        return;
+      }
+      if (!navigation.isFocused()) return;
+      navigation.goBack();
+    });
   };
 
   const cameraActive = cameraGranted && !scanComplete;
-  const light = theme.appearance === "light";
-  const overlay = light ? "rgba(0, 0, 0, 0.7)" : "rgba(255, 255, 255, 0.8)";
+  const overlay = theme.foreground;
 
   return (
     <View layout={{ flex: 1 }}>
@@ -153,17 +160,17 @@ export function AddEnvironmentScreen() {
         }}
       />
       <ScrollPage
-        gap={26}
+        gap={WORKSPACE.wideGutter}
         paddingTop={4}
         paddingBottom={24}
-        paddingHorizontal={16}
+        paddingHorizontal={WORKSPACE.wideGutter}
         background={theme.screen}
       >
         <Pressable
           key="scan"
           onPress={cameraActive ? () => undefined : () => void scanPress()}
           layout={{ height: SCAN_CARD_HEIGHT, overflow: "hidden" }}
-          style={{ background: light ? "#e4e4e7" : "#1a1a1a", cornerRadius: 26 }}
+          style={{ background: theme.groupedCard, cornerRadius: WORKSPACE.radius.panel }}
         >
           {cameraActive ? (
             <QrScanner
@@ -217,14 +224,16 @@ export function AddEnvironmentScreen() {
             color={theme.secondary}
             layout={{ paddingLeft: 16 }}
           >
-            {m(msg("Or enter it"))}
+            {params?.expectedEnvironmentId
+              ? m(msg`Connect to ${{ environment: params.expectedEnvironmentId }}`)
+              : m(msg("Or enter it"))}
           </Text>
           <View
             layout={{ overflow: "hidden", borderWidth: 1 }}
             style={{
               background: theme.groupedCard,
               borderColor: error === null ? theme.screenClear : theme.danger,
-              cornerRadius: 26,
+              cornerRadius: WORKSPACE.radius.panel,
             }}
           >
             <PairingInputRow
@@ -276,7 +285,7 @@ function PairingInputRow(props: {
   return (
     <View
       layout={{
-        minHeight: 48,
+        minHeight: WORKSPACE.touch,
         flexDirection: "row",
         alignItems: "center",
         gap: 12,

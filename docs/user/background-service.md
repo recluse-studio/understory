@@ -12,13 +12,11 @@ Install the `undrstry` CLI first ([Command line](./install.md#command-line)), th
 | Check how other devices reach it        | `undrstry status`                                                     |
 | Install and start (or repair)           | `undrstry service install`                                            |
 | Check status and log path               | `undrstry service status`                                             |
-| Update to a newer release               | `undrstry update`                                                     |
 | Restart                                 | `undrstry service restart`                                            |
 | Stop and remove from startup            | `undrstry service uninstall`                                          |
 | Remove service, launcher, and downloads | `undrstry uninstall` (keeps `~/.undrstry/userdata` and `service.env`) |
 
 - Pairing codes are never written to logs; run `undrstry pair` or `undrstry up` on the host to connect a device.
-- `undrstry update` asks before restarting (pass `--yes` in scripts). Pin a version with `undrstry update 0.0.42`, switch tracks with `--channel nightly`, or downgrade with `--allow-downgrade`.
 
 ## Local network access
 

@@ -53,10 +53,10 @@ export function ModelRowContent(
     <View
       style={props.minimumHeight === undefined ? undefined : { minHeight: props.minimumHeight }}
       className={cn(
-        "mx-4 min-h-[44px] flex-row items-center gap-2 bg-grouped-card px-4 android:min-h-[48px]",
+        "mx-3 min-h-touch flex-row items-center gap-2 bg-grouped-card px-4",
         props.selectedClassName,
-        props.isFirst && "rounded-t-2xl",
-        props.isLast ? "rounded-b-2xl" : "border-b border-border-subtle",
+        props.isFirst && "rounded-t-xl",
+        props.isLast ? "rounded-b-xl" : "border-b border-border-subtle",
       )}
     >
       <Pressable
@@ -72,7 +72,7 @@ export function ModelRowContent(
           checked: props.selected,
           disabled: props.option.isUnavailable === true || props.option.isHidden === true,
         }}
-        className="min-h-[44px] min-w-0 flex-1 flex-row items-center gap-2.5 active:opacity-70 android:min-h-[48px]"
+        className="min-h-touch min-w-0 flex-1 flex-row items-center gap-2.5 active:opacity-70"
         disabled={props.option.isUnavailable || props.option.isHidden}
         onPress={props.onPress}
       >
@@ -151,7 +151,7 @@ export function ModelRowContent(
           }
           accessibilityRole="button"
           accessibilityState={{ disabled: props.hiddenUpdatePending === true }}
-          className="min-h-[44px] min-w-[44px] items-center justify-center android:min-h-[48px] android:min-w-[48px]"
+          className="min-h-touch min-w-touch items-center justify-center"
           disabled={props.hiddenUpdatePending}
           onPress={props.onToggleHidden}
         >
@@ -171,7 +171,7 @@ export function ModelRowContent(
         }
         accessibilityRole="button"
         accessibilityState={{ disabled: !props.favoritesLoaded, selected: props.isFavorite }}
-        className="min-h-[44px] min-w-[44px] items-center justify-center android:min-h-[48px] android:min-w-[48px]"
+        className="min-h-touch min-w-touch items-center justify-center"
         disabled={!props.favoritesLoaded}
         onPress={props.onToggleFavorite}
       >
@@ -196,7 +196,7 @@ export function ChoiceRowContent(props: ChoiceRowProps & RowSelectionProps) {
       onPress={props.onPress}
       style={props.minimumHeight === undefined ? undefined : { minHeight: props.minimumHeight }}
       className={cn(
-        "min-h-14 flex-row items-center gap-3 bg-grouped-card px-4 py-3 active:bg-subtle",
+        "min-h-touch flex-row items-center gap-3 bg-grouped-card px-3 py-3 active:bg-subtle",
         !props.isLast && "border-b border-border-subtle",
       )}
     >

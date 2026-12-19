@@ -1,5 +1,5 @@
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
-import { useEffect } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 import { restoreFocusOnThreadEnter } from "../../lib/terminalFocus";
 
@@ -11,6 +11,7 @@ export function useFocusComposerOnThreadOpen(
   terminalOpen: boolean,
   focusComposer: () => void,
 ) {
+  const focusOnEntry = useEffectEvent(focusComposer);
   // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- restores DOM focus on thread entry and after the drawer opens or closes
   useEffect(() => {
     if (!threadRef || !enabled || !root) return;
@@ -20,7 +21,7 @@ export function useFocusComposerOnThreadOpen(
         // Keep focus on a sidebar rename input or the draft project picker trigger.
         const active = root.ownerDocument.activeElement;
         if (active?.matches("[data-sidebar-row] input, [data-draft-project-trigger]")) return;
-        focusComposer();
+        focusOnEntry();
       },
     });
   }, [
@@ -29,6 +30,5 @@ export function useFocusComposerOnThreadOpen(
     enabled,
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Drawer visibility changes also restore focus after explicit open/close actions.
     terminalOpen,
-    focusComposer,
   ]);
 }

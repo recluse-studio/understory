@@ -1,13 +1,12 @@
+import { providerClients } from "../providerClients.ts";
 import {
   errorI18nMessage,
   type MarkedText,
   markedTextEnglish,
   resolveMarkedText,
   thrownErrorMessage,
-  withI18nMessage,
 } from "../errors/translatable.ts";
 import {
-  type DesktopUpdateChannel,
   type EnvironmentId,
   type ProviderInstanceId,
   SERVER_SETTINGS_DEFAULTS_DIGEST,
@@ -19,7 +18,6 @@ import {
   type ServerLifecycleWelcomePayload,
   type ServerLifecycleStreamReadyEvent,
   type ServerProviderWorkspaceSnapshot,
-  ServerSelfUpdateError,
   type ServerSelfUpdateOutcome,
   applyWorkflowRunsUpdate,
   type ServerSelfUpdateResult,
@@ -59,7 +57,6 @@ import {
   createEnvironmentRpcSubscriptionAtomFamily,
   createEnvironmentSubscriptionAtomFamily,
 } from "./runtime.ts";
-import type { ConnectionTarget } from "../connection/model.ts";
 import * as EnvironmentRegistry from "../connection/registry.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import { safeErrorLogAttributes } from "../errors/safeLog.ts";
@@ -83,9 +80,9 @@ import {
   applyServerConfigProjection,
   reuseUnchanged,
   type ServerConfigProjection,
-  withoutEnvironmentThemes,
+  withoutLiveServerData,
 } from "./serverConfigProjection.ts";
-import { mFallback, msg, select, type Msg } from "@undrstrytools/shared/en";
+import { mFallback, msg } from "@undrstrytools/shared/en";
 import type { M } from "@undrstrytools/shared/en";
 import { bumpMcpGatewayRevision, mcpGatewayRevision } from "./mcpGatewayRevision.ts";
 
@@ -459,50 +456,6 @@ export function serverUpdateFailure(error: unknown): {
     : { message: serverUpdateFailureMessage(error), i18nMessage };
 }
 
-/** Marked text for a desktop app whose build track differs from its saved update track. */
-export function desktopTrackMismatchText(mismatch: {
-  readonly buildChannel: DesktopUpdateChannel;
-  readonly savedChannel: DesktopUpdateChannel;
-}): string | Msg {
-  return msg`This ${select(
-    { build: mismatch.buildChannel },
-    {
-      nightly: "Nightly",
-      other: "Stable",
-    },
-  )} build can't update from the ${select(
-    { saved: mismatch.savedChannel },
-    {
-      nightly: "Nightly",
-      other: "Stable",
-    },
-  )} track on its own. Switch the update track back to ${select(
-    { build: mismatch.buildChannel },
-    {
-      nightly: "Nightly",
-      other: "Stable",
-    },
-  )}, or use Review beside Update track to retry the switch to ${select(
-    { saved: mismatch.savedChannel },
-    {
-      nightly: "Nightly",
-      other: "Stable",
-    },
-  )}.`;
-}
-
-const isServerSelfUpdateError = Schema.is(ServerSelfUpdateError);
-
-/** Gives a host's track mismatch marked text; older hosts send only the English `reason`. */
-export function localizeServerSelfUpdateError<E>(error: E): E {
-  if (!isServerSelfUpdateError(error) || error.trackMismatch === undefined) return error;
-  return withI18nMessage(
-    error,
-    msg("Server update failed:"),
-    desktopTrackMismatchText(error.trackMismatch),
-  );
-}
-
 export function serverUpdateFailureText(
   state: Extract<ServerUpdateState, { status: "failed" }>,
   resolve: M = mFallback,
@@ -567,7 +520,6 @@ export interface ServerConfigSubscriptionOptions {
   readonly omitKeybindings?: boolean;
   readonly keybindingsOverridesOnly?: boolean;
   readonly sparseSettings?: boolean;
-  readonly environmentThemes?: boolean | ((target: ConnectionTarget) => boolean);
   readonly usageLimitSources?: boolean;
   readonly hostPressure?: boolean;
   readonly usageLimitsCommand?: boolean;
@@ -680,8 +632,8 @@ export const makeEnvironmentServerConfigState = Effect.fn("EnvironmentServerConf
     );
     const state = yield* SubscriptionRef.make<Option.Option<ServerConfigProjection>>(
       Option.map(cachedConfig, (cached) => ({
-        config: withoutEnvironmentThemes(cached),
-        latestEvent: cachedConfigSnapshotEvent(withoutEnvironmentThemes(cached)),
+        config: withoutLiveServerData(cached),
+        latestEvent: cachedConfigSnapshotEvent(withoutLiveServerData(cached)),
         source: "cache" as const,
       })),
     );
@@ -697,7 +649,6 @@ export const makeEnvironmentServerConfigState = Effect.fn("EnvironmentServerConf
       // serverTime changes every connect, which would rewrite the cache each time.
       // Pressure is live-only.
       const {
-        environmentThemes: _themes,
         usageLimitSources: _sources,
         lastEventLoopStall: _stall,
         hostPressure: _pressure,
@@ -767,10 +718,6 @@ export const makeEnvironmentServerConfigState = Effect.fn("EnvironmentServerConf
     let fetchedCatalogs: ReadonlyArray<FetchedMachineCatalog> = [];
     const keybindingsOverridesOnly =
       subscription.omitKeybindings !== true && subscription.keybindingsOverridesOnly === true;
-    const environmentThemes =
-      typeof subscription.environmentThemes === "function"
-        ? subscription.environmentThemes(supervisor.target)
-        : subscription.environmentThemes === true;
     const configUpdates = subscribe(WS_METHODS.subscribeServerConfig, {
       ...(subscription.omitKeybindings === true ? { omitKeybindings: true } : {}),
       ...(keybindingsOverridesOnly
@@ -785,7 +732,6 @@ export const makeEnvironmentServerConfigState = Effect.fn("EnvironmentServerConf
             settingsDefaultsDigest: SERVER_SETTINGS_DEFAULTS_DIGEST,
           }
         : {}),
-      ...(environmentThemes ? { environmentThemes: true } : {}),
       ...(subscription.usageLimitSources === true ? { usageLimitSources: true } : {}),
       ...(subscription.hostPressure === true ? { hostPressure: true } : {}),
       ...(subscription.usageLimitsCommand === true ? { usageLimitsCommand: true } : {}),
@@ -1167,7 +1113,6 @@ export function createServerEnvironmentAtoms<R, E>(
     readonly omitKeybindings?: boolean;
     readonly keybindingsOverridesOnly?: boolean;
     readonly sparseSettings?: boolean;
-    readonly environmentThemes?: ServerConfigSubscriptionOptions["environmentThemes"];
     readonly usageLimitSources?: boolean;
     readonly hostPressure?: boolean;
     readonly usageLimitsCommand?: boolean;
@@ -1202,9 +1147,6 @@ export function createServerEnvironmentAtoms<R, E>(
             ...(options.omitKeybindings === true ? { omitKeybindings: true } : {}),
             ...(requestKeybindingsOverridesOnly ? { keybindingsOverridesOnly: true } : {}),
             ...(options.sparseSettings === true ? { sparseSettings: true } : {}),
-            ...(options.environmentThemes !== undefined
-              ? { environmentThemes: options.environmentThemes }
-              : {}),
             ...(options.usageLimitSources === true ? { usageLimitSources: true } : {}),
             ...(options.hostPressure === true ? { hostPressure: true } : {}),
             ...(options.usageLimitsCommand === true ? { usageLimitsCommand: true } : {}),
@@ -1256,9 +1198,31 @@ export function createServerEnvironmentAtoms<R, E>(
         config,
         get(fetchedWorkspaceSnapshotsAtom(environmentId)),
       );
-      if (merged === config) return config;
-      // Keep provider identities stable across config events; the projection already reuses the rest.
-      previousProviders = reuseUnchanged(previousProviders, merged.providers);
+      // Keep old instance names for history without offering their setup or models on older servers.
+      const supported = merged.providers.every((provider) => providerClients.get(provider.driver));
+      if (merged === config && supported) return config;
+      const providers = supported
+        ? merged.providers
+        : merged.providers.map((provider) =>
+            providerClients.get(provider.driver)
+              ? provider
+              : {
+                  instanceId: provider.instanceId,
+                  driver: provider.driver,
+                  displayName: provider.displayName,
+                  accentColor: provider.accentColor,
+                  enabled: false,
+                  installed: provider.installed,
+                  version: provider.version,
+                  status: provider.status,
+                  auth: provider.auth,
+                  checkedAt: provider.checkedAt,
+                  models: [],
+                  slashCommands: [],
+                  skills: [],
+                },
+          );
+      previousProviders = reuseUnchanged(previousProviders, providers);
       return { ...merged, providers: previousProviders };
     }).pipe(Atom.withLabel(`environment-data:server:config:${environmentId}`));
   });

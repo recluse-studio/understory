@@ -20,7 +20,6 @@ import {
   localEnvironmentMcpUrl,
   type ConnectionCatalogEntry,
 } from "@undrstrytools/client-runtime/connection";
-import * as Option from "effect/Option";
 import { msg, T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../../i18n/messages";
 
@@ -48,7 +47,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "..
 import { resolveServerConfigVersionMismatch } from "~/versionSkew";
 import { environmentCatalog } from "~/connection/catalog";
 import { isLoopbackHostname } from "~/environments/primary/target";
-import { type EnvironmentPresentation, useRelayEnvironmentDiscovery } from "~/state/environments";
+import { type EnvironmentPresentation } from "~/state/environments";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { serverEnvironment } from "~/state/server";
 
@@ -178,25 +177,6 @@ export function SavedBackendListRow({
     serverUpdateState.status === "running" && serverUpdateState.stage === "resuming";
   const status = savedBackendStatus(environment, messages);
   const serverVersion = environment.serverConfig?.environment.serverVersion ?? null;
-  // Discovery empties its map on every refresh, so hold the last descriptor
-  // seen or the glyph would blink back to the generic one each time.
-  const relayDiscovery = useRelayEnvironmentDiscovery();
-  const discoveredDescriptor = Option.getOrNull(
-    relayDiscovery.environments.get(environmentId)?.status ?? Option.none(),
-  )?.descriptor;
-  const [lastDescriptor, setLastDescriptor] = useState(discoveredDescriptor);
-  if (discoveredDescriptor !== undefined && discoveredDescriptor !== lastDescriptor) {
-    setLastDescriptor(discoveredDescriptor);
-  }
-  const discoveredRelayHttpBaseUrl =
-    relayDiscovery.environments.get(environmentId)?.environment.endpoint.httpBaseUrl;
-  const [lastRelayHttpBaseUrl, setLastRelayHttpBaseUrl] = useState(discoveredRelayHttpBaseUrl);
-  if (
-    discoveredRelayHttpBaseUrl !== undefined &&
-    discoveredRelayHttpBaseUrl !== lastRelayHttpBaseUrl
-  ) {
-    setLastRelayHttpBaseUrl(discoveredRelayHttpBaseUrl);
-  }
   const retryNow = useAtomCommand(environmentCatalog.retryNow);
   const {
     diagnosis: currentDiagnosis,
@@ -208,13 +188,9 @@ export function SavedBackendListRow({
   const connectedTarget = isConnected && prepared._tag === "Some" ? prepared.value.target : null;
   const mcpUrl = environmentMcpUrl({
     entry: environment.entry,
-    relayHttpBaseUrl: discoveredRelayHttpBaseUrl ?? lastRelayHttpBaseUrl,
     connectedTarget,
   });
-  const machineKind = resolveEnvironmentMachineKind(
-    environment.serverConfig ??
-      (lastDescriptor === undefined ? null : { environment: lastDescriptor }),
-  );
+  const machineKind = resolveEnvironmentMachineKind(environment.serverConfig);
   const routeCount = connectionRoutes(environment.entry).length;
   const subtitleText = [
     environmentTransportLabel(environment, connectedTarget, messages),
@@ -290,7 +266,7 @@ export function SavedBackendListRow({
             <ChevronRightIcon
               aria-hidden
               className={cn(
-                "size-3 shrink-0 transition-transform duration-150 motion-reduce:transition-none",
+                "size-3 shrink-0 transition-transform motion-reduce:transition-none",
                 routesOpen && "rotate-90",
               )}
             />
@@ -309,7 +285,7 @@ export function SavedBackendListRow({
             <ChevronRightIcon
               aria-hidden
               className={cn(
-                "size-3 shrink-0 transition-transform duration-150 motion-reduce:transition-none",
+                "size-3 shrink-0 transition-transform motion-reduce:transition-none",
                 permissionsOpen && "rotate-90",
               )}
             />
@@ -393,22 +369,28 @@ export function SavedBackendListRow({
           )}
         </SharedTooltipTrigger>
       </span>
-      <SharedTooltipTrigger
-        render={
-          <Switch
-            size="sm"
-            checked={enabled}
-            disabled={isRemoving || blocked}
-            aria-label={
-              enabled
-                ? gt`Switch off ${{ label: environment.label }}`
-                : gt`Switch on ${{ label: environment.label }}`
-            }
-            onCheckedChange={(checked) => onSetEnabled(environmentId, checked)}
-          />
-        }
-        label={blocked ? gt`Client not supported` : enabled ? gt`Switch off` : gt`Switch on`}
-      />
+      {environment.relayManaged ? (
+        <Button size="xs" variant="outline" onClick={() => onAddRoute(environment)}>
+          <T>Pair directly</T>
+        </Button>
+      ) : (
+        <SharedTooltipTrigger
+          render={
+            <Switch
+              size="sm"
+              checked={enabled}
+              disabled={isRemoving || blocked}
+              aria-label={
+                enabled
+                  ? gt`Switch off ${{ label: environment.label }}`
+                  : gt`Switch on ${{ label: environment.label }}`
+              }
+              onCheckedChange={(checked) => onSetEnabled(environmentId, checked)}
+            />
+          }
+          label={blocked ? gt`Client not supported` : enabled ? gt`Switch off` : gt`Switch on`}
+        />
+      )}
       <Menu>
         <MenuTrigger
           render={
@@ -496,16 +478,7 @@ export function LocalEnvironmentMcpUrlRow({ entry }: { readonly entry: Connectio
   );
 }
 
-export function CloudLinkRow(_props: {
-  readonly environmentId: EnvironmentId;
-  readonly canReadRelay: boolean;
-  readonly canManageRelay: boolean;
-  readonly connectDeviceApproval: unknown;
-}) {
-  return null;
-}
-
-function EmptyRemoteEnvironments() {
+export function EmptyRemoteEnvironments() {
   const gt = useGT();
   return (
     <Empty className="min-h-52">
@@ -522,16 +495,4 @@ function EmptyRemoteEnvironments() {
       </EmptyHeader>
     </Empty>
   );
-}
-
-export function CloudRemoteEnvironmentRows({
-  savedEnvironments,
-  only,
-}: {
-  readonly primaryEnvironmentId: EnvironmentId | null;
-  readonly savedEnvironments: ReadonlyArray<EnvironmentPresentation>;
-  readonly only?: EnvironmentId;
-}) {
-  if (only !== undefined) return null;
-  return savedEnvironments.length === 0 ? <EmptyRemoteEnvironments /> : null;
 }

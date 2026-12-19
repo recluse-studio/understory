@@ -176,6 +176,7 @@ export function PendingTaskRow(props: {
             </View>
           )}
           <Text
+            font="serif"
             fontSize={16}
             lineHeight={TITLE_LINE_HEIGHT}
             fontWeight="medium"

@@ -203,7 +203,7 @@ function TelemetryExportForm() {
           }
         }}
       >
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-(--poise-mid) selection:bg-(--poise-bone)/15">
           <T>
             Send traces, metrics, and logs to an OTLP HTTP receiver. Restart the server to apply.
             Environment variables override these settings.

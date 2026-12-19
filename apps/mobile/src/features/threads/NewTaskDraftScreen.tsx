@@ -586,7 +586,6 @@ export function NewTaskDraftScreen(props: {
       branchName: selectedBranchName,
       startFromOrigin: flow.startFromOrigin,
       workspaceMode: flow.workspaceMode,
-      pullRequestReference: flow.pullRequestReference,
     },
     m,
   );
@@ -818,11 +817,11 @@ export function NewTaskDraftScreen(props: {
   ) : (
     <View className="items-center gap-6 px-6" testID="new-task-hero">
       <View className="w-full items-center gap-1.5">
-        <Text className="text-center text-2xl font-undrstry-medium tracking-tight text-foreground">
+        <Text className="font-prose text-center text-2xl font-undrstry-medium tracking-tight text-foreground">
           {headingFirstLine}
         </Text>
         <View className="max-w-full flex-row items-center justify-center">
-          <Text className="text-2xl font-undrstry-medium tracking-tight text-foreground">
+          <Text className="font-prose text-2xl font-undrstry-medium tracking-tight text-foreground">
             {headingLead}
           </Text>
           <Pressable
@@ -834,13 +833,13 @@ export function NewTaskDraftScreen(props: {
             className="min-w-0 max-w-[250px] border-b border-foreground-muted active:opacity-65"
           >
             <Text
-              className="text-2xl font-undrstry-medium tracking-tight text-foreground"
+              className="font-prose text-2xl font-undrstry-medium tracking-tight text-foreground"
               numberOfLines={1}
             >
               {selectedProjectLabel ?? selectedProject.title}
             </Text>
           </Pressable>
-          <Text className="text-2xl font-undrstry-medium tracking-tight text-foreground">
+          <Text className="font-prose text-2xl font-undrstry-medium tracking-tight text-foreground">
             {headingAfter}
           </Text>
         </View>

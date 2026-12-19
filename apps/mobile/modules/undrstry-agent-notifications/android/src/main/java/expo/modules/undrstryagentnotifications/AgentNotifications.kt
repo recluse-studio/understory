@@ -241,17 +241,6 @@ object AgentNotifications {
     manager(context).notify("$ALERT_TAG-summary:$group", 0, summary)
   }
 
-  /**
-   * Renders a relay-shaped payload without the registration, freshness and
-   * foreground checks, for the showcase capture's staged notifications.
-   */
-  @Synchronized
-  fun showcase(context: Context, scheme: String, data: Map<String, String>) {
-    channels(context)
-    data["alert_id"]?.let { postAlert(context, scheme, data, it) }
-    showActivity(context, scheme, data, data["active"] == "true", RUNNING_LIFETIME_MS)
-  }
-
   private fun updateActivity(
     context: Context,
     prefs: SharedPreferences,

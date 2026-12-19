@@ -26,10 +26,6 @@ class UndrstryAgentNotificationsModule : Module() {
       appContext.reactContext?.let { AgentNotifications.clear(it) }
     }
 
-    Function("showShowcaseActivity") { scheme: String, data: Map<String, String> ->
-      appContext.reactContext?.let { AgentNotifications.showcase(it, scheme, data) }
-    }
-
     Function("setThreadOnScreen") { path: String? ->
       AgentNotifications.setThreadOnScreen(path)
     }

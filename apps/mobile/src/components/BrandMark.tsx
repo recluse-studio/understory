@@ -33,7 +33,7 @@ export function BrandMark(props: { readonly compact?: boolean; readonly stageLab
       />
       <View className="gap-1">
         <View className="flex-row items-center gap-2">
-          <Text className="text-lg font-undrstry-bold tracking-[-0.4px] text-foreground">
+          <Text className="font-prose text-lg font-undrstry-bold tracking-[-0.4px] text-foreground">
             Understory
           </Text>
           {stageLabel ? (

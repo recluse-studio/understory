@@ -62,7 +62,7 @@ function ToastContent(props: ToastProps & { readonly glassReady?: boolean }) {
   const gt = useGT();
   const { fontScale } = useWindowDimensions();
   const { colorScheme } = useControlTheme();
-  const borderRadius = Platform.OS === "ios" ? 28 : MOBILE_SHAPE.toast;
+  const borderRadius = MOBILE_SHAPE.panel;
   const { onCollapsedHeightChange } = props;
   // Explicit single-line notices reserve the action's width and truncate the text.
   const inlineAction = props.singleLine || (!props.description && fontScale < 1.5);
@@ -201,15 +201,14 @@ function Disclosure(props: {
       accessibilityRole="button"
       accessibilityLabel={gt`Details`}
       accessibilityState={{ expanded }}
-      hitSlop={4}
       onPress={() => props.onExpandedChange(!expanded)}
-      className={cn(
-        "items-center justify-center rounded-full bg-secondary active:opacity-70",
-        Platform.OS === "ios" ? "size-10" : "size-12",
-      )}
+      className="size-touch items-center justify-center active:opacity-70"
     >
-      <Animated.View style={chevronStyle}>
-        <SymbolView name="chevron.up" size={16} tintColorClassName="accent-secondary-foreground" />
+      <Animated.View
+        className="size-control items-center justify-center rounded-full bg-secondary"
+        style={chevronStyle}
+      >
+        <SymbolView name="chevron.up" size={24} tintColorClassName="accent-secondary-foreground" />
       </Animated.View>
     </Pressable>
   );

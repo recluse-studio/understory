@@ -17,9 +17,7 @@ const mocks = vi.hoisted(() => ({
   sessionAtom: {},
   searchEntriesAtom: {},
   pendingSearchAtom: {},
-  pullRequestListAtom: {},
   searchEntries: vi.fn((): unknown => mocks.searchEntriesAtom),
-  pullRequestList: vi.fn((): unknown => mocks.pullRequestListAtom),
   listRefs: vi.fn(),
   threadSearch: vi.fn(),
   refresh: vi.fn(),
@@ -33,9 +31,6 @@ vi.mock("./presentation", () => ({
     isReady: true,
     presentation: { connection: { phase: "connected", error: null } },
   }),
-}));
-vi.mock("./pull-requests", () => ({
-  composerPullRequests: { list: mocks.pullRequestList },
 }));
 vi.mock("./projects", () => ({
   projectEnvironment: { searchEntries: mocks.searchEntries },
@@ -56,9 +51,7 @@ vi.mock("./query", () => ({
         ? sessionData
         : atom === mocks.searchEntriesAtom
           ? searchEntriesData
-          : atom === mocks.pullRequestListAtom
-            ? pullRequestListData
-            : null,
+          : null,
     error: null,
     isPending: atom === mocks.pendingSearchAtom,
     refresh: () => {},
@@ -67,37 +60,6 @@ vi.mock("./query", () => ({
 
 const sessionData = { authenticated: true, scopes: [AuthFilesystemReadScope] };
 const searchEntriesData = { entries: [{ path: "src/only-in-original.ts", kind: "file" }] };
-const pullRequestListData = {
-  entries: [
-    {
-      projectId: ProjectId.make("project-1"),
-      host: "github.com",
-      repository: "owner/repo",
-      number: 7,
-      url: "https://github.com/owner/repo/pull/7",
-      title: "Fix caf\u00e9",
-      headBranch: "fix/cafe",
-      baseBranch: "main",
-      state: "open",
-      isDraft: false,
-      updatedAt: "2026-07-02T00:00:00Z",
-    },
-    {
-      projectId: ProjectId.make("project-1"),
-      host: "github.com",
-      repository: "owner/repo",
-      number: 8,
-      url: "https://github.com/owner/repo/pull/8",
-      title: "Έλεγχος σύνδεσης",
-      headBranch: "fix/connection",
-      baseBranch: "main",
-      state: "open",
-      isDraft: false,
-      updatedAt: "2026-07-02T00:00:00Z",
-    },
-  ],
-  errors: [],
-};
 
 import {
   useComposerPathSearch,

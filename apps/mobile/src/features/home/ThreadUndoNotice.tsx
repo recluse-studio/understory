@@ -1,4 +1,4 @@
-import { useAndroidFloatingTabs } from "../settings/appearance/AppearancePreferencesProvider";
+import { hasFloatingAndroidTabs } from "../settings/appearance/AppearancePreferencesProvider";
 import { use, useRef, useState } from "react";
 import { useKeyboardState } from "react-native-keyboard-controller";
 import { Platform, View } from "react-native";
@@ -35,7 +35,6 @@ export function ThreadUndoNotice(props: {
   readonly onClearanceChange: (clearance: number) => void;
 }) {
   const gt = useGT();
-  const floatingTabsEnabled = useAndroidFloatingTabs();
   const notice = useThreadUndoNotice();
   const insets = useSafeAreaInsets();
   const columnMetrics = useNativeColumnLayoutMetrics();
@@ -90,7 +89,7 @@ export function ThreadUndoNotice(props: {
               columnMetrics?.safeArea.bottom ?? 0,
               (workspace?.bottomClearance ?? 0) - workspacePadding,
             ) + 8
-      : floatingTabsEnabled && keyboardHeight === 0
+      : hasFloatingAndroidTabs && keyboardHeight === 0
         ? Math.max(insets.bottom + 12, workspace?.bottomClearance ?? 0)
         : Math.max(insets.bottom, fabTop ?? 0) + 12;
   const reportClearance = () =>

@@ -275,9 +275,9 @@ private extension Array {
 private final class UndrstryImageViewerPage: UIView, UIScrollViewDelegate {
   let scroll = UIScrollView()
   let imageView = UIImageView()
-  private let spinner = UIActivityIndicatorView(style: .large)
+  private let loadingMark = UIImageView(image: UIImage(systemName: "ellipsis"))
   private let failure = UIStackView()
-  private var spinnerDelay: DispatchWorkItem?
+  private var loadingMarkDelay: DispatchWorkItem?
   private var laidOutSize = CGSize.zero
   private(set) var isFull = false
   var onRetry: (() -> Void)?
@@ -298,9 +298,9 @@ private final class UndrstryImageViewerPage: UIView, UIScrollViewDelegate {
     imageView.isAccessibilityElement = true
     imageView.accessibilityTraits = .image
     scroll.addSubview(imageView)
-    spinner.color = .white
-    spinner.hidesWhenStopped = true
-    addSubview(spinner)
+    loadingMark.tintColor = .white
+    loadingMark.isHidden = true
+    addSubview(loadingMark)
     configureFailure()
   }
 
@@ -360,10 +360,10 @@ private final class UndrstryImageViewerPage: UIView, UIScrollViewDelegate {
   func setLoading() {
     failure.isHidden = true
     imageView.alpha = 1
-    guard imageView.image == nil, spinnerDelay == nil else { return }
-    let work = DispatchWorkItem { [weak self] in self?.spinner.startAnimating() }
-    spinnerDelay = work
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.25, execute: work)
+    guard imageView.image == nil, loadingMarkDelay == nil else { return }
+    let work = DispatchWorkItem { [weak self] in self?.loadingMark.isHidden = false }
+    loadingMarkDelay = work
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
   }
 
   func setFailed(retryable: Bool) {
@@ -376,9 +376,9 @@ private final class UndrstryImageViewerPage: UIView, UIScrollViewDelegate {
   }
 
   private func stopLoading() {
-    spinnerDelay?.cancel()
-    spinnerDelay = nil
-    spinner.stopAnimating()
+    loadingMarkDelay?.cancel()
+    loadingMarkDelay = nil
+    loadingMark.isHidden = true
     imageView.alpha = 1
   }
 
@@ -389,7 +389,7 @@ private final class UndrstryImageViewerPage: UIView, UIScrollViewDelegate {
   override func layoutSubviews() {
     super.layoutSubviews()
     scroll.frame = bounds
-    spinner.center = CGPoint(x: bounds.midX, y: bounds.midY)
+    loadingMark.center = CGPoint(x: bounds.midX, y: bounds.midY)
     let width = min(bounds.width - 48, 320)
     let height = failure.systemLayoutSizeFitting(CGSize(width: width, height: 0),
                                                  withHorizontalFittingPriority: .required,

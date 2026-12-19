@@ -446,6 +446,7 @@ function ComposerReviewCommentDetails({ comment }: { comment: ReviewCommentConte
       </div>
       {comment.text.trim() ? (
         <ChatMarkdown
+          className="markdown-comment"
           text={comment.text.trim()}
           cwd={undefined}
           parseRawHtml={false}

@@ -1,11 +1,12 @@
 import { useGT, useMessages } from "@undrstrytools/client-runtime/en";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useActiveNewTask } from "../../state/active-new-task";
 import { ThreadUndoNotice } from "../home/ThreadUndoNotice";
 import { useAndroidControlSizing } from "../../components/ui/useAndroidControlSizing";
 import { pickableProjectGroups } from "@undrstrytools/client-runtime/state/project-grouping";
 import {
   useAppearancePreferences,
-  useAndroidFloatingTabs,
+  hasFloatingAndroidTabs,
 } from "../settings/appearance/AppearancePreferencesProvider";
 import type {
   EnvironmentProject,
@@ -87,7 +88,6 @@ import {
   ThreadListV2WorkingShelfHeader,
 } from "./thread-list-v2-items";
 import { useThreadRowProviderInstanceResolver } from "./thread-provider-instance";
-import type { ThreadPrPresentation } from "../../state/thread-pr-presentation";
 import { ThreadPrDemandProvider } from "../../state/thread-pr-demand";
 import { showMoreOlderSettled } from "../../state/olderSettledShelf";
 import {
@@ -132,10 +132,6 @@ interface ThreadNavigationSidebarProps {
   readonly onSelectThread: (thread: EnvironmentThreadShell) => void;
   /** Opens a thread by id, such as one named in a warning whose shell is not loaded. */
   readonly onOpenThread: OpenThread;
-  readonly onOpenThreadPullRequests: (
-    thread: EnvironmentThreadShell,
-    pr: ThreadPrPresentation,
-  ) => void;
   readonly onRequestVisibility: () => void;
   readonly searchQuery: string;
 }
@@ -155,7 +151,6 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
   const searchHistory = useThreadSearchHistory(props.onSearchQueryChange);
   const rowLayout = useThreadRowLayout();
   const messages = useMessages();
-  const floatingTabsEnabled = useAndroidFloatingTabs();
   const { themeVariables: materialTheme } = useAppearancePreferences();
   const drawerColor = materialTheme["--color-drawer"];
 
@@ -396,7 +391,7 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
   const androidListPaddingBottom = Math.max(
     // The list ends this inset above the bottom the notice measures from.
     noticeClearance - insets.bottom,
-    floatingTabsEnabled
+    hasFloatingAndroidTabs
       ? (workspace?.bottomClearance ??
           insets.bottom + FLOATING_TABS.bottom + FLOATING_TABS.edge + fabSize) - insets.bottom
       : 16,
@@ -434,7 +429,7 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
     }
   };
   // Destructure callback props; capturing all props would invalidate these row-closing handlers on unrelated changes.
-  const { onSelectThread, onOpenThreadPullRequests, onNewThreadInProject, searchQuery } = props;
+  const { onSelectThread, onNewThreadInProject, searchQuery } = props;
   // A row listed for a message match opens the thread at that message, by
   // tap or by shortcut.
   const handleSelectThread = (thread: EnvironmentThreadShell) => {
@@ -447,13 +442,6 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
     }
     searchHistory.remember(searchQuery);
     onSelectThread(thread);
-    openSwipeableRef.current?.close();
-  };
-  const handleOpenThreadPullRequests = (
-    thread: EnvironmentThreadShell,
-    pr: ThreadPrPresentation,
-  ) => {
-    onOpenThreadPullRequests(thread, pr);
     openSwipeableRef.current?.close();
   };
   const handleScrollBeginDrag = () => {
@@ -593,7 +581,6 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
             }
             fullSwipeWidth={props.width - 20}
             onSelectThread={handleSelectThread}
-            onOpenThreadPullRequests={handleOpenThreadPullRequests}
             onDeleteThread={confirmDeleteThread}
             onArchiveThread={archiveThread}
             onRenameThread={renameThread}
@@ -818,8 +805,8 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
           marginHorizontal: 4,
           paddingBottom: insets.bottom,
           backgroundColor: drawerColor,
-          borderTopLeftRadius: 28,
-          borderTopRightRadius: 28,
+          borderTopLeftRadius: WORKSPACE.radius.panel,
+          borderTopRightRadius: WORKSPACE.radius.panel,
           overflow: "hidden",
         }}
       >

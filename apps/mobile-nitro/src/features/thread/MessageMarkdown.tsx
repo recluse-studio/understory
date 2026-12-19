@@ -14,7 +14,7 @@ import {
   workspaceRelativeFilePath,
 } from "@undrstrytools/shared/path";
 import {
-  hostedThreadLink,
+  threadLinkHref,
   parseThreadLinkHref,
   type ThreadLink,
   threadLinkCandidates,
@@ -43,6 +43,7 @@ import { ActivityIndicator } from "../../ui/ActivityIndicator.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
 import { imageLoaderFor, svgImageLoaderFor } from "../../ui/RemoteImage.tsx";
 import { useTheme } from "../../ui/theme.ts";
+import { openAppLink } from "../../navigation/rootNavigation.ts";
 import { shareFile, shareUrl, showAlert } from "../../ui/uikit.ts";
 import { openLocalPreview } from "../browser/openLocalPreview.ts";
 import { VideoFilePreview } from "../files/VideoFilePreview.tsx";
@@ -58,7 +59,6 @@ import {
   rewriteInlineMarkdownImageUrls,
 } from "../markdown/markdownDocument.ts";
 import { useTimelineEmbedWidth } from "./embedWidth.ts";
-import { openThreadPullRequest } from "./git/threadGit.ts";
 import { hasMentionCandidates, type MentionLinkTarget, useMentionLinks } from "./mentionLinks.ts";
 import {
   type MessageLinkMenuItemId,
@@ -229,8 +229,18 @@ function openThreadLink(navigation: Navigation, via: ScopedThreadRef, link: Thre
     } else if (how === "direct") {
       openDirect();
     } else {
-      // apps/mobile's thread screen says this for an environment this app has not added.
-      void showAlert(m(msg("Environment not added")), m(msg("Add it to open this thread.")));
+      const environment = ref.environmentId;
+      void showAlert(
+        m(msg("Environment not added")),
+        m(msg`Connect to ${{ environment }} to open this thread.`),
+        [{ title: m(msg("Cancel")), style: "cancel" }, { title: m(msg("Pair directly")) }],
+      ).then((choice) => {
+        if (choice === 1)
+          openAppLink({
+            kind: "settings",
+            screen: { name: "AddEnvironment", expectedEnvironmentId: environment },
+          });
+      });
     }
   };
   if (!offersLinkedEnvironments(presentations.get(via.environmentId)?.serverConfig)) {
@@ -279,19 +289,7 @@ function openMessageLink(
         openLocalPreview(navigation, threadRef, target.url);
       }
       return;
-    case "web": {
-      const projectId = appAtomRegistry.get(environmentThreadDetails.threadAtom(threadRef))
-        ?.projection.thread.projectId;
-      if (projectId == null) openUrl(target.url);
-      else {
-        openThreadPullRequest(
-          navigation,
-          { environmentId: threadRef.environmentId, projectId },
-          target.url,
-        );
-      }
-      return;
-    }
+    case "web":
     case "external":
       openUrl(target.url);
       return;
@@ -315,7 +313,7 @@ function openMessageLink(
 }
 
 /**
- * Opens a link in a thread's markdown as its messages do: files in the viewer, PRs in the app.
+ * Opens a link in a thread's markdown as its messages do: files in the viewer, web links in the browser.
  * `directory` is where relative file links start, for a markdown file's own links.
  */
 export function useThreadLinkPress(threadRef: ScopedThreadRef, directory: string | null = null) {
@@ -443,7 +441,7 @@ function runLinkMenuAction(
       return;
     case "copy-thread-link":
       if (target.kind === "thread") {
-        copyText(hostedThreadLink(linkedThreadRef(target.link, threadRef.environmentId)));
+        copyText(threadLinkHref(linkedThreadRef(target.link, threadRef.environmentId)));
       }
       return;
     case "copy-full-path":

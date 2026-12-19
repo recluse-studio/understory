@@ -23,9 +23,9 @@ function step(
 describe("stepDelayedStatus", () => {
   it("shows a status only after it stays set for the show delay", () => {
     const pending = step(null, "syncing", 0);
-    expect(delayedStatusDeadline(pending)).toBe(400);
-    expect(step(pending, "syncing", 399)).toBe(pending);
-    const shown = step(pending, "syncing", 400);
+    expect(delayedStatusDeadline(pending)).toBe(300);
+    expect(step(pending, "syncing", 299)).toBe(pending);
+    const shown = step(pending, "syncing", 300);
     expect(shownDelayedStatus(shown, "thread-1")).toBe("syncing");
     const slow = stepDelayedStatus(
       null,

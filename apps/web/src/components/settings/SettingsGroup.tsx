@@ -16,13 +16,13 @@ export function SettingsGroup({
       data-slot="settings-group"
       {...props}
       className={cn(
-        "relative overflow-visible text-foreground",
+        "relative overflow-visible text-(--poise-ink) selection:bg-(--poise-bone)/15",
         variant === "grouped"
-          ? "rounded-xl border border-border/60 bg-card/40 shadow-xs/5"
+          ? "rounded-(--poise-panel) bg-(--poise-lift) forced-colors:border forced-colors:border-current"
           : "space-y-1",
         variant === "grouped" &&
           divided &&
-          "*:not-first:border-t *:not-first:border-border/50 [&>[data-slot=settings-row]]:rounded-none",
+          "*:not-first:border-t *:not-first:border-(--poise-bone)/8 [&>[data-slot=settings-row]]:rounded-none",
         className,
       )}
     />

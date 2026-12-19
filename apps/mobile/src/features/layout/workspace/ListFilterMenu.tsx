@@ -4,6 +4,13 @@ import { Menu } from "../../../components/ui/Menu";
 import type { MenuProps } from "../../../components/ui/Menu.types";
 import { useAppearancePreferences } from "../../settings/appearance/AppearancePreferencesProvider";
 
+export interface IssueFilterMenu {
+  readonly actions: MenuProps["actions"];
+  readonly onSelect: (id: string) => void;
+  /** Whether any filter, the environment, or a non-default sort is active. */
+  readonly customized: boolean;
+}
+
 export function ListFilterMenu(props: {
   readonly label: string;
   readonly accessibilityLabel: string;
@@ -23,7 +30,7 @@ export function ListFilterMenu(props: {
         accessibilityRole="button"
         accessibilityLabel={props.accessibilityLabel}
         accessibilityState={{ selected: Boolean(props.active) }}
-        hitSlop={6}
+        className="min-h-touch min-w-touch justify-center"
       >
         <Chip
           label={props.label}

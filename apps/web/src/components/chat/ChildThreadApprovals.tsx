@@ -1,7 +1,9 @@
+import { createWaitingChoiceRef } from "../../lib/waitingChoice";
 import { useAtomValue } from "@effect/atom-react";
 import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@undrstrytools/contracts";
 import type { ChildThreadApproval } from "@undrstrytools/client-runtime/state/thread-requests";
 import {
+  approvalConsequence,
   fullAccessOverrideExplanation,
   PUSH_HOOKS_APPROVAL_QUESTION,
 } from "@undrstrytools/client-runtime/state/thread-requests";
@@ -26,8 +28,15 @@ function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
   const [responding, setResponding] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { approval } = entry;
+  const waitingChoiceRef = createWaitingChoiceRef(approval.requestId, approval.createdAt);
   return (
     <section
+      data-calm-waiting={canRespond && approval.responseCapability === "live" ? "card" : undefined}
+      ref={
+        canRespond && !responding && approval.responseCapability === "live"
+          ? waitingChoiceRef
+          : undefined
+      }
       aria-label={gt`Approval from ${{ title: entry.title }}`}
       className="rounded-lg border border-border bg-background p-3 text-xs"
     >
@@ -55,6 +64,9 @@ function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
         <p className="mt-2 text-muted-foreground">
           {fullAccessOverrideExplanation(approval.fullAccessOverride, messages)}
         </p>
+      ) : null}
+      {canRespond && approval.responseCapability === "live" ? (
+        <p className="mt-2 text-secondary-label">{approvalConsequence(approval, messages)}</p>
       ) : null}
       <div className="mt-2 flex flex-wrap gap-2">
         <ComposerPendingApprovalActions

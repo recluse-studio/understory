@@ -96,7 +96,6 @@
               <div class="s-row l1">old-notebooks <i data-i="reach"></i></div>
               <div class="s-foot">
                 <span title="Settings"><i data-i="gear"></i></span
-                ><span title="Pull requests"><i data-i="merge"></i></span
                 ><span title="Issues"><i data-i="mushroom"></i></span
                 ><span title="Usage"><i data-i="rings"></i></span>
               </div>
@@ -1061,7 +1060,7 @@
                 <span class="exp-tag">all</span>
               </li>
               <li>
-                <b>Guest &amp; Agent Approval</b> Scoped guest links &amp; MCP approve-agent
+                <b>Agent Approval</b> MCP approve-agent
                 <span class="exp-tag">web</span>
               </li>
               <li>
@@ -1069,7 +1068,7 @@
                 <span class="exp-tag">all</span>
               </li>
               <li>
-                <b>Reverse states</b> Unpair device, revoke guest link, reconnect peer
+                <b>Reverse states</b> Unpair device, reconnect peer
                 <span class="exp-tag">2-way</span>
               </li>
             </ul>
@@ -1162,12 +1161,8 @@
           </article>
 
           <article class="exp-group">
-            <header><i data-i="merge"></i>5. PRs, Issues, Workflows &amp; Usage</header>
+            <header><i data-i="mushroom"></i>5. Issues, Workflows &amp; Usage</header>
             <ul class="exp-list">
-              <li>
-                <b>Pull Requests</b> Stacks, review comments, checks — brightness not badges
-                <span class="exp-tag">merge</span>
-              </li>
               <li>
                 <b>Issues</b> Filterable list + detail + start thread from issue
                 <span class="exp-tag">mushroom</span>
@@ -1293,7 +1288,6 @@
                     <span class="wl-rail-btn" title="Command palette (⌘K)"
                       ><i data-i="lantern"></i
                     ></span>
-                    <span class="wl-rail-btn" title="Pull requests"><i data-i="merge"></i></span>
                     <span class="wl-rail-btn" title="Issues"><i data-i="mushroom"></i></span>
                     <span class="wl-rail-btn" title="Workflows"><i data-i="web"></i></span>
                     <span class="wl-rail-btn" title="Usage"><i data-i="pulse"></i></span>
@@ -1755,7 +1749,7 @@
                       />
                       <div class="wl-comp-bar">
                         <span style="font-size: 11px; color: var(--dim)"
-                          >Pause typing for 1.2s to watch the breath return</span
+                          >Pause typing for 2s to watch the breath return</span
                         >
                         <span class="wl-send"><i data-i="send"></i>send</span>
                       </div>
@@ -2653,11 +2647,6 @@
                   <td>The same pill as a lift capsule, the microphone bright and still.</td>
                 </tr>
                 <tr>
-                  <td><i data-i="spider"></i>The GitHub star prompt</td>
-                  <td><code>GitHubStarPrompt.tsx</code></td>
-                  <td>Unchanged in when it appears. Drawn as a quiet raised card.</td>
-                </tr>
-                <tr>
                   <td><i data-i="stop"></i>Hold to quit</td>
                   <td><code>QuitHoldOverlay.tsx</code></td>
                   <td>The box over the hollow ground, filling with bone as the hold lasts.</td>
@@ -2701,12 +2690,11 @@
           </div>
         </details>
         <details class="ref">
-          <summary>The theme's colour roles</summary>
+          <summary>Dark appearance colour roles</summary>
           <p>
-            <span class="status thought">Thought</span>These are values for
-            <code>THEME_COLOR_ROLES</code> in <code>packages/shared/src/themePalettes.ts</code>, for
-            the dark appearance. Every border role is transparent, because the gradients in
-            <code>index.css</code> do that work.
+            These are the Dark values from <code>packages/shared/src/themePalettes.ts</code>. Light
+            reverses the ground and emphasis colours and uses dark reading ink. Both appearances use
+            the same Poise washes.
           </p>
           <p>
             <button class="u-btn u copy" id="copy" type="button">
@@ -2745,8 +2733,8 @@
                 <tr>
                   <td>1. Ground</td>
                   <td>
-                    Add the <code>understory</code> theme and its syntax colours, and make it the
-                    default look on web, desktop and mobile. Set the serif and monospace stacks.
+                    Use Light and Dark on web, desktop and mobile. Keep syntax highlighting. Set the
+                    serif and monospace stacks.
                   </td>
                   <td>
                     Every settings page and the chat read correctly in a real client.
@@ -2816,12 +2804,12 @@
             </li>
             <li><b>Providers.</b> No adapter change. Provider marks are drawn monochrome.</li>
             <li>
-              <b>Agents and contracts.</b> No change. The theme id lives in
-              <code>packages/shared</code>; nothing on the wire changes.
+              <b>Agents and contracts.</b> Each device saves its own appearance. Changing servers
+              keeps that choice.
             </li>
             <li>
-              <b>Reverse states.</b> The theme can be switched back in Settings, Appearance, as any
-              theme can today.
+              <b>Reverse states.</b> Switch between Light and Dark in Settings under Appearance. On
+              web and desktop, Change appearance is also in the command palette.
             </li>
             <li>
               <b>Connection modes.</b> The out-of-reach look is the same for local, relay and
@@ -2840,11 +2828,6 @@
             <span class="status open">Open</span>The breath. AGENTS.md forbids continuously
             repainting animations. The breath replaces the existing infinite pulse and ping, so it
             adds none, but it should still be measured.
-          </p>
-          <p>
-            <span class="status open">Open</span>A daylight look. Light appearance stays available
-            as today; this book draws only the night. A daylight version would invert the same
-            rules: paper ground, soot ink, the same gradients.
           </p>
           <p>
             <span class="status open">Open</span>Whether to bundle a serif on platforms without

@@ -37,7 +37,7 @@ const NativeTerminal = registerView("UndrstryTerminalView", () => new UndrstryTe
     view.terminalKey = value ?? "";
   },
   fontSize: (view, value) => {
-    view.fontSize = value ?? 10;
+    view.fontSize = value ?? 14;
   },
   fontFamily: (view, value) => {
     view.fontFamily = value ?? "ui-monospace";

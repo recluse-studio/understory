@@ -236,7 +236,7 @@ function WorktreeSetupHeaderCard(props: WorktreeSetupCardProps) {
           {label}
         </Text>
         {duration ? (
-          <Text fontSize={11} color={theme.secondary}>
+          <Text fontSize={12} color={theme.secondary}>
             {duration}
           </Text>
         ) : null}
@@ -252,7 +252,7 @@ function WorktreeSetupHeaderCard(props: WorktreeSetupCardProps) {
           }}
         >
           {failed ? <Icon name="exclamationmark.circle" size={12} color={theme.danger} /> : null}
-          <Text fontSize={11} color={theme.secondary}>
+          <Text fontSize={12} color={theme.secondary}>
             {m(msg("Details"))}
           </Text>
           <Icon name="chevron.right" size={10} color={theme.iconMuted} />
@@ -297,7 +297,7 @@ export function WorktreeSetupFoldChip(props: WorktreeSetupCardProps) {
       style={{ borderColor: theme.border, cornerRadius: 999 }}
     >
       <ActivityIndicator />
-      <Text fontSize={11} color={theme.secondary} numberOfLines={1}>
+      <Text fontSize={12} color={theme.secondary} numberOfLines={1}>
         {m(msg("Background setup"))}
       </Text>
     </Pressable>
@@ -337,7 +337,7 @@ function WorktreeSetupSummaryRow(props: WorktreeSetupCardProps) {
         {label}
       </Text>
       {duration ? (
-        <Text fontSize={11} color={theme.secondary}>
+        <Text fontSize={12} color={theme.secondary}>
           {duration}
         </Text>
       ) : null}
@@ -517,12 +517,12 @@ function StageRow(props: {
         {label}
       </Text>
       {detail ? (
-        <Text fontSize={11} color={theme.secondary} numberOfLines={1} layout={{ flexShrink: 1 }}>
+        <Text fontSize={12} color={theme.secondary} numberOfLines={1} layout={{ flexShrink: 1 }}>
           {detail}
         </Text>
       ) : null}
       {duration ? (
-        <Text fontSize={11} color={theme.secondary}>
+        <Text fontSize={12} color={theme.secondary}>
           {duration}
         </Text>
       ) : null}
@@ -554,7 +554,7 @@ function OutputTail(props: { readonly lines: ReadonlyArray<string>; readonly fai
       {OUTPUT_TAIL_SLOTS.map((slot) => (
         <Text
           key={slot}
-          fontSize={11}
+          fontSize={12}
           lineHeight={18}
           color={props.failed ? theme.danger : theme.secondary}
           numberOfLines={1}

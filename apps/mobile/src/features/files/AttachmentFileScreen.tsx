@@ -43,7 +43,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
   const gt = useGT();
   const messages = useMessages();
   const locale = useFormattingLocale();
-  const { appearance, setCodeWordBreak } = useAppearancePreferences();
+  const { codeWordBreak, setCodeWordBreak } = useAppearancePreferences();
   const params = props.route.params;
   const environmentId = params.environmentId?.trim()
     ? EnvironmentId.make(params.environmentId)
@@ -138,10 +138,10 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
     content && activeMode === "source"
       ? ({
           id: "word-wrap",
-          title: appearance.codeWordBreak ? gt`Disable word wrap` : gt`Enable word wrap`,
+          title: codeWordBreak ? gt`Disable word wrap` : gt`Enable word wrap`,
           icon: "text.alignleft",
           inline: false,
-          onPress: () => setCodeWordBreak(!appearance.codeWordBreak),
+          onPress: () => setCodeWordBreak(!codeWordBreak),
         } as const)
       : null,
     content

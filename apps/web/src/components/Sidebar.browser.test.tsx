@@ -575,7 +575,7 @@ describe("sidebar thread card layout", () => {
       layout: {
         top: ["projectIcon", "title", "spacer", "time"],
         middle: ["projectName"],
-        bottom: ["branch", "spacer", "terminals", "pullRequest", "issues", "agents"],
+        bottom: ["branch", "spacer", "terminals", "issues", "agents"],
       },
       heights: [82, 82, 82, 82, 82],
     },
@@ -588,7 +588,6 @@ describe("sidebar thread card layout", () => {
           "title",
           "branch",
           "terminals",
-          "pullRequest",
           "issues",
           "agents",
           "spacer",
@@ -617,7 +616,7 @@ describe("sidebar thread card layout", () => {
       layout: {
         top: ["projectIcon", "title", "time"],
         middle: [],
-        bottom: ["branch", "spacer", "pullRequest", "agents"],
+        bottom: ["branch", "spacer", "agents"],
         hidden: ["projectName", "terminals", "issues"],
         keep: ["middle", "bottom"],
       },
@@ -637,7 +636,6 @@ describe("sidebar thread card layout", () => {
           "environment",
           "terminals",
           "subagents",
-          "pullRequest",
           "issues",
         ],
         keep: ["middle", "bottom"],
@@ -650,7 +648,7 @@ describe("sidebar thread card layout", () => {
         top: ["projectIcon", "projectName"],
         middle: ["title"],
         bottom: ["spacer", "agents"],
-        hidden: ["branch", "terminals", "pullRequest", "issues", "time"],
+        hidden: ["branch", "terminals", "issues", "time"],
         keep: ["middle", "bottom"],
       },
       heights: [82, 82, 82, 82, 82],
@@ -684,7 +682,7 @@ describe("sidebar thread card layout", () => {
       layout: {
         top: ["projectIcon", "title:wrap", "time"],
         middle: [],
-        bottom: ["environment:wide", "spacer", "pullRequest", "agents"],
+        bottom: ["environment:wide", "spacer", "agents"],
         hidden: ["projectName"],
       },
       heights: [78, 78, 78, 78, 78],
@@ -695,7 +693,7 @@ describe("sidebar thread card layout", () => {
       layout: {
         top: ["projectIcon", "projectName", "spacer"],
         middle: ["title"],
-        bottom: ["branch", "spacer", "terminals", "pullRequest", "issues", "agents"],
+        bottom: ["branch", "spacer", "terminals", "issues", "agents"],
         hidden: ["time"],
       },
       heights: [82, 82, 82, 82, 82],
@@ -707,7 +705,7 @@ describe("sidebar thread card layout", () => {
         top: ["projectIcon", "title", "time"],
         middle: [],
         bottom: ["branch", "agents"],
-        hidden: ["projectName", "terminals", "pullRequest", "issues", "environment"],
+        hidden: ["projectName", "terminals", "issues", "environment"],
       },
       heights: [40, 58, 58, 58, 58],
     },
@@ -716,7 +714,7 @@ describe("sidebar thread card layout", () => {
       layout: {
         top: ["projectIcon", "projectName", "branch:compact", "spacer", "time"],
         middle: ["title", "environment:compact"],
-        bottom: ["terminals", "pullRequest", "issues", "spacer", "agents"],
+        bottom: ["terminals", "issues", "spacer", "agents"],
       },
       heights: [64, 64, 82, 64, 64],
     },
@@ -734,7 +732,7 @@ describe("sidebar thread card layout", () => {
       layout: {
         top: ["projectIcon", "projectName", "spacer", "time"],
         middle: [],
-        bottom: ["title", "branch", "pullRequest", "issues", "agents"],
+        bottom: ["title", "branch", "issues", "agents"],
       },
       heights: [62, 62, 62, 62, 62],
     },
@@ -750,7 +748,7 @@ describe("sidebar thread card layout", () => {
       layout: {
         top: ["projectIcon", "projectName", "spacer", "time"],
         middle: ["title"],
-        bottom: ["environment:wide", "branch", "spacer", "pullRequest", "issues", "agents"],
+        bottom: ["environment:wide", "branch", "spacer", "issues", "agents"],
       },
       heights: [82, 82, 82, 82, 82],
       environments: 2,
@@ -760,7 +758,7 @@ describe("sidebar thread card layout", () => {
       layout: {
         top: ["projectIcon", "title", "environment:wide", "spacer", "time"],
         middle: [],
-        bottom: ["branch", "spacer", "pullRequest", "agents"],
+        bottom: ["branch", "spacer", "agents"],
       },
       heights: [40, 58, 58, 58, 58],
       environments: 2,
@@ -858,7 +856,6 @@ describe("sidebar thread card layout", () => {
       threadId === ThreadId.make("thread-linked") ? RUNNING_TERMINALS : [],
     );
     stack.defer(() => vi.mocked(useThreadRunningTerminalIds).mockRestore());
-    // A server config is what lets rows show linked pull requests and issues.
     const serverConfig = {
       environment: { capabilities: {} },
     } as unknown as EnvironmentServerConfig;
@@ -893,9 +890,7 @@ describe("sidebar thread card layout", () => {
     for (const state of states) {
       await expect.element(screen.getByText(thread(state).title).first()).toBeVisible();
     }
-    if (!("hidden" in layout && layout.hidden.includes("pullRequest"))) {
-      await expect.element(screen.getByRole("link", { name: /PR #4242/ })).toBeInTheDocument();
-    }
+    await expect.element(screen.getByRole("link", { name: /PR #4242/ })).not.toBeInTheDocument();
     for (const [index, state] of states.entries()) {
       const item = screen.container.querySelector<HTMLElement>(
         `[data-thread-item$="thread-${state}"]`,

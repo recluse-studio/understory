@@ -25,8 +25,8 @@ private final class FilePreviewController: QLPreviewController {
   }
 }
 
-/// A load faster than this zooms straight from the thumbnail without a spinner.
-private let spinnerDelayNanoseconds: UInt64 = 250_000_000
+/// A load faster than this zooms straight from the thumbnail without a loading mark.
+private let loadingMarkDelayNanoseconds: UInt64 = 300_000_000
 
 /// Quick Look for PDFs and documents; images open in UndrstryNativeImageViewer.
 final class UndrstryNativeFilePresentation: NSObject, QLPreviewControllerDataSource,
@@ -40,8 +40,8 @@ final class UndrstryNativeFilePresentation: NSObject, QLPreviewControllerDataSou
   private var file: URL?
   private var item: FilePreviewItem?
   private var download: Task<Void, Never>?
-  private var spinnerDelay: Task<Void, Never>?
-  private var spinner: UIView?
+  private var loadingMarkDelay: Task<Void, Never>?
+  private var loadingMark: UIView?
   private var openError: Error?
   private var dismissRequested = false
   private var finished = false
@@ -58,10 +58,10 @@ final class UndrstryNativeFilePresentation: NSObject, QLPreviewControllerDataSou
 
   /// Downloads the file before presenting so Quick Look can refuse a format the caller should share instead.
   func present(url: URL, title: String, from presenter: UIViewController) {
-    spinnerDelay = Task { @MainActor [self] in
-      try? await Task.sleep(nanoseconds: spinnerDelayNanoseconds)
+    loadingMarkDelay = Task { @MainActor [self] in
+      try? await Task.sleep(nanoseconds: loadingMarkDelayNanoseconds)
       guard !Task.isCancelled else { return }
-      showSpinner()
+      showLoadingMark()
     }
     download = Task { @MainActor [self] in
       let result: Result<URL, Error>
@@ -121,8 +121,8 @@ final class UndrstryNativeFilePresentation: NSObject, QLPreviewControllerDataSou
   }
 
   /// Shows over the tapped thumbnail that a slow open is on its way.
-  private func showSpinner() {
-    guard !finished, controller == nil, spinner == nil,
+  private func showLoadingMark() {
+    guard !finished, controller == nil, loadingMark == nil,
       let source = sources?.view(for: sourceIdentifier),
       let window = source.window
     else { return }
@@ -130,23 +130,22 @@ final class UndrstryNativeFilePresentation: NSObject, QLPreviewControllerDataSou
     backing.backgroundColor = UIColor.black.withAlphaComponent(0.55)
     backing.layer.cornerRadius = 22
     backing.isUserInteractionEnabled = false
-    let indicator = UIActivityIndicatorView(style: .medium)
-    indicator.color = .white
+    let indicator = UIImageView(image: UIImage(systemName: "ellipsis"))
+    indicator.tintColor = .white
     indicator.center = CGPoint(x: 22, y: 22)
-    indicator.startAnimating()
     backing.addSubview(indicator)
     backing.center = source.convert(CGPoint(x: source.bounds.midX, y: source.bounds.midY), to: window)
     window.addSubview(backing)
-    spinner = backing
+    loadingMark = backing
   }
 
   private func cancelLoading() {
     download?.cancel()
     download = nil
-    spinnerDelay?.cancel()
-    spinnerDelay = nil
-    spinner?.removeFromSuperview()
-    spinner = nil
+    loadingMarkDelay?.cancel()
+    loadingMarkDelay = nil
+    loadingMark?.removeFromSuperview()
+    loadingMark = nil
   }
 
   func dismiss() {

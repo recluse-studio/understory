@@ -16,7 +16,7 @@ import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import type { McpToolExposureMode } from "@undrstrytools/provider-core/server/mcpSession";
-import { formatThreadLink, hostedThreadLink } from "@undrstrytools/shared/threadLinks";
+import { formatThreadLink } from "@undrstrytools/shared/threadLinks";
 
 const ALL_MCP_CAPABILITIES = [
   "preview",
@@ -55,8 +55,6 @@ export interface McpClientCaller {
   readonly narrowedTo?: ClientModes | undefined;
   /** A linked environment's thread this request is made for (`Undrstry-Sender-Thread`). */
   readonly senderThread?: OrchestrationV2LinkedSender | undefined;
-  /** An outside client's thread links go through this hosted app, as Copy thread's do. */
-  readonly hostedAppUrl?: string | undefined;
 }
 
 /**
@@ -180,21 +178,13 @@ export interface McpInvocationScope {
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
 
-/**
- * Understory renders `undrstry-thread://` links as thread chips. Other MCP clients cannot open them, so
- * they get the hosted link Copy thread copies, which opens the thread in either app or a browser.
- * A known `title` labels the chip for clients that cannot load this environment's threads.
- */
+/** A title keeps the reference readable in clients without access to this environment. */
 export const threadLinkFor = (
   scope: Pick<McpInvocationScope, "environmentId" | "client">,
   threadId: ThreadId,
   title?: string,
 ): string => {
-  const hostedAppUrl = scope.client?.hostedAppUrl;
-  const ref = { environmentId: scope.environmentId, threadId };
-  return hostedAppUrl === undefined
-    ? formatThreadLink(ref, title)
-    : hostedThreadLink(ref, hostedAppUrl);
+  return formatThreadLink({ environmentId: scope.environmentId, threadId }, title);
 };
 
 export class McpInvocationContext extends Context.Service<

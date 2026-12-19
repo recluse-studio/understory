@@ -6,11 +6,8 @@ import {
 import type { ScopedThreadRef } from "@undrstrytools/contracts";
 import type { ClientSettings } from "@undrstrytools/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
-import * as Schema from "effect/Schema";
 import { onCurrentMessagesChange } from "@undrstrytools/client-runtime/en";
 
-import { applyAppearanceContrast } from "./appearanceContrast";
-import { applyAppearanceFontVariables, TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "./appearanceFonts";
 import { startElectronBrowserHost } from "./browser/ElectronBrowserHost";
 import { startBrowserProfileReporting } from "./browser/BrowserProfileReporter";
 import { startPreviewTitleRecording } from "./browserHistoryStore";
@@ -21,7 +18,6 @@ import { startSshPasswordPromptQueue } from "./components/desktop/SshPasswordPro
 import { startHostFreezeToasts } from "./components/HostFreezeToastCoordinator";
 import { startKeybindingsUpdateToasts } from "./components/KeybindingsUpdateToast";
 import { startLegacyThreadMigrationToast } from "./components/LegacyThreadMigrationToast";
-import { startGitHubStarPromptSync } from "./components/GitHubStarPrompt";
 import { startPermissionUpdateNotices } from "./components/PermissionUpdateNotice";
 import { startAgentOpenedPreviews } from "./components/preview/agentOpenedPreviews";
 import { startMainAppLocationTracking } from "./components/sidebar/mainAppLocation";
@@ -35,16 +31,13 @@ import {
   subscribeDraftThreadPromotion,
   useComposerDraftStore,
 } from "./composerDraftStore";
-import { startDefaultThemeAdoption } from "./hooks/useDefaultTheme";
-import { startThemeBackground } from "./themeBackground";
-import { readLocalStorageValue, subscribeLocalStorageKey } from "./hooks/useLocalStorage";
 import { startHostEnvironmentLookup } from "./state/primaryEnvironment";
 import {
   getClientSettings,
   startModelPreferencesMigration,
   subscribeClientSettings,
 } from "./hooks/useSettings";
-import { syncBrowserChromeTheme } from "./hooks/useTheme";
+import { startAppearance } from "./hooks/useTheme";
 import { startThreadVisitedMigration } from "./hooks/useThreadVisitedMigration";
 import { installDesktopPasteAsText } from "./lib/desktopPasteAsText";
 import {
@@ -71,18 +64,10 @@ import { resolveActiveThreadRouteRef, resolveThreadRouteTarget } from "./threadR
 function startClientAppearance(): void {
   const root = document.documentElement;
   let applied: ClientSettings | null = null;
-  let appliedSeparateFonts: boolean | null = null;
   const apply = () => {
     const settings = getClientSettings();
     const previous = applied;
     applied = settings;
-    const separateFonts = readLocalStorageValue(
-      TYPOGRAPHY_ADVANCED_STORAGE_KEY,
-      false,
-      Schema.Boolean,
-    );
-    const previousSeparateFonts = appliedSeparateFonts;
-    appliedSeparateFonts = separateFonts;
     if (previous?.diffColorScheme !== settings.diffColorScheme) {
       root.dataset.diffColorScheme = settings.diffColorScheme;
     }
@@ -92,41 +77,8 @@ function startClientAppearance(): void {
     if (previous?.htmlPreviewWidth !== settings.htmlPreviewWidth) {
       root.dataset.htmlPreviewWidth = settings.htmlPreviewWidth;
     }
-    if (previous?.appearanceContrast !== settings.appearanceContrast) {
-      applyAppearanceContrast(root, settings.appearanceContrast);
-    }
-    if (previous?.glassOpacity !== settings.glassOpacity) {
-      root.style.setProperty("--glass-opacity", `${settings.glassOpacity}%`);
-      if (settings.glassOpacity === 100) {
-        root.style.setProperty("--glass-blur", "0px");
-      } else {
-        root.style.removeProperty("--glass-blur");
-      }
-    }
-    if (
-      previous?.fontFamilySans !== settings.fontFamilySans ||
-      previous.fontFamilyCode !== settings.fontFamilyCode ||
-      previous.fontFamilyComposer !== settings.fontFamilyComposer ||
-      previous.fontSizeInterface !== settings.fontSizeInterface ||
-      previous.fontSizePrompt !== settings.fontSizePrompt ||
-      previous.fontSizeCode !== settings.fontSizeCode ||
-      previous.fontSmoothing !== settings.fontSmoothing ||
-      previousSeparateFonts !== separateFonts
-    ) {
-      applyAppearanceFontVariables(root, {
-        sans: settings.fontFamilySans,
-        code: settings.fontFamilyCode,
-        composer: settings.fontFamilyComposer,
-        sizeInterface: settings.fontSizeInterface,
-        sizePrompt: settings.fontSizePrompt,
-        sizeCode: settings.fontSizeCode,
-        smoothing: settings.fontSmoothing,
-        separate: separateFonts,
-      });
-    }
   };
   subscribeClientSettings(apply);
-  subscribeLocalStorageKey(TYPOGRAPHY_ADVANCED_STORAGE_KEY, apply);
   apply();
 }
 
@@ -215,17 +167,6 @@ function startDocumentTitle(router: AppRouter): void {
   useComposerDraftStore.subscribe(updateOpenThread);
 }
 
-/**
- * Each route paints its own surface, which the browser chrome samples once it is on screen.
- * onRendered only fires for a new href; onResolved also covers `router.invalidate()`, which
- * can swap the root between the bare outlet and the shell at the same address.
- */
-function startBrowserChromeThemeSync(router: AppRouter): void {
-  const resync = () => window.requestAnimationFrame(syncBrowserChromeTheme);
-  router.subscribe("onRendered", resync);
-  router.subscribe("onResolved", resync);
-}
-
 /** Chat overlays belong to the thread they were opened in, so leaving its route drops them. */
 function startThreadOverlayRetention(router: AppRouter): void {
   router.subscribe("onResolved", () => {
@@ -249,6 +190,7 @@ function startThreadOverlayRetention(router: AppRouter): void {
  * They run for the life of the page, so their disposers are dropped here.
  */
 export function startAppServices(): AppRouter {
+  startAppearance();
   // Ahead of the history: the provider auth code must leave the address before anything reads it.
   startProviderAuthDelivery();
 
@@ -267,11 +209,7 @@ export function startAppServices(): AppRouter {
   startI18n();
   startDocumentTitle(router);
   startHostEnvironmentLookup();
-  startThemeBackground();
-  startBrowserChromeThemeSync(router);
-  startDefaultThemeAdoption();
   startModelPreferencesMigration();
-  startGitHubStarPromptSync();
   startAgentOpenedPreviews();
   if (isElectron) startElectronBrowserHost();
   startPreviewTitleRecording();
@@ -294,7 +232,7 @@ export function startAppServices(): AppRouter {
     pendingThreadIdsAtom: threadEnvironment.pendingThreadIdsAtom,
   });
   startMainAppLocationTracking(router);
-  startWorkspaceFocus(router);
+  startWorkspaceFocus();
   startBackgroundThreadAnnouncements(appAtomRegistry, router);
   startThreadVisitedMigration(appAtomRegistry);
   startSshPasswordPromptQueue();

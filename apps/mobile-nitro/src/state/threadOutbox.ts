@@ -37,7 +37,6 @@ import { appAtomRegistry } from "./registry.ts";
 import { environmentSession, sessionHasScope } from "./server.ts";
 import { workspaceConnections } from "./threadList.ts";
 import { environmentThreadShells, threadEnvironment } from "./threads.ts";
-import { gitEnvironment } from "./vcs.ts";
 
 /**
  * apps/mobile's thread outbox, for new threads only: a new thread is saved here first and sent
@@ -271,15 +270,17 @@ async function deliver(chat: QueuedNewChat) {
       await finish(chat);
       return;
     }
+    if (chat.pullRequestReference !== undefined) {
+      await fail(chat, mNow(msg("Choose a branch for this saved draft before sending it.")));
+      return;
+    }
     const uploaded = await uploadAttachmentsForSend(chat.environmentId, chat.attachments);
     if (uploaded._tag === "Failed") {
       if (readEnvironmentReady(chat.environmentId)) await fail(chat, uploaded.message);
       else scheduleRetry(chat);
       return;
     }
-    const workspace = await pullRequestWorkspace(chat);
-    if (workspace === null) return;
-    const isWorktree = workspace.workspaceMode === "worktree";
+    const isWorktree = chat.workspaceMode === "worktree";
     const result = await runAtomCommand(
       appAtomRegistry,
       threadEnvironment.startTurn,
@@ -307,8 +308,8 @@ async function deliver(chat: QueuedNewChat) {
               modelSelection: chat.modelSelection,
               runtimeMode: chat.runtimeMode,
               interactionMode: chat.interactionMode,
-              branch: workspace.branch,
-              worktreePath: workspace.worktreePath,
+              branch: chat.branch,
+              worktreePath: null,
               createdAt: chat.createdAt,
             },
             ...(isWorktree
@@ -351,48 +352,6 @@ function retryOrFail(chat: QueuedNewChat, cause: Cause.Cause<unknown>, fallback:
     chat,
     error instanceof Error ? (errorDisplayMessage(error, mNow) ?? error.message) : fallback,
   );
-}
-
-/**
- * Where the thread runs. A thread started from a pull request first gets the PR's worktree at its
- * head, as apps/mobile's outbox prepares it; null when that failed and the chat was settled.
- */
-async function pullRequestWorkspace(chat: QueuedNewChat) {
-  if (chat.pullRequestReference === undefined)
-    return { workspaceMode: chat.workspaceMode, branch: chat.branch, worktreePath: null };
-  const checkout = await runAtomCommand(
-    appAtomRegistry,
-    gitEnvironment.preparePullRequestThread,
-    {
-      environmentId: chat.environmentId,
-      input: { cwd: chat.projectCwd, reference: chat.pullRequestReference, mode: "worktree" },
-    },
-    { reportFailure: false },
-  );
-  if (checkout._tag !== "Success") {
-    await retryOrFail(
-      chat,
-      checkout.cause,
-      mNow(msg("The pull request could not be checked out.")),
-    );
-    return null;
-  }
-  if (!checkout.value.worktreePath || !checkout.value.isOnPullRequestHead) {
-    await fail(
-      chat,
-      mNow(
-        msg(
-          "The PR worktree has local changes and could not update to the PR head. Resolve them before trying again.",
-        ),
-      ),
-    );
-    return null;
-  }
-  return {
-    workspaceMode: "local" as const,
-    branch: checkout.value.branch,
-    worktreePath: checkout.value.worktreePath,
-  };
 }
 
 function drain(sending: ReadonlyArray<QueuedNewChat>) {

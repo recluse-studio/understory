@@ -107,7 +107,7 @@ export function RoutesSection(props: { readonly environmentId: EnvironmentId }) 
             key={id}
             title={
               route.target._tag === "RelayConnectionTarget"
-                ? m(msg("Retired relay"))
+                ? m(msg("Direct connection needed"))
                 : connectionRouteLabelText(route, m)
             }
             {...(subtitle === "" ? {} : { subtitle })}

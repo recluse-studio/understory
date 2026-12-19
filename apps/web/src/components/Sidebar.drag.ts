@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { closestCenter, type CollisionDetection, type Modifier } from "@dnd-kit/core";
 import { verticalListSortingStrategy, type SortingStrategy } from "@dnd-kit/sortable";
 import {
@@ -123,13 +124,10 @@ export function createSidebarSortingStrategy(input: {
     };
     let cardHeight = input.cardHeight;
     let slimHeight = input.slimHeight;
-    let headerScale: number | undefined;
+    let headerHeight: number | undefined;
     for (const [index, item] of items.entries()) {
       if (item.kind === "marker") {
-        if (isShelfHeader(item)) {
-          const height = rects[index]?.height;
-          if (height) headerScale ??= height / 32;
-        }
+        if (isShelfHeader(item)) headerHeight ??= rects[index]?.height;
         continue;
       }
       if (item.section === "pinned" || item.section === "active" || item.section === "working")
@@ -137,10 +135,13 @@ export function createSidebarSortingStrategy(input: {
       else slimHeight ??= rects[index]?.height;
       if (item.key !== active.key) groups[item.section].push(item);
     }
-    const scale =
-      slimHeight !== undefined ? slimHeight / 36 : (headerScale ?? (cardHeight ?? 82) / 82);
+    const control =
+      typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches
+        ? WORKSPACE.touch
+        : WORKSPACE.control;
+    const scale = headerHeight ? headerHeight / control : (cardHeight ?? 82) / 82;
     cardHeight ??= 82 * scale;
-    slimHeight ??= 36 * scale;
+    slimHeight ??= headerHeight || control;
     const labelHeight = (input.boundaryLabelHeight ?? 0) * scale;
     const group = groups[target.section];
     const order =

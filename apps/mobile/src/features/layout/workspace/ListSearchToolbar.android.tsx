@@ -5,17 +5,16 @@ import { BackHandler, Keyboard } from "react-native";
 import { AppBar } from "../../../components/ui/AppBar";
 import { appBarMenuItemsFromActions } from "../../../components/ui/menuActionItems";
 import { useHardwareKeyboardCommand } from "../../keyboard/hardwareKeyboardCommands";
+import { CompactBrandTitle } from "../../../components/CompactBrandTitle";
 import { WorkspaceConnectionTitle } from "../../home/WorkspaceConnectionTitle";
-import type { SharedSlotTab } from "./navigation-tab-order";
-import { SharedSlotTitle } from "./SharedSlotTitle";
 import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "./WorkspaceTabsContext";
-import type { PullRequestFilterMenu } from "../../forge/PullRequestListFilters";
+import type { IssueFilterMenu } from "./ListFilterMenu";
 import { openSettings } from "../../settings/settings-navigation";
 
 /** Pull request and issue search share the thread list's Android header. */
 export function ListSearchToolbar(props: {
-  readonly tab: SharedSlotTab;
-  readonly filters?: PullRequestFilterMenu | null;
+  readonly tab: "issues";
+  readonly filters?: IssueFilterMenu | null;
   readonly onRequestVisibility?: () => void;
 }) {
   const gt = useGT();
@@ -62,15 +61,15 @@ export function ListSearchToolbar(props: {
       title="Understory"
       titleContent={
         <WorkspaceConnectionTitle
+          brand={<CompactBrandTitle accessibilityLabel={gt`Issues`} />}
           grow
           onPress={() => openSettings(navigation, "SettingsEnvironments")}
-          brand={<SharedSlotTitle tab={section} />}
         />
       }
       search={{
         value: tab.query,
         onChangeText: (query) => dispatch({ type: "query", tab: section, query }),
-        placeholder: section === "issues" ? gt`Search issues` : gt`Search pull requests`,
+        placeholder: gt`Search issues`,
         active: searching,
         onOpen: openSearch,
         onClose: closeSearch,
@@ -79,7 +78,7 @@ export function ListSearchToolbar(props: {
         filters
           ? [
               {
-                title: section === "issues" ? gt`Filter issues` : gt`Filter pull requests`,
+                title: gt`Filter issues`,
                 icon: filters.customized
                   ? "line.3.horizontal.decrease.circle.fill"
                   : "line.3.horizontal.decrease.circle",

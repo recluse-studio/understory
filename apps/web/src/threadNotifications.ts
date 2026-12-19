@@ -2,6 +2,8 @@ import type { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import type { ClientSettings } from "@undrstrytools/contracts/settings";
 import { msg, type Msg } from "@undrstrytools/client-runtime/en";
 
+import { MONO_FONT_STACK } from "@undrstrytools/shared/typography";
+
 import completionUrl from "./assets/notification-completion.mp3";
 import inputUrl from "./assets/notification-input.mp3";
 
@@ -52,7 +54,7 @@ export function setNotificationBadge(count: number) {
       context.arc(32, 32, 28, 0, Math.PI * 2);
       context.fill();
       context.fillStyle = "white";
-      context.font = `600 ${count > 9 ? 30 : 40}px "Segoe UI", sans-serif`;
+      context.font = `600 ${count > 9 ? 30 : 40}px ${MONO_FONT_STACK}`;
       context.textAlign = "center";
       context.textBaseline = "middle";
       context.fillText(count > 9 ? "9+" : String(count), 32, 34);

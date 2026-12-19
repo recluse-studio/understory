@@ -1,3 +1,5 @@
+import { waitingChoices } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { isRecordingActive } from "../../lib/waitingChoice";
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import {
   type DesktopBridge,
@@ -329,6 +331,7 @@ export function SnapShotCoordinator() {
   const playCaptureSound = (id: string) => {
     if (!captureSound || soundedCaptureIdsRef.current.has(id)) return;
     soundedCaptureIdsRef.current.add(id);
+    if (isRecordingActive()) return;
     try {
       playSnapShotSound(captureSound);
     } catch {}
@@ -511,7 +514,19 @@ export function SnapShotCoordinator() {
     )
       return;
     void Promise.resolve(drainingRef.current).then(() => drainPending());
-    return bridge.onSnapShotEvent((event) => handleSnapShotEvent(bridge, event));
+    const capturing = new Set<string>();
+    const unsubscribe = bridge.onSnapShotEvent((event) => {
+      if (event.type === "requested" || event.type === "started") capturing.add(event.id);
+      if (event.type === "ready" || event.type === "failed") {
+        if (event.id) capturing.delete(event.id);
+      }
+      waitingChoices.pause(capturing, capturing.size > 0);
+      handleSnapShotEvent(bridge, event);
+    });
+    return () => {
+      unsubscribe();
+      waitingChoices.pause(capturing, false);
+    };
   }, [enabled, defaultProjectFallbackReady, hasDefaultProject, lastRouteTarget]);
 
   // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- attaches window blur, focus and visibilitychange listeners to dismiss or drain SnapShot animations

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { toServerClock } from "@undrstrytools/client-runtime/clock";
 import { offersLinkedEnvironments } from "@undrstrytools/client-runtime/link-request";
 import {
@@ -36,7 +37,7 @@ import {
 import type { EnvironmentThreadSearchMatch } from "@undrstrytools/client-runtime/state/thread-search";
 import { canSnooze } from "@undrstrytools/client-runtime/state/thread-settled";
 import { shouldRecedeThreadListRow } from "@undrstrytools/client-runtime/state/thread-status";
-import { threadChipCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
+import { resolveThreadReferenceCopyTarget } from "@undrstrytools/client-runtime/thread-reference";
 import {
   isDefaultSidebarRowLayout,
   MOBILE_DEFAULT_STORED_LAYOUT,
@@ -49,7 +50,6 @@ import { msg, type Msg } from "@undrstrytools/shared/en";
 import { memo } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";
-import { Platform } from "nitro-ui-core";
 import { Text, View } from "nitro-ui-renderer";
 
 import { useSecondClock } from "../../lib/useSecondClock.ts";
@@ -76,7 +76,6 @@ import {
   useThreadHostPressureNote,
 } from "../thread/ThreadHostPressureIcon.tsx";
 import * as Actions from "./threadListActions.ts";
-import { threadPrBadge } from "./threadPrBadge.ts";
 import { rememberActiveThreadSearch } from "./threadSearchHistory.ts";
 import {
   renderThreadRowToken,
@@ -85,20 +84,19 @@ import {
   TITLE_TEXT_LAYOUT,
 } from "./ThreadRowLines.tsx";
 
-// apps/mobile's ThreadListV2Row (features/threads/thread-list-v2-items.tsx) and its metrics: body
-// text 16/23, label text 13/17, a 20 pt project icon, 20/10 row padding.
 const TITLE_LINE_HEIGHT = 23;
-const PROJECT_ICON_SIZE = 20;
+const PROJECT_ICON_SIZE = WORKSPACE.icon;
 const TITLE_INSET = PROJECT_ICON_SIZE + 8;
 
 const CARD_CONTAINER_LAYOUT = {
+  minHeight: WORKSPACE.touch,
   paddingLeft: 20,
   paddingRight: 20,
-  paddingTop: 10,
-  paddingBottom: 10,
+  paddingTop: WORKSPACE.gutter,
+  paddingBottom: WORKSPACE.gutter,
 } as const;
 const SLIM_CONTAINER_LAYOUT = {
-  minHeight: 44,
+  minHeight: WORKSPACE.touch,
   flexDirection: "row" as const,
   alignItems: "center" as const,
   gap: 8,
@@ -107,33 +105,23 @@ const SLIM_CONTAINER_LAYOUT = {
   paddingTop: 8,
   paddingBottom: 8,
 };
-// apps/mobile's sidebar pane (thread-list-v2-row-appearance): rows are rounded cards inset 8 pt
-// from the column edges with 12 pt of their own padding, and no dividers.
-const SIDEBAR_ROW_RADIUS = Platform.OS === "android" ? 20 : 12;
+const SIDEBAR_ROW_RADIUS = WORKSPACE.radius.row;
 const SIDEBAR_ROW_LAYOUT = { marginLeft: 8, marginRight: 8 } as const;
 const SIDEBAR_CARD_CONTAINER_LAYOUT = {
   ...CARD_CONTAINER_LAYOUT,
   paddingLeft: 12,
   paddingRight: 12,
 };
-// apps/mobile pads slim rows and shelf headers there by 0.75 rem, which is 10.5 pt.
 const SIDEBAR_SLIM_CONTAINER_LAYOUT = {
   ...SLIM_CONTAINER_LAYOUT,
-  paddingLeft: 10.5,
-  paddingRight: 10.5,
+  paddingLeft: WORKSPACE.gutter,
+  paddingRight: WORKSPACE.gutter,
 };
-const FOLDER_ROW_LAYOUT = {
-  ...SLIM_CONTAINER_LAYOUT,
-  minHeight: 38,
-  paddingTop: 6,
-  paddingBottom: 6,
-  paddingLeft: 48,
-} as const;
+const FOLDER_ROW_LAYOUT = { ...SLIM_CONTAINER_LAYOUT, paddingLeft: 48 };
 const SIDEBAR_FOLDER_ROW_LAYOUT = {
-  ...FOLDER_ROW_LAYOUT,
-  paddingLeft: 38.5,
-  paddingRight: 10.5,
-} as const;
+  ...SIDEBAR_SLIM_CONTAINER_LAYOUT,
+  paddingLeft: 40,
+};
 const TOP_ROW_LAYOUT = { flexDirection: "row" as const, alignItems: "flex-start" as const, gap: 8 };
 const PROJECT_ICON_WRAP_LAYOUT = { height: TITLE_LINE_HEIGHT, justifyContent: "center" as const };
 const FLEX_ONE_LAYOUT = { flex: 1 } as const;
@@ -153,7 +141,6 @@ const PROVIDER_CLUSTER_LAYOUT = {
   marginLeft: 8,
 };
 const MARGIN_LEFT_4_LAYOUT = { marginLeft: 4 } as const;
-const COLLAPSED_LAYOUT = { width: 0, height: 0 } as const;
 const ENV_ROW_LAYOUT = {
   flex: 1,
   flexDirection: "row" as const,
@@ -161,16 +148,6 @@ const ENV_ROW_LAYOUT = {
   gap: 4,
 };
 const FLEX_SHRINK_ONE_LAYOUT = { flexShrink: 1 } as const;
-const PR_PRESSABLE_LAYOUT = {
-  flexDirection: "row" as const,
-  alignItems: "center" as const,
-  gap: 4,
-  marginTop: -10,
-  marginBottom: -10,
-  marginRight: -10,
-  marginLeft: -2,
-  padding: 10,
-};
 const SUB_ROW_INSET_LAYOUT = {
   marginTop: 4,
   flexDirection: "row" as const,
@@ -564,12 +541,9 @@ type CardContext = Pick<
   | "selected"
 >;
 
-type ThreadPrBadge = NonNullable<ReturnType<typeof threadPrBadge>>;
-
 /** What a listed card reads and does beyond drawing its thread. */
 interface ThreadCardLive {
   readonly hostPressure: ThreadHostPressureNote | null;
-  readonly onOpenPullRequest: (pr: ThreadPrBadge) => void;
   readonly onOpenIssues: (() => void) | undefined;
   readonly onAcknowledgeWoke: () => void;
 }
@@ -624,7 +598,6 @@ function slimIssuesContent(
     branch: null,
     issues: thread.issues,
     issueAction,
-    pr: null,
     environmentLabel: null,
     environmentMachine: undefined,
     agents: null,
@@ -662,7 +635,6 @@ function threadCardError(
 export function threadCardLines(props: ThreadCardProps, theme: Theme, m: MessageResolver) {
   const { thread, context, live } = props;
   const card = threadCardStatus(thread, props.wokeAt, context.selected);
-  const pr = threadPrBadge(thread);
   const provider = threadCardProvider(thread, context);
   const fadeOpacity = card.fade ? FADE_OPACITY : 1;
   const fadeStyle = card.fade ? OPACITY_DIM_STYLE : OPACITY_FULL_STYLE;
@@ -696,15 +668,6 @@ export function threadCardLines(props: ThreadCardProps, theme: Theme, m: Message
         isWorktree: Boolean(thread.worktreePath?.trim()),
         issues: thread.issues,
         issueAction: live?.onOpenIssues,
-        pr:
-          pr === null
-            ? null
-            : {
-                icon: pr.icon,
-                label: pr.label,
-                color: prColor(theme, pr),
-                ...(live ? { onPress: () => live.onOpenPullRequest(pr) } : {}),
-              },
         environmentLabel: context.environmentLabel,
         environmentMachine: context.machine,
         agents: provider,
@@ -855,7 +818,6 @@ function defaultThreadCard(
 ) {
   const { thread, context, live } = props;
   const card = threadCardStatus(thread, props.wokeAt, context.selected);
-  const pr = threadPrBadge(thread);
   const provider = threadCardProvider(thread, context);
   const fadeOpacity = card.fade ? FADE_OPACITY : 1;
   const fadeStyle = card.fade ? OPACITY_DIM_STYLE : OPACITY_FULL_STYLE;
@@ -882,6 +844,7 @@ function defaultThreadCard(
           </View>
         )}
         <Text
+          font="serif"
           fontSize={16}
           lineHeight={TITLE_LINE_HEIGHT}
           fontWeight={card.recede ? "regular" : "medium"}
@@ -964,27 +927,6 @@ function defaultThreadCard(
         ) : (
           <View layout={FLEX_ONE_LAYOUT} />
         )}
-        <Pressable
-          isUserInteractionEnabled={pr !== null}
-          onPress={() => {
-            if (pr !== null) live.onOpenPullRequest(pr);
-          }}
-          layout={pr === null ? COLLAPSED_LAYOUT : PR_PRESSABLE_LAYOUT}
-        >
-          <Icon
-            name={pr === null ? "" : pr.icon}
-            size={pr === null ? 0 : 12}
-            color={pr === null ? theme.muted : prColor(theme, pr)}
-            opacity={fadeOpacity}
-          />
-          <Text
-            fontSize={13}
-            color={pr === null ? theme.muted : prColor(theme, pr)}
-            style={fadeStyle}
-          >
-            {pr === null ? "" : pr.label}
-          </Text>
-        </Pressable>
         {provider === null ? null : (
           <View layout={PROVIDER_CLUSTER_LAYOUT}>
             {provider.historyDrivers.map((driver, index) => (
@@ -1094,10 +1036,11 @@ function ThreadListRowView(props: ThreadRowData) {
         return;
       case "copy-thread":
         copyText(
-          threadChipCopyTarget(
-            { environmentId: thread.environmentId, threadId: thread.id },
-            thread.title,
-            undefined,
+          resolveThreadReferenceCopyTarget(
+            {
+              threadRef: { environmentId: thread.environmentId, threadId: thread.id },
+              title: thread.title,
+            },
             m,
           ).value,
         );
@@ -1290,23 +1233,6 @@ function ThreadListRowView(props: ThreadRowData) {
         };
   const live: ThreadCardLive = {
     hostPressure,
-    onOpenPullRequest: (pr) => {
-      if (pr.opensList) {
-        navigation.push("ThreadPullRequests", {
-          environmentId: thread.environmentId,
-          threadId: thread.id,
-        });
-      } else {
-        navigation.push("PullRequest", {
-          environmentId: thread.environmentId,
-          projectId: thread.projectId,
-          host: pr.host,
-          repository: pr.repository,
-          number: pr.number,
-          title: pr.title,
-        });
-      }
-    },
     onOpenIssues: openIssues,
     onAcknowledgeWoke: () => Actions.acknowledgeWoke(thread, item.item.wokeAt ?? ""),
   };
@@ -1371,6 +1297,7 @@ function ThreadListRowView(props: ThreadRowData) {
         )}
         <View layout={FLEX_ONE_LAYOUT}>
           <Text
+            font="serif"
             fontSize={16}
             lineHeight={TITLE_LINE_HEIGHT}
             fontWeight={inFolder && !folderCard?.recede ? "medium" : "regular"}
@@ -1449,6 +1376,18 @@ function ThreadListRowView(props: ThreadRowData) {
       }
     >
       {body}
+      {context.selected ? (
+        <View
+          layout={{
+            position: "absolute",
+            left: 0,
+            top: WORKSPACE.grid,
+            bottom: WORKSPACE.grid,
+            width: WORKSPACE.grid,
+          }}
+          style={{ background: theme.threadSelectedForeground, cornerRadius: WORKSPACE.grid }}
+        />
+      ) : null}
       {variant === "card" && item.showTrailingDivider && !sidebarPane ? (
         <View layout={DIVIDER_LAYOUT} style={rowStyles.dividerBg} />
       ) : null}
@@ -1506,11 +1445,6 @@ const PRIMARY_SWIPE = {
     accessibilityLabel: (title: string) => msg`Settle ${{ title }}`,
   },
 } as const;
-
-function prColor(theme: Theme, pr: NonNullable<ReturnType<typeof threadPrBadge>>) {
-  if (pr.state === null || pr.isDraft) return theme.muted;
-  return pr.state === "open" ? theme.online : pr.state === "closed" ? theme.closed : theme.merged;
-}
 
 /** apps/mobile's row menu, nested the way it nests it on iOS. */
 function threadRowMenu(input: {

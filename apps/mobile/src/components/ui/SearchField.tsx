@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useState, type RefObject } from "react";
 import { Pressable, TextInput, type TextInputInstance, View } from "react-native";
 
@@ -28,6 +29,7 @@ export function SearchField({
   onClear,
 }: SearchFieldProps) {
   const { scale, mediumIconSize } = useAndroidControlSizing();
+  const minHeight = Math.max(WORKSPACE.touch, WORKSPACE.control * scale);
   // The owner's query can reach this field several commits after a keystroke. Show the native
   // text locally and skip `value`s this field sent itself, so a late one cannot rewrite the field.
   const [field, setField] = useState({ text: value, value, sent: [] as string[] });
@@ -45,11 +47,13 @@ export function SearchField({
   };
   return (
     <View
-      className="min-w-0 flex-1 flex-row items-center rounded-full border border-input-border bg-input"
+      className="min-w-0 flex-1 flex-row items-center border border-input-border bg-input"
       style={{
-        minHeight: Math.max(48, 42 * scale),
-        gap: 7 * scale,
-        paddingHorizontal: 10.5 * scale,
+        minHeight,
+        borderRadius: WORKSPACE.radius.field,
+        gap: 8,
+        paddingLeft: WORKSPACE.gutter,
+        paddingRight: field.text ? 0 : WORKSPACE.gutter,
       }}
     >
       <SymbolView
@@ -70,7 +74,7 @@ export function SearchField({
         cursorColorClassName="accent-focus"
         selectionHandleColorClassName="accent-focus"
         className="min-w-0 flex-1 font-sans text-base text-foreground"
-        style={{ minHeight: Math.max(48, 42 * scale), paddingVertical: 7 * scale }}
+        style={{ minHeight: minHeight - 2, paddingVertical: 8 }}
         value={field.text}
         onChangeText={changeText}
         onSubmitEditing={onSubmit}
@@ -79,7 +83,7 @@ export function SearchField({
         <Pressable
           accessibilityLabel={clearAccessibilityLabel}
           accessibilityRole="button"
-          hitSlop={10}
+          className="size-touch items-center justify-center"
           onPress={() => {
             onClear?.();
             changeText("");

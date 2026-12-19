@@ -49,7 +49,6 @@ function enrichedStyle(
   fontScale: number,
 ): MarkdownStyle {
   const monospace = style.monoFontFamily;
-  // The system family bolds only by weight, and Android bolds fallback glyphs only at a bold weight (app.config.ts).
   const boldFontWeight = "bold";
   // Keep the radius modest: iOS clips square table-cell borders without stroking the corner arcs.
   const block = {

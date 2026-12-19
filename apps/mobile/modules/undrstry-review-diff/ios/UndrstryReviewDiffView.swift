@@ -3040,7 +3040,7 @@ private func reviewDiffFont(
     ])
     return UIFont(descriptor: descriptor, size: size)
   }
-  return monospaced
+  return monospaced || family == "ui-monospace"
     ? .monospacedSystemFont(ofSize: size, weight: weight)
     : .systemFont(ofSize: size, weight: weight)
 }

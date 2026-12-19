@@ -51,11 +51,14 @@ vi.mock("expo", () => ({
   requireOptionalNativeModule: () =>
     mocks.revision === null ? {} : { outputRevision: mocks.revision },
 }));
-vi.mock("react-native", () => ({ View: ({ children }: { children: ReactNode }) => children }));
+vi.mock("react-native", () => ({
+  Platform: { OS: "ios" },
+  useWindowDimensions: () => ({ fontScale: 1 }),
+  View: ({ children }: { children: ReactNode }) => children,
+}));
 vi.mock("../../components/ui/AppText", () => ({ AppText: () => null }));
-vi.mock("../../lib/typography", () => ({ MOBILE_TYPOGRAPHY: { label: { fontSize: 10 } } }));
 vi.mock("../settings/appearance/AppearancePreferencesProvider", () => ({
-  useAppearancePreferences: () => ({ themeAppearance: "dark", themeId: "default" }),
+  useAppearancePreferences: () => ({ themeAppearance: "dark" }),
 }));
 vi.mock("./terminalTheme", () => ({
   buildGhosttyThemeConfig: () => "theme",

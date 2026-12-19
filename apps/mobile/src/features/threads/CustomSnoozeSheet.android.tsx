@@ -1,6 +1,7 @@
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import {
   BasicAlertDialog,
+  Button,
   Column,
   DateTimePicker,
   Host,
@@ -13,6 +14,7 @@ import {
   TextButton,
 } from "@expo/ui/jetpack-compose";
 import {
+  defaultMinSize,
   padding,
   size,
   width,
@@ -28,13 +30,14 @@ import {
 } from "@undrstrytools/client-runtime/state/thread-settled";
 import { requireNativeModule } from "expo";
 import { msg, useGT, useMessages } from "@undrstrytools/client-runtime/en";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useEffect, useState } from "react";
 import { AppState, useWindowDimensions } from "react-native";
 
 import { OverlayPortal } from "../../components/ui/OverlayPortal";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
-import { useScaledTextRole } from "../settings/appearance/useScaledTextRole";
+import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import {
   applySnoozePickerDate,
   applySnoozePickerTime,
@@ -48,6 +51,7 @@ type Props = {
 };
 
 const roundedCorner = Shape.RoundedCorner;
+const sheetRadius = WORKSPACE.radius.sheet;
 
 const modes = [
   { value: "date", label: msg("Date and time") },
@@ -78,8 +82,8 @@ export function CustomSnoozeSheet(props: Props) {
     });
     return () => subscription.remove();
   }, []);
-  const titleTypography = useScaledTextRole("title");
-  const bodyTypography = useScaledTextRole("footnote");
+  const titleTypography = MOBILE_TYPOGRAPHY.title;
+  const bodyTypography = MOBILE_TYPOGRAPHY.footnote;
   const { width: windowWidth } = useWindowDimensions();
   const [mode, setMode] = useState<CustomSnoozeInput["mode"]>("date");
   const [date, setDate] = useState(() => new Date(Date.now() + 3_600_000));
@@ -141,19 +145,24 @@ export function CustomSnoozeSheet(props: Props) {
         <BasicAlertDialog
           onDismissRequest={props.onClose}
           properties={{ usePlatformDefaultWidth: false }}
-          modifiers={[width(Math.min(360, windowWidth - 32))]}
+          modifiers={[width(Math.min(360, windowWidth - 2 * WORKSPACE.gutter))]}
         >
           <Surface
             color={colors["--color-card-alt"]}
             contentColor={colors["--color-foreground"]}
             shape={roundedCorner({
-              cornerRadii: { topStart: 28, topEnd: 28, bottomStart: 28, bottomEnd: 28 },
+              cornerRadii: {
+                topStart: sheetRadius,
+                topEnd: sheetRadius,
+                bottomStart: sheetRadius,
+                bottomEnd: sheetRadius,
+              },
             })}
           >
             <Column modifiers={[fillMaxWidth(), verticalScroll()]}>
               <Column
                 verticalArrangement={{ spacedBy: 16 }}
-                modifiers={[fillMaxWidth(), padding(24, 24, 24, 16)]}
+                modifiers={[fillMaxWidth(), padding(20, 20, 20, 16)]}
               >
                 <Text style={titleTypography}>{gt`Custom snooze`}</Text>
                 <RNHostView matchContents={{ vertical: true }} modifiers={[fillMaxWidth()]}>
@@ -202,7 +211,7 @@ export function CustomSnoozeSheet(props: Props) {
               ) : (
                 <Column
                   verticalArrangement={{ spacedBy: 16 }}
-                  modifiers={[fillMaxWidth(), padding(24, 8, 24, 16)]}
+                  modifiers={[fillMaxWidth(), padding(20, 8, 20, 16)]}
                 >
                   <Row
                     horizontalArrangement="spaceEvenly"
@@ -216,7 +225,10 @@ export function CustomSnoozeSheet(props: Props) {
                         containerColor: colors["--color-secondary"],
                         contentColor: colors["--color-secondary-foreground"],
                       }}
-                      modifiers={[size(48, 48), testID("snooze-decrease-duration")]}
+                      modifiers={[
+                        size(WORKSPACE.touch, WORKSPACE.touch),
+                        testID("snooze-decrease-duration"),
+                      ]}
                     >
                       <Text style={titleTypography}>−</Text>
                     </FilledTonalIconButton>
@@ -230,7 +242,10 @@ export function CustomSnoozeSheet(props: Props) {
                         containerColor: colors["--color-secondary"],
                         contentColor: colors["--color-secondary-foreground"],
                       }}
-                      modifiers={[size(48, 48), testID("snooze-increase-duration")]}
+                      modifiers={[
+                        size(WORKSPACE.touch, WORKSPACE.touch),
+                        testID("snooze-increase-duration"),
+                      ]}
                     >
                       <Text style={titleTypography}>+</Text>
                     </FilledTonalIconButton>
@@ -247,7 +262,7 @@ export function CustomSnoozeSheet(props: Props) {
               )}
               <Column
                 verticalArrangement={{ spacedBy: 16 }}
-                modifiers={[fillMaxWidth(), padding(24, 8, 24, 24)]}
+                modifiers={[fillMaxWidth(), padding(20, 8, 20, 20)]}
               >
                 {error ? (
                   <Text style={bodyTypography} color={colors["--color-danger-foreground"]}>
@@ -257,18 +272,27 @@ export function CustomSnoozeSheet(props: Props) {
                 <Row horizontalArrangement="end" modifiers={[fillMaxWidth()]}>
                   <TextButton
                     onClick={props.onClose}
+                    modifiers={[
+                      defaultMinSize({ minWidth: WORKSPACE.touch, minHeight: WORKSPACE.touch }),
+                    ]}
                     colors={{ contentColor: colors["--color-foreground"] }}
                   >
                     <Text style={bodyTypography}>{gt`Cancel`}</Text>
                   </TextButton>
-                  <TextButton
+                  <Button
                     onClick={submit}
-                    colors={{ contentColor: colors["--color-foreground"] }}
+                    modifiers={[
+                      defaultMinSize({ minWidth: WORKSPACE.touch, minHeight: WORKSPACE.touch }),
+                    ]}
+                    colors={{
+                      containerColor: colors["--color-primary"],
+                      contentColor: colors["--color-primary-foreground"],
+                    }}
                   >
                     <Text style={bodyTypography}>
                       {gt({ context: "verb, confirm button" })`Snooze`}
                     </Text>
-                  </TextButton>
+                  </Button>
                 </Row>
               </Column>
             </Column>

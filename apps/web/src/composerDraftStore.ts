@@ -55,7 +55,6 @@ import type {
   EnvironmentShellState,
   EnvironmentThreadShell,
 } from "@undrstrytools/client-runtime/state/shell";
-import { waitForDraftHeroTransition } from "./components/chat/draftHeroTransition";
 import { getLocalStorageItem } from "./hooks/useLocalStorage";
 import { readThreadPreviewState } from "./previewStateStore";
 import {
@@ -4948,9 +4947,8 @@ export function resolveDraftPromotionNavigationTarget(input: {
 
 /**
  * Drives every draft through promotion as server shells arrive: a draft whose reserved thread
- * appears on the server becomes promoting, and once the server owns its send (and any hero
- * transition has played) it finalizes into that thread. The draft route follows the redirect
- * that finalization records, so no route has to watch for these milestones.
+ * appears on the server becomes promoting. Once the server owns its send, the draft route
+ * follows the redirect recorded by finalization.
  */
 export function subscribeDraftThreadPromotion(input: {
   readonly registry: AtomRegistry.AtomRegistry;
@@ -5011,7 +5009,7 @@ export function subscribeDraftThreadPromotion(input: {
       for (const [draftId, ref] of owned) {
         if (finalizing.has(draftId)) continue;
         finalizing.add(draftId);
-        void waitForDraftHeroTransition().then(() => {
+        queueMicrotask(() => {
           finalizing.delete(draftId);
           if (disposed) return;
           const current = composerDraftStore.getState().draftThreadsByThreadKey[draftId];

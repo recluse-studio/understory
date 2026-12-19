@@ -4,7 +4,7 @@ import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
 import { toastManager } from "~/components/ui/toast";
 import { m } from "~/i18n/messages";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { parseDelimitedPreview } from "@undrstrytools/shared/delimitedPreview";
 import { formatAttachmentSize } from "@undrstrytools/client-runtime/state/attachments";
 import { useClientSettings } from "~/hooks/useSettings";
@@ -387,7 +387,7 @@ export default function LargeTextViewer(props: {
       </div>
       {!meta.complete ? (
         <div className="pointer-events-none absolute right-4 bottom-3 z-20">
-          <Spinner size="md" tone="muted" />
+          <BusyMark size="md" tone="muted" />
         </div>
       ) : null}
       {meta.columnsTruncated ? (

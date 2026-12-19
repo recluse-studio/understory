@@ -134,15 +134,8 @@ export function ThreadMcpApp(props: {
   const [closed, setClosed] = useState(false);
   const [presentedFullscreen, setPresentedFullscreen] = useState(false);
 
-  const { themeId, themeAppearance, themeVariables, systemColorsActive } =
-    useAppearancePreferences();
-  const theme = mobileHtmlRenderTheme({
-    themeId,
-    appearance: themeAppearance,
-    variables: themeVariables,
-    systemColors: systemColorsActive,
-    platform: Platform.OS,
-  });
+  const { themeAppearance } = useAppearancePreferences();
+  const theme = mobileHtmlRenderTheme(themeAppearance);
   const resource = {
     _tag: "attachment" as const,
     attachmentId: app.attachmentId,

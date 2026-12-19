@@ -139,7 +139,7 @@ vi.mock("../settings/appearance/useAppearanceCodeSurface", () => ({
   useAppearanceCodeSurface: () => ({ nativeReviewDiffStyle: {} }),
 }));
 vi.mock("../settings/appearance/AppearancePreferencesProvider", () => ({
-  useAppearancePreferences: () => ({ themeAppearance: "light", themeId: "test" }),
+  useAppearancePreferences: () => ({ themeAppearance: "light" }),
 }));
 vi.mock("../../lib/useUniwindTheme", () => ({ useUniwindTheme: () => ({}) }));
 

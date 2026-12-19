@@ -9,10 +9,7 @@ import {
   NavigationContainer,
 } from "nitro-ui-navigation";
 
-import pullRequestIcon from "./assets/pull-request.png";
-import { ConnectDeviceApprovalCoordinator } from "./features/connection/ConnectDeviceApprovalCoordinator.tsx";
 import { HomeScreen } from "./features/home/HomeScreen.tsx";
-import { IssuesScreen } from "./features/issues/IssuesScreen.tsx";
 import { HardwareKeyboardCommandProvider } from "./features/keyboard/HardwareKeyboardCommandProvider.tsx";
 import { ForgeListScreen } from "./features/forge/forgeList.tsx";
 import { SettingsTab } from "./features/settings/SettingsTab.tsx";
@@ -43,7 +40,7 @@ import { SplitEmptyDetail } from "./navigation/SplitEmptyDetail.tsx";
 import { subscribeTabSplitLayout } from "./navigation/splitView.ts";
 import type { RootRoutes, TabRoutes, TabStackRoutes, UsageRoutes } from "./routes.ts";
 import { beginNewChat } from "./state/newChat.ts";
-import { loadPreferences, preferencesAtom } from "./state/preferences.ts";
+import { loadPreferences, preferencesAtom, preferencesLoadedAtom } from "./state/preferences.ts";
 import { resolveAndroidNavigationStyle } from "./state/preferences.logic.ts";
 import { appAtomRegistry } from "./state/registry.ts";
 import { workspaceConnections } from "./state/threadList.ts";
@@ -84,25 +81,6 @@ function ChatsTab() {
   );
 }
 
-function PullRequestsTab() {
-  const m = useMessages();
-  return (
-    <TabStack.Navigator
-      tabName="PullRequests"
-      initialRouteName="PullRequestList"
-      screenOptions={routePresentation}
-      placeholder={<SplitEmptyDetail kind="forge" />}
-    >
-      <TabStack.Screen
-        name="PullRequestList"
-        component={ForgeListScreen}
-        options={{ title: m(msg("Pull requests")) }}
-      />
-      {detailScreens(m)}
-    </TabStack.Navigator>
-  );
-}
-
 function IssuesTab() {
   const m = useMessages();
   return (
@@ -110,11 +88,11 @@ function IssuesTab() {
       tabName="IssuesTab"
       initialRouteName="IssueList"
       screenOptions={routePresentation}
-      placeholder={<SplitEmptyDetail kind="issues" />}
+      placeholder={<SplitEmptyDetail kind="forge" />}
     >
       <TabStack.Screen
         name="IssueList"
-        component={IssuesScreen}
+        component={ForgeListScreen}
         options={{ title: m(msg({ context: "screen title, list of issues" })`Issues`) }}
       />
       {detailScreens(m)}
@@ -142,15 +120,29 @@ function UsageTab() {
 
 const ROUTE_FOR_TAB: Readonly<Record<NavigationTab, keyof TabRoutes>> = {
   threads: "Chats",
-  pullRequests: "PullRequests",
   issues: "IssuesTab",
   usage: "UsageTab",
 };
 
 export function App() {
-  // Restore saved preferences and unsent threads once navigation mounts.
   useEffect(() => {
     void loadPreferences();
+  }, []);
+
+  return (
+    <RegistryContext.Provider value={appAtomRegistry}>
+      <ReadyApp />
+    </RegistryContext.Provider>
+  );
+}
+
+function ReadyApp() {
+  const loaded = useAtomValue(preferencesLoadedAtom);
+  return loaded ? <AppContent /> : null;
+}
+
+function AppContent() {
+  useEffect(() => {
     installAppLinks();
     void startThreadOutbox();
     const stopShortcuts = installAppShortcuts();
@@ -164,8 +156,7 @@ export function App() {
   }, []);
 
   return (
-    <RegistryContext.Provider value={appAtomRegistry}>
-      <ConnectDeviceApprovalCoordinator />
+    <>
       <WidgetSyncCoordinator />
       <NavigationContainer
         ref={attachRootNavigation}
@@ -183,13 +174,12 @@ export function App() {
       </NavigationContainer>
       <GlobalVoiceInputControl />
       <HardwareKeyboardCommandProvider />
-    </RegistryContext.Provider>
+    </>
   );
 }
 
 function NativeChromeSync(props: { readonly visibleTabs: ReadonlyArray<NavigationTab> }) {
   const theme = useTheme();
-  const navPreference = useAtomValue(preferencesAtom, (prefs) => prefs.androidNavigationStyle);
   const hasConnections = useAtomValue(
     workspaceConnections.environmentsAtom,
     (envs) => envs.length > 0,
@@ -198,7 +188,7 @@ function NativeChromeSync(props: { readonly visibleTabs: ReadonlyArray<Navigatio
   useEffect(() => {
     try {
       const manufacturer = undrstryPlatform().deviceManufacturer();
-      const style = resolveAndroidNavigationStyle(navPreference, manufacturer);
+      const style = resolveAndroidNavigationStyle(manufacturer);
       setAndroidNavigationStyle(
         buildAndroidChromeConfigJson({
           theme,
@@ -210,7 +200,7 @@ function NativeChromeSync(props: { readonly visibleTabs: ReadonlyArray<Navigatio
     } catch {
       // Non-fatal on stub runtimes.
     }
-  }, [theme, navPreference, hasConnections, chatsTabIndex]);
+  }, [theme, hasConnections, chatsTabIndex]);
   return null;
 }
 
@@ -249,7 +239,11 @@ function TabsScreen() {
   return (
     <>
       <NativeChromeSync visibleTabs={visibleTabs} />
-      <Tabs.Navigator key={visibleTabsKey} initialRouteName={initialRouteName}>
+      <Tabs.Navigator
+        key={visibleTabsKey}
+        initialRouteName={initialRouteName}
+        backBehavior="history"
+      >
         {visibleTabs.map((tab) => {
           switch (tab) {
             case "threads":
@@ -264,18 +258,6 @@ function TabsScreen() {
                       ios: { sfSymbol: "text.bubble" },
                       android: androidSymbolIcons["text.bubble"],
                     }),
-                  }}
-                />
-              );
-            case "pullRequests":
-              return (
-                <Tabs.Screen
-                  key="PullRequests"
-                  name="PullRequests"
-                  component={PullRequestsTab}
-                  options={{
-                    title: m(NAVIGATION_TAB_LABELS.pullRequests),
-                    tabBarIcon: pullRequestIcon,
                   }}
                 />
               );

@@ -1,5 +1,5 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import * as Dialog from "../../components/ui/Dialog";
-import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { m } from "../../i18n/messages";
 import {
   AuthTerminalReadScope,
@@ -53,12 +53,6 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { uuidv4 } from "../../lib/uuid";
 import { useServerConfigs } from "../../state/entities";
 import { useConnectionsReady } from "../../state/workspace";
-import {
-  MAX_TERMINAL_FONT_SIZE,
-  MIN_TERMINAL_FONT_SIZE,
-  TERMINAL_FONT_SIZE_STEP,
-  stepTerminalFontSize,
-} from "../../lib/appearancePreferences";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import {
   useAttachedTerminalSession,
@@ -99,25 +93,17 @@ function TerminalHeader(props: {
   readonly subtitle: string;
   readonly isEnvironmentReady: boolean;
   readonly canOperateTerminal: boolean;
-  readonly fontSize: number;
   readonly terminalId: string;
   readonly sessions: ReadonlyArray<TerminalMenuSession>;
   readonly status: Parameters<typeof getTerminalStatusLabel>[0];
   readonly workspaceRoot: string;
   readonly onBack: () => void;
   readonly onCloseTerminal: () => void;
-  readonly onDecreaseFontSize: () => void;
-  readonly onIncreaseFontSize: () => void;
   readonly onOpenNewTerminal: () => void;
   readonly onSelectTerminal: (terminalId: string) => void;
 }) {
   const gt = useGT();
   const resolveMessage = useMessages();
-  const locale = useFormattingLocale();
-  const fontSizeFormat = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  });
   return (
     <AppBar
       title={gt({ context: "screen title" })`Terminal`}
@@ -150,40 +136,6 @@ function TerminalHeader(props: {
                 icon: "terminal",
                 status: getTerminalStatusLabel(props.status, resolveMessage),
                 items: [
-                  {
-                    id: "text-size",
-                    title: gt`Text size`,
-                    icon: "textformat.size",
-                    inline: true,
-                    items: [
-                      {
-                        id: "font-decrease",
-                        title: gt`A- ${{
-                          size: fontSizeFormat.format(
-                            Math.max(
-                              MIN_TERMINAL_FONT_SIZE,
-                              props.fontSize - TERMINAL_FONT_SIZE_STEP,
-                            ),
-                          ),
-                        }} pt`,
-                        disabled: props.fontSize <= MIN_TERMINAL_FONT_SIZE,
-                        onPress: props.onDecreaseFontSize,
-                      },
-                      {
-                        id: "font-increase",
-                        title: gt`A+ ${{
-                          size: fontSizeFormat.format(
-                            Math.min(
-                              MAX_TERMINAL_FONT_SIZE,
-                              props.fontSize + TERMINAL_FONT_SIZE_STEP,
-                            ),
-                          ),
-                        }} pt`,
-                        disabled: props.fontSize >= MAX_TERMINAL_FONT_SIZE,
-                        onPress: props.onIncreaseFontSize,
-                      },
-                    ],
-                  },
                   ...props.sessions.map((session) => ({
                     id: `terminal-session:${session.terminalId}`,
                     title: session.displayLabel,
@@ -227,10 +179,7 @@ const DEFAULT_TERMINAL_ROWS = 24;
 const TERMINAL_ACCESSORY_VERTICAL_PADDING = 4;
 const TERMINAL_ACCESSORY_BORDER_WIDTH = 1;
 const TERMINAL_ACCESSORY_HEIGHT =
-  (Platform.OS === "android" ? 48 : 44) +
-  TERMINAL_ACCESSORY_VERTICAL_PADDING * 2 +
-  TERMINAL_ACCESSORY_BORDER_WIDTH;
-const SHOWCASE_ENABLED = process.env.EXPO_PUBLIC_SHOWCASE === "1";
+  WORKSPACE.touch + TERMINAL_ACCESSORY_VERTICAL_PADDING * 2 + TERMINAL_ACCESSORY_BORDER_WIDTH;
 
 class TerminalClipboardReadError extends Schema.TaggedError<TerminalClipboardReadError>()(
   "TerminalClipboardReadError",
@@ -452,15 +401,7 @@ function ThreadTerminal(props: {
     captureSequenceRef.current += 1;
     setCaptureRequest(captureSequenceRef.current);
   };
-  const {
-    isReady: hasResolvedFontPreference,
-    appearance,
-    themeAppearance: appearanceScheme,
-    themeId,
-    setTerminalFontSize,
-    themeVariables,
-  } = useAppearancePreferences();
-  const fontSize = appearance.terminalFontSize;
+  const { themeAppearance: appearanceScheme, themeVariables } = useAppearancePreferences();
   const terminalKey = `${selectedThread.environmentId}:${selectedThread.id}:${terminalId}`;
   const activeKnownSession =
     knownSessions?.find((session) => session.target.terminalId === terminalId) ?? null;
@@ -532,7 +473,7 @@ function ThreadTerminal(props: {
   });
   const terminalAttachInput = useMemo(
     () =>
-      launchLocation !== null && hasResolvedFontPreference && isEnvironmentReady
+      launchLocation !== null && isEnvironmentReady
         ? {
             threadId: selectedThread.id,
             terminalId,
@@ -546,7 +487,6 @@ function ThreadTerminal(props: {
           }
         : null,
     [
-      hasResolvedFontPreference,
       initialAttachGridSize,
       isEnvironmentReady,
       launchLocation,
@@ -592,7 +532,7 @@ function ThreadTerminal(props: {
     [hostOs, selectedEnvironmentConnection?.environmentLabel],
   );
 
-  const terminalTheme = getMobileTerminalTheme(themeId, appearanceScheme);
+  const terminalTheme = getMobileTerminalTheme(appearanceScheme);
   const headerSubtitle = selectedThreadProject?.title ?? "";
   const terminalToolbarActions = useMemo<ReadonlyArray<TerminalToolbarAction>>(() => {
     const modifierActions: ReadonlyArray<TerminalToolbarAction> =
@@ -633,11 +573,7 @@ function ThreadTerminal(props: {
   const isAccessoryDismissed = accessory.dismissed;
   const isAccessoryVisible = canOperateTerminal && isKeyboardVisible && !isAccessoryDismissed;
   // Android's terminal owns an EditText; turning off autoFocus also clears its native focus.
-  const terminalAutoFocus =
-    Platform.OS === "android"
-      ? !isAccessoryDismissed &&
-        (!SHOWCASE_ENABLED || keyboardFocusRequest > 0 || isKeyboardVisible)
-      : !SHOWCASE_ENABLED;
+  const terminalAutoFocus = Platform.OS === "android" ? !isAccessoryDismissed : true;
   const terminalBottomInset =
     (isKeyboardVisible ? keyboardHeight : 0) + (isAccessoryVisible ? TERMINAL_ACCESSORY_HEIGHT : 0);
 
@@ -797,14 +733,6 @@ function ThreadTerminal(props: {
     );
   };
 
-  const handleDecreaseFontSize = () => {
-    setTerminalFontSize(stepTerminalFontSize(fontSize, -1));
-  };
-
-  const handleIncreaseFontSize = () => {
-    setTerminalFontSize(stepTerminalFontSize(fontSize, 1));
-  };
-
   const handleClearTerminal = () => {
     if (!readEnvironmentScope(selectedThread.environmentId, AuthTerminalOperateScope)) {
       return;
@@ -896,7 +824,6 @@ function ThreadTerminal(props: {
         canOperateTerminal={canOperateTerminal}
         subtitle={headerSubtitle}
         isEnvironmentReady={isEnvironmentReady}
-        fontSize={fontSize}
         terminalId={terminalId}
         sessions={terminalMenuSessions}
         status={{
@@ -906,8 +833,6 @@ function ThreadTerminal(props: {
         workspaceRoot={selectedThreadProject.workspaceRoot}
         onBack={handleBack}
         onCloseTerminal={handleCloseTerminal}
-        onDecreaseFontSize={handleDecreaseFontSize}
-        onIncreaseFontSize={handleIncreaseFontSize}
         onOpenNewTerminal={handleOpenNewTerminal}
         onSelectTerminal={handleSelectTerminal}
       />
@@ -1004,7 +929,6 @@ function ThreadTerminal(props: {
                   readOnly={!canOperateTerminal}
                   buffer={terminal.version === 0 ? null : terminal.buffer}
                   output={terminal.version === 0 ? null : terminal.output}
-                  fontSize={fontSize}
                   grid={terminal.grid}
                   isRunning={isRunning}
                   keyboardFocusRequest={keyboardFocusRequest}
@@ -1074,7 +998,7 @@ function ThreadTerminal(props: {
                   >
                     <ComposerToolbarRow
                       paddingBottom={TERMINAL_ACCESSORY_VERTICAL_PADDING}
-                      paddingHorizontal={8}
+                      paddingHorizontal={WORKSPACE.gutter}
                       paddingTop={TERMINAL_ACCESSORY_VERTICAL_PADDING}
                     >
                       <ComposerToolbarScroller
@@ -1092,7 +1016,7 @@ function ThreadTerminal(props: {
                               active={active}
                               label={action.label}
                               maxWidth={120}
-                              minWidth={action.label.length > 1 ? 56 : 44}
+                              minWidth={WORKSPACE.touch}
                               onPress={() => handleToolbarActionPress(action)}
                               showChevron={false}
                               textTransform={
@@ -1125,11 +1049,11 @@ function ThreadTerminal(props: {
                   accessibilityRole="button"
                   onPress={handleShowKeyboard}
                   style={({ pressed }) => ({
-                    bottom: 16,
-                    borderRadius: 28,
+                    bottom: WORKSPACE.wideGutter,
+                    borderRadius: WORKSPACE.radius.button,
                     opacity: pressed ? 0.72 : 1,
                     position: "absolute",
-                    right: 16,
+                    right: WORKSPACE.wideGutter,
                   })}
                 >
                   <GlassSurface
@@ -1139,16 +1063,16 @@ function ThreadTerminal(props: {
                     tintColor="transparent"
                     style={{
                       alignItems: "center",
-                      borderRadius: 24,
-                      height: 48,
+                      borderRadius: WORKSPACE.radius.button,
+                      height: WORKSPACE.touch,
                       justifyContent: "center",
-                      width: 48,
+                      width: WORKSPACE.touch,
                     }}
                     pointerEvents="none"
                   >
                     <SymbolView
                       name={{ ios: "keyboard", android: "keyboard" }}
-                      size={20}
+                      size={WORKSPACE.icon}
                       tintColor={terminalTheme.foreground}
                       type="monochrome"
                     />

@@ -1,13 +1,4 @@
-import {
-  Box,
-  Button,
-  Column,
-  getMaterialColors,
-  Image,
-  Row,
-  Spacer,
-  Text,
-} from "@expo/ui/jetpack-compose";
+import { Box, Button, Column, Image, Row, Spacer, Text } from "@expo/ui/jetpack-compose";
 import {
   background,
   cornerRadius,
@@ -30,15 +21,8 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
   "widget";
   // The widget runtime evaluates this function without the app's module scope.
   const now = Date.now();
-  const mode = props.theme?.mode;
-  const appearance =
-    mode === "light" || mode === "dark"
-      ? mode
-      : environment.colorScheme === "dark"
-        ? "dark"
-        : "light";
-  const palette = props.theme?.[appearance];
-  const material = getMaterialColors({ scheme: appearance });
+  const appearance = props.theme?.mode === "light" ? "light" : "dark";
+  const palette = props.theme?.palette;
   const colors = palette
     ? {
         surface: palette.background,
@@ -48,11 +32,11 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
         error: palette.danger,
       }
     : {
-        surface: material.surface,
-        onSurface: material.onSurface,
-        muted: material.onSurfaceVariant,
-        track: material.surfaceVariant,
-        error: material.error,
+        surface: appearance === "light" ? "#e2e1dc" : "#151518",
+        onSurface: appearance === "light" ? "#26262d" : "#c9c7c1",
+        muted: appearance === "light" ? "#444449" : "#acaba6",
+        track: appearance === "light" ? "#bbb9b7" : "#3c3c3d",
+        error: appearance === "light" ? "#0b0b0e" : "#ecebe6",
       };
   // English until the app publishes its first snapshot in the UI language.
   const text = props.text ?? {
@@ -81,7 +65,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
     },
   ];
 
-  const pad = 14;
+  const pad = 12;
   const labelWidth = 92;
   const footer = 16;
   const widgetWidth = environment.width ?? 320;
@@ -131,7 +115,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
   // Narrow widgets stack the label above a full-width bar so bars and reset badges fit without clipping.
   const narrow = contentWidth < 250;
   const stackedRow = 48;
-  const wideRow = 34;
+  const wideRow = 36;
   const compactRow = 20;
   const layout: "stacked" | "wide" | "compact" = narrow
     ? slots * stackedRow <= contentHeight
@@ -147,19 +131,10 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
   const hidden = lines.length - shown.length + dropped;
   const visibleSlots = Math.max(1, shown.length + (hidden > 0 ? 1 : 0));
   // Share spare height across rows and center short lists so tall widgets do not leave a bottom void.
-  const maxRowHeight = layout === "stacked" ? 88 : layout === "wide" ? 80 : 30;
+  const maxRowHeight = layout === "stacked" ? 88 : layout === "wide" ? 80 : 32;
   const rowHeight = Math.min(maxRowHeight, contentHeight / visibleSlots);
-  const rowBarHeight =
-    layout === "stacked"
-      ? rowHeight >= 68
-        ? 24
-        : rowHeight >= 52
-          ? 20
-          : 18
-      : rowHeight >= 68
-        ? 24
-        : 20;
-  const stackedSpacerHeight = rowHeight >= 52 ? 4 : 2;
+  const rowBarHeight = rowHeight >= 68 ? 24 : 20;
+  const stackedSpacerHeight = 4;
   const estimateSuffixWidth = (value: string) => {
     if (!value) return 0;
     let total = 8;
@@ -168,7 +143,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
     }
     return Math.ceil(total);
   };
-  const stackedHeaderGap = 6;
+  const stackedHeaderGap = 8;
   const showStackedLeft =
     contentWidth - 48 - estimateSuffixWidth(`${text.left} ↗`) - stackedHeaderGap >= 64;
 
@@ -220,68 +195,92 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
     const showReset = Boolean(labels.reset && account.reset && safeWidth >= resetPillWidth + 24);
     const showTick = tick !== null && (!showReset || tick + 5 < safeWidth - resetPillWidth - 4);
     const fullFill = fillWidth && account.remaining >= 100;
+    // Keep values above the bar so the fill, hatch and time mark never obscure them.
+    const trackHeight = labels.percent ? 4 : barHeight;
     return (
       <Box
         key={account.name}
-        modifiers={[...frameModifiers, background(colors.track), cornerRadius(6)]}
+        contentAlignment="bottomStart"
+        modifiers={[
+          ...frameModifiers,
+          background(labels.percent ? `${color}17` : colors.track),
+          cornerRadius(6),
+        ]}
       >
-        {fullFill || fill > 0 ? (
-          <Box
-            modifiers={[
-              fullFill ? fillMaxSize() : size(fill, barHeight),
-              background(`${color}59`),
-              cornerRadius(6),
-            ]}
-          />
-        ) : null}
-        {refill > 0 ? (
-          <Box contentAlignment="centerEnd" modifiers={[fillMaxSize()]}>
-            <Image
-              source={{ uri: "undrstry_widget_hatch" }}
-              tint={color}
-              alpha={0.22}
-              contentScale="fillBounds"
-              modifiers={[size(refill, barHeight)]}
-            />
-          </Box>
-        ) : null}
-        {showTick ? (
-          <Row modifiers={[fillMaxSize()]}>
-            <Spacer modifiers={[width(tick)]} />
+        <Box
+          modifiers={[
+            fillMaxWidth(),
+            height(trackHeight),
+            background(colors.track),
+            cornerRadius(6),
+          ]}
+        >
+          {fullFill || fill > 0 ? (
             <Box
-              contentAlignment="center"
-              modifiers={[size(5, barHeight), background(colors.surface)]}
-            >
-              <Box
-                modifiers={[
-                  size(2, Math.max(2, barHeight - 4)),
-                  background(colors.onSurface),
-                  cornerRadius(1),
-                ]}
+              modifiers={[
+                fullFill ? fillMaxSize() : size(fill, trackHeight),
+                background(colors.onSurface),
+                cornerRadius(6),
+              ]}
+            />
+          ) : null}
+          {refill > 0 ? (
+            <Box contentAlignment="centerEnd" modifiers={[fillMaxSize()]}>
+              <Image
+                source={{ uri: "undrstry_widget_hatch" }}
+                tint={colors.onSurface}
+                alpha={0.66}
+                contentScale="fillBounds"
+                modifiers={[size(refill, trackHeight)]}
               />
             </Box>
-          </Row>
-        ) : null}
+          ) : null}
+          {showTick ? (
+            <Row modifiers={[fillMaxSize()]}>
+              <Spacer modifiers={[width(tick)]} />
+              <Box
+                contentAlignment="center"
+                modifiers={[size(5, trackHeight), background(colors.surface)]}
+              >
+                <Box
+                  modifiers={[
+                    size(2, Math.max(2, trackHeight - 4)),
+                    background(colors.onSurface),
+                    cornerRadius(1),
+                  ]}
+                />
+              </Box>
+            </Row>
+          ) : null}
+        </Box>
         {labels.percent ? (
-          <Row verticalAlignment="center" modifiers={[fillMaxSize(), padding(6, 0, 6, 0)]}>
+          <Row verticalAlignment="center" modifiers={[fillMaxSize(), padding(4, 0, 4, 4)]}>
             {labels.name ? (
-              <Text color={colors.onSurface} maxLines={1} style={{ fontSize: 10 }}>
+              <Text
+                color={colors.onSurface}
+                maxLines={1}
+                style={{ fontFamily: "monospace", fontSize: 12 }}
+              >
                 {`${account.name} `}
               </Text>
             ) : null}
             <Text
               color={low(account.remaining) ? colors.error : colors.onSurface}
               maxLines={1}
-              style={{ fontSize: 10, fontWeight: "bold" }}
+              style={{ fontFamily: "monospace", fontSize: 12, fontWeight: "bold" }}
             >
               {`${account.remaining}%`}
             </Text>
           </Row>
         ) : null}
         {showReset ? (
-          <Box contentAlignment="centerEnd" modifiers={[fillMaxSize(), padding(0, 0, 3, 0)]}>
+          <Box contentAlignment="centerEnd" modifiers={[fillMaxSize(), padding(0, 0, 4, 0)]}>
             <Box modifiers={[background(colors.surface), cornerRadius(4), padding(4, 1, 4, 1)]}>
-              <Text color={colors.onSurface} maxLines={1} style={{ fontSize: 9 }}>
+              <Text
+                color={colors.onSurface}
+                maxLines={1}
+                style={{ fontFamily: "monospace", fontSize: 12 }}
+              >
                 {`↻ ${account.reset}`}
               </Text>
             </Box>
@@ -302,7 +301,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
     // Glance rows hold at most ten children: five segments and their gaps.
     const accounts = listed.length > 0 && listed.length <= 5 ? listed : [fallback];
     const safeBarWidth = Math.max(0, barWidth);
-    const gap = 3;
+    const gap = 4;
     const segmentWidth = Math.max(
       0,
       (safeBarWidth - gap * (accounts.length - 1)) / accounts.length,
@@ -333,7 +332,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
             segmentWidth,
             barHeight,
             {
-              percent: barHeight >= 16 && segmentWidth >= 34,
+              percent: barHeight >= 20 && segmentWidth >= 36,
               name: segmentWidth >= 76,
               reset: false,
             },
@@ -348,7 +347,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
     <Text
       color={low(remaining) ? colors.error : colors.onSurface}
       maxLines={1}
-      style={{ fontSize, fontWeight: "bold" }}
+      style={{ fontFamily: "monospace", fontSize: Math.max(12, fontSize), fontWeight: "bold" }}
     >
       {`${remaining}%`}
     </Text>
@@ -363,10 +362,14 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
           verticalAlignment="center"
           modifiers={[fillMaxWidth(), height(rowHeight)]}
         >
-          <Text color={colors.onSurface} maxLines={1} style={{ fontSize: 11 }}>
+          <Text
+            color={colors.onSurface}
+            maxLines={1}
+            style={{ fontFamily: "monospace", fontSize: 12 }}
+          >
             {`${line.provider}  `}
           </Text>
-          <Text color={colors.muted} maxLines={1} style={{ fontSize: 11 }}>
+          <Text color={colors.muted} maxLines={1} style={{ fontFamily: "monospace", fontSize: 12 }}>
             {line.text}
           </Text>
         </Row>
@@ -380,13 +383,13 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
           <Text
             color={colors.muted}
             maxLines={1}
-            style={{ fontSize: 10 }}
+            style={{ fontFamily: "monospace", fontSize: 12 }}
             modifiers={[width(compactLabelWidth)]}
           >
             {label}
           </Text>
           <Spacer modifiers={[width(compactGap)]} />
-          {bar(line, contentWidth - compactLabelWidth - compactGap - percentWidth, 6, false)}
+          {bar(line, contentWidth - compactLabelWidth - compactGap - percentWidth, 8, false)}
           <Box contentAlignment="centerEnd" modifiers={[width(percentWidth)]}>
             {percentText(line.window.remaining, 10)}
           </Box>
@@ -408,7 +411,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
             <Text
               color={colors.muted}
               maxLines={1}
-              style={{ fontSize: 11 }}
+              style={{ fontFamily: "monospace", fontSize: 12 }}
               modifiers={[width(stackedLabelWidth)]}
             >
               {label}
@@ -421,8 +424,8 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
                   <Text
                     color={colors.muted}
                     maxLines={1}
-                    style={{ fontSize: 10 }}
-                    modifiers={[padding(3, 0, 0, 2)]}
+                    style={{ fontFamily: "monospace", fontSize: 12 }}
+                    modifiers={[padding(4, 0, 0, 0)]}
                   >
                     {suffix}
                   </Text>
@@ -438,7 +441,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
     return (
       <Row key={label} verticalAlignment="center" modifiers={[fillMaxWidth(), height(rowHeight)]}>
         <Column modifiers={[width(labelWidth)]}>
-          <Text color={colors.muted} maxLines={1} style={{ fontSize: 10 }}>
+          <Text color={colors.muted} maxLines={1} style={{ fontFamily: "monospace", fontSize: 12 }}>
             {label}
           </Text>
           <Row verticalAlignment="bottom">
@@ -446,8 +449,8 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
             <Text
               color={colors.muted}
               maxLines={1}
-              style={{ fontSize: 10 }}
-              modifiers={[padding(3, 0, 0, 3)]}
+              style={{ fontFamily: "monospace", fontSize: 12 }}
+              modifiers={[padding(4, 0, 0, 4)]}
             >
               {`${text.left}${paceArrow(line.window.accounts ?? [])}`}
             </Text>
@@ -470,7 +473,11 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
         <Column verticalAlignment="center" modifiers={[fillMaxWidth(), height(contentHeight)]}>
           {shown.map(row)}
           {hidden > 0 ? (
-            <Text color={colors.muted} maxLines={1} style={{ fontSize: 10 }}>
+            <Text
+              color={colors.muted}
+              maxLines={1}
+              style={{ fontFamily: "monospace", fontSize: 12 }}
+            >
               {/* oxlint-disable-next-line undrstrycode/no-untranslated-copy -- widget fallback until the app publishes translated text */}
               {text.moreInApp[String(hidden)] ?? `${hidden} more in Undrstry`}
             </Text>
@@ -479,7 +486,7 @@ export function SubscriptionUsage(props: SubscriptionUsageProps, environment: Wi
         <Text
           color={colors.muted}
           maxLines={1}
-          style={{ fontSize: 10 }}
+          style={{ fontFamily: "monospace", fontSize: 12 }}
           modifiers={[height(footer)]}
         >
           {props.checkedAt

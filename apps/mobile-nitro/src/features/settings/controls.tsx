@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { Platform } from "nitro-ui-core";
 import { msg } from "@undrstrytools/shared/en";
 import { useState, type ReactNode } from "react";
@@ -49,6 +50,7 @@ function RowBody(props: {
   readonly title: string;
   readonly description?: string;
   readonly disabled?: boolean;
+  readonly selected?: boolean;
   readonly trailing?: ReactNode;
 }) {
   const theme = useTheme();
@@ -57,13 +59,18 @@ function RowBody(props: {
       layout={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 14,
-        minHeight: 48,
-        paddingLeft: 18,
-        paddingRight: 18,
-        paddingTop: 10,
-        paddingBottom: 10,
+        gap: WORKSPACE.gutter,
+        minHeight: WORKSPACE.touch,
+        paddingLeft: WORKSPACE.wideGutter,
+        paddingRight: WORKSPACE.wideGutter,
+        paddingTop: WORKSPACE.gutter,
+        paddingBottom: WORKSPACE.gutter,
       }}
+      style={
+        props.selected
+          ? { background: theme.splitSelection, cornerRadius: WORKSPACE.radius.row }
+          : undefined
+      }
     >
       <View layout={{ flex: 1, gap: 2 }}>
         <Text
@@ -96,10 +103,13 @@ export function ChoiceRow(props: {
   const body = (
     <RowBody
       title={props.title}
+      selected={props.selected === true}
       {...(props.description === undefined ? {} : { description: props.description })}
       {...(props.disabled === undefined ? {} : { disabled: props.disabled })}
       trailing={
-        props.selected ? <Icon name="checkmark" size={17} color={theme.primary} /> : undefined
+        props.selected ? (
+          <Icon name="checkmark" size={WORKSPACE.icon} color={theme.primary} />
+        ) : undefined
       }
     />
   );
@@ -212,13 +222,13 @@ export function ConfirmRow(props: {
       layout={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 14,
-        minHeight: 48,
-        paddingLeft: 18,
-        paddingRight: 18,
+        gap: WORKSPACE.gutter,
+        minHeight: WORKSPACE.touch,
+        paddingLeft: WORKSPACE.wideGutter,
+        paddingRight: WORKSPACE.wideGutter,
       }}
     >
-      <Icon name={props.icon} size={22} color={tint} />
+      <Icon name={props.icon} size={WORKSPACE.icon} color={tint} />
       <Text fontSize={17} color={tint} numberOfLines={0} layout={{ flex: 1 }}>
         {armed ? props.confirmTitle : props.title}
       </Text>
@@ -269,13 +279,13 @@ export function ActionRow(props: {
       layout={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 14,
-        minHeight: 48,
-        paddingLeft: 18,
-        paddingRight: 18,
+        gap: WORKSPACE.gutter,
+        minHeight: WORKSPACE.touch,
+        paddingLeft: WORKSPACE.wideGutter,
+        paddingRight: WORKSPACE.wideGutter,
       }}
     >
-      <Icon name={props.icon} size={22} color={tint} />
+      <Icon name={props.icon} size={WORKSPACE.icon} color={tint} />
       <Text fontSize={17} color={tint} numberOfLines={0} layout={{ flex: 1 }}>
         {props.busy === true ? (props.busyTitle ?? `${props.title}…`) : props.title}
       </Text>
@@ -292,13 +302,20 @@ export function FieldRow(props: {
   readonly onChange: (text: string) => void;
 }) {
   return (
-    <View layout={{ paddingLeft: 18, paddingRight: 18, paddingTop: 6, paddingBottom: 6 }}>
+    <View
+      layout={{
+        paddingLeft: WORKSPACE.wideGutter,
+        paddingRight: WORKSPACE.wideGutter,
+        paddingTop: 6,
+        paddingBottom: 6,
+      }}
+    >
       <TextInput
         defaultValue={props.defaultValue}
         placeholder={props.placeholder}
         multiline={props.multiline === true}
         onTextChanged={(change) => props.onChange(change.text)}
-        layout={props.multiline === true ? { minHeight: 96 } : { height: 44 }}
+        layout={props.multiline === true ? { minHeight: 96 } : { height: WORKSPACE.touch }}
       />
     </View>
   );
@@ -315,7 +332,15 @@ export function TextBlock(props: {
     (line): line is string => typeof line === "string" && line !== "",
   );
   return (
-    <View layout={{ gap: 4, paddingLeft: 18, paddingRight: 18, paddingTop: 14, paddingBottom: 14 }}>
+    <View
+      layout={{
+        gap: 4,
+        paddingLeft: WORKSPACE.wideGutter,
+        paddingRight: WORKSPACE.wideGutter,
+        paddingTop: 14,
+        paddingBottom: 14,
+      }}
+    >
       {props.title === undefined ? null : (
         <Text fontSize={17} color={theme.foreground} numberOfLines={0}>
           {props.title}

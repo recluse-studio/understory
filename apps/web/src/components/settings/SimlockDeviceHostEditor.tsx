@@ -28,7 +28,7 @@ import {
   DialogTitle,
 } from "../ui/dialog";
 import { Input } from "../ui/input";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { SecretSourceInput, useSecretSources } from "./SecretSourceInput";
 import {
   planSimlockDeviceHostSave,
@@ -250,7 +250,7 @@ export function SimlockDeviceHostEditor(props: {
               <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={props.busy || problem !== null}>
-              {props.busy ? <Spinner size="xs" /> : null} <T>Save host</T>
+              {props.busy ? <BusyMark size="xs" /> : null} <T>Save host</T>
             </Button>
           </DialogFooter>
         </form>

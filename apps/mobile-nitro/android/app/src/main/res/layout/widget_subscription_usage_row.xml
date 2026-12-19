@@ -3,8 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="3dp"
-    android:paddingBottom="3dp">
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,8 +17,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textSize="11sp"
-            android:textColor="#AEAEB2"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:textColor="@color/widget_secondary"
             android:maxLines="1"
             android:ellipsize="end" />
 
@@ -26,9 +27,10 @@
             android:id="@+id/row_value"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="monospace"
             android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/widget_ink"
             android:maxLines="1" />
     </LinearLayout>
 
@@ -36,8 +38,8 @@
         android:id="@+id/row_progress"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="6dp"
-        android:layout_marginTop="3dp"
+        android:layout_height="4dp"
+        android:layout_marginTop="4dp"
         android:max="100"
         android:progress="0"
         android:progressDrawable="@drawable/widget_progress_bar" />

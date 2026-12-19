@@ -319,7 +319,9 @@ function SnoozePresetList(props: {
             <div className="ml-auto flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
               {preview.tone === "menu" ? (
                 <span className="truncate">
-                  <span className="text-foreground">{preview.label}</span>
+                  <span className="text-(--poise-ink) selection:bg-(--poise-bone)/15">
+                    {preview.label}
+                  </span>
                   <span className="ps-2 tabular-nums">{preview.when}</span>
                 </span>
               ) : (

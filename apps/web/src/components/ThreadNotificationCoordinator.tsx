@@ -1,5 +1,6 @@
 import { msg } from "@undrstrytools/client-runtime/en";
 import { m } from "../i18n/messages";
+import { isRecordingActive } from "../lib/waitingChoice";
 import {
   type EnvironmentThreadShell,
   type PendingSubagentRequest,
@@ -180,9 +181,10 @@ export function startThreadNotifications(
               : status === "request"
                 ? m(msg("Guest request"))
                 : m(msg("Input needed"));
-    if (hasNotificationSound(mode)) {
-      void playNotificationSound(kind, () =>
-        hasNotificationSound(getClientSettings().notificationMode),
+    if (hasNotificationSound(mode) && !isRecordingActive()) {
+      void playNotificationSound(
+        kind,
+        () => !isRecordingActive() && hasNotificationSound(getClientSettings().notificationMode),
       );
     }
     if (

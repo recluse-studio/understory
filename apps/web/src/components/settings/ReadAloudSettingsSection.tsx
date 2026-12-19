@@ -185,7 +185,7 @@ function LocalSpeechModel({
                 className="h-1 overflow-hidden rounded-full bg-muted"
               >
                 <div
-                  className="h-full bg-primary transition-[width] duration-200"
+                  className="h-full bg-primary transition-[width]"
                   style={{ width: `${progress}%` }}
                 />
               </div>

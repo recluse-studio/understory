@@ -1,3 +1,4 @@
+import { environmentPresentations } from "../../state/environments.ts";
 import { useAtomValue } from "@effect/atom-react";
 import type { ChildThreadApproval } from "@undrstrytools/client-runtime/state/thread-requests";
 import { AuthOrchestrationOperateScope, type ScopedThreadRef } from "@undrstrytools/contracts";
@@ -14,6 +15,10 @@ function ChildApproval(props: { readonly entry: ChildThreadApproval }) {
   const theme = useTheme();
   const m = useMessages();
   const { entry } = props;
+  const online = useAtomValue(
+    environmentPresentations.presentationAtom(entry.thread.environmentId),
+    (state) => state?.connection.phase === "connected",
+  );
   const canOperate = useEnvironmentScope(entry.thread.environmentId, AuthOrchestrationOperateScope);
   return (
     <View layout={{ gap: 6 }}>
@@ -23,6 +28,7 @@ function ChildApproval(props: { readonly entry: ChildThreadApproval }) {
       <PendingApprovalCard
         threadRef={entry.thread}
         approval={entry.approval}
+        online={online}
         canOperate={canOperate}
       />
     </View>

@@ -38,6 +38,7 @@ import {
   type ThreadId,
 } from "@undrstrytools/contracts";
 import { getTerminalLabel } from "@undrstrytools/shared/terminalLabelsCopy";
+import { APPEARANCE_COLORS } from "@undrstrytools/shared/themePalettes";
 import { UNDERSTORY_TERMINAL_PALETTE } from "@undrstrytools/shared/terminalOutput";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
@@ -84,10 +85,8 @@ import {
 } from "../types";
 import { readLocalApi } from "~/localApi";
 import { confirmTerminalClose } from "~/lib/terminalCloseConfirm";
-import { useClientSettings } from "../hooks/useSettings";
 import { getFileMetadataQueryAtom } from "../hooks/useFileMetadata";
 import { FileMetadataThreadContext } from "../hooks/FileMetadataThreadProvider";
-import { useLocalStorage } from "../hooks/useLocalStorage";
 import { attachedTerminalSessionAtom } from "../state/terminalSessions";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { serverEnvironment } from "../state/server";
@@ -108,12 +107,6 @@ import {
   focusTerminalViewport,
   registerTerminalFocusTarget,
 } from "../lib/terminalFocus";
-import {
-  resolveTerminalFontPreference,
-  resolveTerminalFontSizePreference,
-  TYPOGRAPHY_ADVANCED_STORAGE_KEY,
-} from "../appearanceFonts";
-
 const MIN_DRAWER_HEIGHT = 180;
 const MAX_DRAWER_HEIGHT_RATIO = 0.75;
 
@@ -279,27 +272,8 @@ const TERMINAL_PALETTES = {
     "#0598bc",
     "#a5a5a5",
   ].map(hexToGhosttyColor),
-  dark: [
-    "#000000",
-    "#cd3131",
-    "#0dbc79",
-    "#e5e510",
-    "#2472c8",
-    "#bc3fbc",
-    "#11a8cd",
-    "#e5e5e5",
-    "#666666",
-    "#f14c4c",
-    "#23d18b",
-    "#f5f543",
-    "#3b8eea",
-    "#d670d6",
-    "#29b8db",
-    "#e5e5e5",
-  ].map(hexToGhosttyColor),
+  dark: UNDERSTORY_TERMINAL_PALETTE.map(hexToGhosttyColor),
 };
-
-const UNDERSTORY_TERMINAL_GHOSTTY_PALETTE = UNDERSTORY_TERMINAL_PALETTE.map(hexToGhosttyColor);
 
 // Read visibility when WASM finishes loading, not when setup starts.
 function withLiveVisibility(
@@ -340,11 +314,6 @@ function readThemeColor(styles: CSSStyleDeclaration, variable: string, fallback:
   return normalizeComputedColor(styles.getPropertyValue(variable), fallback);
 }
 
-function terminalFontOptions(family: string, size: number): { family?: string; size: number } {
-  const trimmed = family.trim();
-  return trimmed.length > 0 ? { family: trimmed, size } : { size };
-}
-
 export function terminalThemeFromApp(mountElement?: HTMLElement | null): GhosttyTheme {
   const drawerSurface =
     mountElement?.closest("[data-thread-terminal-drawer]") ??
@@ -359,17 +328,17 @@ export function terminalThemeFromApp(mountElement?: HTMLElement | null): Ghostty
       : colorScheme === "light"
         ? false
         : document.documentElement.classList.contains("dark");
-  const fallbackBackground = isDark ? "rgb(14, 18, 24)" : "rgb(255, 255, 255)";
-  const fallbackForeground = isDark ? "rgb(237, 241, 247)" : "rgb(28, 33, 41)";
+  const mode = isDark ? "dark" : "light";
+  const defaults = APPEARANCE_COLORS[mode];
   const bodyStyles = getComputedStyle(document.body);
   const rootThemeStyles = getComputedStyle(document.documentElement);
   const background = normalizeComputedColor(
     drawerStyles.backgroundColor,
-    normalizeComputedColor(bodyStyles.backgroundColor, fallbackBackground),
+    normalizeComputedColor(bodyStyles.backgroundColor, defaults.terminalBackground),
   );
   const foreground = normalizeComputedColor(
     drawerStyles.color,
-    normalizeComputedColor(bodyStyles.color, fallbackForeground),
+    normalizeComputedColor(bodyStyles.color, defaults.terminalForeground),
   );
   const terminalBackground = readThemeColor(
     themeStyles,
@@ -381,33 +350,23 @@ export function terminalThemeFromApp(mountElement?: HTMLElement | null): Ghostty
     "--terminal-foreground",
     readThemeColor(rootThemeStyles, "--terminal-foreground", foreground),
   );
-  const terminalCursor = readThemeColor(
-    themeStyles,
-    "--terminal-cursor",
-    isDark ? "rgb(180, 203, 255)" : "rgb(38, 56, 78)",
-  );
+  const terminalCursor = readThemeColor(themeStyles, "--terminal-cursor", defaults.terminalCursor);
   const terminalSelection = readThemeColor(
     themeStyles,
     "--terminal-selection-background",
-    isDark ? "rgba(180, 203, 255, 0.25)" : "rgba(37, 63, 99, 0.2)",
+    defaults.terminalSelection,
   );
   return {
     background: parseTerminalColor(
       terminalBackground,
-      isDark ? { r: 14, g: 18, b: 24 } : { r: 255, g: 255, b: 255 },
+      hexToGhosttyColor(defaults.terminalBackground),
     ),
     foreground: parseTerminalColor(
       terminalForeground,
-      isDark ? { r: 237, g: 241, b: 247 } : { r: 28, g: 33, b: 41 },
+      hexToGhosttyColor(defaults.terminalForeground),
     ),
-    cursor: parseTerminalColor(
-      terminalCursor,
-      isDark ? { r: 180, g: 203, b: 255 } : { r: 38, g: 56, b: 78 },
-    ),
-    palette:
-      isDark && document.documentElement.dataset.themeId === "understory"
-        ? UNDERSTORY_TERMINAL_GHOSTTY_PALETTE
-        : TERMINAL_PALETTES[isDark ? "dark" : "light"],
+    cursor: parseTerminalColor(terminalCursor, hexToGhosttyColor(defaults.terminalCursor)),
+    palette: TERMINAL_PALETTES[mode],
     selectionBackground: terminalSelection,
   };
 }
@@ -496,7 +455,6 @@ export function shouldHandleTerminalExit(
 }
 
 interface TerminalViewportProps {
-  advancedTypography: boolean;
   threadRef: ScopedThreadRef;
   threadId: ThreadId;
   terminalId: string;
@@ -532,7 +490,6 @@ export function TerminalViewport(props: TerminalViewportProps) {
 }
 
 function TerminalSessionViewport({
-  advancedTypography,
   threadRef,
   threadId,
   terminalId,
@@ -639,21 +596,6 @@ function TerminalSessionViewport({
   });
   const canAddSelectionToChat = useEffectEvent(() => onAddTerminalContext !== undefined);
   const readTerminalLabel = useEffectEvent(() => terminalLabel);
-  const terminalFontFamily = useClientSettings((settings) =>
-    resolveTerminalFontPreference({
-      advanced: advancedTypography,
-      code: settings.fontFamilyCode,
-      terminal: settings.fontFamilyTerminal,
-    }),
-  );
-  const terminalFontSize = useClientSettings((settings) =>
-    resolveTerminalFontSizePreference({
-      advanced: advancedTypography,
-      code: settings.fontSizeCode,
-      terminal: settings.fontSizeTerminal,
-    }),
-  );
-  const terminalFontRef = useRef({ family: terminalFontFamily, size: terminalFontSize });
   // Keyed by the launch (see TerminalViewport), so the atom is fixed for this surface.
   const terminalSessionAtom = attachedTerminalSessionAtom(environmentId, {
     threadId,
@@ -747,14 +689,6 @@ function TerminalSessionViewport({
     if (visible) consumePendingTerminalFocus(threadRef, terminalId);
   }, [terminalId, threadRef, visible]);
 
-  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- applies font family and size changes to the live Ghostty terminal surface
-  useEffect(() => {
-    const current = terminalFontRef.current;
-    if (current.family === terminalFontFamily && current.size === terminalFontSize) return;
-    terminalFontRef.current = { family: terminalFontFamily, size: terminalFontSize };
-    void terminalRef.current?.setFont(terminalFontOptions(terminalFontFamily, terminalFontSize));
-  }, [terminalFontFamily, terminalFontSize]);
-
   // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- creates the Ghostty terminal in the mount node and subscribes it to the terminal session
   useEffect(() => {
     const mount = containerRef.current;
@@ -767,10 +701,8 @@ function TerminalSessionViewport({
     let setupCleanups: Array<() => void> = [];
 
     const setup = async (): Promise<(() => void) | null> => {
-      const setupFont = terminalFontRef.current;
       const terminalOptions = withLiveVisibility(visibleRef, {
         theme: terminalThemeFromApp(mount),
-        font: terminalFontOptions(setupFont.family, setupFont.size),
         onData: (data) => handleData(data),
         onBinary: (data) => void sendTerminalInput(data, m(msg("Terminal write failed")), "binary"),
         onReply: (data) => void sendTerminalInput(data, m(msg("Terminal write failed")), "reply"),
@@ -803,11 +735,6 @@ function TerminalSessionViewport({
       terminalRef.current = terminal;
       terminal.input.setAttribute("data-workspace-focus-default", "");
       terminal.input.readOnly = !hasTerminalWriteAccess();
-      // Reapply font settings hydrated during loading, when terminalRef was null.
-      const currentFont = terminalFontRef.current;
-      if (currentFont.family !== setupFont.family || currentFont.size !== setupFont.size) {
-        void terminal.setFont(terminalFontOptions(currentFont.family, currentFont.size));
-      }
       const latestSession = readTerminalSession();
       terminal.setSharedGrid(latestSession.grid);
       const initialOutput = readTerminalOutputUpdate(
@@ -1425,7 +1352,6 @@ function TerminalSplitPanes({
   resolveLaunchLocation,
   onActiveTerminalChange,
   onCloseTerminal,
-  advancedTypography,
   threadRef,
   threadId,
   onAddTerminalContext,
@@ -1439,7 +1365,6 @@ function TerminalSplitPanes({
   resolveLaunchLocation: (terminalId: string) => TerminalLaunchLocation;
   onActiveTerminalChange: (terminalId: string) => void;
   onCloseTerminal: (terminalId: string, threadRef?: ScopedThreadRef) => void;
-  advancedTypography: boolean;
   threadRef: ScopedThreadRef;
   threadId: ThreadId;
   onAddTerminalContext: (selection: TerminalContextSelection) => void;
@@ -1478,7 +1403,6 @@ function TerminalSplitPanes({
           >
             <div className="h-full">
               <TerminalViewport
-                advancedTypography={advancedTypography}
                 threadRef={threadRef}
                 threadId={threadId}
                 terminalId={terminalId}
@@ -1639,11 +1563,6 @@ export default function ThreadTerminalDrawer({
   const canOperateTerminal = useEnvironmentScope(threadRef.environmentId, AuthTerminalOperateScope);
   const terminalArea = workspaceAreaProps("terminal", 5, gt`Terminal`);
   const isPanel = mode === "panel";
-  const [advancedTypography] = useLocalStorage(
-    TYPOGRAPHY_ADVANCED_STORAGE_KEY,
-    false,
-    Schema.Boolean,
-  );
   const drawerRef = useRef<HTMLElement | null>(null);
   const [drawerLayout, setDrawerLayout] = useState(() => readDrawerLayout(null));
   const maxDrawerHeight = resolveTerminalDrawerMaxHeight({ ...drawerLayout, composerHeight });
@@ -2047,7 +1966,6 @@ export default function ThreadTerminalDrawer({
               resolveLaunchLocation={resolveTerminalLaunchLocation}
               onActiveTerminalChange={onActiveTerminalChange}
               onCloseTerminal={onCloseTerminal}
-              advancedTypography={advancedTypography}
               threadRef={threadRef}
               threadId={threadId}
               onAddTerminalContext={onAddTerminalContext}

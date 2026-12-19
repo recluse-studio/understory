@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import {
@@ -99,7 +100,13 @@ function PickerRow(props: {
         {props.leading}
       </View>
       <View layout={{ flex: 1, gap: 1 }}>
-        <Text fontSize={16} fontWeight="bold" color={theme.foreground} numberOfLines={1}>
+        <Text
+          font="serif"
+          fontSize={16}
+          fontWeight="bold"
+          color={theme.foreground}
+          numberOfLines={1}
+        >
           {props.title}
         </Text>
         <Text fontSize={12} color={theme.muted} numberOfLines={1} ellipsizeMode="tail">
@@ -254,9 +261,9 @@ function ProjectPicker(props: { readonly draft: NewChatDraft }) {
               paddingTop: 32,
               paddingBottom: 32,
             }}
-            style={{ background: theme.groupedCard, cornerRadius: 24 }}
+            style={{ background: theme.groupedCard, cornerRadius: WORKSPACE.radius.panel }}
           >
-            <Text fontSize={18} fontWeight="bold" color={theme.foreground}>
+            <Text font="serif" fontSize={18} fontWeight="bold" color={theme.foreground}>
               {m(msg("No projects yet"))}
             </Text>
             {connected.size === 0 ? null : (
@@ -272,7 +279,7 @@ function ProjectPicker(props: { readonly draft: NewChatDraft }) {
           </View>
         ) : visible.length === 0 ? (
           <View key="none" layout={{ alignItems: "center", gap: 8, padding: 24, paddingTop: 32 }}>
-            <Text fontSize={18} fontWeight="bold" color={theme.foreground}>
+            <Text font="serif" fontSize={18} fontWeight="bold" color={theme.foreground}>
               {m(msg("No matching projects"))}
             </Text>
             <Text fontSize={14} color={theme.muted} numberOfLines={0}>

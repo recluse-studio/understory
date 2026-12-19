@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import {
   deviceToolUpdateOwnership,
@@ -339,12 +340,13 @@ export function DevicePreviewScreen(props?: { readonly inspector?: DevicePreview
               style={{
                 background: theme.glassFallback,
                 borderColor: theme.border,
-                cornerRadius: 28,
+                cornerRadius: WORKSPACE.radius.panel,
               }}
             >
               <RoundButton icon="xmark" ink={ink} scheme={scheme} onPress={onClose} />
               <Text
-                fontSize={15}
+                font="serif"
+                fontSize={16}
                 fontWeight="medium"
                 color={theme.foreground}
                 numberOfLines={1}
@@ -396,7 +398,7 @@ export function DevicePreviewScreen(props?: { readonly inspector?: DevicePreview
             style={{
               background: theme.glassFallback,
               borderColor: theme.border,
-              cornerRadius: 28,
+              cornerRadius: WORKSPACE.radius.panel,
             }}
           >
             <RoundButton icon="xmark" ink={ink} scheme={scheme} onPress={onClose} />

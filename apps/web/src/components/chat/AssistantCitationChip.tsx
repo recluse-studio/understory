@@ -108,7 +108,7 @@ function ResponseCard({
         </span>
       </Link>
       {comment ? (
-        <span className="mt-1.5 block whitespace-pre-wrap" dir={textDirection(comment)}>
+        <span className="mt-1.5 block whitespace-pre-wrap font-mono" dir={textDirection(comment)}>
           {comment}
         </span>
       ) : null}

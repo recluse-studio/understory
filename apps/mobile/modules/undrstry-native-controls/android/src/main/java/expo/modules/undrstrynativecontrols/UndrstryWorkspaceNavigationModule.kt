@@ -55,6 +55,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
@@ -71,9 +72,6 @@ class UndrstryWorkspaceNavigationModule : Module() {
       Prop("tabs") { view: UndrstryWorkspaceNavigationView, value: List<String> -> view.tabs = value }
       Prop("tabTitles") { view: UndrstryWorkspaceNavigationView, value: Map<String, String> ->
         view.tabTitles = value
-      }
-      Prop("expandedTabTitles") { view: UndrstryWorkspaceNavigationView, value: Map<String, String> ->
-        view.expandedTabTitles = value
       }
       Prop("newThreadTitle") { view: UndrstryWorkspaceNavigationView, value: String ->
         view.newThreadTitle = value
@@ -135,9 +133,8 @@ class UndrstryWorkspaceNavigationView(
   private val onTabSelected by EventDispatcher()
   private val onNewThread by EventDispatcher()
   private val onOverlayChange by EventDispatcher()
-  var tabs by mutableStateOf(listOf("threads", "pullRequests", "issues", "usage", "settings"))
+  var tabs by mutableStateOf(listOf("threads", "issues", "usage", "settings"))
   var tabTitles by mutableStateOf(emptyMap<String, String>())
-  var expandedTabTitles by mutableStateOf(emptyMap<String, String>())
   var newThreadTitle by mutableStateOf("New thread")
   var selectedTab by mutableStateOf("threads")
   var rail by mutableStateOf(false)
@@ -202,7 +199,13 @@ class UndrstryWorkspaceNavigationView(
                     selected = selectedTab == tab,
                     onClick = { onTabSelected(mapOf("tab" to tab)) },
                     icon = { Icon(tabIconPainter(tab), contentDescription = null) },
-                    label = { Text(tabTitle(tab), fontSize = (12 * textScale).sp) },
+                    label = {
+                      Text(
+                        tabTitle(tab),
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 12.sp,
+                      )
+                    },
                     colors = NavigationBarItemDefaults.colors(
                       selectedIconColor = Color(selectedColor),
                       selectedTextColor = Color(selectedColor),
@@ -246,7 +249,7 @@ class UndrstryWorkspaceNavigationView(
                 role = Role.Tab,
                 onClick = { onTabSelected(mapOf("tab" to tab)) },
               )
-              .semantics { contentDescription = expandedTabTitle(tab) }
+              .semantics { contentDescription = tabTitle(tab) }
               .padding(4.dp)
               .background(if (selected) Color(indicatorColor) else Color.Transparent, CircleShape),
             contentAlignment = Alignment.Center,
@@ -379,7 +382,8 @@ class UndrstryWorkspaceNavigationView(
           newThreadTitle,
           Modifier.padding(start = 12.dp).alpha(labelAlpha(fraction)).clearAndSetSemantics {},
           style = MaterialTheme.typography.labelLarge,
-          fontSize = (14 * textScale).sp,
+          fontFamily = FontFamily.Monospace,
+          fontSize = 14.sp,
           maxLines = 1,
           softWrap = false,
         )
@@ -394,7 +398,7 @@ class UndrstryWorkspaceNavigationView(
   @Composable
   private fun railItem(tab: String, fraction: Float, onClick: () -> Unit) {
     val selected = selectedTab == tab
-    val title = expandedTabTitle(tab)
+    val title = tabTitle(tab)
     val tint = Color(if (selected) selectedColor else unselectedColor)
     Box(
       Modifier
@@ -416,7 +420,8 @@ class UndrstryWorkspaceNavigationView(
           Modifier.padding(start = 12.dp).alpha(labelAlpha(fraction)).clearAndSetSemantics {},
           color = tint,
           style = MaterialTheme.typography.labelLarge,
-          fontSize = (14 * textScale).sp,
+          fontFamily = FontFamily.Monospace,
+          fontSize = 14.sp,
           maxLines = 1,
           softWrap = false,
         )
@@ -426,21 +431,17 @@ class UndrstryWorkspaceNavigationView(
 
   private fun tabTitle(tab: String) = tabTitles[tab] ?: when (tab) {
     "threads" -> "Chats"
-    "pullRequests" -> "Pulls"
     "issues" -> "Issues"
     "workflows" -> "Workflows"
     "usage" -> "Usage"
     else -> "Settings"
   }
 
-  private fun expandedTabTitle(tab: String) =
-    expandedTabTitles[tab] ?: if (tab == "pullRequests") "Pull requests" else tabTitle(tab)
 
   @Composable
   private fun tabIconPainter(tab: String) = painterResource(
     when (tab) {
       "threads" -> R.drawable.undrstry_chats
-      "pullRequests" -> R.drawable.undrstry_pull_requests
       "issues" -> R.drawable.undrstry_issues
       "workflows" -> R.drawable.undrstry_workflows
       "usage" -> R.drawable.undrstry_usage

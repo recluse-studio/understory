@@ -7,9 +7,6 @@ import {
   hostRightPanel,
   isPreviewFileSurface,
   migratePersistedRightPanelState,
-  pullRequestSurface,
-  pullRequestSurfaceId,
-  withPullRequestUrlHost,
   selectActiveRightPanel,
   selectActiveRightPanelSurface,
   selectThreadRightPanelState,
@@ -60,23 +57,18 @@ describe("rightPanelStore", () => {
 
   it("records single and bulk tab closes, newest first", () => {
     const store = useRightPanelStore.getState();
-    const pr = pullRequestSurface({
-      projectId: "project-a",
-      repository: "pingdotgg/undrstrycode",
-      number: 42,
-    });
     store.openFile(refA, "src/app.ts");
     store.open(refA, "device");
-    store.openPullRequest(refA, pr);
+    store.openFile(refA, "README.md");
     store.open(refA, "diff");
-    store.closeSurface(refA, pr.id);
+    store.closeSurface(refA, "file:README.md");
     store.closeSurfacesToRight(refA, "device");
     store.closeOtherSurfaces(refA, "file:src/app.ts");
     expect(
       useClosedViewStore
         .getState()
         .entries.map((entry) => (entry.kind === "panel-tab" ? entry.surface.id : null)),
-    ).toEqual(["device", "diff", pr.id]);
+    ).toEqual(["device", "diff", "file:README.md"]);
   });
 
   it("gives each host/device its own tab and preserves renamed tabs", () => {
@@ -145,34 +137,6 @@ describe("rightPanelStore", () => {
   });
 
   const completedDiff = { kind: "diff", turnId: RunId.make("turn-1") } as const;
-  const linkedPullRequest = pullRequestSurface({
-    projectId: "project-a",
-    repository: "pingdotgg/undrstrycode",
-    number: 42,
-  });
-
-  it.each([
-    { order: "diff-first", surface: linkedPullRequest },
-    { order: "pull-request-first", surface: linkedPullRequest },
-  ])(
-    "prioritizes $surface.kind over browser and diff with $order delivery",
-    ({ order, surface }) => {
-      const store = useRightPanelStore.getState();
-      store.openBrowser(refA, "existing-browser");
-      const revision = store.getUserActionRevision(refA);
-      const requests = order === "diff-first" ? [completedDiff, surface] : [surface, completedDiff];
-      for (const surface of requests) store.openProactive(refA, surface, revision);
-      store.reconcileBrowserSurfaces(refA, ["existing-browser", "agent-browser"]);
-
-      expect(
-        selectActiveRightPanelSurface(useRightPanelStore.getState().byThreadKey, refA),
-      ).toEqual(surface);
-
-      store.open(refA, "diff");
-      expect(selectActiveRightPanel(useRightPanelStore.getState().byThreadKey, refA)).toBe("diff");
-    },
-  );
-
   it.each([
     { choice: "file", choose: () => useRightPanelStore.getState().openFile(refA, "src/app.ts") },
     { choice: "hide", choose: () => useRightPanelStore.getState().close(refA) },
@@ -184,10 +148,6 @@ describe("rightPanelStore", () => {
     const chosen = selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA);
 
     expect(store.openProactive(refA, completedDiff, revision)).toBe(false);
-    expect(store.openProactive(refA, linkedPullRequest, revision)).toBe(false);
-    expect(
-      store.openProactive(refA, { id: "pull-requests", kind: "pull-requests" }, revision),
-    ).toBe(false);
     const { isOpen, activeSurfaceId, surfaces } = selectThreadRightPanelState(
       useRightPanelStore.getState().byThreadKey,
       refA,
@@ -338,54 +298,27 @@ describe("rightPanelStore", () => {
   });
 
   // regression: a Source PR in a GitHub checkout opened as a GitHub PR "not found"
-  it("takes a host-less pull request's host from its URL", () => {
-    const sourcePullRequest = {
-      projectId: "project-a",
-      repository: "pingdotgg/undrstrycode",
-      number: 49038,
-      url: "https://source.tanstack.com/@pingdotgg/undrstrycode/pull/49038",
-    };
-    const hosted = pullRequestSurface({ ...sourcePullRequest, host: "source.tanstack.com" });
-    expect(withPullRequestUrlHost(sourcePullRequest)).toEqual({
-      ...sourcePullRequest,
-      host: "source.tanstack.com",
-    });
-    expect(withPullRequestUrlHost({ ...sourcePullRequest, host: "github.com" }).host).toBe(
-      "github.com",
-    );
-
-    const hostless = { ...sourcePullRequest, id: pullRequestSurfaceId(sourcePullRequest) };
+  it("discards retired panels without losing the thread's other tabs", () => {
+    const diff = { id: "diff", kind: "diff" };
     const migrated = migratePersistedRightPanelState({
       byThreadKey: {
         "env-1:thread-A": {
           isOpen: true,
-          activeSurfaceId: hostless.id,
-          surfaces: [{ ...hostless, kind: "pull-request" }],
-        },
-      },
-    });
-    const panel = selectThreadRightPanelState(migrated.byThreadKey, refA);
-    expect(panel.surfaces).toEqual([hosted]);
-    expect(panel.activeSurfaceId).toBe(hosted.id);
-
-    // Saved beside the hosted tab of the same PR, the two become one, keeping the active tab.
-    const both = migratePersistedRightPanelState({
-      byThreadKey: {
-        "env-1:thread-A": {
-          isOpen: true,
-          activeSurfaceId: hostless.id,
+          activeSurfaceId: "pull-request:1",
           surfaces: [
-            { ...hosted, detailTab: "summary" },
-            { ...hostless, kind: "pull-request", detailTab: "code" },
+            diff,
+            { id: "pull-request:1", kind: "pull-request" },
+            { id: "pull-requests", kind: "pull-requests" },
           ],
         },
       },
     });
-    const merged = selectThreadRightPanelState(both.byThreadKey, refA);
-    expect(merged.surfaces).toEqual([{ ...hosted, detailTab: "code" }]);
-    expect(merged.activeSurfaceId).toBe(hosted.id);
+    expect(migrated.byThreadKey["env-1:thread-A"]).toMatchObject({
+      isOpen: true,
+      surfaces: [diff],
+      activeSurfaceId: "diff",
+    });
   });
-
   it("keeps side chat tabs saved before they became thread surfaces", () => {
     const migrated = migratePersistedRightPanelState({
       byThreadKey: {
@@ -673,28 +606,6 @@ describe("rightPanelStore", () => {
         },
       ],
     });
-  });
-
-  it("tracks one surface per pull request", () => {
-    const first = { projectId: "project-a", repository: "pingdotgg/undrstrycode", number: 4909 };
-    const second = { projectId: "project-a", repository: "pingdotgg/undrstrycode", number: 4910 };
-    useRightPanelStore.getState().openPullRequest(refA, first);
-    useRightPanelStore.getState().openPullRequest(refA, second);
-    const url = "https://gitlab.example.com/pingdotgg/undrstrycode/-/merge_requests/4909";
-    useRightPanelStore.getState().openPullRequest(refA, { ...first, url });
-    useRightPanelStore.getState().openPullRequest(refA, first);
-
-    const state = selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA);
-    expect(state.surfaces.map((surface) => surface.id)).toEqual([
-      pullRequestSurfaceId(first),
-      pullRequestSurfaceId(second),
-    ]);
-    expect(state.activeSurfaceId).toBe(pullRequestSurfaceId(first));
-    expect(
-      selectActiveRightPanelSurface(useRightPanelStore.getState().byThreadKey, refA),
-    ).toMatchObject({ url });
-    expect(state.surfaces[1]).not.toHaveProperty("url");
-    expect(state.surfaces[0]).not.toHaveProperty("revealUrl");
   });
 
   it("tracks split panes and the active pane within a terminal surface", () => {

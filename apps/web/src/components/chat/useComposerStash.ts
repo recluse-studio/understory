@@ -90,7 +90,7 @@ export interface QueuedMessageStashMove {
 }
 
 /**
- * The prompt stash: saving the draft aside, restoring or deleting an entry, the badge pulse,
+ * The prompt stash: saving the draft aside, restoring or deleting an entry,
  * and the stash shortcut. Its state lives here so the composer body only wires it up.
  */
 export function useComposerStash(input: {
@@ -195,18 +195,12 @@ export function useComposerStash(input: {
       setOpenMenuAnchor(composerMenuOpen ? null : { prompt, composerMenuOpen });
     }
   }
-  // Each stash bumps the key; the badge replays its one-shot pulse animation per key.
-  const [stashPulseKey, setStashPulseKey] = useState(0);
   const stashInFlightRef = useRef<Set<string>>(new Set());
 
   const stashQueue = usePromptStashStore((state) => state.entries);
   const stashEntryToQueue = usePromptStashStore((state) => state.stashEntry);
   const takeStashEntry = usePromptStashStore((state) => state.takeEntry);
   const finalizeStashEntryImages = usePromptStashStore((state) => state.finalizeEntryImages);
-
-  const pulseStashBadge = () => {
-    setStashPulseKey((key) => key + 1);
-  };
 
   // Stable, so the check after the verify await sees a question that opened during it.
   const refuseRestoreDuringQuestion = useStableCallback((menuEntry: PromptStashEntry) => {
@@ -796,7 +790,6 @@ export function useComposerStash(input: {
       } else {
         clearComposer();
       }
-      pulseStashBadge();
 
       // Images are re-encoded for the stash rather than stored verbatim: the
       // composer allows up to 10MB per image, but localStorage gives the whole
@@ -932,7 +925,6 @@ export function useComposerStash(input: {
     stashQueue,
     isStashMenuOpen: openMenuAnchor !== null,
     closeStashMenu,
-    stashPulseKey,
     restoreStashEntryStable,
     deleteStashEntryStable,
     toggleStashMenuStable,

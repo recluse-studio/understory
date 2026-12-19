@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { minuteTick } from "@undrstrytools/client-runtime/clock";
 import { providerClients } from "@undrstrytools/client-runtime/provider-clients";
@@ -123,7 +124,7 @@ function AccountChip(props: { readonly email: string }) {
       layout={{ width: 20, height: 20, justifyContent: "center", alignItems: "center" }}
       style={{ background: `hsl(${hue}, 45%, 82%)`, cornerRadius: 10 }}
     >
-      <Text fontSize={9} fontWeight="bold" color={`hsl(${hue}, 45%, 28%)`}>
+      <Text fontSize={12} fontWeight="bold" color={`hsl(${hue}, 45%, 28%)`}>
         {emailInitials(props.email)}
       </Text>
     </View>
@@ -181,7 +182,11 @@ function PoolWindowCard(props: {
   return (
     <View
       layout={{ gap: 12, padding: 16 }}
-      style={{ background: theme.groupedCard, cornerRadius: 24, cornerCurve: "continuous" }}
+      style={{
+        background: theme.groupedCard,
+        cornerRadius: WORKSPACE.radius.panel,
+        cornerCurve: "continuous",
+      }}
     >
       <View layout={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
         <View layout={{ flex: 1, gap: 4 }}>
@@ -264,7 +269,12 @@ function PoolWindowCard(props: {
             <Pressable
               key={account.key}
               onPress={() => openAccount(account)}
-              layout={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8 }}
+              layout={{
+                minHeight: WORKSPACE.touch,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 8,
+              }}
             >
               <View
                 layout={{
@@ -374,7 +384,7 @@ export function UsageLimitsSection(props: {
         <View
           key={source.key}
           layout={{ gap: 12, padding: 16 }}
-          style={{ background: theme.groupedCard, cornerRadius: 24 }}
+          style={{ background: theme.groupedCard, cornerRadius: WORKSPACE.radius.panel }}
         >
           <Text fontSize={16} fontWeight="medium" color={theme.foreground}>
             {source.label}

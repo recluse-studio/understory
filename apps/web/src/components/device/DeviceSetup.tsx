@@ -9,7 +9,7 @@ import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { DialogClose } from "~/components/ui/dialog";
 import { WizardHeader, WizardPanel, WizardSteps, WizardFooter } from "~/components/ui/wizard";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { Switch } from "~/components/ui/switch";
 import { deviceEnvironment, deviceHostProbeAtom, NO_DEVICE_PROBE_ATOM } from "~/state/device";
 import { useAtomCommand } from "~/state/use-atom-command";
@@ -341,7 +341,7 @@ export function DeviceHubSetupStatus({
   if (!pending && !deviceHubReadiness(state).ready) return null;
   return (
     <p role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
-      {pending ? <Spinner size="xs" /> : <Check className="size-3 text-success" />}
+      {pending ? <BusyMark size="xs" /> : <Check className="size-3 text-success" />}
       {pending
         ? state.hostStatus === "installing"
           ? compact
@@ -376,7 +376,7 @@ function DevicePlatformSetup(props: {
         <T>You can use either platform. Fixing a missing platform does not block the other one.</T>
       </p>
       <Button size="compact" variant="outline" disabled={props.disabled} onClick={props.onCheck}>
-        {props.checking ? <Spinner size="xs" /> : null}
+        {props.checking ? <BusyMark size="xs" /> : null}
         {props.checking ? gt`Checking…` : gt`Check again`}
       </Button>
     </div>
@@ -404,7 +404,7 @@ export function AgentDeviceSetupStatus(props: {
             : gt`Updating agent access…`;
     return (
       <p role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Spinner size="xs" />
+        <BusyMark size="xs" />
         {label}
       </p>
     );

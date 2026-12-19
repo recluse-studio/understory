@@ -21,15 +21,10 @@ import {
 } from "../layout/workspace/WorkspaceTabsContext";
 import { FLOATING_TABS, floatingTabsMetrics } from "../layout/workspace/floating-workspace-tabs";
 import { useEnabledNavigationTabs } from "../layout/workspace/navigation-tabs";
-import {
-  useAppearancePreferences,
-  useAndroidFloatingTabs,
-} from "../settings/appearance/AppearancePreferencesProvider";
+import { hasFloatingAndroidTabs } from "../settings/appearance/AppearancePreferencesProvider";
 
 export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidHomeFabLayout>) {
-  const floatingTabsEnabled = useAndroidFloatingTabs();
   const insets = useSafeAreaInsets();
-  const { appearance } = useAppearancePreferences();
   const { fontScale } = useWindowDimensions();
   const [layoutWidth, setLayoutWidth] = useState<number | null>(null);
   const { state } = useWorkspaceState();
@@ -40,12 +35,13 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
     layoutWidth === null
       ? undefined
       : layoutWidth - (Math.max(insets.left, FLOATING_TABS.edge) - FLOATING_TABS.edge);
-  const size = floatingTabsEnabled
+  const size = hasFloatingAndroidTabs
     ? floatingTabsMetrics(enabledTabs.length + 1, scale, fabSize, barWidth).height
     : fabSize;
   const workspace = useWorkspaceTabControls();
   const bottomClearance = insets.bottom + FLOATING_TABS.bottom + FLOATING_TABS.edge + size;
-  const context = floatingTabsEnabled && workspace ? { ...workspace, bottomClearance } : workspace;
+  const context =
+    hasFloatingAndroidTabs && workspace ? { ...workspace, bottomClearance } : workspace;
   const scrollState = useRef({ anchor: 0, expanded: true });
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
@@ -60,12 +56,12 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
 
   const showFab =
     !props.disabled &&
-    (!props.sidebar || floatingTabsEnabled) &&
+    (!props.sidebar || hasFloatingAndroidTabs) &&
     state.hasConnections &&
     layoutWidth !== null;
   const fabPosition = androidHomeFabPosition(insets.bottom, props.sidebar);
   // Floating navigation already reports its row, FAB included, through bottomClearance.
-  const fabTop = showFab && !floatingTabsEnabled ? fabPosition.bottom + size : undefined;
+  const fabTop = showFab && !hasFloatingAndroidTabs ? fabPosition.bottom + size : undefined;
 
   // Remount only the FAB when its font or pane changes to clear the cached expanded width.
   // Floating navigation shares this row; Material split views put New thread in the rail.
@@ -78,13 +74,13 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
       </WorkspaceTabsContext>
       {showFab ? (
         <ScrollComposeButton
-          key={`${appearance.baseFontSize}:${fontScale}:${layoutWidth}`}
+          key={`${fontScale}:${layoutWidth}`}
           size={size}
-          expanded={floatingTabsEnabled ? false : expanded}
+          expanded={hasFloatingAndroidTabs ? false : expanded}
           onPress={props.onStartNewTask}
           className="absolute"
           style={
-            floatingTabsEnabled
+            hasFloatingAndroidTabs
               ? {
                   right: FLOATING_TABS.edge,
                   bottom: insets.bottom + FLOATING_TABS.bottom,

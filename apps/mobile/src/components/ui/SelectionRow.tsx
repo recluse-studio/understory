@@ -25,7 +25,7 @@ export function SelectionRow(props: {
   const row =
     Platform.OS === "android" ? (
       <NavigationRow
-        className="bg-grouped-card"
+        className={props.selected ? "bg-thread-selected" : "bg-grouped-card"}
         title={props.title}
         subtitle={props.subtitle}
         leading={
@@ -51,7 +51,8 @@ export function SelectionRow(props: {
         accessibilityRole={role}
         accessibilityState={{ checked: props.selected }}
         className={cn(
-          "min-h-14 flex-row items-center gap-3 bg-grouped-card px-4 py-3 active:bg-subtle",
+          "min-h-touch flex-row items-center gap-3 px-3 py-3 active:bg-wash-press",
+          props.selected ? "rounded-md bg-thread-selected" : "bg-grouped-card",
           !props.isLast && "border-b border-border-subtle",
         )}
         disabled={props.disabled}
@@ -94,8 +95,8 @@ export function SelectionRow(props: {
     <View
       className={cn(
         "overflow-hidden",
-        props.isFirst && (Platform.OS === "android" ? "rounded-t-[28px]" : "rounded-t-2xl"),
-        props.isLast && (Platform.OS === "android" ? "rounded-b-[28px]" : "rounded-b-2xl"),
+        props.isFirst && "rounded-t-xl",
+        props.isLast && "rounded-b-xl",
       )}
     >
       {row}

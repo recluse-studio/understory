@@ -53,7 +53,6 @@ import {
 } from "./threadListV2";
 import { useThreadListNow } from "./use-thread-list-now";
 import { useThreadListV2ShelfPreferences } from "./use-thread-list-v2-shelf-preferences";
-import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 
 const keyOf = (thread: EnvironmentThreadShell) => scopedThreadKey(thread.environmentId, thread.id);
 type Section = "pinned" | "active" | "snoozed" | "settled";
@@ -186,10 +185,8 @@ function DragHandle(props: {
 function ThreadArrangementSheet(props: { onClose: () => void }) {
   const gt = useGT();
   const m = useMessages();
-  const { appearance } = useAppearancePreferences();
   const { fontScale } = useWindowDimensions();
   const { rowHeight, headerHeight } = deriveThreadArrangementSizing({
-    baseFontSize: appearance.baseFontSize,
     fontScale,
   });
   const threads = useAtomValue(steadyNavigationThreadShellsAtom);
@@ -524,7 +521,7 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
                       >
                         {thread ? (
                           <>
-                            <Text numberOfLines={2} className="flex-1 text-base">
+                            <Text numberOfLines={2} className="font-prose flex-1 text-base">
                               {thread.title}
                             </Text>
                             <DragHandle
@@ -639,7 +636,7 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
                   >
                     <Text
                       numberOfLines={visiblePreview.destination?.section ? 1 : 2}
-                      className="text-base font-undrstry-medium"
+                      className="font-prose text-base font-undrstry-medium"
                     >
                       {visiblePreview.thread.title}
                     </Text>

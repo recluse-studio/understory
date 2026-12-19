@@ -31,7 +31,7 @@ internal class ReviewDiffCanvasDrawing(context: Context) {
     clearShadowLayer()
   }
 
-  private var typefaces = ReviewDiffTypefaces("monospace", "sans-serif", "sans-serif")
+  private var typefaces = ReviewDiffTypefaces("monospace", "monospace", "monospace")
 
   init {
     textPaint.typeface = typefaces.regular
@@ -595,8 +595,8 @@ private class ReviewDiffTypefaces(
   private val uiBoldFamily: String,
 ) {
   private val resolvedCode = resolveFamily(codeFamily, Typeface.MONOSPACE)
-  private val resolvedUi = resolveFamily(uiFamily, Typeface.SANS_SERIF)
-  private val resolvedUiBold = resolveFamily(uiBoldFamily, Typeface.SANS_SERIF)
+  private val resolvedUi = resolveFamily(uiFamily, Typeface.MONOSPACE)
+  private val resolvedUiBold = resolveFamily(uiBoldFamily, Typeface.MONOSPACE)
 
   val regular: Typeface = Typeface.create(resolvedCode, Typeface.NORMAL)
   private val medium: Typeface =

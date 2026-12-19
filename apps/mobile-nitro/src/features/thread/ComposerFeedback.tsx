@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import {
   type CodexFeedbackSubmission,
   codexFeedbackNotice,
@@ -65,7 +66,7 @@ function FeedbackCard(props: {
       {submission.status === "sent" ? (
         <Pressable
           onPress={() => copyText(submission.feedbackId)}
-          layout={{ minHeight: 36, justifyContent: "center", alignItems: "center" }}
+          layout={{ minHeight: WORKSPACE.touch, justifyContent: "center", alignItems: "center" }}
         >
           <Text fontSize={15} fontWeight="medium" color={theme.primaryText}>
             {m(msg("Copy ID"))}

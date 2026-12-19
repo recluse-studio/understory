@@ -1,3 +1,6 @@
+import { WaitingWash } from "./WaitingWash";
+import { DELAYED_MS } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { useDelayedStatus } from "../../lib/useDelayedStatus";
 import { Button } from "../../components/ui/Button";
 import type {
   ProviderApprovalDecision,
@@ -7,6 +10,8 @@ import type {
 import {
   type ApprovalTextPart,
   approvalTextParts,
+  approvalConsequence,
+  safeApprovalOrder,
   FULL_ACCESS_OVERRIDE_QUESTION,
   fullAccessOverrideExplanation,
   PUSH_HOOKS_APPROVAL_QUESTION,
@@ -20,6 +25,7 @@ import { AppText as Text } from "../../components/ui/AppText";
 import type { PendingApproval } from "@undrstrytools/client-runtime/work-log/thread-feed";
 
 export interface PendingApprovalCardProps {
+  readonly online: boolean;
   readonly canOperateThread: boolean;
   readonly approval: PendingApproval;
   readonly respondingApprovalId: RuntimeRequestId | null;
@@ -42,7 +48,9 @@ export function PendingApprovalCard(props: PendingApprovalCardProps) {
   ];
   const warning = options.find((option) => option.warning)?.warning;
   const canRespond = props.approval.responseCapability === "live";
-  const disabled = !canRespond || props.respondingApprovalId === props.approval.requestId;
+  const responding = props.respondingApprovalId === props.approval.requestId;
+  const disabled = !canRespond || responding;
+  const delayed = useDelayedStatus(props.approval.requestId, responding ? true : null, DELAYED_MS);
   const [explanationOpen, setExplanationOpen] = useState(false);
   // Understory's own question reads as the app asking: a plain sentence, then what it names.
   const { pushHooks } = props.approval;
@@ -50,10 +58,13 @@ export function PendingApprovalCard(props: PendingApprovalCardProps) {
     !pushHooks && props.approval.detail ? approvalTextParts(props.approval.detail) : null;
   return (
     <View className="gap-2.5 rounded-[20px] border border-border bg-card-alt p-4">
+      {canRespond && props.online && props.canOperateThread && !responding ? (
+        <WaitingWash choice={props.approval} />
+      ) : null}
       <Text className="font-undrstry-bold text-2xs uppercase tracking-[1.1px] text-foreground-secondary">
         <T>Approval needed</T>
       </Text>
-      <Text className="font-undrstry-bold text-lg text-foreground">
+      <Text className="font-prose font-undrstry-bold text-lg text-foreground">
         {pushHooks
           ? m(PUSH_HOOKS_APPROVAL_QUESTION)
           : (props.approval.appName ?? props.approval.requestKind)}
@@ -124,27 +135,38 @@ export function PendingApprovalCard(props: PendingApprovalCardProps) {
       {warning ? (
         <Text className="font-sans text-xs leading-normal text-warning-foreground">{warning}</Text>
       ) : null}
-      <View className="gap-2">
-        {options.map((option) => (
-          <Button
-            key={option.decision}
-            label={option.label}
-            tone={
-              option.decision === "accept"
-                ? "primary"
-                : option.decision === "decline"
-                  ? "danger"
-                  : "secondary"
-            }
-            disabled={disabled || !props.canOperateThread}
-            onPress={() => void props.onRespond(props.approval.requestId, option.decision)}
-            fullWidth
-          />
+      {canRespond && props.online && props.canOperateThread ? (
+        <Text className="font-sans text-sm text-foreground-secondary">
+          {responding
+            ? delayed
+              ? gt`Still checking the decision. Check your connection.`
+              : gt`Confirming decision…`
+            : approvalConsequence(props.approval, m)}
+        </Text>
+      ) : null}
+      <View className="flex-row flex-wrap gap-2">
+        {safeApprovalOrder(options).map((option) => (
+          <View key={option.decision} style={{ flexGrow: 1, flexShrink: 1, flexBasis: 146 }}>
+            <Button
+              size="compact"
+              label={option.label}
+              tone={option.decision === "accept" ? "primary" : "secondary"}
+              disabled={disabled || !props.online || !props.canOperateThread}
+              onPress={() => void props.onRespond(props.approval.requestId, option.decision)}
+              fullWidth
+            />
+          </View>
         ))}
       </View>
-      {!props.canOperateThread ? (
+      {!props.online || !props.canOperateThread ? (
         <Text className="font-sans text-xs text-foreground-muted">
-          <T>This connection cannot respond to approvals.</T>
+          {props.online ? (
+            <T>This connection cannot respond to approvals.</T>
+          ) : responding ? (
+            <T>Reconnecting to check the decision…</T>
+          ) : (
+            <T>Reconnect to answer this request.</T>
+          )}
         </Text>
       ) : null}
     </View>

@@ -32,7 +32,7 @@ import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { CollapsibleSectionHeader, SectionHeaderStatus } from "../ui/collapsible-section-header";
 import { Tooltip, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import {
   THREAD_DETAILS_PANEL_SPLIT_GROUP_CLASS,
   THREAD_DETAILS_PANEL_SPLIT_SEPARATOR_CLASS,
@@ -200,7 +200,7 @@ export function ThreadLineageWorkflowRow({
               side="left"
             >
               {stopping ? (
-                <Spinner aria-hidden size="xs" />
+                <BusyMark aria-hidden size="xs" />
               ) : (
                 <SquareIcon aria-hidden className="size-3 fill-current" />
               )}

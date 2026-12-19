@@ -1,8 +1,6 @@
 import { foldRefSearchText, sanitizeNewRefName } from "@undrstrytools/shared/git";
-import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
-import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { resolveSendEnvMode } from "@undrstrytools/shared/projectSettings";
-import { msg, select, part } from "@undrstrytools/client-runtime/en";
+import { msg } from "@undrstrytools/client-runtime/en";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import type { ComposerDraftWorkspaceSelection } from "../../state/use-composer-drafts";
@@ -96,24 +94,9 @@ export function resolveNewTaskBranchLabel(
     readonly branchName: string | null;
     readonly startFromOrigin: boolean;
     readonly workspaceMode: WorkspaceMode;
-    readonly pullRequestReference?: string;
   },
   resolve: MessageResolver = m,
 ): string {
-  if (input.workspaceMode === "worktree" && input.pullRequestReference) {
-    const parsed = sourceControlClients.parseChangeRequestUrl(input.pullRequestReference);
-    if (parsed)
-      return resolve(
-        msg`${select(
-          { term: changeRequestTermKind(parsed.definition.changeRequest) },
-          {
-            mr: part`From MR #${{ number: parsed.link.number }}`,
-            cr: part`From change request #${{ number: parsed.link.number }}`,
-            other: part`From PR #${{ number: parsed.link.number }}`,
-          },
-        )}`,
-      );
-  }
   if (!input.branchName) {
     return resolve(msg("Choose branch"));
   }

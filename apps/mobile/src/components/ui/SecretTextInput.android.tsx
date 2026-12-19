@@ -50,8 +50,8 @@ export function SecretTextInput({ onMount, secret = true, ...props }: SecretText
   return (
     <View
       className={cn(
-        "min-h-13.5 flex-row items-center gap-1 rounded-2xl border border-input-border bg-input pl-3.5",
-        secret ? "pr-1.5" : "pr-3.5",
+        "min-h-touch flex-row items-center gap-1 rounded-lg border border-input-border bg-input pl-3",
+        secret ? "pr-1" : "pr-3",
       )}
     >
       <NativeSecretInput

@@ -11,7 +11,8 @@ import org.json.JSONArray
 internal object UndrstryComposerClipboard {
   // Pasted thread links become chips in JS; packages/shared/src/threadLinks.ts parses them.
   fun hasThreadLink(text: String): Boolean =
-    text.contains("undrstry-thread://v2/") || text.contains("https://app.undrstry.codes/threads/")
+    text.contains("undrstry-thread://v2/") || text.contains("undrstry-thread://v3/") ||
+      text.contains("https://app.undrstry.codes/threads/")
 
   // Clipboard bridges can echo our text back without its HTML context metadata.
   private var copiedContext: Pair<String, String>? = null

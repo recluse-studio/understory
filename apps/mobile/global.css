@@ -8,23 +8,35 @@
     /* Native text takes one family name, not Tailwind's font stack. */
     @variant ios {
       --font-mono: "ui-monospace";
+      --font-sans: "ui-monospace";
+      --font-prose: "Iowan Old Style";
     }
     @variant android {
       --font-mono: "monospace";
+      --font-sans: "monospace";
+      --font-prose: "serif";
     }
   }
 }
 
 /* ─── Typography ────────────────────────────────────────────────────── */
 @theme {
-  /* Defaults only: the font preference swaps these at runtime (src/lib/fontFamilies.ts). */
-  --font-sans: "DMSans-Regular";
-  --font-medium: "DMSans-Medium";
-  --font-bold: "DMSans-Bold";
+  --spacing: 4px;
+  --spacing-touch: 60px;
+  --spacing-control: 44px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 20px;
+  --font-sans: "monospace";
+  --font-mono: "monospace";
+  --font-prose: "serif";
 
   /* Keep this scale aligned with src/lib/typography.ts for native style props. */
-  --text-3xs: 11px;
-  --text-3xs--line-height: 14px;
+  --text-3xs: 12px;
+  --text-3xs--line-height: 16px;
   --text-2xs: 12px;
   --text-2xs--line-height: 16px;
   --text-xs: 13px;
@@ -45,16 +57,13 @@
 
 /* ─── Custom utilities ──────────────────────────────────────────────── */
 @utility font-undrstry-medium {
-  font-family: var(--font-medium);
   font-weight: 500;
 }
 
 @utility font-undrstry-bold {
-  font-family: var(--font-bold);
   font-weight: 700;
 }
 
 @utility font-undrstry-extrabold {
-  font-family: var(--font-bold);
   font-weight: 800;
 }

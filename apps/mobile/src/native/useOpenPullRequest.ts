@@ -3,23 +3,13 @@ import {
   isStandaloneIssueLink,
   resolveIssueLinkTarget,
 } from "@undrstrytools/client-runtime/issue-links";
-import {
-  nativePullRequestDestination,
-  pullRequestCandidateForIssueLink,
-} from "../lib/pullRequestNavigation";
-import { isAtomCommandInterrupted } from "@undrstrytools/client-runtime/state/runtime";
 import { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import { useProjects, useThreadShell } from "../state/entities";
 import { tryOpenWebLink } from "../lib/openExternalUrl";
 import { appAtomRegistry } from "../state/atom-registry";
 import { environmentServerConfigsAtom } from "../state/server";
 import { issueTrackerEnvironment } from "../state/issueTrackers";
-import { composerPullRequests } from "../state/pull-requests";
 import { useAtomQueryRunner } from "../state/use-atom-query-runner";
-import { withKnownPullRequestSummary } from "../state/use-thread-pr";
-
-let linkNavigationId = 0;
-const nextLinkNavigationId = () => ++linkNavigationId;
 
 // Only the newest press may navigate once its lookups return, so a slow older one cannot cover it.
 let latestPress = 0;
@@ -28,94 +18,58 @@ function takeLatestPress(): () => boolean {
   return () => press === latestPress;
 }
 
-type PullRequestContext = { readonly environmentId: string; readonly projectId: string };
+type SourceLinkContext = { readonly environmentId: string; readonly projectId: string };
 
-// Avoid useRoute so layouts without route context can open any thread's pull requests.
-export function useNavigateToPullRequest(options?: { readonly replace?: boolean }) {
+// Layouts without a route pass the thread context explicitly.
+export function useNavigateToSourceLink(options?: { readonly replace?: boolean }) {
   const navigation = useNavigation();
   const projects = useProjects();
   const replace = options?.replace;
-  const readPreview = useAtomQueryRunner(composerPullRequests.preview, {
-    reportFailure: false,
-    reportDefect: false,
-  });
   const readTrackerConnections = useAtomQueryRunner(issueTrackerEnvironment.connections, {
     reportFailure: false,
     reportDefect: false,
   });
-  return async (url: string, context: PullRequestContext | null) => {
+  return async (url: string, context: SourceLinkContext | null) => {
     const isLatestPress = takeLatestPress();
     // Read at press time so a config push does not hand every link a new handler.
     const serverConfigs = appAtomRegistry.get(environmentServerConfigsAtom);
-    const destination = nativePullRequestDestination(url, context, projects, (environmentId) =>
-      serverConfigs.has(environmentId),
-    );
-    if (!destination) {
-      // An issue link from the same text opens the issue; anything else leaves for the browser.
-      const environmentId = context && EnvironmentId.make(context.environmentId);
-      const issuesEnabled =
-        environmentId !== null &&
-        serverConfigs.get(environmentId)?.environment.capabilities.issues === true;
-      // Only a standalone tracker's link needs the bindings, whose read probes the tracker.
-      const connections =
-        issuesEnabled && isStandaloneIssueLink(url)
-          ? await readTrackerConnections({ environmentId, input: {} })
-          : null;
-      if (!isLatestPress()) return true;
-      const issue =
-        issuesEnabled && context !== null
-          ? resolveIssueLinkTarget({
-              url,
-              projects: projects.filter((project) => project.environmentId === environmentId),
-              preferredProjectId: context.projectId,
-              trackers: connections?._tag === "Success" ? connections.value : undefined,
-            })
-          : null;
-      if (!issue || !environmentId) return tryOpenWebLink(url, "pull-request");
-      const candidate = pullRequestCandidateForIssueLink(url, issue.ref);
-      if (candidate) {
-        const preview = await readPreview({ environmentId, input: candidate.target });
-        if (!isLatestPress()) return true;
-        if (preview._tag === "Success") {
-          const params = withKnownPullRequestSummary({
-            ...candidate.target,
-            environmentId,
-            ...(candidate.navigationUrl
-              ? { navigationUrl: candidate.navigationUrl, navigationId: nextLinkNavigationId() }
-              : {}),
-          });
-          if (replace) navigation.dispatch(StackActions.replace("PullRequest", params));
-          else navigation.dispatch(StackActions.push("PullRequest", params));
-          return true;
-        }
-        // A dropped connection says nothing about what the link names; the browser knows.
-        if (isAtomCommandInterrupted(preview)) return tryOpenWebLink(url, "pull-request");
-      }
-      const issueParams = {
-        environmentId,
-        projectId: issue.ref.projectId,
-        tracker: issue.ref.tracker,
-        ...(issue.ref.host === undefined ? {} : { host: issue.ref.host }),
-        scope: issue.ref.scope,
-        issueKey: issue.ref.key,
-      };
-      if (replace) navigation.dispatch(StackActions.replace("Issue", issueParams));
-      else navigation.dispatch(StackActions.push("Issue", issueParams));
-      return true;
-    }
-    const params = withKnownPullRequestSummary({
-      ...destination,
-      ...(destination.navigationUrl ? { navigationId: nextLinkNavigationId() } : {}),
-    });
-    if (replace) navigation.dispatch(StackActions.replace("PullRequest", params));
-    else navigation.dispatch(StackActions.push("PullRequest", params));
+    const environmentId = context && EnvironmentId.make(context.environmentId);
+    const issuesEnabled =
+      environmentId !== null &&
+      serverConfigs.get(environmentId)?.environment.capabilities.issues === true;
+    // Only a standalone tracker's link needs the bindings, whose read probes the tracker.
+    const connections =
+      issuesEnabled && isStandaloneIssueLink(url)
+        ? await readTrackerConnections({ environmentId, input: {} })
+        : null;
+    if (!isLatestPress()) return true;
+    const issue =
+      issuesEnabled && context !== null
+        ? resolveIssueLinkTarget({
+            url,
+            projects: projects.filter((project) => project.environmentId === environmentId),
+            preferredProjectId: context.projectId,
+            trackers: connections?._tag === "Success" ? connections.value : undefined,
+          })
+        : null;
+    if (!issue || !environmentId) return tryOpenWebLink(url, "markdown-link");
+    const issueParams = {
+      environmentId,
+      projectId: issue.ref.projectId,
+      tracker: issue.ref.tracker,
+      ...(issue.ref.host === undefined ? {} : { host: issue.ref.host }),
+      scope: issue.ref.scope,
+      issueKey: issue.ref.key,
+    };
+    if (replace) navigation.dispatch(StackActions.replace("Issue", issueParams));
+    else navigation.dispatch(StackActions.push("Issue", issueParams));
     return true;
   };
 }
 
 export function useOpenPullRequest(options?: {
   readonly replace?: boolean;
-  readonly context?: PullRequestContext;
+  readonly context?: SourceLinkContext;
 }) {
   const route = useRoute();
   const routeContext = route.params as
@@ -138,9 +92,9 @@ export function useOpenPullRequest(options?: {
   );
   const projectId =
     options?.context?.projectId ?? first(routeContext?.projectId) ?? thread?.projectId;
-  const navigateToPullRequest = useNavigateToPullRequest({ replace: options?.replace });
+  const navigateToSourceLink = useNavigateToSourceLink({ replace: options?.replace });
   return (url: string) =>
-    navigateToPullRequest(
+    navigateToSourceLink(
       url,
       environmentId && projectId
         ? { environmentId: String(environmentId), projectId: String(projectId) }

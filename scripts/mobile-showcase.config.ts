@@ -1,19 +1,9 @@
-import {
-  MOBILE_DEFAULT_THEME_ID,
-  MOBILE_THEME_IDS,
-  type MobileThemeId,
-} from "@undrstrytools/shared/themePalettes";
-
 import { SHOWCASE_SCENES, type ShowcaseScene } from "./mobile-showcase-environment.ts";
 
 export { SHOWCASE_SCENES };
 export type { ShowcaseScene };
 
 export type ShowcaseAppearance = "light" | "dark";
-
-export const SHOWCASE_THEMES = MOBILE_THEME_IDS;
-const DEFAULT_SHOWCASE_THEME = MOBILE_DEFAULT_THEME_ID;
-export type ShowcaseTheme = MobileThemeId;
 
 export interface ShowcaseStoreAssetSpec {
   readonly store: "apple" | "google-play";
@@ -31,7 +21,6 @@ export interface ShowcaseIosDevice {
   readonly simulator: string;
   readonly simulatorDeviceType?: string;
   readonly appearance: ShowcaseAppearance;
-  readonly theme: ShowcaseTheme;
   readonly orientation?: "portrait" | "landscape";
   readonly fold?: "closed" | "open";
   readonly scenes: ReadonlyArray<ShowcaseScene>;
@@ -43,7 +32,6 @@ export interface ShowcaseAndroidDevice {
   readonly platform: "android";
   readonly avd: string;
   readonly appearance: ShowcaseAppearance;
-  readonly theme: ShowcaseTheme;
   readonly abi?: "arm64-v8a" | "x86_64" | "x86" | "armeabi-v7a";
   readonly scenes: ReadonlyArray<ShowcaseScene>;
   readonly viewport?: {
@@ -89,7 +77,6 @@ const config: ShowcaseConfig = {
       simulator: "Undrstry Showcase iPhone 17 Pro Max",
       simulatorDeviceType: "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max",
       appearance: "dark",
-      theme: DEFAULT_SHOWCASE_THEME,
       scenes: ["thread", "terminal", "review", "threads", "environments", "agent-activity"],
       storeAsset: {
         store: "apple",
@@ -106,7 +93,6 @@ const config: ShowcaseConfig = {
       simulator: "Undrstry Showcase iPhone 14 Plus",
       simulatorDeviceType: "com.apple.CoreSimulator.SimDeviceType.iPhone-14-Plus",
       appearance: "dark",
-      theme: DEFAULT_SHOWCASE_THEME,
       scenes: ["thread", "terminal", "review", "threads", "environments", "agent-activity"],
       storeAsset: {
         store: "apple",
@@ -123,7 +109,6 @@ const config: ShowcaseConfig = {
       simulator: `Undrstry Showcase iPhone Duo ${fold}`,
       simulatorDeviceType: "com.apple.CoreSimulator.SimDeviceType.iPhone-Duo",
       appearance: "dark",
-      theme: DEFAULT_SHOWCASE_THEME,
       orientation: fold === "closed" ? "portrait" : "landscape",
       fold,
       // Both poses share one ten-image App Store slot.
@@ -143,7 +128,6 @@ const config: ShowcaseConfig = {
       simulator: "iPad Pro 13-inch (M5)",
       simulatorDeviceType: "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-16GB",
       appearance: "dark",
-      theme: DEFAULT_SHOWCASE_THEME,
       orientation: "landscape",
       // Lock screens ignore app rotation; headless landscape captures would be sideways.
       scenes: ["thread", "terminal", "review", "threads", "environments"],
@@ -163,7 +147,6 @@ const config: ShowcaseConfig = {
       // Apple Silicon defaults to ARM64; Blacksmith Linux CI overrides to x86_64 for KVM.
       abi: resolveShowcaseAndroidAbi(process.env.UNDRSTRY_SHOWCASE_ANDROID_ABI),
       appearance: "dark",
-      theme: DEFAULT_SHOWCASE_THEME,
       viewport: {
         width: 1080,
         height: 1920,
@@ -186,7 +169,6 @@ const config: ShowcaseConfig = {
       avd: "Pixel_10_Pro",
       abi: resolveShowcaseAndroidAbi(process.env.UNDRSTRY_SHOWCASE_ANDROID_ABI),
       appearance: "dark",
-      theme: DEFAULT_SHOWCASE_THEME,
       viewport: {
         width: 1080,
         height: 1920,
@@ -209,7 +191,6 @@ const config: ShowcaseConfig = {
       avd: "Pixel_10_Pro",
       abi: resolveShowcaseAndroidAbi(process.env.UNDRSTRY_SHOWCASE_ANDROID_ABI),
       appearance: "dark",
-      theme: DEFAULT_SHOWCASE_THEME,
       viewport: {
         width: 1440,
         height: 2560,

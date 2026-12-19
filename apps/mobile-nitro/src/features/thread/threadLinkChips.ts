@@ -16,7 +16,7 @@ import { orchestrationEnvironment } from "../../state/orchestration.ts";
 import { peerLinkEnvironment } from "../../state/peerLinks.ts";
 import { serverEnvironment } from "../../state/server.ts";
 import { environmentThreadShells } from "../../state/threads.ts";
-import { useAppearanceTypography } from "../../ui/fonts.ts";
+import { monoFontFamily } from "../../ui/fonts.ts";
 import { type Theme, useTheme } from "../../ui/theme.ts";
 import {
   FALLBACK_THREAD_TITLE,
@@ -122,7 +122,6 @@ export function useThreadLinkChips(
   environmentId: EnvironmentId,
 ): { readonly text: string; readonly linksJson: string } {
   const theme = useTheme();
-  const typography = useAppearanceTypography();
   const m = useMessages();
   const key = useMemo(
     () =>
@@ -130,13 +129,12 @@ export function useThreadLinkChips(
     [text, environmentId],
   );
   const titles = useAtomValue(threadLinkTitlesAtom(key));
-  const { regular, medium } = typography.nativeUiFonts;
   return useMemo(() => {
     const live = liveThreadLinkMarkdown(text, environmentId, titles, m);
     const entries = threadLinkEntries(live, {
       color: messageChipColor(theme, THREAD_CHIP_ACCENT),
-      fontFamily: medium === regular ? "" : medium,
+      fontFamily: monoFontFamily,
     });
     return { text: live, linksJson: entries.length === 0 ? "" : JSON.stringify(entries) };
-  }, [text, environmentId, titles, m, theme, regular, medium]);
+  }, [text, environmentId, titles, m, theme]);
 }

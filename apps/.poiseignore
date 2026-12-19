@@ -1,0 +1,51 @@
+# Poise audit exclusions for non-UI, generated, and build-only files under apps/
+node_modules
+dist
+dist-electron
+Pods
+build
+.expo
+DerivedData
+__tests__
+__mocks__
+test
+tests
+testkit
+*.test.*
+*.spec.*
+*.stories.*
+*.generated.ts
+*.generated.tsx
+*.graphql.ts
+
+# Backend server and build/dev helper scripts (not UI surfaces)
+server
+scripts
+web/scripts
+mobile-nitro/scripts
+mobile/scripts
+desktop/scripts
+
+# Symlink to native/apple-speech/AppleSpeechEngine.swift
+mobile/modules/undrstry-voice-transcription/ios/AppleSpeechEngine.swift
+
+# Desktop Electron main-process startup, recovery, and Linux snapshot helpers (read process.env, not UI diagnostic exports)
+desktop/src/compileCache.ts
+desktop/src/app/DesktopCliCommand.ts
+desktop/src/app/DesktopPreReadyPlatform.ts
+desktop/src/backend/DesktopBackendRecoveryProcess.ts
+desktop/src/snapShot
+
+# Boolean feature flag checks (not diagnostic export dumps)
+mobile/src/features/diffs/nativeReviewDiffTrace.ts
+
+# Functional 2D positioning (translate for drag ghost, scroll, pan/zoom, SVG rotated text, cursor overlay, scrollbar) and i18n translate() helper — not UI animations
+web/src/components/chat/ThreadContextDragGhost.tsx
+web/src/components/files/VirtualTablePreview.tsx
+web/src/components/files/office/word-text.ts
+web/src/components/settings/EnvironmentsMap.tsx
+web/src/components/settings/settingsSearch.ts
+web/src/terminal/ghostty/surface.ts
+desktop/src/preview/PickPreload.ts
+desktop/src/preview/RecordingCursor.ts
+mobile/src/features/devices/device-stream.browser.ts

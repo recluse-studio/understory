@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { wholeUploadPercent } from "@undrstrytools/client-runtime/upload-progress";
 import type { ChatAttachment, EnvironmentId } from "@undrstrytools/contracts";
 import { msg } from "@undrstrytools/shared/en";
@@ -54,7 +55,11 @@ export function AttachButton(props: {
         alignItems: "center",
       }}
     >
-      <Icon name="plus" size={20} color={props.enabled ? theme.foreground : theme.tertiary} />
+      <Icon
+        name="plus"
+        size={WORKSPACE.icon}
+        color={props.enabled ? theme.foreground : theme.tertiary}
+      />
       {menu ? (
         <MenuOverlay
           accessibilityTitle={m(msg("Add attachment"))}
@@ -120,7 +125,7 @@ function FileTile(props: { readonly name: string }) {
     >
       <Icon name="doc" size={22} color={theme.secondary} />
       <Text
-        fontSize={11}
+        fontSize={12}
         color={theme.foreground}
         numberOfLines={1}
         layout={{ alignSelf: "stretch" }}
@@ -169,7 +174,7 @@ function UploadBadge(props: {
         style={{ background: BADGE, cornerRadius: 9 }}
       >
         <Icon name={failed ? "arrow.clockwise" : "arrow.up"} size={10} color={ON_OVERLAY} />
-        <Text fontSize={10} color={ON_OVERLAY}>
+        <Text fontSize={12} color={ON_OVERLAY}>
           {failed ? m(msg("Retry")) : `${wholeUploadPercent(status.progress)}%`}
         </Text>
       </Pressable>
@@ -337,7 +342,13 @@ export function CompactAttachments(props: {
   const rest = props.attachments.length - props.limit;
   return (
     <View
-      layout={{ height: 44, flexDirection: "row", alignItems: "center", gap: 4, paddingLeft: 4 }}
+      layout={{
+        height: WORKSPACE.touch,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 4,
+        paddingLeft: 4,
+      }}
     >
       {props.attachments.slice(0, props.limit).map((attachment) => {
         const preview =
@@ -400,7 +411,7 @@ export function CompactAttachments(props: {
           }}
           style={{ background: theme.subtle, cornerRadius: 8 }}
         >
-          <Text fontSize={11} fontWeight="bold" color={theme.muted}>
+          <Text fontSize={12} fontWeight="bold" color={theme.muted}>
             {`+${rest}`}
           </Text>
         </View>

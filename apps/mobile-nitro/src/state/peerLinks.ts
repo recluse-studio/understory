@@ -72,7 +72,6 @@ export function useLinkableMachines(
     })),
     threadEnvironmentId: environmentId,
     links: AsyncResult.getOrElse(links, () => null)?.links ?? [],
-    connect: new Map(),
   });
 }
 

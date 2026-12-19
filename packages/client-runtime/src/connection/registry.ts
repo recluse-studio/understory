@@ -35,7 +35,7 @@ import type {
   PersistedConnectionTarget,
   SupervisorConnectionState,
 } from "./model.ts";
-import { ConnectionBlockedError } from "./model.ts";
+import { ConnectionBlockedError, RelayConnectionTarget } from "./model.ts";
 import * as Persistence from "../platform/persistence.ts";
 import * as EnvironmentSupervisor from "./supervisor.ts";
 import * as ConnectionDriver from "./driver.ts";
@@ -53,6 +53,7 @@ import {
   entryWithRoutes,
   findRouteToSameAddress,
   hasSavedBearerRoute,
+  isDirectRoute,
   mergeLearnedRoutes,
   routesAfterRemoving,
   routesWithLabel,
@@ -276,7 +277,17 @@ export const make = Effect.gen(function* () {
           seen.add(id);
           return !(id.startsWith("learned:") && Option.isNone(route.profile));
         });
-        const routes = usable.length > 0 ? usable : loaded.slice(0, 1);
+        const direct = usable.filter(isDirectRoute);
+        // Keep one old target for its identity until the user pairs again or removes the computer.
+        const routes: ReadonlyArray<ConnectionRoute> =
+          direct.length > 0
+            ? direct
+            : [
+                {
+                  target: new RelayConnectionTarget({ environmentId, label: targets[0]!.label }),
+                  profile: Option.none(),
+                },
+              ];
         const first = routes[0]!;
         return [
           environmentId,
@@ -284,7 +295,7 @@ export const make = Effect.gen(function* () {
             {
               target: first.target,
               profile: first.profile,
-              enabled: !disabledEnvironmentIds.has(environmentId),
+              enabled: direct.length > 0 && !disabledEnvironmentIds.has(environmentId),
               ...(initialPinnedEnvironmentIds.has(environmentId) ? { pinned: true } : {}),
             },
             routes,
@@ -627,7 +638,7 @@ export const make = Effect.gen(function* () {
         const pinned = (yield* Ref.get(pinnedEnvironmentIds)).has(environmentId);
         let entry: ConnectionCatalogEntry = pinned ? { ...registered, pinned: true } : registered;
         if (previous !== undefined) {
-          const existing = connectionRoutes(previous);
+          const existing = connectionRoutes(previous).filter(isDirectRoute);
           const sameAddress = findRouteToSameAddress(existing, incoming);
           const routes = existing.filter(
             (existing) =>
@@ -638,7 +649,10 @@ export const make = Effect.gen(function* () {
           if (next.addressesChanged) {
             yield* forgetRoutingTrust(environmentId, "register-connection");
           }
-          entry = entryWithLabel(next.entry, reported);
+          entry = entryWithLabel(
+            existing.length > 0 ? next.entry : { ...next.entry, enabled: true },
+            reported,
+          );
         }
         yield* registrations.register(
           registration,
@@ -1173,6 +1187,7 @@ export const make = Effect.gen(function* () {
       environmentId,
       Effect.gen(function* () {
         const entry = yield* getEntry(environmentId);
+        if (enabled && !connectionRoutes(entry).some(isDirectRoute)) return;
         const retryUnsupported = enabled && entry.unsupportedReason !== undefined;
         if (retryUnsupported && !hasSavedBearerRoute(entry)) {
           return yield* new ConnectionBlockedError({

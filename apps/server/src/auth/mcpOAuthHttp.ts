@@ -8,7 +8,6 @@ import {
   mcpClientScopes,
 } from "@undrstrytools/contracts";
 import * as Effect from "effect/Effect";
-import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -20,7 +19,7 @@ import * as EnvironmentAuth from "./EnvironmentAuth.ts";
 import * as McpOAuth from "./McpOAuth.ts";
 import { renderErrorPage } from "./mcpOAuthHtml.ts";
 
-const APPROVAL_PAGE_PATH = "/connect-agent";
+const APPROVAL_PAGE_PATH = "/pair";
 
 const PAGE_HEADERS = {
   "content-security-policy":
@@ -72,7 +71,6 @@ export const layer = HttpApiBuilder.group(
   Effect.fnUntraced(function* (handlers) {
     const oauth = yield* McpOAuth.McpOAuth;
     const environmentAuth = yield* EnvironmentAuth.EnvironmentAuth;
-    const hostedApprovalUrl = (_issuer: string, _search: string) => Effect.succeedNone;
     const protectedResource = () =>
       requestUrls.pipe(Effect.map(McpOAuth.protectedResourceMetadata));
 
@@ -117,14 +115,7 @@ export const layer = HttpApiBuilder.group(
             .pipe(Effect.result);
           const headers = { "cache-control": "no-store", "referrer-policy": "no-referrer" };
           if (Result.isSuccess(authorization)) {
-            // A link needs a plain pairing code, so it stays on this environment's own page.
-            const hosted = authorization.success.client.peerLink
-              ? Option.none()
-              : yield* hostedApprovalUrl(urls.issuer, url.search);
-            return HttpServerResponse.redirect(
-              Option.getOrElse(hosted, () => `${APPROVAL_PAGE_PATH}${url.search}`),
-              { headers },
-            );
+            return HttpServerResponse.redirect(`${APPROVAL_PAGE_PATH}${url.search}`, { headers });
           }
           const error = authorization.failure;
           return error._tag === "McpOAuthPageError"

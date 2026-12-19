@@ -346,13 +346,13 @@ export function SnapShotSetupDialog({
             ) : null}
             {error ? (
               <p role="alert" className="text-destructive">
-                <T>Couldn't finish this step. Try again or check Advanced for help.</T>
+                <T>Couldn't finish this step. Try again or open Setup diagnostics below.</T>
               </p>
             ) : null}
             {details.length > 0 || (step === "access" && (backend === "gnome" || helperBackend)) ? (
               <details className="text-xs text-muted-foreground">
                 <summary className="cursor-pointer">
-                  <T>Advanced</T>
+                  <T>Setup diagnostics and backend helper</T>
                 </summary>
                 <div className="mt-3 space-y-3">
                   {details.map((detail) => (

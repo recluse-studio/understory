@@ -1,93 +1,58 @@
-import {
-  BUILT_IN_THEMES,
-  UNDRSTRY_CHAT_THEME,
-  UNDRSTRY_CODE_LIGHT_THEME_COLORS,
-  UNDRSTRY_CODE_DARK_THEME_COLORS,
-  getThemeColorsForAppearance,
-  MOBILE_DEFAULT_THEME_ID,
-  MOBILE_THEME_IDS as SHARED_MOBILE_THEME_IDS,
-  type MobileThemeId as SharedMobileThemeId,
-  type ThemeAppearance,
-  type ThemeColors,
-} from "@undrstrytools/shared/themePalettes";
-import {
-  STANDARD_THEME_PREVIEW_COLORS,
-  type ThemePreviewColors,
-} from "@undrstrytools/shared/themePreview";
+import { WORKSPACE } from "./workspaceLayout.ts";
+import { APPEARANCE_COLORS, type ThemeAppearance } from "./themePalettes.ts";
 
-export const DEFAULT_MOBILE_THEME_ID = MOBILE_DEFAULT_THEME_ID;
-export const MOBILE_THEME_IDS = [...SHARED_MOBILE_THEME_IDS, "material-you"] as const;
-export type MobileThemeId = SharedMobileThemeId | "material-you";
 export type MobileThemeAppearance = ThemeAppearance;
-export type MobileThemeMode = MobileThemeAppearance | "system";
-export type MobileThemeIds = Readonly<Record<MobileThemeAppearance, MobileThemeId>>;
-
-export const MOBILE_THEME_OPTIONS: ReadonlyArray<{
-  readonly id: MobileThemeId;
-  readonly label: string;
-}> = [
-  { id: DEFAULT_MOBILE_THEME_ID, label: "Understory" },
-  { id: "material-you", label: "Material You" },
-  ...BUILT_IN_THEMES.map((theme) => ({ id: theme.id as MobileThemeId, label: theme.label })),
-];
-
+export type MobileThemeMode = ThemeAppearance;
 export type MobileThemeVariable = keyof ReturnType<typeof createMobileThemeVariables>;
 export type MobileThemeVariables = Readonly<Record<MobileThemeVariable, string>>;
 
-function normalizeMobileThemeId(value: unknown): MobileThemeId {
-  return typeof value === "string" && (MOBILE_THEME_IDS as readonly string[]).includes(value)
-    ? (value as MobileThemeId)
-    : DEFAULT_MOBILE_THEME_ID;
+export function resolveMobileAppearance(
+  saved: unknown,
+  readDevice: () => string | null | undefined,
+): ThemeAppearance {
+  if (saved === "light" || saved === "dark") return saved;
+  try {
+    return readDevice() === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
 }
 
-export function normalizeMobileThemeMode(value: unknown): MobileThemeMode {
-  return value === "light" || value === "dark" || value === "system" ? value : "system";
-}
+const retiredAppearanceKeys = [
+  "themeId",
+  "lightThemeId",
+  "darkThemeId",
+  "androidNavigationStyle",
+  "customCss",
+  "themeBackground",
+  "fontId",
+  "monoFontId",
+  "baseFontSize",
+  "markdownFontSize",
+  "terminalFontSize",
+  "codeFontSize",
+] as const;
 
-export function resolveMobileThemeIds(preferences: {
-  readonly themeId?: unknown;
-  readonly lightThemeId?: unknown;
-  readonly darkThemeId?: unknown;
-}): MobileThemeIds {
-  const legacyThemeId = normalizeMobileThemeId(preferences.themeId);
-  return {
-    light:
-      preferences.lightThemeId === undefined
-        ? legacyThemeId
-        : normalizeMobileThemeId(preferences.lightThemeId),
-    dark:
-      preferences.darkThemeId === undefined
-        ? legacyThemeId
-        : normalizeMobileThemeId(preferences.darkThemeId),
-  };
+// Change only appearance fields during the upgrade. The other client or a newer version
+// may have saved preferences this version does not understand.
+export function migrateMobileAppearance(
+  stored: { readonly themeMode?: unknown; readonly theme?: unknown },
+  field: "themeMode" | "theme",
+  mode: ThemeAppearance,
+): Record<string, unknown> | null {
+  const otherField = field === "themeMode" ? "theme" : "themeMode";
+  if (
+    stored[field] === mode &&
+    !Object.hasOwn(stored, otherField) &&
+    !retiredAppearanceKeys.some((key) => Object.hasOwn(stored, key))
+  ) {
+    return null;
+  }
+  const next: Record<string, unknown> = { ...stored, [field]: mode };
+  delete next[otherField];
+  for (const key of retiredAppearanceKeys) delete next[key];
+  return next;
 }
-
-export function createMobileThemeSelectionPatch(
-  themeIds: MobileThemeIds,
-  activeAppearance: MobileThemeAppearance,
-  selectedAppearance: MobileThemeAppearance,
-  value: MobileThemeId,
-) {
-  const nextThemeIds: MobileThemeIds = {
-    light: selectedAppearance === "light" ? value : themeIds.light,
-    dark: selectedAppearance === "dark" ? value : themeIds.dark,
-  };
-  return {
-    lightThemeId: nextThemeIds.light,
-    darkThemeId: nextThemeIds.dark,
-    themeId: nextThemeIds[activeAppearance],
-  };
-}
-
-export function createMobileThemePairPatch(value: MobileThemeId) {
-  return {
-    lightThemeId: value,
-    darkThemeId: value,
-    themeId: value,
-  };
-}
-
-const OKLCH_PATTERN = /^oklch\(\s*([\d.]+)\s+([\d.]+)\s+(-?[\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)$/;
 
 function linearToSrgb(value: number): number {
   const converted = value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055;
@@ -108,37 +73,6 @@ function oklabToLinearSrgb(lightness: number, a: number, b: number) {
 function oklabToSrgb(lightness: number, a: number, b: number) {
   const [red, green, blue] = oklabToLinearSrgb(lightness, a, b);
   return [linearToSrgb(red), linearToSrgb(green), linearToSrgb(blue)] as const;
-}
-
-/** React Native does not accept OKLCH ColorValues, so palettes cross the app boundary as sRGB. */
-export function themeColorToNativeColor(value: string): string {
-  const match = OKLCH_PATTERN.exec(value);
-  if (!match) return value;
-
-  const lightness = Number(match[1]);
-  const chroma = Number(match[2]);
-  const hue = (Number(match[3]) * Math.PI) / 180;
-  const alpha = match[4] === undefined ? 1 : Number(match[4]);
-  const [red, green, blue] = oklabToSrgb(lightness, chroma * Math.cos(hue), chroma * Math.sin(hue));
-
-  return alpha < 1
-    ? `rgba(${red}, ${green}, ${blue}, ${Number(alpha.toFixed(4))})`
-    : `#${[red, green, blue].map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
-}
-
-export function nativeColors(colors: ThemeColors): ThemeColors {
-  return Object.fromEntries(
-    Object.entries(colors).map(([role, color]) => [role, themeColorToNativeColor(color)]),
-  ) as ThemeColors;
-}
-
-function withAlpha(color: string, alpha: number): string {
-  const hex = color.startsWith("#") ? color.slice(1) : "";
-  if (hex.length !== 6) return color;
-  const [red, green, blue] = [0, 2, 4].map((offset) =>
-    Number.parseInt(hex.slice(offset, offset + 2), 16),
-  );
-  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
 }
 
 function rgbChannels(color: string): readonly [number, number, number] | null {
@@ -323,14 +257,9 @@ export function themeColorWithAlpha(color: string, alpha: number): string {
   return rgb ? `rgba(${rgb[1]}, ${rgb[2]}, ${rgb[3]}, ${alpha})` : color;
 }
 
-export function createMobileThemeVariables(
-  colors: ThemeColors,
-  appearance: MobileThemeAppearance,
-  groupedCardColor = colors.surface,
-  prominentAction: readonly [string, string] = [colors.text, colors.canvas],
-) {
-  const c = nativeColors(colors);
-  const groupedCard = themeColorToNativeColor(groupedCardColor);
+function createMobileThemeVariables(appearance: ThemeAppearance) {
+  const c = APPEARANCE_COLORS[appearance];
+  const groupedCard = c.surfaceRaised;
   const textSurfaces = [
     c.canvas,
     c.surface,
@@ -338,50 +267,49 @@ export function createMobileThemeVariables(
     c.chrome,
     c.sidebar,
     c.secondary,
-    groupedCard,
+    c.border,
+    c.input,
   ];
   return {
     "--color-screen": c.canvas,
-    "--color-sheet": withAlpha(c.chrome, 0.98),
+    "--color-wash": themeColorWithAlpha(c.accent, WORKSPACE.wash.base),
+    "--color-wash-lift": themeColorWithAlpha(c.accent, WORKSPACE.wash.lift),
+    "--color-wash-hint": themeColorWithAlpha(c.accent, WORKSPACE.wash.hint),
+    "--color-wash-press": themeColorWithAlpha(c.accent, WORKSPACE.wash.press),
+    "--color-sheet": c.chrome,
     "--color-sheet-solid": c.chrome,
     "--color-card": c.surface,
     "--color-grouped-card": groupedCard,
     "--color-card-alt": c.surfaceRaised,
-    "--color-card-translucent": withAlpha(c.surface, 0.8),
+    "--color-card-translucent": themeColorWithAlpha(c.surface, 0.8),
     "--color-thread-canvas": c.canvas,
-    "--color-thread-selected": c.sidebarRowActive,
-    "--color-thread-selected-foreground": c.sidebarForeground,
+    "--color-thread-selected": c.sidebarRowSelected,
+    "--color-thread-selected-foreground": c.accent,
     "--color-thread-selected-foreground-muted": themeColorWithContrast(
       c.sidebarMutedForeground,
-      c.sidebarRowActive,
+      c.sidebarRowSelected,
     ),
     "--color-thread-hover": c.sidebarRowHover,
     "--color-row-hover": c.toolbarControlHover,
-    "--color-composer-panel": themeColorWithAlpha(c.canvas, appearance === "dark" ? 0.92 : 0.88),
-    "--color-composer-surface": themeColorWithAlpha(
-      groupedCard,
-      appearance === "dark" ? 0.9 : 0.94,
-    ),
-    "--color-composer-border": themeColorWithAlpha(
-      c.border,
-      groupedCard === c.surface ? (appearance === "dark" ? 0.46 : 0.54) : 0.8,
-    ),
+    "--color-composer-panel": c.canvas,
+    "--color-composer-surface": c.surfaceRaised,
+    "--color-composer-border": c.border,
     "--color-foreground": c.text,
     "--color-foreground-secondary": themeColorWithContrast(c.textMuted, textSurfaces),
     "--color-foreground-muted": themeColorWithContrast(c.mutedForeground, textSurfaces),
-    "--color-foreground-tertiary": c.secondaryLabel,
+    "--color-foreground-tertiary": themeColorWithContrast(c.secondaryLabel, textSurfaces),
     "--color-border": c.border,
     "--color-focus": c.focus,
-    "--color-border-subtle": withAlpha(c.border, 0.7),
-    "--color-separator": withAlpha(c.border, 0.55),
+    "--color-border-subtle": themeColorWithAlpha(c.border, 0.7),
+    "--color-separator": themeColorWithAlpha(c.border, 0.55),
     "--color-subtle": c.muted,
     "--color-subtle-strong": c.secondary,
     "--color-inline-skill-background": c.accentSurface,
-    "--color-inline-skill-border": withAlpha(c.accent, 0.42),
+    "--color-inline-skill-border": themeColorWithAlpha(c.accent, 0.42),
     "--color-inline-skill-foreground": c.accentSurfaceForeground,
     "--color-primary": c.messageAction,
-    "--color-prominent-action": themeColorToNativeColor(prominentAction[0]),
-    "--color-prominent-action-foreground": themeColorToNativeColor(prominentAction[1]),
+    "--color-prominent-action": c.messageAction,
+    "--color-prominent-action-foreground": c.messageActionForeground,
     "--color-primary-foreground": c.messageActionForeground,
     "--color-primary-text": themeColorWithContrast(c.messageAction, textSurfaces),
     "--color-primary-shadow": "#000000",
@@ -393,10 +321,10 @@ export function createMobileThemeVariables(
     "--color-switch-inactive-track": c.secondary,
     "--color-switch-inactive-thumb": c.mutedForeground,
     "--color-warning": c.warningSurface,
-    "--color-warning-border": withAlpha(c.warning, 0.32),
+    "--color-warning-border": themeColorWithAlpha(c.warning, 0.32),
     "--color-warning-foreground": c.warningForeground,
     "--color-danger": c.errorSurface,
-    "--color-danger-border": withAlpha(c.error, 0.32),
+    "--color-danger-border": themeColorWithAlpha(c.error, 0.32),
     "--color-danger-foreground": c.errorForeground,
     "--color-update": c.updateSurface,
     "--color-update-foreground": c.updateForeground,
@@ -407,33 +335,33 @@ export function createMobileThemeVariables(
     "--color-icon": c.text,
     "--color-icon-muted": c.iconMuted,
     "--color-icon-subtle": c.secondaryLabel,
-    "--color-header": withAlpha(c.toolbar, 0.97),
+    "--color-header": themeColorWithAlpha(c.toolbar, 0.97),
     "--color-header-foreground": c.toolbarForeground,
     "--color-header-border": c.toolbarBorder,
-    "--color-glass-surface": withAlpha(c.surfaceOverlay, 0.74),
-    "--color-glass-fallback": themeColorWithAlpha(groupedCard, appearance === "dark" ? 0.9 : 0.94),
-    "--color-glass-tint": withAlpha(c.surfaceOverlay, 0.22),
+    "--color-glass-surface": themeColorWithAlpha(c.surfaceOverlay, 0.96),
+    "--color-glass-fallback": groupedCard,
+    "--color-glass-tint": themeColorWithAlpha(c.accent, WORKSPACE.wash.base),
     "--color-status-bar": c.canvas,
     "--color-md-body": c.text,
-    "--color-md-strong": c.text,
+    "--color-md-strong": c.accent,
     "--color-md-link": themeColorWithContrast(c.messageAction, c.canvas),
     "--color-md-blockquote-border": c.border,
     "--color-md-blockquote-bg": c.muted,
     "--color-md-code-bg": c.codeBackground,
     "--color-md-code-text": c.codeForeground,
-    "--color-md-user-code-bg": withAlpha(c.messageForeground, 0.18),
+    "--color-md-user-code-bg": themeColorWithAlpha(c.messageForeground, 0.18),
     "--color-md-user-code-text": c.messageForeground,
-    "--color-md-user-fence-bg": withAlpha("#000000", appearance === "dark" ? 0.28 : 0.16),
+    "--color-md-user-fence-bg": themeColorWithAlpha("#000000", appearance === "dark" ? 0.28 : 0.16),
     "--color-md-user-fence-text": c.messageForeground,
     "--color-md-hr": c.border,
     "--color-user-bubble": c.messageSurface,
     "--color-user-bubble-foreground": c.messageForeground,
-    "--color-user-bubble-foreground-muted": withAlpha(c.messageForeground, 0.78),
+    "--color-user-bubble-foreground-muted": themeColorWithAlpha(c.messageForeground, 0.78),
     "--color-user-bubble-skill-foreground": themeColorWithContrast(
       c.messageAction,
       c.messageSurface,
     ),
-    "--color-backdrop": withAlpha("#000000", appearance === "dark" ? 0.48 : 0.22),
+    "--color-backdrop": themeColorWithAlpha("#000000", appearance === "dark" ? 0.48 : 0.22),
     "--color-drawer": c.sidebar,
     "--color-drawer-foreground": c.sidebarForeground,
     "--color-drawer-foreground-muted": themeColorWithContrast(c.sidebarMutedForeground, [
@@ -441,82 +369,34 @@ export function createMobileThemeVariables(
       c.sidebarRowHover,
     ]),
     "--color-drawer-border": c.sidebarBorder,
-    "--color-drawer-shadow": withAlpha("#000000", appearance === "dark" ? 0.32 : 0.12),
-    "--color-dot-separator": withAlpha(c.textMuted, 0.35),
+    "--color-drawer-shadow": themeColorWithAlpha("#000000", appearance === "dark" ? 0.32 : 0.12),
+    "--color-dot-separator": themeColorWithAlpha(c.textMuted, 0.35),
     "--color-wordmark": c.text,
-    "--color-chevron": withAlpha(c.textMuted, 0.42),
+    "--color-chevron": c.iconMuted,
   };
 }
 
-export function getMobileThemeColors(
-  themeId: SharedMobileThemeId,
-  appearance: MobileThemeAppearance,
-): ThemeColors {
-  if (themeId === DEFAULT_MOBILE_THEME_ID) {
-    return appearance === "dark"
-      ? UNDRSTRY_CODE_DARK_THEME_COLORS
-      : UNDRSTRY_CODE_LIGHT_THEME_COLORS;
-  }
-  const theme =
-    BUILT_IN_THEMES.find((candidate) => candidate.id === themeId) ?? UNDRSTRY_CHAT_THEME;
-  return getThemeColorsForAppearance(theme, appearance) ?? theme.colors;
+const variables = {
+  light: createMobileThemeVariables("light"),
+  dark: createMobileThemeVariables("dark"),
+};
+
+export function getMobileThemeVariables(appearance: ThemeAppearance): MobileThemeVariables {
+  return variables[appearance];
 }
 
-export function getMobileThemeVariables(
-  themeId: SharedMobileThemeId,
-  appearance: MobileThemeAppearance,
-  overrides: Partial<MobileThemeVariables> | null = null,
-): MobileThemeVariables {
-  const colors = getMobileThemeColors(themeId, appearance);
-  const groupedCard =
-    themeId === DEFAULT_MOBILE_THEME_ID
-      ? appearance === "light"
-        ? colors.toolbarControlHover
-        : colors.sidebarRowActive
-      : themeId === "undrstry-chat"
-        ? appearance === "light"
-          ? colors.toolbarControl
-          : colors.surface
-        : colors.muted;
-  const mobileColors =
-    themeId === DEFAULT_MOBILE_THEME_ID
-      ? {
-          ...colors,
-          messageSurface: flattenThemeColor(
-            themeColorWithAlpha(
-              appearance === "dark" ? colors.sidebarRowActive : colors.border,
-              0.3,
-            ),
-            colors.messageSurface,
-          ),
-        }
-      : colors;
-  const baseVariables = createMobileThemeVariables(
-    mobileColors,
-    appearance,
-    groupedCard,
-    themeId === "undrstry-chat" && appearance === "dark"
-      ? [colors.messageActionForeground, colors.messageAction]
-      : themeId !== DEFAULT_MOBILE_THEME_ID && themeId !== "undrstry-chat"
-        ? [colors.messageAction, colors.messageActionForeground]
-        : undefined,
-  );
-
-  return overrides ? ({ ...baseVariables, ...overrides } as MobileThemeVariables) : baseVariables;
-}
-
-export function getMobileThemePreviewColors(
-  themeId: MobileThemeId,
-  appearance: MobileThemeAppearance,
-): ThemePreviewColors {
-  if (themeId === DEFAULT_MOBILE_THEME_ID || themeId === "material-you")
-    return STANDARD_THEME_PREVIEW_COLORS[appearance];
-  const theme =
-    BUILT_IN_THEMES.find((candidate) => candidate.id === themeId) ?? UNDRSTRY_CHAT_THEME;
-  const colors = getThemeColorsForAppearance(theme, appearance) ?? theme.colors;
+export function createWidgetTheme(mode: ThemeAppearance) {
+  const variables = getMobileThemeVariables(mode);
   return {
-    canvas: themeColorToNativeColor(colors.canvas),
-    accent: themeColorToNativeColor(colors.accent),
-    messageAction: themeColorToNativeColor(colors.messageAction),
+    mode,
+    palette: {
+      background: variables["--color-card"],
+      foreground: variables["--color-foreground"],
+      secondary: variables["--color-foreground-secondary"],
+      track: flattenThemeColor(variables["--color-wash-hint"], variables["--color-card"]),
+      danger: variables["--color-primary"],
+    },
   };
 }
+
+export type WidgetTheme = ReturnType<typeof createWidgetTheme>;

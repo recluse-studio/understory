@@ -403,6 +403,7 @@ final class HybridUndrstryUIKit: HybridUndrstryUIKitSpec {
         let navigation = UINavigationController(rootViewController: picker)
         navigation.presentationController?.delegate = picker
         if let sheet = navigation.sheetPresentationController {
+          sheet.preferredCornerRadius = 20
           sheet.detents = [.medium(), .large()]
           sheet.prefersGrabberVisible = true
         }
@@ -422,6 +423,15 @@ final class HybridUndrstryUIKit: HybridUndrstryUIKitSpec {
           in: host, message: message, actionTitle: actionTitle, onAction: onAction,
           onDismiss: onDismiss)
       }
+    }
+  }
+
+  func announce(message: String) throws {
+    DispatchQueue.main.async {
+      guard UIApplication.shared.applicationState == .active else { return }
+      let queued = NSAttributedString(
+        string: message, attributes: [.accessibilitySpeechQueueAnnouncement: true])
+      UIAccessibility.post(notification: .announcement, argument: queued)
     }
   }
 
@@ -732,6 +742,7 @@ private final class SheetController: NSObject, UISearchResultsUpdating,
           min(max(context.maximumDetentValue * 0.8, 620), context.maximumDetentValue)
         }
         : .medium()
+      sheet.preferredCornerRadius = 20
       sheet.detents = [initialDetent, .large()]
       sheet.prefersGrabberVisible = true
       // A drag in either picker list scrolls it at once; only the grabber and the bar resize.
@@ -1009,11 +1020,10 @@ final class ComposeTab: UIView, UITabBarDelegate {
     applyPlacement()
   }
 
-  /// The chosen tab: Understory bone (#ecebe6) in dark, Understory's primary (#1b4ed8) in light.
   private static let primaryTintColor = UIColor { traits in
     traits.userInterfaceStyle == .dark
       ? UIColor(red: 0xec / 255.0, green: 0xeb / 255.0, blue: 0xe6 / 255.0, alpha: 1)
-      : UIColor(red: 0x1b / 255.0, green: 0x4e / 255.0, blue: 0xd8 / 255.0, alpha: 1)
+      : UIColor(red: 0x0b / 255.0, green: 0x0b / 255.0, blue: 0x0e / 255.0, alpha: 1)
   }
 
   private func configureCompose() {

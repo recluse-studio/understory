@@ -528,6 +528,10 @@
       "types": "./src/state/pendingUserInput.ts",
       "default": "./src/state/pendingUserInput.ts"
     },
+    "./state/waiting-choice": {
+      "types": "./src/state/waitingChoice.ts",
+      "default": "./src/state/waitingChoice.ts"
+    },
     "./state/thread-requests": {
       "types": "./src/state/threadRequests.ts",
       "default": "./src/state/threadRequests.ts"

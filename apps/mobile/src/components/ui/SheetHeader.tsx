@@ -90,7 +90,7 @@ function NativeSheetHeader(props: SheetHeaderProps) {
           {confirmation?.loading ? (
             <Toolbar.Custom>
               <View
-                className="size-11 items-center justify-center"
+                className="size-touch items-center justify-center"
                 accessible
                 accessibilityLabel={confirmation.label}
                 accessibilityState={{ busy: true }}
@@ -133,8 +133,8 @@ function InlineConfirmation({
       onPress={confirmation.onPress}
       className={
         confirmDisabled
-          ? "size-11 items-center justify-center rounded-full bg-subtle-strong"
-          : "size-11 items-center justify-center rounded-full bg-prominent-action"
+          ? "size-touch items-center justify-center rounded-full bg-subtle-strong"
+          : "size-touch items-center justify-center rounded-full bg-prominent-action"
       }
     >
       {confirmation.loading ? (
@@ -182,7 +182,10 @@ function InlineSheetHeader(props: SheetHeaderProps) {
     <View className="flex-row items-center gap-3 px-4 pt-3 pb-3">
       {close}
       <View className="min-w-0 flex-1 gap-1">
-        <AppText numberOfLines={1} className="text-base font-undrstry-bold text-foreground">
+        <AppText
+          numberOfLines={1}
+          className="font-prose text-base font-undrstry-bold text-foreground"
+        >
           {props.title}
         </AppText>
         {props.subtitle ? (

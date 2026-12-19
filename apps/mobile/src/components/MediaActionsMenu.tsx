@@ -38,9 +38,14 @@ export function MediaActionsMenu(props: {
           accessible
           accessibilityRole="button"
           accessibilityLabel={gt`Media actions`}
-          className="min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-black/60 android:min-h-[48px] android:min-w-[48px]"
+          className="size-touch items-center justify-center rounded-full bg-subtle"
         >
-          <SymbolView name="ellipsis" size={20} tintColor="#ffffff" type="monochrome" />
+          <SymbolView
+            name="ellipsis"
+            size={24}
+            tintColorClassName="accent-header-foreground"
+            type="monochrome"
+          />
         </View>
       )}
     </MediaMenu>

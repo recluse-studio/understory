@@ -140,14 +140,14 @@ export function createManagedRelaySession(input: ManagedRelaySessionInput): Mana
           try: () => readCachedClerkToken(nowMillis),
           catch: (cause) =>
             new ManagedRelaySessionError({
-              ...translatableMessage(msg("Could not obtain the Undrstry Connect session token.")),
+              ...translatableMessage(msg("Could not read the saved session token.")),
               cause,
             }),
         }).pipe(Effect.timeoutOption(CLERK_TOKEN_READ_TIMEOUT_MS));
         if (Option.isSome(token)) return token.value;
       }
       return yield* new ManagedRelaySessionError(
-        translatableMessage(msg("Timed out obtaining the Undrstry Connect session token.")),
+        translatableMessage(msg("Timed out reading the saved session token.")),
       );
     }),
   };
@@ -202,27 +202,23 @@ function readSessionClerkToken(
       (token): token is string => Boolean(token),
       () =>
         new ManagedRelaySessionError(
-          translatableMessage(msg("The Undrstry Connect session token is unavailable.")),
+          translatableMessage(msg("The saved session token is unavailable.")),
         ),
     ),
   );
 }
 
-const SIGN_IN_BEFORE = {
-  deregister: msg("Sign in to Undrstry Connect before deregistering an environment."),
-  "link-undrstrychat": msg("Sign in to Undrstry Connect before linking Undrstry Chat."),
-  "unlink-undrstrychat": msg("Sign in to Undrstry Connect before unlinking Undrstry Chat."),
-  "decide-host-request": msg("Sign in to Undrstry Connect before adding or rejecting a machine."),
-};
-
 function requireSessionClerkToken(
   registry: AtomRegistry.AtomRegistry,
   accountId: string,
-  action: keyof typeof SIGN_IN_BEFORE,
 ): Effect.Effect<string, ManagedRelaySessionError> {
   const session = registry.get(managedRelaySessionAtom);
   if (!session || session.accountId !== accountId) {
-    return Effect.fail(new ManagedRelaySessionError(translatableMessage(SIGN_IN_BEFORE[action])));
+    return Effect.fail(
+      new ManagedRelaySessionError(
+        translatableMessage(msg("This account connection is unavailable.")),
+      ),
+    );
   }
   return readSessionClerkToken(session);
 }
@@ -233,7 +229,7 @@ export const deregisterManagedRelayEnvironment = Effect.fn(
   registry: AtomRegistry.AtomRegistry,
   input: { readonly accountId: string; readonly environmentId: EnvironmentId },
 ) {
-  const clerkToken = yield* requireSessionClerkToken(registry, input.accountId, "deregister");
+  const clerkToken = yield* requireSessionClerkToken(registry, input.accountId);
   const relay = yield* ManagedRelay.ManagedRelayClient;
   yield* relay.unlinkEnvironment({ clerkToken, environmentId: input.environmentId });
 });
@@ -242,11 +238,7 @@ export const deregisterManagedRelayEnvironment = Effect.fn(
 export const createManagedRelayUndrstryChatLinkRequest = Effect.fn(
   "clientRuntime.managedRelaySession.createUndrstryChatLinkRequest",
 )(function* (registry: AtomRegistry.AtomRegistry, input: { readonly accountId: string }) {
-  const clerkToken = yield* requireSessionClerkToken(
-    registry,
-    input.accountId,
-    "link-undrstrychat",
-  );
+  const clerkToken = yield* requireSessionClerkToken(registry, input.accountId);
   const relay = yield* ManagedRelay.ManagedRelayClient;
   return (yield* relay.createUndrstryChatLinkRequest({ clerkToken })).url;
 });
@@ -254,11 +246,7 @@ export const createManagedRelayUndrstryChatLinkRequest = Effect.fn(
 export const unlinkManagedRelayUndrstryChat = Effect.fn(
   "clientRuntime.managedRelaySession.unlinkUndrstryChat",
 )(function* (registry: AtomRegistry.AtomRegistry, input: { readonly accountId: string }) {
-  const clerkToken = yield* requireSessionClerkToken(
-    registry,
-    input.accountId,
-    "unlink-undrstrychat",
-  );
+  const clerkToken = yield* requireSessionClerkToken(registry, input.accountId);
   const relay = yield* ManagedRelay.ManagedRelayClient;
   yield* relay.unlinkUndrstryChat({ clerkToken });
 });
@@ -290,7 +278,7 @@ function requireClerkToken(
   if (!session || session.accountId !== accountId) {
     return Effect.fail(
       new ManagedRelaySessionError(
-        translatableMessage(msg("Sign in to Undrstry Connect before loading relay data.")),
+        translatableMessage(msg("This account connection is unavailable.")),
       ),
     );
   }
@@ -309,7 +297,7 @@ function describeManagedRelayFailure(cause: Cause.Cause<unknown>): {
   }
   return error instanceof Error
     ? { ...messageFromError(error), traceId }
-    : { ...translatableMessage(msg("Could not load Undrstry Connect data.")), traceId };
+    : { ...translatableMessage(msg("Could not load saved account data.")), traceId };
 }
 
 export function readManagedRelaySnapshotState<A>(
@@ -506,11 +494,7 @@ export function createManagedRelayQueryManager(
         readonly decision: HostRequestDecision;
       },
     ) {
-      const clerkToken = yield* requireSessionClerkToken(
-        registry,
-        input.accountId,
-        "decide-host-request",
-      );
+      const clerkToken = yield* requireSessionClerkToken(registry, input.accountId);
       const relay = yield* ManagedRelay.ManagedRelayClient;
       const { requestId, hostKeyThumbprint } = input.request;
       if (input.decision === "approve") {

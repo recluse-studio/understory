@@ -1,7 +1,10 @@
 package com.margelo.nitro.app.undrstryuikit
 
 import android.app.Dialog
+import android.content.Context
 import android.content.DialogInterface
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -126,6 +129,14 @@ private constructor(
   }
 }
 
+internal fun sheetSurface(context: Context, color: Int): GradientDrawable {
+  val radius = 20f * context.resources.displayMetrics.density
+  return GradientDrawable().apply {
+    setColor(color)
+    cornerRadii = floatArrayOf(radius, radius, radius, radius, 0f, 0f, 0f, 0f)
+  }
+}
+
 class SheetModalFragment : BottomSheetDialogFragment() {
   var owner: HybridModalScreen? = null
   private lateinit var contentContainer: FragmentContainerView
@@ -139,7 +150,7 @@ class SheetModalFragment : BottomSheetDialogFragment() {
     val palette = AndroidNavigationChrome.paletteFor(context)
     val root = LinearLayout(context).apply {
       orientation = LinearLayout.VERTICAL
-      setBackgroundColor(palette.headerBg)
+      background = sheetSurface(context, palette.headerBg)
       layoutParams = ViewGroup.LayoutParams(
         ViewGroup.LayoutParams.MATCH_PARENT,
         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -177,6 +188,7 @@ class SheetModalFragment : BottomSheetDialogFragment() {
     val modal = owner ?: return
     val sheetDialog = dialog as? BottomSheetDialog ?: return
     val sheet = sheetDialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet) ?: return
+    sheet.setBackgroundColor(Color.TRANSPARENT)
     val screenHeight = requireActivity().window.decorView.height
     val detents = modal.detents
     val maxFraction = detents.maxOrNull()?.coerceIn(0.45, 0.96) ?: 0.92

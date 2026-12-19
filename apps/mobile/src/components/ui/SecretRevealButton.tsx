@@ -12,14 +12,13 @@ export function SecretRevealButton(props: {
   return (
     <Pressable
       onPress={props.onPress}
-      hitSlop={6}
       accessibilityRole="button"
       accessibilityLabel={props.revealed ? gt`Hide secret` : gt`Show secret`}
-      className="size-10 items-center justify-center"
+      className="size-touch items-center justify-center rounded-full"
     >
       <SymbolView
         name={props.revealed ? "eye.slash" : "eye"}
-        size={18}
+        size={24}
         tintColorClassName="accent-icon-muted"
       />
     </Pressable>

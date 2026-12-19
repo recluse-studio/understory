@@ -32,14 +32,7 @@ describe("parseAppLink", () => {
     });
     expect(
       parseAppLink("undrstrynitro-dev://pull-requests/env/proj/acme%2Fapp/42?host=github.com"),
-    ).toEqual({
-      kind: "pull-request",
-      environmentId: "env",
-      projectId: "proj",
-      repository: "acme/app",
-      number: 42,
-      host: "github.com",
-    });
+    ).toBeNull();
     expect(parseAppLink("undrstrynitro://settings/environments/env")).toEqual({
       kind: "settings",
       screen: { name: "Environment", environmentId: "env" },
@@ -70,7 +63,7 @@ describe("parseAppLink", () => {
   });
 
   it("parses workflow runs and all thread sub-routes", () => {
-    expect(parseAppLink("https://app.undrstry.codes/workflows/env-1/run-9")).toEqual({
+    expect(parseAppLink("undrstrycode://workflows/env-1/run-9")).toEqual({
       kind: "workflow-run",
       environmentId: "env-1",
       runId: "run-9",
@@ -132,11 +125,11 @@ describe("parseAppLink", () => {
   it("opens current settings pages and ignores retired destinations", () => {
     expect(parseAppLink("undrstrynitro://settings/language")).toBeNull();
     expect(parseAppLink("undrstrynitro://connect-onboarding")).toBeNull();
-    expect(parseAppLink("https://app.undrstry.codes/settings/notifications")).toEqual({
+    expect(parseAppLink("undrstrynitro://settings/notifications")).toEqual({
       kind: "settings",
       screen: { name: "Notifications" },
     });
-    expect(parseAppLink("https://app.undrstry.codes/settings/diagnostics")).toEqual({
+    expect(parseAppLink("undrstrynitro://settings/diagnostics")).toEqual({
       kind: "settings",
       screen: { name: "Diagnostics" },
     });

@@ -27,7 +27,6 @@ import type { ImageGalleryItem } from "../files/FilePreviews.tsx";
 import { VideoFilePreview } from "../files/VideoFilePreview.tsx";
 import { Markdown, type MarkdownImage } from "../markdown/Markdown.tsx";
 import { useTimelineEmbedWidth } from "../thread/embedWidth.ts";
-import { openThreadPullRequest } from "../thread/git/threadGit.ts";
 import { displaySize } from "../thread/ViewedImages.tsx";
 import { forgeMediaSource, forgeMediaUri, type ForgeMediaLocation } from "./forgeMediaSource.ts";
 
@@ -252,22 +251,12 @@ function collectGalleryItems(
   visit(segments);
   return { items, indexByUrl };
 }
-
-/**
- * Markdown from a pull request or issue, matching RN's PullRequestMedia:
- * authenticated forge media proxy, inline images (tapping into swipe gallery), inline video
- * playback, and in-app PR links.
- */
+/** Issue Markdown with authenticated images, galleries and inline video. */
 export const ForgeMarkdown = memo(function ForgeMarkdown(props: {
   readonly text: string;
+  readonly variant?: "comment";
   readonly onTaskListItemPress?: (index: number, checked: boolean, text: string) => void;
 }) {
-  const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
-  const params = useRoute().params as
-    | { readonly environmentId?: EnvironmentId; readonly projectId?: string }
-    | undefined;
-  const environmentId = params?.environmentId;
-  const projectId = params?.projectId;
   const location = useForgeMediaLocation();
 
   const onLinkPress = useMemo(
@@ -275,13 +264,12 @@ export const ForgeMarkdown = memo(function ForgeMarkdown(props: {
       const url = normalizeMarkdownLinkDestination(href);
       if (WEB_URL.test(url)) {
         const web = url.startsWith("//") ? `https:${url}` : url;
-        if (environmentId === undefined || projectId === undefined) openUrl(web);
-        else openThreadPullRequest(navigation, { environmentId, projectId }, web);
+        openUrl(web);
       } else if (/^(?:mailto|tel):/i.test(url)) {
         openUrl(url);
       }
     },
-    [navigation, environmentId, projectId],
+    [],
   );
 
   const expanded = useMemo(() => expandGithubEmojiAliases(props.text), [props.text]);
@@ -311,6 +299,7 @@ export const ForgeMarkdown = memo(function ForgeMarkdown(props: {
           <Markdown
             key={segment.id}
             text={segment.text}
+            variant={props.variant}
             onLinkPress={onLinkPress}
             onTaskListItemPress={props.onTaskListItemPress}
             renderImage={renderImage}
@@ -356,6 +345,7 @@ export const ForgeMarkdown = memo(function ForgeMarkdown(props: {
     return (
       <Markdown
         text={segments[0].text}
+        variant={props.variant}
         onLinkPress={onLinkPress}
         onTaskListItemPress={props.onTaskListItemPress}
         renderImage={renderImage}

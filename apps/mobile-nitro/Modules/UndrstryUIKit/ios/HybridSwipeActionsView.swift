@@ -513,7 +513,7 @@ private final class SwipeActionButton: UIButton {
     label.textColor = labelColor
     label.textAlignment = .center
     label.font = UIFontMetrics(forTextStyle: .caption2).scaledFont(
-      for: .systemFont(ofSize: 10, weight: .medium), maximumPointSize: 11)
+      for: .monospacedSystemFont(ofSize: 12, weight: .medium))
     label.adjustsFontForContentSizeCategory = true
     label.lineBreakMode = .byClipping
     for view in [pill, icon, label] as [UIView] {

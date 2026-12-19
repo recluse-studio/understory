@@ -124,7 +124,6 @@ struct SubscriptionUsageWidget: Widget {
 
 private struct SubscriptionUsageWidgetView: View {
   @Environment(\.widgetFamily) private var family
-  @Environment(\.colorScheme) private var colorScheme
   @Environment(\.widgetRenderingMode) private var renderingMode
   @Environment(\.isLuminanceReduced) private var isLuminanceReduced
   @Environment(\.showsWidgetContainerBackground) private var showsContainerBackground
@@ -139,20 +138,15 @@ private struct SubscriptionUsageWidgetView: View {
     let limit = family == .systemExtraLarge ? 6 : family == .systemLarge ? 4 : 2
     let monochrome = renderingMode != .fullColor || isLuminanceReduced
 
-    let mode = props?.theme?.mode
-    let appearance: ColorScheme = {
-      if mode == "light" { return .light }
-      if mode == "dark" { return .dark }
-      return colorScheme
-    }()
+    let appearance: ColorScheme = props?.theme?.mode == "light" ? .light : .dark
     let palette: WidgetPalette? =
       !accessory && !monochrome && showsContainerBackground
-      ? (appearance == .dark ? props?.theme?.dark : props?.theme?.light)
+      ? props?.theme?.palette
       : nil
     let primaryColor: Color = palette.map { Color(hex: $0.foreground) } ?? .primary
     let secondaryColor: Color = palette.map { Color(hex: $0.secondary) } ?? .secondary
     let dangerColor: Color = palette.map { Color(hex: $0.danger) }
-      ?? Color(hex: appearance == .light ? "#dc2626" : "#fca5a5")
+      ?? primaryColor
 
     let text = props?.text
     let refreshText = text?.refresh ?? "Open Undrstry to refresh"
@@ -187,10 +181,11 @@ private struct SubscriptionUsageWidgetView: View {
     let deepLinkURL = props?.url.flatMap(URL.init(string:))
       ?? URL(string: "\(WidgetAppGroup.urlScheme)://settings/usage?tab=limits")
 
-    let content = VStack(alignment: .leading, spacing: accessory || dense ? 2 : 6) {
+    let content = VStack(alignment: .leading, spacing: accessory || dense ? 2 : 8) {
       if providers.isEmpty {
         Text(noLimitsText)
           .font(.caption)
+          .fontDesign(.monospaced)
           .foregroundStyle(secondaryColor)
       } else if compact {
         VStack(alignment: .leading, spacing: accessory || dense ? 4 : 8) {
@@ -247,7 +242,8 @@ private struct SubscriptionUsageWidgetView: View {
       if !accessory {
         Spacer(minLength: 0)
         Text(footerText(checkedAt: props?.checkedAt ?? 0, asOfTemplate: asOfTemplate, tapToConnect: tapToConnectText))
-          .font(.caption2)
+          .font(.caption)
+          .fontDesign(.monospaced)
           .foregroundStyle(secondaryColor)
           .lineLimit(1)
       }
@@ -331,13 +327,13 @@ private struct SubscriptionUsageWidgetView: View {
 
     let total = period == .auto ? (provider.totalWindows ?? filtered.count) : filtered.count
     let hiddenCount = total - limit
-    let barTint: Color = provider.name == "Claude" ? Color(hex: "#d97757") : Color(hex: "#8e8e93")
 
     if accessory {
       VStack(alignment: .leading, spacing: 2) {
         HStack(spacing: 4) {
           Text(tightest != nil ? "\(provider.name) · \(tightest!.label)" : provider.name)
             .font(.caption.weight(.semibold))
+            .fontDesign(.monospaced)
             .lineLimit(1)
             .foregroundStyle(primaryColor)
           Spacer(minLength: 2)
@@ -347,6 +343,7 @@ private struct SubscriptionUsageWidgetView: View {
               : (period != .auto && !stale && !provider.windows.isEmpty ? notApplicableText : openAppText)
           )
           .font(.caption.weight(.semibold))
+          .fontDesign(.monospaced)
           .lineLimit(1)
           .layoutPriority(1)
           .foregroundStyle(primaryColor)
@@ -361,12 +358,14 @@ private struct SubscriptionUsageWidgetView: View {
       VStack(alignment: .leading, spacing: dense ? 1 : compact ? 2 : 4) {
         Text(provider.name)
           .font(compact ? .caption.bold() : .headline.bold())
+          .fontDesign(.monospaced)
           .lineLimit(1)
           .foregroundStyle(primaryColor)
 
         if !compact || shown.isEmpty {
           Text(detail == subscriptionRemainingText ? " " : detail)
-            .font(.caption2)
+            .font(.caption)
+            .fontDesign(.monospaced)
             .foregroundStyle(secondaryColor)
             .lineLimit(1)
         }
@@ -375,7 +374,8 @@ private struct SubscriptionUsageWidgetView: View {
           VStack(alignment: .leading, spacing: dense ? 1 : 2) {
             HStack(spacing: 4) {
               Text(window.label)
-                .font(compact || dense ? .caption2 : .caption)
+                .font(.caption)
+                .fontDesign(.monospaced)
                 .foregroundStyle(secondaryColor)
                 .lineLimit(1)
               Spacer(minLength: 2)
@@ -385,7 +385,8 @@ private struct SubscriptionUsageWidgetView: View {
                   with: "\(window.remaining)"
                 )
               )
-              .font((compact || dense ? Font.caption2 : Font.caption).weight(.semibold))
+              .font(.caption.weight(.semibold))
+              .fontDesign(.monospaced)
               .lineLimit(1)
               .layoutPriority(1)
               .foregroundStyle(window.remaining <= 10 && !monochrome ? dangerColor : primaryColor)
@@ -398,11 +399,12 @@ private struct SubscriptionUsageWidgetView: View {
               ProgressView(value: Double(max(0, min(100, window.remaining))) / 100.0)
                 .progressViewStyle(.linear)
                 .frame(height: 4)
-                .tint(barTint)
+                .tint(primaryColor)
             }
             if !compact {
               Text(window.reset)
-                .font(.system(size: 10))
+                .font(.caption)
+                .fontDesign(.monospaced)
                 .foregroundStyle(secondaryColor)
                 .lineLimit(1)
             }
@@ -411,7 +413,8 @@ private struct SubscriptionUsageWidgetView: View {
 
         if !compact && !stale && hiddenCount > 0 {
           Text(moreInApp[String(hiddenCount)] ?? "\(hiddenCount) more in Undrstry")
-            .font(.caption2)
+            .font(.caption)
+            .fontDesign(.monospaced)
             .foregroundStyle(secondaryColor)
             .lineLimit(1)
         }

@@ -113,6 +113,7 @@ function MarkdownImage(props: {
 export function PullRequestMarkdown(props: {
   readonly markdown: string;
   readonly imageGroupMarkdown?: string;
+  readonly variant?: "comment";
   readonly lineBreaks?: boolean;
   /**
    * `markerOffset` is into `markdown`. Returning false, or a tap that can't be traced back to
@@ -140,8 +141,10 @@ export function PullRequestMarkdown(props: {
         videoMimeType({ name: uri.split(/[?#]/)[0] ?? uri, mimeType: "" }) === null,
     )
     .map((uri) => pullRequestImageSource(uri, mediaContext));
+  const { nativeTextStyle } = useMarkdownPreviewStyles(props.variant);
   const segmentProps = {
     gallery,
+    textStyle: nativeTextStyle,
     lineBreaks: props.lineBreaks,
     undoneTicks,
     onTaskListChange: props.onTaskListChange,
@@ -159,6 +162,7 @@ export function PullRequestMarkdown(props: {
 function PullRequestBodySegmentView(props: {
   readonly segment: PullRequestBodySegment;
   readonly gallery: FilePreviewItem[];
+  readonly textStyle: SelectableMarkdownTextProps["textStyle"];
   readonly lineBreaks: boolean | undefined;
   readonly undoneTicks: number;
   readonly onTaskListChange:
@@ -175,6 +179,7 @@ function PullRequestBodySegmentView(props: {
       <PullRequestMarkdownContent
         key={props.undoneTicks}
         markdown={prose.markdown}
+        textStyle={props.textStyle}
         gallery={props.gallery}
         lineBreaks={props.lineBreaks}
         onTaskListItemPress={
@@ -231,6 +236,7 @@ function PullRequestBodySegmentView(props: {
 function PullRequestMarkdownContent(props: {
   readonly markdown: string;
   readonly gallery: FilePreviewItem[];
+  readonly textStyle: SelectableMarkdownTextProps["textStyle"];
   readonly lineBreaks: boolean | undefined;
   readonly onTaskListItemPress?: SelectableMarkdownTextProps["onTaskListItemPress"];
 }) {
@@ -247,13 +253,12 @@ function PullRequestMarkdownContent(props: {
   const renderImage: MarkdownImageRenderer = (image) => (
     <MarkdownImage href={resolveMediaUrl(image.href)} alt={image.alt} onPreview={setPreview} />
   );
-  const styles = useMarkdownPreviewStyles();
   return (
     <FilePreviewGallery value={props.gallery}>
       <SelectableMarkdownText
         markdown={props.markdown}
         preserveSoftBreaks={props.lineBreaks ?? hostLineBreaks}
-        textStyle={styles.nativeTextStyle}
+        textStyle={props.textStyle}
         onLinkPress={openLink}
         renderImage={renderImage}
         onImagePress={(href) =>

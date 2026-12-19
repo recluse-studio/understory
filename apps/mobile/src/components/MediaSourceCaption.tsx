@@ -7,10 +7,10 @@ export function MediaSourceCaption(props: { readonly source: string | undefined 
   return (
     <ScrollView
       style={{ maxHeight: 88, flexGrow: 0 }}
-      contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 8 }}
+      contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 8 }}
       nestedScrollEnabled
     >
-      <AppText selectable className="text-xs text-white/70">
+      <AppText selectable className="text-xs text-foreground-muted">
         {props.source}
       </AppText>
     </ScrollView>

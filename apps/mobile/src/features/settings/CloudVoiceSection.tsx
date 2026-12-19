@@ -420,7 +420,7 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                 onSubmitEditing={submit}
                 value={draft}
                 onChangeText={setDraft}
-                className="rounded-lg bg-background px-3 py-2 text-foreground"
+                className="rounded-lg bg-background px-3 py-2 font-mono text-base text-foreground"
               />
             </View>
           </ListSection>

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { usageProgress } from "@undrstrytools/client-runtime/state/usage-progress";
 import { type EnvironmentId, type UsageProviderKind } from "@undrstrytools/contracts";
@@ -346,7 +347,11 @@ function SectionCard(props: { readonly title?: string; readonly children: ReactN
       )}
       <View
         layout={{ overflow: "hidden" }}
-        style={{ background: theme.groupedCard, cornerRadius: 24, cornerCurve: "continuous" }}
+        style={{
+          background: theme.groupedCard,
+          cornerRadius: WORKSPACE.radius.panel,
+          cornerCurve: "continuous",
+        }}
       >
         {props.children}
       </View>
@@ -458,7 +463,11 @@ function ChartCard(props: {
   return (
     <View
       layout={{ gap: 16, padding: 16 }}
-      style={{ background: theme.groupedCard, cornerRadius: 24, cornerCurve: "continuous" }}
+      style={{
+        background: theme.groupedCard,
+        cornerRadius: WORKSPACE.radius.panel,
+        cornerCurve: "continuous",
+      }}
     >
       <View layout={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
         <View layout={{ flex: 1 }}>

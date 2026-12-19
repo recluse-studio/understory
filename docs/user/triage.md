@@ -11,10 +11,10 @@ Open the command palette (`Cmd/Ctrl+K`) and run **Triage an issue**. A no-projec
 If the app won't start or in-app triage fails, run:
 
 ```sh
-npx undrstry triage
+undrstry triage
 # Or choose a specific CLI agent and model:
-npx undrstry triage --agent codex --model <model-id>
-npx undrstry triage --agent antigravity
+undrstry triage --agent codex --model <model-id>
+undrstry triage --agent antigravity
 ```
 
 Supports Claude Code, Codex, and standalone Antigravity (`agy` on `PATH` with its own sign-in; Undrstry's managed ACP runtime does not include the standalone terminal CLI).

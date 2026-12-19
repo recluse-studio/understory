@@ -21,6 +21,8 @@ function lowerMessageTemplates({ types: t }) {
               );
               const raw = quasi.quasis.map(({ value }) => t.stringLiteral(value.raw));
               program.scope.push({
+                // Babel defaults to priority 2, which runs this call before Metro loads the helper.
+                _blockHoist: 1,
                 kind: "const",
                 id: strings,
                 init: t.callExpression(state.addHelper("taggedTemplateLiteral"), [

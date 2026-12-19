@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--undrstry-font-sans);
+  --font-sans: var(--undrstry-font-mono);
   --font-mono: var(--undrstry-font-mono);
+  --text-xs: max(12px, 0.75rem);
+  --text-sm: max(12px, 0.875rem);
+  --text-base: max(16px, 1rem);
   --color-background: var(--undrstry-background);
   --color-foreground: var(--undrstry-foreground);
   --color-popover: var(--undrstry-popover);
@@ -24,11 +27,7 @@
 }
 
 :host {
-  --undrstry-font-sans:
-    "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
-    sans-serif;
-  --undrstry-font-mono:
-    "SF Mono", "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --undrstry-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --undrstry-radius: 0.625rem;
   --undrstry-background: white;
   --undrstry-foreground: oklch(0.269 0 0);
@@ -45,7 +44,7 @@
   --undrstry-input: rgb(0 0 0 / 10%);
   --undrstry-ring: oklch(0.488 0.217 264);
   color: var(--undrstry-foreground);
-  font-family: var(--undrstry-font-sans);
+  font-family: var(--undrstry-font-mono);
 }
 
 * {

@@ -209,30 +209,6 @@ describe("AssetAccess", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("serves the background image published beside an environment theme", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const { environmentThemesDir } = yield* ServerConfig.ServerConfig;
-      yield* fs.makeDirectory(environmentThemesDir, { recursive: true });
-      const imagePath = `${environmentThemesDir}/frieren.png`;
-      yield* fs.writeFile(imagePath, screenshotPng);
-      const result = yield* issueAssetUrl({
-        resource: { _tag: "environment-theme-background", themeId: "frieren" },
-      });
-      const suffix = result.relativeUrl.slice(`${ASSET_ROUTE_PREFIX}/`.length);
-      const separator = suffix.indexOf("/");
-      const token = suffix.slice(0, separator);
-      const asset = yield* resolveAsset(token, suffix.slice(separator + 1));
-      expect(asset).toMatchObject({ kind: "file", path: yield* fs.realPath(imagePath) });
-      if (asset?.kind !== "file") return;
-      const response = yield* assetFileResponse(asset);
-      expect(response.headers["content-type"]).toBe("image/png");
-
-      yield* fs.remove(imagePath);
-      expect(yield* resolveAsset(token, suffix.slice(separator + 1))).toBeNull();
-    }).pipe(Effect.scoped, Effect.provide(layerTest)),
-  );
-
   it.effect("issues exact URLs for media and browser documents outside the workspace", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -1790,12 +1766,10 @@ describe("AssetAccess", () => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         yield* fs.makeDirectory(config.attachmentsDir, { recursive: true });
-        yield* fs.makeDirectory(config.environmentThemesDir, { recursive: true });
         const pngId = "thread-1-00000000-0000-4000-8000-000000000091";
         const htmlId = "thread-1-00000000-0000-4000-8000-000000000092-html";
         yield* fs.writeFile(path.join(config.attachmentsDir, `${pngId}.png`), screenshotPng);
         yield* fs.writeFileString(path.join(config.attachmentsDir, `${htmlId}.html`), "<p>ok</p>");
-        yield* fs.writeFile(path.join(config.environmentThemesDir, "frieren.png"), screenshotPng);
 
         const htmlResource = {
           _tag: "attachment",
@@ -1811,7 +1785,6 @@ describe("AssetAccess", () => {
             index: 0,
           },
           { _tag: "native-app-icon", app: { _tag: "app-path", path: "/Applications/Cursor.app" } },
-          { _tag: "environment-theme-background", themeId: "frieren" },
         ] as const;
 
         yield* TestClock.adjust("1 second");

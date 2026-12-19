@@ -118,7 +118,7 @@ export function EnvironmentConnectionNotice(props: {
           />
         )}
 
-        <Text className="text-center text-lg font-undrstry-bold text-foreground">
+        <Text className="font-prose text-center text-lg font-undrstry-bold text-foreground">
           {noticeTitle(
             props.connection.phase,
             props.environmentLabel,

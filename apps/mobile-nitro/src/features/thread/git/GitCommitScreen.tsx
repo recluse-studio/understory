@@ -149,20 +149,16 @@ export function GitCommitScreen() {
     let checkedOutBranch: string | undefined;
     let commitCreated = false;
     try {
-      const result = await runThreadGitAction(
-        target,
-        {
-          action: "commit",
-          featureBranch,
-          ...(commitMessage ? { commitMessage } : {}),
-          ...(status?.refName ? { expectedBranch: status.refName } : {}),
-          ...(excluded.size > 0 ? { filePaths: selected.map((file) => file.path) } : {}),
-          onProgress: (event) => {
-            if (event.kind === "action_failed") checkedOutBranch = event.createdBranch;
-          },
+      const result = await runThreadGitAction(target, {
+        action: "commit",
+        featureBranch,
+        ...(commitMessage ? { commitMessage } : {}),
+        ...(status?.refName ? { expectedBranch: status.refName } : {}),
+        ...(excluded.size > 0 ? { filePaths: selected.map((file) => file.path) } : {}),
+        onProgress: (event) => {
+          if (event.kind === "action_failed") checkedOutBranch = event.createdBranch;
         },
-        navigation,
-      );
+      });
       commitCreated = result?.commit.status === "created";
     } finally {
       if (key !== null) {

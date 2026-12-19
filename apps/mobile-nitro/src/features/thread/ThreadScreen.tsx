@@ -1,3 +1,11 @@
+import {
+  onThreadRequestsResolved,
+  requestOutcomeText,
+} from "@undrstrytools/client-runtime/state/thread-requests";
+import { useIsFocused } from "../../lib/screenState.ts";
+import { currentAppState } from "../../platform/deviceSignals.ts";
+import { environmentPresentations } from "../../state/environments.ts";
+import { announce } from "../../ui/uikit.ts";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import {
   resolveThreadWorkingStartedAt,
@@ -328,6 +336,10 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
   } = useAtomValue(environmentThreadDetails.historyAtom(threadRef));
   const requests = useAtomValue(environmentThreadDetails.pendingRequestsAtom(threadRef));
   const canOperate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
+  const online = useAtomValue(
+    environmentPresentations.presentationAtom(environmentId),
+    (state) => state?.connection.phase === "connected",
+  );
   const approval = requests?.approvals[0] ?? null;
   const userInput = requests?.userInputs[0] ?? null;
   const runControls = useThreadRunControls(threadRef);
@@ -378,7 +390,9 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
     if (!confirmedStopRunIds.current.has(runId)) {
       const confirmed = await confirm({
         title: m(msg("Stop agent?")),
-        message: m(msg`Stop ${{ label: shell?.title ?? params.title }}?`),
+        message: m(
+          msg`This ends the current turn in “${{ label: shell?.title ?? params.title }}”. Your draft stays here. Cancel to keep working.`,
+        ),
         confirmText: m(msg({ context: "verb, confirm button" })`Stop`),
         destructive: true,
       });
@@ -552,8 +566,21 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
         }
       : {}),
   });
-  const linkedPullRequests = shell?.pullRequests?.length ?? 0;
   const m = useMessages();
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (!focused) return;
+    return onThreadRequestsResolved((event) => {
+      if (
+        !event.outcomes?.length ||
+        event.environmentId !== environmentId ||
+        event.threadId !== threadId ||
+        currentAppState() !== "active"
+      )
+        return;
+      announce(event.outcomes.map((outcome) => requestOutcomeText(outcome, m)).join(" "));
+    });
+  }, [environmentId, threadId, focused, m]);
   const hasDevin = useAtomValue(
     serverEnvironment.configValueAtom(environmentId),
     (config) => config?.availableEditors.includes("devin") === true,
@@ -606,19 +633,6 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
             ...(environmentLabel === undefined ? {} : { subtitle: environmentLabel }),
             disabled: !canOperate,
             onPress: () => void openInDevin(),
-          },
-        ]
-      : []),
-    ...(linkedPullRequests > 0
-      ? [
-          {
-            id: "thread-pull-requests",
-            title: m(msg("Linked pull requests")),
-            icon: "arrow.triangle.pull",
-            subtitle: m(
-              msg`${plural({ count: linkedPullRequests }, { other: part`${{ count: linkedPullRequests }} linked` })}`,
-            ),
-            onPress: () => navigation.push("ThreadPullRequests", threadRef),
           },
         ]
       : []),
@@ -1444,6 +1458,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
               workspaceMissing={missingWorkspace !== null}
               run={{
                 controls: runControls,
+                requestId: approval?.requestId ?? userInput?.requestId,
                 approvals: userInput === null ? (requests?.approvals ?? []) : [],
                 onStop: stop,
                 onResume: resume,
@@ -1485,6 +1500,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
                       key={approval.requestId}
                       threadRef={threadRef}
                       approval={approval}
+                      online={online}
                       canOperate={canOperate}
                     />
                   ) : userInput ? (
@@ -1492,6 +1508,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
                       key={userInput.requestId}
                       threadRef={threadRef}
                       request={userInput}
+                      online={online}
                       canOperate={canOperate}
                       onStop={runControls.interruptibleRunId === null ? null : stop}
                     />
@@ -1525,6 +1542,7 @@ function EmptyThreadPlaceholder(props: { readonly left: number; readonly right: 
       }}
     >
       <Text
+        font="serif"
         fontSize={18}
         fontWeight="bold"
         color={theme.foreground}

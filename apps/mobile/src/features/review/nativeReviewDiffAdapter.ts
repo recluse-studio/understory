@@ -4,9 +4,9 @@ import type { NativeReviewDiffRow, NativeReviewDiffTheme } from "../diffs/native
 import type { NativeReviewDiffFile } from "../diffs/nativeReviewDiffTypes";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
-import type { ResolvedMobileCodeSurface } from "../../lib/appearancePreferences";
+import type { ResolvedMobileCodeSurface } from "../../lib/typography";
 import { resolveHighlightLanguage } from "../../lib/highlightLanguage";
-import { type MobileThemeId, type MobileThemeVariables } from "../../lib/mobileTheme";
+import { type MobileThemeVariables } from "../../lib/mobileTheme";
 import { getMobileTerminalTheme, type TerminalAppearanceScheme } from "../terminal/terminalTheme";
 import { computeWordAltDiffRanges } from "./reviewWordDiffs";
 import {
@@ -108,6 +108,8 @@ export function createNativeReviewDiffStyle(
   wordWrap: boolean,
   fonts: { readonly code: string; readonly ui: string; readonly uiBold: string },
 ) {
+  const labelSize = codeSurface.lineNumberFontSize;
+  const scale = labelSize / 12;
   return {
     wordWrap,
     codeFontFamily: fonts.code,
@@ -119,27 +121,27 @@ export function createNativeReviewDiffStyle(
     gutterWidth: codeSurface.gutterWidth,
     codePadding: codeSurface.codePadding,
     textVerticalInset: codeSurface.textVerticalInset,
-    fileHeaderHeight: 56,
+    fileHeaderHeight: Math.ceil(56 * scale),
     fileHeaderHorizontalMargin: 8,
     fileHeaderVerticalMargin: 6,
     fileHeaderCornerRadius: 10,
     fileHeaderHorizontalPadding: 10,
-    fileHeaderPathRightPadding: 118,
-    fileHeaderCountColumnWidth: 38,
+    fileHeaderPathRightPadding: Math.ceil(118 * scale),
+    fileHeaderCountColumnWidth: Math.ceil(38 * scale),
     fileHeaderCountGap: 5,
     codeFontSize: codeSurface.fontSize,
     codeFontWeight: "regular",
     lineNumberFontSize: codeSurface.lineNumberFontSize,
     lineNumberFontWeight: "regular",
-    hunkFontSize: 11,
+    hunkFontSize: labelSize,
     hunkFontWeight: "medium",
-    fileHeaderFontSize: 11,
+    fileHeaderFontSize: labelSize,
     fileHeaderFontWeight: "semibold",
-    fileHeaderMetaFontSize: 10,
+    fileHeaderMetaFontSize: labelSize,
     fileHeaderMetaFontWeight: "semibold",
-    fileHeaderSubtextFontSize: 11,
+    fileHeaderSubtextFontSize: labelSize,
     fileHeaderSubtextFontWeight: "medium",
-    fileHeaderStatusFontSize: 9,
+    fileHeaderStatusFontSize: labelSize,
     fileHeaderStatusFontWeight: "bold",
   } as const;
 }
@@ -214,10 +216,9 @@ function buildReviewCommentsCacheKey(comments: ReadonlyArray<ReviewInlineComment
 
 export function createNativeReviewDiffTheme(
   scheme: TerminalAppearanceScheme,
-  themeId: MobileThemeId,
   appTheme: MobileThemeVariables,
 ): NativeReviewDiffTheme {
-  const terminalTheme = getMobileTerminalTheme(themeId, scheme);
+  const terminalTheme = getMobileTerminalTheme(scheme);
   const [, terminalRed] = terminalTheme.palette;
   // Swift and Android disagree on alpha-byte order; flatten to shared opaque #RRGGBB.
   const screen = opaqueNativeHexColor(

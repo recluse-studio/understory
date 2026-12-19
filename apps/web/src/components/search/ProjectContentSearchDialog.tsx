@@ -1,4 +1,4 @@
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { AuthFilesystemReadScope, type ProjectContentMatch } from "@undrstrytools/contracts";
 
 import { plural, T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
@@ -240,7 +240,7 @@ function OpenContentSearchDialog(props: {
         <div className="flex h-9 shrink-0 items-center border-b px-3 text-xs text-muted-foreground">
           {search.isPending ? (
             <span className="flex items-center gap-2">
-              <Spinner size="sm" /> <T>Searching…</T>
+              <BusyMark size="sm" /> <T>Searching…</T>
             </span>
           ) : search.error ? (
             <span className="text-destructive">{search.error}</span>

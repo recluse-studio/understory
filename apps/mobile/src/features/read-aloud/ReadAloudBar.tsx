@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { READ_ALOUD_SPEEDS, type EnvironmentId, type ThreadId } from "@undrstrytools/contracts";
 import { useGT } from "@undrstrytools/client-runtime/en";
 import { memo, useEffect, useSyncExternalStore } from "react";
@@ -33,7 +34,11 @@ const WAVEFORM_REST_SCALE = 0.2;
 const WAVEFORM_TIMING = { duration: 100, easing: Easing.out(Easing.quad) };
 const WAVEFORM_BAR_IDS = Array.from({ length: WAVEFORM_BAR_COUNT }, (_, index) => String(index));
 const SILENT_LEVELS: ReadonlyArray<number> = Array<number>(WAVEFORM_BAR_COUNT).fill(0);
-const BAR_SHAPE = { borderRadius: 22, borderCurve: "circular", overflow: "hidden" } as const;
+const BAR_SHAPE = {
+  borderRadius: WORKSPACE.radius.composer,
+  borderCurve: "circular",
+  overflow: "hidden",
+} as const;
 
 /**
  * Controls for the reply read aloud in this thread, above its composer while it is read: its

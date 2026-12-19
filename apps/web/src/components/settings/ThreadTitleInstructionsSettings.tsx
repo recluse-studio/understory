@@ -36,7 +36,7 @@ export function ThreadTitleInstructionsSettings() {
         ) : null
       }
     >
-      <div className="mt-3 max-w-2xl pb-3.5">
+      <div className="text-(--poise-ink) selection:bg-(--poise-bone)/15 mt-3 max-w-2xl pb-3.5">
         <Textarea
           key={`${scopeKey}:${mixed}:${settings.threadTitleInstructions}`}
           aria-label={gt`Thread title instructions`}

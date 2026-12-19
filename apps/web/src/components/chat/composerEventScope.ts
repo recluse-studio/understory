@@ -16,18 +16,16 @@ export function useComposerMenuProps() {
 
   return {
     ...composerFloatingLayerProps,
-    // Focusing the editor on a touch device opens the on-screen keyboard, so the menu keeps its own focus return.
-    finalFocus:
-      composerRef && !isCoarsePointer
-        ? () => {
-            const activeElement = document.activeElement;
-            if (activeElement !== document.body && !isInsideComposerFloatingLayer(activeElement)) {
-              return false;
-            }
-            composerRef.current?.focusAtEnd();
+    finalFocus: composerRef
+      ? () => {
+          const activeElement = document.activeElement;
+          if (activeElement !== document.body && !isInsideComposerFloatingLayer(activeElement)) {
             return false;
           }
-        : undefined,
+          // On touch, opening a menu while reading must not summon the software keyboard.
+          return !composerRef.current?.restoreMenuFocus(isCoarsePointer);
+        }
+      : undefined,
   };
 }
 

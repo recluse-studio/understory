@@ -1,8 +1,13 @@
 package com.undrstrytools.nitrotrial
 
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.MotionEvent
+import com.margelo.nitro.app.undrstryuikit.HybridWaitingChoiceView
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.WindowCompat
 import com.margelo.nitro.app.undrstryplatform.HybridUndrstryPlatform
 import com.margelo.nitro.app.undrstryuikit.HybridUndrstryUIKit
@@ -11,6 +16,19 @@ import com.margelo.nitroui.runtime.NitroActivity
 import org.json.JSONObject
 
 class MainActivity : NitroActivity() {
+  override fun attachBaseContext(base: Context) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+      val appearance = base.getSharedPreferences("appearance", Context.MODE_PRIVATE)
+      if (appearance.contains("light")) {
+        AppCompatDelegate.setDefaultNightMode(
+          if (appearance.getBoolean("light", false)) AppCompatDelegate.MODE_NIGHT_NO
+          else AppCompatDelegate.MODE_NIGHT_YES,
+        )
+      }
+    }
+    super.attachBaseContext(base)
+  }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     // Preload libghostty-vt.so before NitroUIRuntime loads so Android's linker satisfies its SONAME.
     System.loadLibrary("ghostty-vt")
@@ -37,7 +55,16 @@ class MainActivity : NitroActivity() {
     forwardIntent(intent)
   }
 
+  override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+    when (event.actionMasked) {
+      MotionEvent.ACTION_DOWN -> HybridWaitingChoiceView.contact(true)
+      MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> HybridWaitingChoiceView.contact(false)
+    }
+    return super.dispatchTouchEvent(event)
+  }
+
   override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    HybridWaitingChoiceView.contact(event.action == KeyEvent.ACTION_DOWN)
     if (HybridUndrstryUIKit.handleHardwareKeyEvent(event)) return true
     return super.dispatchKeyEvent(event)
   }
@@ -72,7 +99,7 @@ class MainActivity : NitroActivity() {
         url.startsWith("undrstrycode://") ||
         url.startsWith("undrstrycode-dev://") ||
         url.startsWith("undrstrycode-preview://") ||
-        url.startsWith("https://app.undrstry.codes")
+        url.startsWith("https://app.undrstry.codes/threads/")
       ) {
         HybridUndrstryPlatform.handleOpenURL(url)
         consumed = true

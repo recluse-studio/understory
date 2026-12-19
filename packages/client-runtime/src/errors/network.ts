@@ -1,7 +1,7 @@
 import { msg } from "@undrstrytools/shared/en";
 
 export const NETWORK_BLOCKING_HINT = msg(
-  "Your DNS or firewall may be blocking Undrstry Connect. Try another network, such as a different Wi-Fi or mobile data.",
+  "Check the network address and confirm this device can reach the computer over the local network, Tailscale or SSH.",
 );
 
 /** For a host that stopped answering on an open connection, so the network path was already working. */

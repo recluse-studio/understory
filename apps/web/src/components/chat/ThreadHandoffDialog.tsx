@@ -26,7 +26,7 @@ import {
   DialogTitle,
 } from "../ui/dialog";
 import { Radio, RadioGroup } from "../ui/radio-group";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { useHandoffProject } from "./useHandoffProject";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 
@@ -116,7 +116,7 @@ function ThreadHandoffDialog({
         <DialogPanel>
           {targets.data === null && targets.error === null ? (
             <p className="flex items-center gap-2 text-muted-foreground text-sm">
-              <Spinner size="sm" />
+              <BusyMark size="sm" />
               <T>Asking linked machines…</T>
             </p>
           ) : targets.data === null ? (

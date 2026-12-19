@@ -1,12 +1,13 @@
 import { useMemo } from "react";
+import { useWindowDimensions } from "react-native";
+import { monoFontFamily } from "../../../lib/fontFamilies";
 
-import {
-  resolveMobileCodeSurface,
-  type ResolvedMobileCodeSurface,
-} from "../../../lib/appearancePreferences";
+import { resolveMobileCodeSurface, type ResolvedMobileCodeSurface } from "../../../lib/typography";
 import { createNativeReviewDiffStyle } from "../../review/nativeReviewDiffAdapter";
 import { createNativeSourceStyle } from "../../files/nativeSourceFileAdapter";
 import { useAppearancePreferences } from "./AppearancePreferencesProvider";
+
+const fonts = { code: monoFontFamily, ui: monoFontFamily, uiBold: monoFontFamily };
 
 export function useAppearanceCodeSurface(): {
   readonly codeSurface: ResolvedMobileCodeSurface;
@@ -15,35 +16,21 @@ export function useAppearanceCodeSurface(): {
   readonly nativeSourceStyle: ReturnType<typeof createNativeSourceStyle>;
   readonly nativeReviewDiffStyle: ReturnType<typeof createNativeReviewDiffStyle>;
 } {
-  const { appearance, fontFamilies, monoFontFamily } = useAppearancePreferences();
-  const uiFontFamily = fontFamilies.regular;
-  const uiBoldFontFamily = fontFamilies.bold;
-  const codeSurface = useMemo(
-    () => resolveMobileCodeSurface(appearance.codeFontSize),
-    [appearance.codeFontSize],
-  );
+  const { codeWordBreak } = useAppearancePreferences();
+  const { fontScale } = useWindowDimensions();
+  const codeSurface = useMemo(() => resolveMobileCodeSurface(fontScale), [fontScale]);
   const nativeSourceStyle = useMemo(
-    () =>
-      createNativeSourceStyle(codeSurface, {
-        code: monoFontFamily,
-        ui: uiFontFamily,
-        uiBold: uiBoldFontFamily,
-      }),
-    [codeSurface, monoFontFamily, uiBoldFontFamily, uiFontFamily],
+    () => createNativeSourceStyle(codeSurface, fonts),
+    [codeSurface],
   );
   const nativeReviewDiffStyle = useMemo(
-    () =>
-      createNativeReviewDiffStyle(codeSurface, appearance.codeWordBreak, {
-        code: monoFontFamily,
-        ui: uiFontFamily,
-        uiBold: uiBoldFontFamily,
-      }),
-    [appearance.codeWordBreak, codeSurface, monoFontFamily, uiBoldFontFamily, uiFontFamily],
+    () => createNativeReviewDiffStyle(codeSurface, codeWordBreak, fonts),
+    [codeSurface, codeWordBreak],
   );
 
   return {
     codeSurface,
-    codeWordBreak: appearance.codeWordBreak,
+    codeWordBreak,
     monoFontFamily,
     nativeSourceStyle,
     nativeReviewDiffStyle,

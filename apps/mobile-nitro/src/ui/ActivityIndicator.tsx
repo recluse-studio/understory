@@ -13,7 +13,7 @@ const NativeActivityIndicator = registerView(
   viewPropsSetters,
 );
 
-/** apps/mobile's AppActivityIndicator: the platform spinner in a muted tint. */
+/** apps/mobile's AppActivityIndicator: a still loading mark in a muted tint. */
 export function ActivityIndicator(props: Pick<SharedViewProps, "layout">) {
   return <NativeActivityIndicator layout={props.layout ?? { width: 24, height: 24 }} />;
 }

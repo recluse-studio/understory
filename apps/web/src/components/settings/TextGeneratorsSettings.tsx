@@ -56,7 +56,7 @@ import {
 import { Input } from "../ui/input";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { Label } from "../ui/label";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { Switch } from "../ui/switch";
 import { WizardFooter, WizardHeader, WizardPanel, WizardPopup, WizardSteps } from "../ui/wizard";
 import { SecretSourceInput, useSecretSources } from "./SecretSourceInput";
@@ -391,7 +391,7 @@ function TextGeneratorWizard({
                             aria-checked={selected}
                             className={
                               selected
-                                ? "flex flex-col items-center gap-2 rounded-lg border border-primary bg-primary/5 px-2 py-3 text-sm font-medium text-foreground ring-1 ring-primary ring-inset outline-none focus-visible:ring-2 focus-visible:ring-inset"
+                                ? "flex flex-col items-center gap-2 rounded-lg border border-primary bg-primary/5 px-2 py-3 text-sm font-medium text-(--poise-ink) selection:bg-(--poise-bone)/15 ring-1 ring-primary ring-inset outline-none focus-visible:ring-2 focus-visible:ring-inset"
                                 : "flex flex-col items-center gap-2 rounded-lg border bg-background px-2 py-3 text-sm text-muted-foreground outline-none hover:bg-accent/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                             }
                             onClick={() => {
@@ -518,7 +518,7 @@ function TextGeneratorWizard({
                 <T>Cancel</T>
               </Button>
               <Button type="submit" form={formId} disabled={!canConnect || checking}>
-                {checking ? <Spinner /> : null}
+                {checking ? <BusyMark /> : null}
                 {checking ? gt`Connecting` : existing ? gt`Save and continue` : gt`Connect`}
               </Button>
             </>
@@ -632,7 +632,7 @@ function TextGenerationTaskPicker({
               </span>
               {testing ? (
                 <span className="absolute inset-0 flex items-center justify-center">
-                  <Spinner />
+                  <BusyMark />
                 </span>
               ) : null}
             </span>
@@ -793,7 +793,7 @@ function TextGeneratorModelsDialog({
               {error}
             </p>
           ) : models === null ? (
-            <Spinner tone="muted" />
+            <BusyMark tone="muted" />
           ) : (
             <TextGeneratorModelList models={models} />
           )}

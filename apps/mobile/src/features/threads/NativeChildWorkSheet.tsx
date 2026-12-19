@@ -84,7 +84,7 @@ function NativeChild(props: { readonly child: OrchestrationV2NativeChildWork }) 
       <Text className="font-undrstry-bold text-sm text-foreground">
         {child.role || gt`Subagent`}
       </Text>
-      <Text selectable className="font-sans text-sm text-foreground-secondary">
+      <Text selectable className="font-prose text-base text-foreground-secondary">
         {child.prompt}
       </Text>
       {child.truncated ? (

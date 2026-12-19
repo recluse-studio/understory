@@ -156,19 +156,14 @@ final class SegmentedControlHostView: UIView {
     let normalForeground = cssColor(muted) ?? .secondaryLabel
     var normalAttributes: [NSAttributedString.Key: Any] = [.foregroundColor: normalForeground]
     var selectedAttributes: [NSAttributedString.Key: Any] = [.foregroundColor: selectedForeground]
-    if fontSize > 0 {
-      let baseSize = CGFloat(fontSize)
-      let maxSize = baseSize + 3
-      let metrics = UIFontMetrics(forTextStyle: .subheadline)
-      normalAttributes[.font] = metrics.scaledFont(
-        for: UIFont.systemFont(ofSize: baseSize, weight: .regular),
-        maximumPointSize: maxSize
-      )
-      selectedAttributes[.font] = metrics.scaledFont(
-        for: UIFont.systemFont(ofSize: baseSize, weight: .semibold),
-        maximumPointSize: maxSize
-      )
-    }
+    let baseSize = fontSize > 0 ? max(12, CGFloat(fontSize)) : 14
+    let metrics = UIFontMetrics(forTextStyle: .subheadline)
+    normalAttributes[.font] = metrics.scaledFont(
+      for: UIFont.monospacedSystemFont(ofSize: baseSize, weight: .regular)
+    )
+    selectedAttributes[.font] = metrics.scaledFont(
+      for: UIFont.monospacedSystemFont(ofSize: baseSize, weight: .semibold)
+    )
     control.setTitleTextAttributes(normalAttributes, for: .normal)
     control.setTitleTextAttributes(selectedAttributes, for: .selected)
   }

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "@undrstrytools/shared/en";
 import { Text, View } from "nitro-ui-renderer";
@@ -24,7 +25,6 @@ import { Note, SettingsPage } from "./controls.tsx";
 
 export const NAVIGATION_TAB_ICONS: Readonly<Record<NavigationTab, string>> = {
   threads: "text.bubble",
-  pullRequests: "arrow.triangle.branch",
   usage: "chart.bar.xaxis",
   issues: "smallcircle.filled.circle",
 };
@@ -97,7 +97,7 @@ export function NavigationTabsScreen() {
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 10,
-                minHeight: 56,
+                minHeight: WORKSPACE.touch,
                 paddingLeft: 18,
                 paddingRight: 14,
                 paddingTop: 10,

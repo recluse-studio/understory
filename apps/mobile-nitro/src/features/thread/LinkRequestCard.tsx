@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import {
   ANOTHER_ADDRESS,
@@ -559,7 +560,7 @@ function ChoiceRow(props: {
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
-        minHeight: 56,
+        minHeight: WORKSPACE.touch,
         paddingLeft: 18,
         paddingRight: 18,
         paddingTop: 10,
@@ -571,7 +572,7 @@ function ChoiceRow(props: {
         <Icon name={props.icon} size={18} color={theme.secondary} />
       )}
       <View layout={{ flex: 1, gap: 2 }}>
-        <Text fontSize={17} color={theme.foreground} numberOfLines={1}>
+        <Text font="serif" fontSize={17} color={theme.foreground} numberOfLines={1}>
           {props.title}
         </Text>
         {props.subtitle === undefined ? null : (

@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import {
@@ -70,7 +71,7 @@ function ChoiceRow(props: {
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
-        minHeight: 52,
+        minHeight: WORKSPACE.touch,
         paddingLeft: 16,
         paddingRight: 16,
         paddingTop: 10,

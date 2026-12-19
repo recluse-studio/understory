@@ -1,12 +1,12 @@
 package com.margelo.nitro.app.undrstryuikit
 
-import android.widget.ProgressBar
+import android.view.Gravity
+import android.widget.TextView
 import com.margelo.nitro.renderer.AndroidHost
 import com.margelo.nitro.renderer.NativeView
 import com.margelo.nitro.renderer.ViewOperations
 import com.margelo.nitro.renderer.ViewState
 
-// The platform's indeterminate circular ProgressBar.
 class HybridActivityIndicatorView
 private constructor(
   override val nativeState: ViewState,
@@ -17,7 +17,12 @@ private constructor(
 
   companion object : HybridActivityIndicatorViewSpec.Companion {
     override fun constructor(): HybridActivityIndicatorView {
-      val view = ProgressBar(AndroidHost.context).apply { isIndeterminate = true }
+      val view = TextView(AndroidHost.context).apply {
+        text = "…"
+        gravity = Gravity.CENTER
+        includeFontPadding = false
+        importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO
+      }
       return HybridActivityIndicatorView(ViewState(view))
     }
   }

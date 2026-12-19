@@ -21,28 +21,15 @@ import * as Haptics from "expo-haptics";
 import { T, useGT, useMessages, plural, part } from "@undrstrytools/client-runtime/en";
 import { Image } from "expo-image";
 import { type AppSymbolName, SymbolView } from "../../components/ui/AppSymbol";
-import { MaskedView } from "@expo/ui/community/masked-view";
 import type { LegendListRef } from "@legendapp/list/react-native";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
-import { useIsFocused } from "@react-navigation/native";
+import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ComponentProps,
-  type ReactNode,
-} from "react";
-import {
-  Animated as NativeAnimated,
   type ColorValue,
   Pressable,
   ScrollView,
   StyleSheet,
   Text as RNText,
-  useAnimatedValue,
   View,
 } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
@@ -74,7 +61,6 @@ import {
 import { AppText as Text } from "../../components/ui/AppText";
 import { UndrstryWordmark } from "../../components/UndrstryWordmark";
 import { BrowserAppIcon } from "./BrowserAppIcon";
-import { useAppActive, useReduceMotionEnabled } from "../../lib/appState";
 import { cn } from "../../lib/cn";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import { THREAD_WORK_ROW_MIN_HEIGHT, type deriveThreadWorkLogSizing } from "../../lib/layout";
@@ -126,12 +112,9 @@ import { environmentPresentations } from "../../state/presentation";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
 import { useLinkedEnvironments } from "../../state/peerLinks";
-import { startShimmerSteps } from "./work-shimmer-steps";
 import { useMcpServerIcon } from "./McpServerIconsContext";
 
-const SHIMMER_WIDTH = 72;
-const SHIMMER_ICON_AND_GAP_WIDTH = 30;
-export const THREAD_DISCLOSURE_TRANSITION_MS = 180;
+export const THREAD_DISCLOSURE_TRANSITION_MS = 140;
 const WORK_LOG_LAYOUT_TRANSITION = LinearTransition.duration(THREAD_DISCLOSURE_TRANSITION_MS);
 const WORK_LOG_DETAIL_ENTER_TRANSITION = FadeIn.duration(140);
 const WORK_LOG_DETAIL_EXIT_TRANSITION = FadeOut.duration(120);
@@ -147,9 +130,8 @@ function WorkLogIcon(props: {
   readonly icon: WorkContentIcon;
   readonly color: ColorValue;
   readonly colorClassName?: string;
-  readonly highlighted?: boolean;
 }) {
-  const colorClassName = props.highlighted ? "accent-foreground" : props.colorClassName;
+  const { colorClassName } = props;
   if (props.icon === "undrstry-code") {
     return (
       <UndrstryWordmark
@@ -226,22 +208,26 @@ export function ThreadDisclosureChevron(props: {
   );
 }
 
-function ShimmerWorkContent(props: {
+export function WorkSummary(props: {
+  readonly className?: string;
   readonly textClassName?: string;
   readonly compact?: boolean;
   readonly environmentId?: EnvironmentId;
-  readonly highlighted: boolean;
   readonly icon: WorkContentIcon;
   readonly iconNode?: ReactNode;
   readonly iconSubtleColor: ColorValue;
   readonly label: string;
-  readonly onTextLayout?: ComponentProps<typeof Text>["onTextLayout"];
   readonly showIcon: boolean;
   readonly themeAppearance?: "light" | "dark";
   readonly toolIcon?: ToolActivityIcon;
 }) {
   return (
-    <View className="flex-row items-center gap-1.5">
+    <View
+      className={cn(
+        "min-w-0 flex-1 flex-row items-center gap-1.5 overflow-hidden",
+        props.className,
+      )}
+    >
       {props.showIcon ? (
         <View className="h-6 w-6 shrink-0 items-center justify-center">
           {props.iconNode !== undefined ? (
@@ -255,11 +241,7 @@ function ShimmerWorkContent(props: {
               themeAppearance={props.themeAppearance ?? "light"}
             />
           ) : (
-            <WorkLogIcon
-              icon={props.icon}
-              color={props.iconSubtleColor}
-              highlighted={props.highlighted}
-            />
+            <WorkLogIcon icon={props.icon} color={props.iconSubtleColor} />
           )}
         </View>
       ) : null}
@@ -267,139 +249,13 @@ function ShimmerWorkContent(props: {
         className={cn(
           "min-w-0 shrink",
           props.compact ? "text-xs" : "text-sm",
-          props.highlighted ? "text-foreground" : "text-foreground-muted",
+          "text-foreground-muted",
           props.textClassName,
         )}
         numberOfLines={1}
-        onTextLayout={props.onTextLayout}
       >
         {props.label}
       </Text>
-    </View>
-  );
-}
-
-export function ShimmeringWorkContent(props: {
-  readonly className?: string;
-  readonly textClassName?: string;
-  readonly compact?: boolean;
-  readonly environmentId?: EnvironmentId;
-  readonly icon: WorkContentIcon;
-  readonly iconNode?: ReactNode;
-  readonly iconSubtleColor: ColorValue;
-  readonly label: string;
-  readonly showIcon: boolean;
-  readonly themeAppearance?: "light" | "dark";
-  readonly toolIcon?: ToolActivityIcon;
-}) {
-  const [availableWidth, setAvailableWidth] = useState(0);
-  const [textWidth, setTextWidth] = useState(0);
-  const appIsActive = useAppActive();
-  const reducedMotion = useReduceMotionEnabled();
-  const screenIsFocused = useIsFocused();
-  // Native from creation, so each setValue updates the view without a React render.
-  const progress = useAnimatedValue(0, { useNativeDriver: true });
-  const gradientId = `work-shimmer-${useId().replaceAll(":", "")}`;
-  const contentWidth = Math.min(
-    availableWidth,
-    (props.showIcon ? SHIMMER_ICON_AND_GAP_WIDTH : 0) + Math.ceil(textWidth),
-  );
-
-  // Uses a native Animated value instead of Reanimated, whose per-frame commits
-  // starve React's while commit pausing is disabled (package.json). See
-  // docs/internals/16_performance-regressions.md.
-  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- steps the native shimmer value on timers while visible and active, and stops them on cleanup
-  useEffect(() => {
-    progress.setValue(0);
-    if (contentWidth <= 0 || reducedMotion || !appIsActive || !screenIsFocused) return;
-    return startShimmerSteps(progress);
-  }, [appIsActive, contentWidth, progress, reducedMotion, screenIsFocused]);
-
-  // The React Compiler memoizes these, so re-renders don't rebuild the native
-  // animation nodes.
-  const sweepTranslateX = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [-SHIMMER_WIDTH, contentWidth],
-  });
-  const counterSweepTranslateX = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [SHIMMER_WIDTH, -contentWidth],
-  });
-
-  return (
-    <View
-      className={cn("min-w-0 flex-1 overflow-hidden", props.className)}
-      onLayout={(event) => setAvailableWidth(event.nativeEvent.layout.width)}
-    >
-      <ShimmerWorkContent
-        textClassName={props.textClassName}
-        compact={props.compact}
-        environmentId={props.environmentId}
-        highlighted={false}
-        icon={props.icon}
-        iconNode={props.iconNode}
-        iconSubtleColor={props.iconSubtleColor}
-        label={props.label}
-        showIcon={props.showIcon}
-        themeAppearance={props.themeAppearance}
-        toolIcon={props.toolIcon}
-        onTextLayout={(event) => setTextWidth(event.nativeEvent.lines[0]?.width ?? 0)}
-      />
-      {!reducedMotion && appIsActive && screenIsFocused && contentWidth > 0 ? (
-        <NativeAnimated.View
-          pointerEvents="none"
-          accessible={false}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: 0,
-            overflow: "hidden",
-            width: SHIMMER_WIDTH,
-            transform: [{ translateX: sweepTranslateX }],
-          }}
-        >
-          <MaskedView
-            style={StyleSheet.absoluteFill}
-            maskElement={
-              <Svg width="100%" height="100%">
-                <Defs>
-                  <LinearGradient id={gradientId} x1="0%" x2="100%" y1="0%" y2="0%">
-                    <Stop offset="0" stopColor="white" stopOpacity={0} />
-                    <Stop offset="0.15" stopColor="white" stopOpacity={0.12} />
-                    <Stop offset="0.35" stopColor="white" stopOpacity={0.55} />
-                    <Stop offset="0.5" stopColor="white" stopOpacity={1} />
-                    <Stop offset="0.65" stopColor="white" stopOpacity={0.55} />
-                    <Stop offset="0.85" stopColor="white" stopOpacity={0.12} />
-                    <Stop offset="1" stopColor="white" stopOpacity={0} />
-                  </LinearGradient>
-                </Defs>
-                <Rect width="100%" height="100%" fill={`url(#${gradientId})`} />
-              </Svg>
-            }
-          >
-            <NativeAnimated.View
-              style={{ width: availableWidth, transform: [{ translateX: counterSweepTranslateX }] }}
-            >
-              <ShimmerWorkContent
-                textClassName={props.textClassName}
-                compact={props.compact}
-                environmentId={props.environmentId}
-                highlighted
-                icon={props.icon}
-                iconNode={props.iconNode}
-                iconSubtleColor={props.iconSubtleColor}
-                label={props.label}
-                showIcon={props.showIcon}
-                themeAppearance={props.themeAppearance}
-                toolIcon={props.toolIcon}
-              />
-            </NativeAnimated.View>
-          </MaskedView>
-        </NativeAnimated.View>
-      ) : null}
     </View>
   );
 }
@@ -452,7 +308,7 @@ function isFreshRow(createdAt: string): boolean {
   return Number.isFinite(timestamp) && Date.now() - timestamp < FRESH_ROW_WINDOW_MS;
 }
 
-// Match min-h-8; disable exact sizing when native accessibility scaling can exceed it.
+// Match min-h-touch; disable exact sizing when native accessibility scaling can exceed it.
 const WORK_ROW_HEIGHT = THREAD_WORK_ROW_MIN_HEIGHT;
 const WORK_ROW_GAP = 1;
 const WORK_LOG_BOTTOM_MARGIN = 3.5;
@@ -463,7 +319,7 @@ export const WORK_GROUP_TOGGLE_HEIGHT = THREAD_WORK_ROW_MIN_HEIGHT;
 
 function workLogRowsHeight(
   activities: ReadonlyArray<ThreadFeedActivity>,
-  rowHeight = WORK_ROW_HEIGHT,
+  rowHeight: number = WORK_ROW_HEIGHT,
 ): number {
   return activities.length * rowHeight + Math.max(0, activities.length - 1) * WORK_ROW_GAP;
 }
@@ -1352,7 +1208,7 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
         onLongPress={() => props.onCopyRow({ row, fetchedItem, isRead })}
       >
         {row.live && !expanded ? (
-          <ShimmeringWorkContent
+          <WorkSummary
             environmentId={props.environmentId}
             icon={icon}
             iconSubtleColor={props.iconSubtleColor}
@@ -1637,7 +1493,6 @@ export function ThreadWorkGroupToggle(props: {
   /** The group's tool source, for an icon Undrstry found that the provider didn't send. */
   readonly toolSourceKey?: string | undefined;
   readonly hasFailure: boolean;
-  readonly shimmer: boolean;
   readonly thought?: string | undefined;
   readonly onToggle: () => void;
 }) {
@@ -1704,30 +1559,16 @@ export function ThreadWorkGroupToggle(props: {
             }}
             rowSizing={props.rowSizing}
           >
-            {props.shimmer ? (
-              <ShimmeringWorkContent
+            <WorkLogIconSlot>
+              <ToolActivityIconView
                 environmentId={props.environmentId}
-                icon={icon}
-                iconSubtleColor={props.iconSubtleColor}
-                label={props.summary}
-                showIcon
+                icon={toolIcon}
+                fallback={icon}
+                fallbackColor={props.iconSubtleColor}
                 themeAppearance={props.themeAppearance}
-                toolIcon={toolIcon}
               />
-            ) : (
-              <>
-                <WorkLogIconSlot>
-                  <ToolActivityIconView
-                    environmentId={props.environmentId}
-                    icon={toolIcon}
-                    fallback={icon}
-                    fallbackColor={props.iconSubtleColor}
-                    themeAppearance={props.themeAppearance}
-                  />
-                </WorkLogIconSlot>
-                <WorkLogLabel>{props.summary}</WorkLogLabel>
-              </>
-            )}
+            </WorkLogIconSlot>
+            <WorkLogLabel>{props.summary}</WorkLogLabel>
             <ThreadDisclosureChevron
               expanded={props.expanded}
               collapsedDirection="down"
@@ -1757,10 +1598,10 @@ export function ThreadThinkingRow(props: {
     <View
       accessible
       accessibilityLabel={label}
-      className="-mx-1 min-h-8 flex-row items-center px-1.5 py-0"
+      className="-mx-1 min-h-touch flex-row items-center px-2 py-0"
       style={{ minHeight: props.rowSizing.estimatedRowHeight }}
     >
-      <ShimmeringWorkContent
+      <WorkSummary
         icon="brain"
         iconNode={
           driver === undefined ? undefined : (

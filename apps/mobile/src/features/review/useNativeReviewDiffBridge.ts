@@ -29,7 +29,7 @@ export function useNativeReviewDiffBridge(input: {
     viewedFileIds,
   } = input;
   const { nativeReviewDiffStyle } = useAppearanceCodeSurface();
-  const { themeAppearance: scheme, themeId } = useAppearancePreferences();
+  const { themeAppearance: scheme } = useAppearancePreferences();
   const appTheme = useUniwindTheme();
   const [surfaceGeneration, setSurfaceGeneration] = useState(0);
   const hasMountedContentRef = useRef(false);
@@ -37,10 +37,7 @@ export function useNativeReviewDiffBridge(input: {
     () => new Set(),
   );
 
-  const theme = useMemo(
-    () => createNativeReviewDiffTheme(scheme, themeId, appTheme),
-    [appTheme, scheme, themeId],
-  );
+  const theme = useMemo(() => createNativeReviewDiffTheme(scheme, appTheme), [appTheme, scheme]);
   const collapsedFileIdsSet = useMemo(() => new Set(collapsedFileIds), [collapsedFileIds]);
   const rowsJson = useMemo(() => JSON.stringify(data.rows), [data.rows]);
   const collapsedFileIdsJson = useMemo(() => JSON.stringify(collapsedFileIds), [collapsedFileIds]);
@@ -114,7 +111,6 @@ export function useNativeReviewDiffBridge(input: {
   };
 
   return {
-    themeId,
     theme,
     rowsJson,
     collapsedFileIdsJson,

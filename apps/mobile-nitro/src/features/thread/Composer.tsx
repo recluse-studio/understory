@@ -1,3 +1,7 @@
+import { approvalSendNotice } from "@undrstrytools/client-runtime/state/thread-requests";
+import { waitingChoices } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { createDraftFocus } from "@undrstrytools/shared/draftFocus";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { formatComposerModelMention } from "@undrstrytools/client-runtime/composer-model-mentions";
 import {
@@ -54,7 +58,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { LiquidGlassView } from "nitro-ui-glass";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
-import { Text, View } from "nitro-ui-renderer";
+import { ScrollView, ScrollViewContent, Text, useKeyboardInset, View } from "nitro-ui-renderer";
+import { useSafeArea } from "../../ui/safeArea.ts";
 
 import { useIsSplitExpanded } from "../../navigation/splitView.ts";
 import { useIOSChromePosture, usesLargeIOSComposerControls } from "../../ui/chromePosture.ts";
@@ -109,7 +114,6 @@ import {
   type ComposerEditorHandle,
   type ComposerEditorState,
 } from "../../ui/ComposerEditor.tsx";
-import { useAppearanceTypography } from "../../ui/fonts.ts";
 import { Icon } from "../../ui/Icon.tsx";
 import { MenuOverlay } from "../../ui/MenuButton.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
@@ -145,18 +149,16 @@ import { resolveComposerSendPresentation } from "./sendPresentation.ts";
 import { useFormattingLocale, useMessages } from "../../i18n/messages.ts";
 import { useThreadContentInsets } from "./embedWidth.ts";
 
-// apps/mobile's composer: a 44 pt row in a pill (48 pt on phone, 62 pt / r31 on iPad split).
-const BUTTON = 44;
+const BUTTON = WORKSPACE.touch;
 // About six lines before the draft scrolls inside the composer.
 const MAX_INPUT_HEIGHT = 140;
-// apps/mobile's body role; the inset centres one line on the 44 pt buttons.
 const FONT_SIZE = 16;
 const LINE_HEIGHT = 23;
 const TEXT_INSET = (BUTTON - LINE_HEIGHT) / 2;
 // Narrower than a few characters, the inline slot cannot tell a wrapped draft from a squeezed one.
 const MIN_MEASURABLE_WIDTH = 3 * FONT_SIZE;
 // An expanded draft's text clears the pill's rounded edge.
-const EXPANDED_TEXT_INSET = 14;
+const EXPANDED_TEXT_INSET = WORKSPACE.gutter;
 
 type Selection = { readonly start: number; readonly end: number };
 
@@ -183,10 +185,10 @@ function formatElapsed(seconds: number): string {
 }
 
 function RoundButton(props: {
+  readonly label: string;
   readonly icon: string;
   readonly onPress: () => void;
   readonly filled: boolean;
-  readonly large?: boolean;
   readonly enabled?: boolean;
   readonly tone?: "danger";
   /** A native menu over the button, opened by a long press. */
@@ -195,16 +197,11 @@ function RoundButton(props: {
   const theme = useTheme();
   const enabled = props.enabled ?? true;
   const danger = props.tone === "danger";
-  const sendSize = props.large ? 42 : 30;
-  const sendIconSize = props.large ? 19 : 15;
-  const iconSize = props.large ? 20 : 18;
+  const sendSize = WORKSPACE.control;
   return (
-    <Pressable
-      onPress={() => {
-        if (enabled) props.onPress();
-      }}
+    <View
       layout={{
-        width: props.filled && props.large ? 52 : BUTTON,
+        width: BUTTON,
         height: BUTTON,
         justifyContent: "center",
         alignItems: "center",
@@ -229,26 +226,27 @@ function RoundButton(props: {
         >
           <Icon
             name={props.icon}
-            size={sendIconSize}
+            size={WORKSPACE.icon}
             color={!enabled ? theme.tertiary : danger ? theme.danger : theme.primaryForeground}
           />
         </View>
       ) : (
         <Icon
           name={props.icon}
-          size={iconSize}
+          size={WORKSPACE.icon}
           color={enabled ? theme.foreground : theme.tertiary}
         />
       )}
-      {props.menu}
-    </Pressable>
+      {enabled
+        ? (props.menu ?? <MenuOverlay accessibilityTitle={props.label} onPress={props.onPress} />)
+        : null}
+    </View>
   );
 }
 
 /** Send, with apps/mobile's long-press menu of follow-up modes while a turn runs. */
 function SendButton(props: {
   readonly presentation: ComposerSendPresentation;
-  readonly large?: boolean;
   readonly enabled: boolean;
   readonly onSend: (followUp?: ActiveTurnComposerAction) => void;
 }) {
@@ -260,9 +258,9 @@ function SendButton(props: {
   return (
     <RoundButton
       icon={presentation.icon}
+      label={presentation.label}
       onPress={() => props.onSend()}
       filled
-      large={props.large}
       enabled={props.enabled}
       menu={
         props.enabled && presentation.alternate !== null ? (
@@ -327,7 +325,7 @@ function ComposerNotice(props: {
           {props.text}
         </Text>
         {props.detail ? (
-          <Text fontSize={11} color={theme.tertiary} numberOfLines={2}>
+          <Text fontSize={12} color={theme.tertiary} numberOfLines={2}>
             {props.detail}
           </Text>
         ) : null}
@@ -335,7 +333,7 @@ function ComposerNotice(props: {
       {props.onDismiss ? (
         <Pressable
           onPress={props.onDismiss}
-          layout={{ width: 32, height: 32, justifyContent: "center", alignItems: "center" }}
+          layout={{ width: BUTTON, height: BUTTON, justifyContent: "center", alignItems: "center" }}
         >
           <Icon name="xmark" size={11} color={theme.secondary} />
         </Pressable>
@@ -345,25 +343,32 @@ function ComposerNotice(props: {
 }
 
 /** The model the next message runs on; opens the picker. Spelled out only on a multi-line draft. */
-function ModelChip(props: { readonly threadRef: ScopedThreadRef; readonly compact: boolean }) {
+function ModelChip(props: {
+  readonly threadRef: ScopedThreadRef;
+  readonly compact: boolean;
+  readonly onPress: () => void;
+}) {
+  const m = useMessages();
   const theme = useTheme();
   const summary = useModelSummary(props.threadRef);
   return (
-    <Pressable
-      onPress={() => openModelPicker(props.threadRef)}
+    <View
       layout={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 5,
+        gap: 4,
+        justifyContent: "center",
         height: BUTTON,
-        paddingLeft: 6,
-        paddingRight: 6,
+        paddingLeft: 8,
+        paddingRight: 8,
         // Only the spelled-out label truncates; shrinking the icon-only chip would clip it.
         flexShrink: props.compact ? 0 : 1,
-        minWidth: 0,
+        minWidth: BUTTON,
       }}
     >
-      {summary.driver === null ? null : <ProviderIcon driver={summary.driver} size={16} />}
+      {summary.driver === null ? null : (
+        <ProviderIcon driver={summary.driver} size={WORKSPACE.icon} />
+      )}
       {props.compact ? null : (
         <Text
           fontSize={13}
@@ -375,8 +380,12 @@ function ModelChip(props: { readonly threadRef: ScopedThreadRef; readonly compac
           {summary.effortLabel ? `${summary.label} · ${summary.effortLabel}` : summary.label}
         </Text>
       )}
-      <Icon name="chevron.down" size={10} color={theme.secondary} />
-    </Pressable>
+      <Icon name="chevron.down" size={12} color={theme.secondary} />
+      <MenuOverlay
+        accessibilityTitle={m(msg`Model and reasoning settings, ${{ model: summary.label }}`)}
+        onPress={props.onPress}
+      />
+    </View>
   );
 }
 
@@ -413,6 +422,8 @@ export function insertComposerCitation(ref: ScopedThreadRef, citation: Assistant
 }
 
 /** The thread's glass composer: a growing multi-line draft, dictation and send. */
+const draftFocus = createDraftFocus();
+
 export function Composer(props: {
   readonly threadRef: ScopedThreadRef;
   readonly bottomInset: number;
@@ -435,6 +446,7 @@ export function Composer(props: {
   /** An existing thread's run: Stop, Resume, the send-mode menu and approvals a send declines. */
   readonly run?: {
     readonly controls: ThreadRunControls;
+    readonly requestId: string | undefined;
     /** Approvals a send declines first (none while a question is open). */
     readonly approvals: ReadonlyArray<ThreadPendingApproval>;
     readonly onStop: () => void;
@@ -442,18 +454,15 @@ export function Composer(props: {
   };
 }) {
   const theme = useTheme();
-  const { uiFonts } = useAppearanceTypography();
   const m = useMessages();
   const sides = useThreadContentInsets();
   const splitExpanded = useIsSplitExpanded();
   const chromePosture = useIOSChromePosture();
   const usesLargeControls =
     Platform.OS === "ios" && usesLargeIOSComposerControls(chromePosture, splitExpanded);
-  // apps/mobile's useComposerChrome: 9 pt around the large row, 2 pt above and below the regular one.
-  const minHeight = usesLargeControls ? 62 : 48;
-  const rowPadding = usesLargeControls ? 9 : 0;
-  const rowPaddingVertical = usesLargeControls ? 9 : 2;
-  const pillRadius = minHeight / 2;
+  const rowPadding = usesLargeControls ? 8 : 0;
+  const rowPaddingVertical = usesLargeControls ? 8 : WORKSPACE.grid;
+  const minHeight = BUTTON + 2 * rowPaddingVertical;
   // Matches apps/mobile's ComposerSurface: align large controls with iPad/Duo portrait sidebar picker.
   const duoPortraitOffset = chromePosture === "duo-unfolded-portrait" ? -3 : 0;
   const composerBottom =
@@ -461,20 +470,58 @@ export function Composer(props: {
       ? Math.max(
           0,
           (usesLargeControls
-            ? Math.max(props.bottomInset, 12) + 2
+            ? Math.max(props.bottomInset, WORKSPACE.gutter) + 4
             : // apps/mobile's COMPOSER_BOTTOM_GUTTER. The folded Duo's native inset still drops the resting
               // composer level with its rail, so there this only shows above the keyboard.
-              Math.max(props.bottomInset, 12) +
-              (chromePosture === "phone" || chromePosture === "duo-folded" ? 6 : 0)) +
+              Math.max(props.bottomInset, WORKSPACE.gutter) +
+              (chromePosture === "phone" || chromePosture === "duo-folded" ? 8 : 0)) +
             duoPortraitOffset,
         )
       : props.bottomInset + 8;
+  const { top } = useSafeArea("top");
+  const keyboardInset = useKeyboardInset();
+  const availableHeight =
+    sides.viewportHeight - top - keyboardInset - composerBottom - WORKSPACE.gutter;
   const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
   const editor = useRef<ComposerEditorHandle | null>(null);
   const composerKey = draftKeyOf(props.threadRef);
   const [draft, setDraft] = useState(() => readComposerDraft(composerKey).text);
   const draftRef = useRef(draft);
   const selection = useRef<Selection | null>(null);
+  const editorFocused = useRef(false);
+  useLayoutEffect(() => {
+    const remember = () => {
+      if (editorFocused.current && draftRef.current) {
+        draftFocus.remember(composerKey, draftRef.current, selection.current);
+      }
+    };
+    const off = navigation.addListener("blur", remember);
+    const restore = () => {
+      if (!navigation.isFocused() || !editor.current) return;
+      const range = draftFocus.take(composerKey, draftRef.current);
+      if (!range) return;
+      editor.current.focus();
+      editor.current.setSelection(range.start, range.end);
+    };
+    const on = navigation.addListener("focus", restore);
+    queueMicrotask(restore);
+    return () => {
+      off();
+      on();
+      remember();
+    };
+  }, [composerKey, navigation]);
+  const showModelPicker = () => {
+    const handle = editor.current;
+    const range = selection.current;
+    const text = draftRef.current;
+    const restore = editorFocused.current;
+    openModelPicker(props.threadRef, () => {
+      if (!restore || !handle || handle !== editor.current || !navigation.isFocused()) return;
+      handle.focus();
+      if (range && draftRef.current === text) handle.setSelection(range.start, range.end);
+    });
+  };
   // Changes only when the `/`, `$` or `@` word under the caret does, not on every keystroke.
   const [trigger, setTrigger] = useState<ComposerTrigger | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -651,6 +698,7 @@ export function Composer(props: {
     (queuedEdit === null && reviewCommentCount > 0);
   const workspaceBlocked = props.workspaceMissing === true && queuedEdit === null;
   const canSend =
+    (connected || !props.run?.approvals.length) &&
     hasContent &&
     !workspaceBlocked &&
     attachmentBlock === null &&
@@ -671,7 +719,7 @@ export function Composer(props: {
     codexFeedback: local.codexFeedback && !redirectsApproval,
     freshSession: local.offersFreshSession && !redirectsApproval,
   });
-  const presentation = resolveComposerSendPresentation(
+  const baseSend = resolveComposerSendPresentation(
     {
       editingQueuedMessage: queuedEdit !== null,
       running: controls?.busy === true && !draftRunsLocally,
@@ -681,8 +729,15 @@ export function Composer(props: {
     },
     m,
   );
+  const approvalNotice =
+    hasContent && redirectsApproval && queuedEdit === null && !draftRunsLocally
+      ? approvalSendNotice(props.run?.approvals ?? [], m)
+      : null;
+  const presentation = approvalNotice
+    ? { ...baseSend, label: m(msg("Send and decline")), alternate: null }
+    : baseSend;
   const empty = !hasContent;
-  const showStop = empty && controls?.interruptibleRunId != null && queuedEdit === null;
+  const showStop = controls?.interruptibleRunId != null && queuedEdit === null;
   const showResume =
     empty && !showStop && !workspaceBlocked && queuedEdit === null && controls?.canResume === true;
   const compaction = useCompactBeforeSend(props.threadRef, composerKey, {
@@ -897,13 +952,17 @@ export function Composer(props: {
       ? { message: compatibility.message, broken: compatibility.status === "broken" }
       : null;
   const editable = !uploading && !savingEdit;
-  // apps/mobile's expanded editor: a multi-line draft takes the row and the controls move below.
-  const expanded = textSize.expanded && draft !== "" && !capturing;
-  const editorHeight = Math.min(
-    MAX_INPUT_HEIGHT,
-    Math.max(BUTTON, textSize.height + 2 * TEXT_INSET),
-  );
-  const editorScrolls = textSize.height + 2 * TEXT_INSET > MAX_INPUT_HEIGHT;
+  // With a landscape phone keyboard, a second row would put the draft under the title bar.
+  const shortWindow =
+    sides.viewportHeight > 0 &&
+    (sides.viewportHeight < 500 ||
+      (props.run?.requestId !== undefined && availableHeight < minHeight * 3 + BUTTON));
+  const expanded =
+    !shortWindow && ((textSize.expanded && draft !== "") || (showStop && hasContent)) && !capturing;
+  const maxInputHeight = shortWindow ? BUTTON + 2 * WORKSPACE.grid : MAX_INPUT_HEIGHT;
+  const fittedHeight = textSize.height + 2 * TEXT_INSET;
+  const editorHeight = Math.min(maxInputHeight, Math.max(BUTTON, fittedHeight));
+  const editorScrolls = fittedHeight > maxInputHeight;
 
   // apps/mobile's onPasteText: a paste too long for the draft becomes a text attachment.
   const pasteText = async (text: string, state: ComposerEditorState) => {
@@ -1051,41 +1110,42 @@ export function Composer(props: {
     <>
       {compactControl}
       {/* The expanded row spells out the model, as apps/mobile's expanded toolbar does. */}
-      <ModelChip threadRef={props.threadRef} compact={!expanded} />
+      <ModelChip threadRef={props.threadRef} compact={!expanded} onPress={showModelPicker} />
       {expanded ? <View layout={{ flex: 1 }} /> : null}
       {/* apps/mobile hides dictation where no transcriber is available. */}
       {dictation.isAvailable ? (
         <RoundButton
           icon="mic"
+          label={m(msg("Start voice input"))}
           onPress={dictation.start}
           filled={false}
-          large={usesLargeControls}
+        />
+      ) : null}
+      {showResume ? (
+        <RoundButton
+          icon="play"
+          label={m(msg("Resume thread"))}
+          onPress={() => void resume()}
+          filled
+          enabled={!resuming}
+        />
+      ) : !showStop || hasContent ? (
+        <SendButton
+          presentation={presentation}
+          enabled={canSend}
+          onSend={(followUp) => void send(followUp)}
         />
       ) : null}
       {showStop ? (
         <RoundButton
           icon="stop.fill"
+          label={m(msg("Stop agent"))}
           onPress={() => props.run?.onStop()}
+          enabled={connected && canOperate}
           filled
-          large={usesLargeControls}
           tone="danger"
         />
-      ) : showResume ? (
-        <RoundButton
-          icon="play"
-          onPress={() => void resume()}
-          filled
-          large={usesLargeControls}
-          enabled={!resuming}
-        />
-      ) : (
-        <SendButton
-          presentation={presentation}
-          large={usesLargeControls}
-          enabled={canSend}
-          onSend={(followUp) => void send(followUp)}
-        />
-      )}
+      ) : null}
     </>
   );
   return (
@@ -1101,10 +1161,13 @@ export function Composer(props: {
       }}
       layout={{
         position: "absolute",
-        left: sides.left + 12,
-        right: sides.right + 12,
+        left: sides.left + WORKSPACE.gutter,
+        right: sides.right + WORKSPACE.gutter,
         bottom: composerBottom,
-        gap: 6,
+        ...(props.run && sides.viewportHeight > 0
+          ? { maxHeight: Math.max(minHeight, availableHeight) }
+          : {}),
+        gap: 4,
       }}
     >
       <ComposerCommandMenu
@@ -1114,7 +1177,23 @@ export function Composer(props: {
         hasThread={props.run !== undefined}
         onEdit={menuEdit}
       />
-      {props.accessory}
+      {props.run && props.accessory ? (
+        <ScrollView
+          key={props.run.requestId}
+          contentInsetAdjustmentBehavior="never"
+          isNestedScrollingEnabled
+          layout={{ flex: undefined, flexShrink: 1 }}
+        >
+          <ScrollViewContent layout={{ gap: 4 }}>{props.accessory}</ScrollViewContent>
+        </ScrollView>
+      ) : (
+        props.accessory
+      )}
+      {approvalNotice ? (
+        <Text fontSize={14} lineHeight={20} color={theme.secondary}>
+          {approvalNotice}
+        </Text>
+      ) : null}
       {queuedEdit === null ? null : (
         <View
           layout={{
@@ -1136,7 +1215,12 @@ export function Composer(props: {
               replaceDraft("");
               clearDraftAttachments(composerKey, environmentId);
             }}
-            layout={{ height: 36, justifyContent: "center", paddingLeft: 8, paddingRight: 8 }}
+            layout={{
+              minHeight: BUTTON,
+              justifyContent: "center",
+              paddingLeft: 8,
+              paddingRight: 8,
+            }}
           >
             <Text
               fontSize={15}
@@ -1152,7 +1236,7 @@ export function Composer(props: {
         <Text
           fontSize={12}
           color={advisory.broken ? theme.danger : theme.foreground}
-          layout={{ paddingLeft: 16, paddingRight: 16 }}
+          layout={{ paddingLeft: WORKSPACE.gutter, paddingRight: WORKSPACE.gutter }}
         >
           {advisory.message}
         </Text>
@@ -1160,7 +1244,12 @@ export function Composer(props: {
       {modelUnavailable ? (
         <Pressable
           onPress={() => openModelPicker(props.threadRef)}
-          layout={{ paddingLeft: 16, paddingRight: 16, paddingTop: 4, paddingBottom: 4 }}
+          layout={{
+            paddingLeft: WORKSPACE.gutter,
+            paddingRight: WORKSPACE.gutter,
+            paddingTop: 4,
+            paddingBottom: 4,
+          }}
         >
           <Text fontSize={13} fontWeight="medium" color={theme.primaryText}>
             {m(msg("Model unavailable. Open model settings."))}
@@ -1188,14 +1277,18 @@ export function Composer(props: {
       )}
       <ComposerFeedback composerKey={composerKey} />
       {message === null ? null : (
-        <Text fontSize={13} color={theme.danger} layout={{ paddingLeft: 16, paddingRight: 16 }}>
+        <Text
+          fontSize={13}
+          color={theme.danger}
+          layout={{ paddingLeft: WORKSPACE.gutter, paddingRight: WORKSPACE.gutter }}
+        >
           {message}
         </Text>
       )}
       {/* apps/mobile's surface: untinted glass on iOS; elevated card surface + border on Android. */}
       <View
         style={{
-          cornerRadius: pillRadius,
+          cornerRadius: WORKSPACE.radius.composer,
           ...(Platform.OS === "android"
             ? {
                 background: theme.composerSurface,
@@ -1209,7 +1302,7 @@ export function Composer(props: {
               }),
         }}
       >
-        <View style={{ cornerRadius: pillRadius }} layout={{ overflow: "hidden" }}>
+        <View style={{ cornerRadius: WORKSPACE.radius.composer }} layout={{ overflow: "hidden" }}>
           {/* Glass behind the row, 1 pt past the clip, which trims UIKit's edge highlight the
               way apps/mobile's clipped GlassSurface does. */}
           {Platform.OS === "android" ? null : (
@@ -1221,7 +1314,14 @@ export function Composer(props: {
           )}
           {/* One-line drafts carry their attachments in the bar, like apps/mobile. */}
           {(expanded && attachments.length > 0) || keptAttachments.length > 0 ? (
-            <View layout={{ paddingLeft: 14, paddingRight: 14, paddingTop: 12, paddingBottom: 2 }}>
+            <View
+              layout={{
+                paddingLeft: WORKSPACE.gutter,
+                paddingRight: WORKSPACE.gutter,
+                paddingTop: 12,
+                paddingBottom: 2,
+              }}
+            >
               <AttachmentStrip
                 environmentId={environmentId}
                 attachments={attachments}
@@ -1275,7 +1375,6 @@ export function Composer(props: {
                     textColor={theme.foreground}
                     placeholderColor={theme.secondary}
                     fontSize={FONT_SIZE}
-                    font={uiFonts.regular}
                     lineHeight={LINE_HEIGHT}
                     contentInsetVertical={TEXT_INSET}
                     editable={editable}
@@ -1289,15 +1388,16 @@ export function Composer(props: {
                     }
                     textPasteThresholdBytes={PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES}
                     maxInputChars={PROVIDER_SEND_TURN_MAX_INPUT_CHARS}
-                    {...(props.onFocusChange === undefined
-                      ? {}
-                      : { onFocusChange: props.onFocusChange })}
+                    onFocusChange={(focused) => {
+                      editorFocused.current = focused;
+                      props.onFocusChange?.(focused);
+                    }}
                     onAttach={(handle) => {
                       editor.current = handle;
                       const text = draftRef.current;
-                      const caret = selection.current?.end ?? text.length;
+                      const range = selection.current ?? { start: text.length, end: text.length };
                       handle.setDocument(
-                        { text, selectionStart: caret, selectionEnd: caret },
+                        { text, selectionStart: range.start, selectionEnd: range.end },
                         chipsFor(text),
                       );
                       return () => {
@@ -1307,6 +1407,7 @@ export function Composer(props: {
                       };
                     }}
                     onChange={(state) => {
+                      waitingChoices.interrupt();
                       draftRef.current = state.text;
                       setDraft(state.text);
                       setComposerDraftText(composerKey, state.text);
@@ -1376,9 +1477,15 @@ export function Composer(props: {
               )}
               {capturing || transcribing ? (
                 <>
-                  <RoundButton icon="xmark" onPress={dictation.cancel} filled={false} />
+                  <RoundButton
+                    label={m(msg("Discard voice input"))}
+                    icon="xmark"
+                    onPress={dictation.cancel}
+                    filled={false}
+                  />
                   <RoundButton
                     icon="checkmark"
+                    label={m(msg("Stop and transcribe"))}
                     onPress={dictation.stop}
                     filled
                     enabled={phase === "recording"}
@@ -1415,7 +1522,11 @@ export function Composer(props: {
         </View>
       </View>
       {operateDenied ? (
-        <Text fontSize={12} color={theme.muted} layout={{ paddingLeft: 16, paddingRight: 16 }}>
+        <Text
+          fontSize={12}
+          color={theme.muted}
+          layout={{ paddingLeft: WORKSPACE.gutter, paddingRight: WORKSPACE.gutter }}
+        >
           {m(msg("This connection cannot control this task. You can still edit your draft."))}
         </Text>
       ) : null}

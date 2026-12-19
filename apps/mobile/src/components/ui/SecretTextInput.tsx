@@ -13,7 +13,7 @@ export function SecretTextInput({ onMount, secret = true, ...props }: SecretText
     <View className="justify-center">
       <AppTextInput
         ref={onMount}
-        className={secret ? "pr-12" : undefined}
+        className={secret ? "pr-16" : undefined}
         accessibilityLabel={props.accessibilityLabel}
         placeholder={props.placeholder}
         value={props.value}
@@ -31,7 +31,7 @@ export function SecretTextInput({ onMount, secret = true, ...props }: SecretText
         onSubmitEditing={(event) => props.onSubmitEditing(event.nativeEvent.text)}
       />
       {secret ? (
-        <View className="absolute right-1.5">
+        <View className="absolute right-1">
           <SecretRevealButton revealed={revealed} onPress={() => setRevealed(!revealed)} />
         </View>
       ) : null}

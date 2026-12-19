@@ -25,7 +25,7 @@ function ChatIndexRouteView() {
   const { authGateState } = Route.useRouteContext();
   const { isReady } = useEnvironments();
 
-  if (authGateState.status === "hosted-static") {
+  if (authGateState.status === "remote-only") {
     if (!isReady) return null;
   }
 

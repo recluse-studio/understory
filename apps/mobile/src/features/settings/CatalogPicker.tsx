@@ -72,7 +72,7 @@ export function CatalogPicker<Entry extends CatalogEntry>({
           editable={!disabled}
           value={query}
           onChangeText={setQuery}
-          className="rounded-lg bg-background px-3 py-2 text-foreground"
+          className="rounded-lg bg-background px-3 py-2 font-mono text-base text-foreground"
         />
       </View>
       {selected && !shown.some((entry) => entry.id === selected.id) ? row(selected) : null}

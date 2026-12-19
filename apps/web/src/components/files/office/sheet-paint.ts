@@ -1,5 +1,6 @@
 // Adapted from opencode (MIT). Copyright (c) 2025 opencode. See LICENSE.opencode.
 import { rangeRect, type CellRange, type GridMeta } from "@betteroffice/xlsx/headless";
+import { MONO_FONT_STACK } from "@undrstrytools/shared/typography";
 import { columnName } from "./sheet-cells";
 import type { SheetFrame, SheetFrameRequest } from "./sheet-protocol";
 
@@ -16,7 +17,7 @@ const colours = {
   selection: "rgba(33, 115, 70, 0.12)",
 };
 
-const font = "11px ui-sans-serif, system-ui, sans-serif";
+const font = `12px ${MONO_FONT_STACK}`;
 
 /** The height of the column headers, in CSS pixels. */
 export const headerHeight = 20;

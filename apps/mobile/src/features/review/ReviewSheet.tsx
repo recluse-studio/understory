@@ -221,7 +221,9 @@ function ReviewSelectionActionBar(props: {
         tintColorClassName="accent-primary-foreground"
         type="monochrome"
       />
-      <Text className="text-base font-undrstry-bold text-primary-foreground">{props.title}</Text>
+      <Text className="font-prose text-base font-undrstry-bold text-primary-foreground">
+        {props.title}
+      </Text>
     </>
   );
 

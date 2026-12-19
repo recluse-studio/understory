@@ -219,7 +219,7 @@ function ClaudeAccountForm({
     return (
       <TextInput
         accessibilityLabel={label}
-        className="rounded-lg border border-border-subtle px-3 py-2 text-base text-foreground"
+        className="rounded-lg border border-border-subtle px-3 py-2 font-mono text-base text-foreground"
         placeholderTextColorClassName="accent-foreground-muted"
         placeholder={placeholder}
         autoCapitalize="none"

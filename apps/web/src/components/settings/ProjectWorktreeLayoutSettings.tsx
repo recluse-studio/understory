@@ -110,7 +110,7 @@ function CheckoutWorktreeLayout({
 
   return (
     <SettingsSection id="project-worktree-layout" title={gt`Worktree layout`}>
-      <p className="px-3 py-2.5 text-xs text-muted-foreground sm:px-4">
+      <p className="px-3 py-2.5 text-xs text-(--poise-mid) selection:bg-(--poise-bone)/15 sm:px-4">
         {policyDenial ?? (
           <T>
             This project's <code>undrstry.json</code> sets up worktree threads with its own

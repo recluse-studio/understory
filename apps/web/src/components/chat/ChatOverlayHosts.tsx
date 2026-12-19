@@ -3,7 +3,6 @@ import type {
   MessageId,
   OrchestrationV2ThreadProjection,
   ScopedThreadRef,
-  ThreadId,
 } from "@undrstrytools/contracts";
 import { rewindFileRestore } from "@undrstrytools/client-runtime/state/thread-repositories";
 import { useAtomValue } from "@effect/atom-react";
@@ -58,32 +57,6 @@ function closeThreadOverlay<T>(atom: ThreadOverlayAtom<T>): void {
 function useThreadOverlay<T>(atom: ThreadOverlayAtom<T>, threadKey: string | null): T | null {
   const entry = useAtomValue(atom);
   return threadKey !== null && entry?.threadKey === threadKey ? entry.value : null;
-}
-
-const pullRequestThreadDialogAtom = makeThreadOverlayAtom<{
-  readonly initialReference: string | null;
-  readonly key: number;
-}>("pull-request-thread-dialog");
-
-export function openPullRequestThreadDialog(threadKey: string, reference?: string): void {
-  appAtomRegistry.set(pullRequestThreadDialogAtom, {
-    threadKey,
-    value: { initialReference: reference ?? null, key: Date.now() },
-  });
-}
-
-export function PullRequestThreadDialogHost(_props: {
-  readonly threadKey: string | null;
-  readonly environmentId: EnvironmentId;
-  readonly threadId: ThreadId;
-  readonly cwd: string | null;
-  readonly onPrepared: (input: {
-    branch: string;
-    worktreePath: string | null;
-    pullRequestUrl: string;
-  }) => Promise<void> | void;
-}) {
-  return null;
 }
 
 const deviceSetupDialogAtom = makeThreadOverlayAtom<true>("device-setup-dialog");

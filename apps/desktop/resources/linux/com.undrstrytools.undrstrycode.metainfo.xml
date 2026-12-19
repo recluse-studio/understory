@@ -26,7 +26,7 @@
   <categories>
     <category>Development</category>
   </categories>
-  <url type="homepage">https://undrstry.codes</url>
-  <url type="bugtracker">https://github.com/pingdotgg/undrstrycode/issues</url>
-  <url type="vcs-browser">https://github.com/pingdotgg/undrstrycode</url>
+  <url type="homepage">https://github.com/recluse-studio/understory</url>
+  <url type="bugtracker">https://github.com/recluse-studio/understory/issues</url>
+  <url type="vcs-browser">https://github.com/recluse-studio/understory</url>
 </component>

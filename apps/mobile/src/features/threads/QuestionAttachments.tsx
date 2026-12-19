@@ -215,7 +215,7 @@ export function QuestionAttachments(props: {
             onInputFocusChange?.(false);
           }}
           placeholder={gt`Or type a custom answer`}
-          className="min-h-[54px] rounded-2xl border border-input-border bg-input px-3.5 py-3 font-sans text-base text-foreground"
+          className="min-h-[54px] rounded-2xl border border-input-border bg-input px-3.5 py-3 font-prose text-base text-foreground"
         />
       </TextInputWrapper>
     </View>

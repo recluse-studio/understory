@@ -10,7 +10,7 @@ import {
 import { msg, part, plural } from "@undrstrytools/shared/en";
 
 import { m, type MessageResolver } from "../i18n/messages.ts";
-import type { WidgetTheme } from "./widgetTheme.ts";
+import type { WidgetTheme } from "@undrstrytools/shared/mobileTheme";
 
 export interface SubscriptionUsageText {
   readonly refresh: string;

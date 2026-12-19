@@ -11,9 +11,6 @@ import { splitsSurrogatePair } from "@undrstrytools/shared/assistantCitations";
 
 /**
  * What the issues page remembers between visits; the selection in the URL is not part of it.
- * `who` and `status` rather than `involvement` and `state`: the router merges every route's
- * search into one type for `navigate`, and sharing the pull-request page's key names would widen
- * its own literal unions with this page's values.
  */
 export interface IssueListPreferences {
   readonly who: IssueInvolvement;
@@ -22,7 +19,6 @@ export interface IssueListPreferences {
   readonly hideProjects?: ReadonlyArray<readonly [EnvironmentId, ProjectId]> | undefined;
   readonly host?: string | undefined;
   readonly q?: string | undefined;
-  /** `label`, `assignee` and `order` for the same reason: the pull-request page has `labels` and `sort`. */
   readonly label?: ReadonlyArray<string> | undefined;
   readonly assignee?: string | undefined;
   readonly order?: "created" | undefined;

@@ -3,7 +3,7 @@ import type { View } from "nitro-ui-renderer/hybrids";
 
 export * from "#nitro/ActivityIndicatorView";
 
-/** The platform's indeterminate spinner in a muted tint, animating while on screen. */
+/** Still progress mark for work without a known percentage. */
 @iOS({ language: "swift", implementation: { className: "HybridActivityIndicatorView" } })
 @Android({ language: "kotlin", implementation: { className: "HybridActivityIndicatorView" } })
 export declare class ActivityIndicatorView extends View {

@@ -72,7 +72,9 @@ export function AssistantCitationSheet(props: {
           <View className="w-1 rounded-full bg-primary" />
           <Text selectable textRole="body" className="min-w-0 flex-1 text-foreground-muted">
             {contextBefore(citation.prefix)}
-            <Text className="font-undrstry-medium text-foreground">{citation.text}</Text>
+            <Text className="font-prose text-base font-undrstry-medium text-foreground">
+              {citation.text}
+            </Text>
             {contextAfter(citation.suffix)}
           </Text>
         </View>
@@ -86,7 +88,7 @@ export function AssistantCitationSheet(props: {
               maxLength={ASSISTANT_CITATION_MAX_COMMENT_LENGTH}
               value={comment}
               onChangeText={setComment}
-              className="min-h-24 px-4 py-3 text-base text-foreground"
+              className="min-h-24 px-4 py-3 font-mono text-base text-foreground"
               style={{ textAlignVertical: "top" }}
             />
             {commentTooLong ? (

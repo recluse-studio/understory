@@ -3,7 +3,7 @@ import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { useRef, type MouseEvent as ReactMouseEvent } from "react";
 
 import { normalizeMarkdownFragmentId } from "~/components/chat/markdownFragments";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { FileMarkdownPreview } from "./FileMarkdownPreview";
 import { selectRenderedContentOnSelectAll } from "./fileSurfaceChrome";
@@ -99,7 +99,7 @@ export function ChunkedMarkdown(props: {
   const awaitingSaved = props.loading && saved !== undefined && saved.index >= items.length;
   const spinner = (
     <div className="flex justify-center py-4">
-      <Spinner size="md" tone="muted" />
+      <BusyMark size="md" tone="muted" />
     </div>
   );
   if (awaitingSaved) return spinner;

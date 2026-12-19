@@ -50,7 +50,7 @@ index 4f57d30cf4068244b6e737486e198e021a1b5325..5b74ecab78876aceefb0cac93c4a74fe
          UIErrorHandler.report(error)
        }
 diff --git a/Sources/NitroUINavigation/HybridNavigationSplit.swift b/Sources/NitroUINavigation/HybridNavigationSplit.swift
-index c226d16550bdb66acfe23c318cd2719a58445beb..e0d725a4b79902038c06b1ae1a98d1cdfa275ac2 100644
+index c226d16550bdb66acfe23c318cd2719a58445beb..cb2ecb962a3e5767b4474a0b8fbbfd8e649c6b3a 100644
 --- a/Sources/NitroUINavigation/HybridNavigationSplit.swift
 +++ b/Sources/NitroUINavigation/HybridNavigationSplit.swift
 @@ -57,6 +57,15 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
@@ -267,7 +267,7 @@ index c226d16550bdb66acfe23c318cd2719a58445beb..e0d725a4b79902038c06b1ae1a98d1cd
      didCloseInspector()
    }
  
-@@ -457,14 +541,199 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
+@@ -457,14 +541,198 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
      }
    }
  
@@ -432,33 +432,32 @@ index c226d16550bdb66acfe23c318cd2719a58445beb..e0d725a4b79902038c06b1ae1a98d1cd
 +    let label =
 +      maximizes ? "Maximize content" : (mode == .secondaryOnly ? "Show sidebar" : "Hide sidebar")
 +    for controller in activeDetails {
++      let previous = sidebarToggleItems.object(forKey: controller)
 +      let item: UIBarButtonItem
-+      if let existing = sidebarToggleItems.object(forKey: controller) {
-+        item = existing
++      if let previous, previous.accessibilityLabel == label {
++        item = previous
 +      } else {
-+        let button = UIBarButtonItem(
-+          image: UIImage(systemName: symbolName),
-+          primaryAction: UIAction { [weak self] _ in
-+            guard let self else { return }
-+            if self.splitController.displayMode == .secondaryOnly {
-+              try? self.showSidebar()
-+            } else {
-+              try? self.hideSidebar()
-+            }
-+          })
-+        if #available(iOS 26.0, *) { button.sharesBackground = false }
++        // UIKit rebuilds the bar from its primary action when the split changes size.
++        let action = UIAction(title: label, image: UIImage(systemName: symbolName)) { [weak self] _ in
++          guard let self else { return }
++          if self.splitController.displayMode == .secondaryOnly {
++            try? self.showSidebar()
++          } else {
++            try? self.hideSidebar()
++          }
++        }
++        item = UIBarButtonItem(primaryAction: action)
++        item.accessibilityLabel = label
++        if #available(iOS 26.0, *) { item.sharesBackground = false }
 +        #if canImport(UIKit, _version: 9127.0.85)
-+        if #available(iOS 27.1, *) { button.axisBehavior = .horizontalOnly }
++        if #available(iOS 27.1, *) { item.axisBehavior = .horizontalOnly }
 +        #endif
-+        sidebarToggleItems.setObject(button, forKey: controller)
-+        item = button
++        sidebarToggleItems.setObject(item, forKey: controller)
 +      }
-+      item.image = UIImage(systemName: symbolName)
-+      item.accessibilityLabel = label
 +      controller.navigationItem.leftItemsSupplementBackButton = true
 +      let current = controller.navigationItem.leftBarButtonItems ?? []
 +      if current.first !== item {
-+        let rest = current.filter { $0 !== item }
++        let rest = current.filter { $0 !== item && $0 !== previous }
 +        controller.navigationItem.leftBarButtonItems = [item] + rest
 +      }
 +    }
@@ -467,7 +466,7 @@ index c226d16550bdb66acfe23c318cd2719a58445beb..e0d725a4b79902038c06b1ae1a98d1cd
    // A layout can be one of several in a row, and React must not change the split in the middle of one.
    private func reportDisplayModeSoon() {
      if reportsDisplayModeSoon { return }
-@@ -477,9 +746,12 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
+@@ -477,9 +745,12 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
    }
  
    private func reportDisplayMode() {

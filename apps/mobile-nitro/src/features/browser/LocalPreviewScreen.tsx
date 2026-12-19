@@ -182,6 +182,7 @@ export function LocalPreviewScreen(props?: { readonly inspector?: LocalPreviewIn
           style={{ background: theme.sheet }}
         >
           <Text
+            font="serif"
             fontSize={17}
             fontWeight="semibold"
             color={theme.foreground}

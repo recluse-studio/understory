@@ -14,7 +14,7 @@ final class HybridUndrstryTerminalView: HybridUndrstryTerminalViewSpec {
   var gestureRecognizers: [any HybridGestureRecognizerSpec] = []
 
   var terminalKey: String = "" { didSet { view.terminalKey = terminalKey } }
-  var fontSize: Double = 10 { didSet { view.fontSize = CGFloat(fontSize) } }
+  var fontSize: Double = 14 { didSet { view.fontSize = CGFloat(fontSize) } }
   var fontFamily: String = "ui-monospace" { didSet { view.fontFamily = fontFamily } }
   var focusRequest: Double = 0 { didSet { view.focusRequest = focusRequest } }
   var readOnly: Bool = false { didSet { view.readOnly = readOnly } }

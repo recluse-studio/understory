@@ -6,14 +6,12 @@ import { T, useGT, useMessages, Var } from "@undrstrytools/client-runtime/en";
 import { ChartNoAxesColumnIcon, ChevronDownIcon } from "lucide-react";
 import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
 import { IssueGlyph } from "../issue/issuePresentation";
-import { PullRequestGlyph } from "../forge/pullRequestIcons";
 import { Button } from "../ui/button";
 import { Menu, MenuCheckboxItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { SettingResetButton, SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
 const NAVIGATION_ENTRY_ICONS = {
-  pullRequests: PullRequestGlyph.pullRequest,
   issues: IssueGlyph.issue,
   usage: ChartNoAxesColumnIcon,
 } as const;
@@ -77,7 +75,10 @@ export function SidebarNavigationSettings() {
                   }
                 >
                   <span className="flex items-center gap-2">
-                    <Icon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+                    <Icon
+                      aria-hidden
+                      className="size-3.5 shrink-0 text-(--poise-mid) selection:bg-(--poise-bone)/15"
+                    />
                     <span>{label}</span>
                   </span>
                 </MenuCheckboxItem>

@@ -33,6 +33,7 @@ import * as DesktopObservability from "./DesktopObservability.ts";
 import * as DesktopPreReadyPlatform from "./DesktopPreReadyPlatform.ts";
 import * as DesktopShutdown from "./DesktopShutdown.ts";
 import * as DesktopServerExposure from "../backend/DesktopServerExposure.ts";
+import * as ElectronTheme from "../electron/ElectronTheme.ts";
 import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
 import * as DesktopShellEnvironment from "../shell/DesktopShellEnvironment.ts";
 import * as DesktopStartupRecovery from "./DesktopStartupRecovery.ts";
@@ -391,7 +392,7 @@ const startup = Effect.gen(function* () {
   const userDataPath = yield* appIdentity.resolveUserDataPath;
   yield* electronApp.setPath("userData", userDataPath);
   yield* logStartupInfo("runtime logging configured", { logDir: environment.logDir });
-  yield* desktopSettings.load;
+  const saved = yield* desktopSettings.load;
 
   if (linuxElectronOptions !== null) {
     const xdgDesktop = yield* LinuxDesktopSessionConfig;
@@ -411,6 +412,17 @@ const startup = Effect.gen(function* () {
     Effect.withSpan("desktop.electron.whenReady"),
     Effect.catchCause((cause) => fatalStartupCause("whenReady", cause)),
   );
+  const nativeTheme = yield* ElectronTheme.ElectronTheme;
+  const initialAppearance =
+    saved.appearance ?? ((yield* nativeTheme.shouldUseDarkColors) ? "dark" : "light");
+  yield* nativeTheme
+    .setSource(initialAppearance)
+    .pipe(Effect.catch((error) => Effect.logWarning("Could not apply startup appearance", error)));
+  if (saved.appearance === undefined) {
+    yield* desktopSettings
+      .setAppearance(initialAppearance)
+      .pipe(Effect.catch((error) => Effect.logWarning("Could not save startup appearance", error)));
+  }
   yield* logStartupInfo("app ready");
   if (environment.platform === "linux") {
     const selectedBackend = yield* safeStorage.selectedStorageBackend;

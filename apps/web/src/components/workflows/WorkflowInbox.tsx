@@ -54,7 +54,7 @@ import { Kbd } from "../ui/kbd";
 import { PullRequestGlyph } from "../forge/pullRequestIcons";
 import { ScrollArea } from "../ui/scroll-area";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { Textarea } from "../ui/textarea";
 import type { WorkflowPaneTab } from "./workflowPane.logic";
 import {
@@ -96,8 +96,6 @@ const workflowReasonsAtom = Atom.family((_environmentId: EnvironmentId) =>
 const EVERY_KIND = "*";
 const EVERY_WORKFLOW = "";
 const SKELETON_ROWS = Array.from({ length: 14 }, (_, index) => index);
-const WORKFLOWS_GUIDE_URL =
-  "https://github.com/pingdotgg/undrstrycode/blob/main/docs/user/workflows.md";
 
 const isEditable = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
@@ -1065,15 +1063,7 @@ export function WorkflowInbox({
               >
                 Definitions
               </button>
-              , or ask an agent to.{" "}
-              <a
-                href={WORKFLOWS_GUIDE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-2 hover:text-foreground"
-              >
-                Read the guide
-              </a>
+              , or ask an agent to.
             </T>
           }
         />
@@ -1524,7 +1514,7 @@ function InboxRowItem({
       {answered !== null ? (
         <CheckIcon aria-hidden className="size-3.5 shrink-0 text-success" />
       ) : pending !== null ? (
-        <Spinner className="size-3.5 shrink-0" />
+        <BusyMark className="size-3.5 shrink-0" />
       ) : (
         <ItemGlyph item={row.item} />
       )}
@@ -1654,7 +1644,7 @@ function InboxPreview({
           </Button>
         ) : null}
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm leading-5 font-semibold break-words">
+          <h2 className="text-base leading-5 font-semibold break-words">
             {run?.title ?? view.title}
           </h2>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
@@ -1777,7 +1767,7 @@ function InboxPreview({
                     <span className="flex w-full items-center gap-2 text-sm font-medium">
                       <Kbd variant="outline">{index + 1}</Kbd>
                       <span className="min-w-0 flex-1 truncate">{choice.value}</span>
-                      {isPending ? <Spinner className="size-3.5" /> : null}
+                      {isPending ? <BusyMark className="size-3.5" /> : null}
                     </span>
                     {choice.description === null ? null : (
                       <span className="line-clamp-2 text-xs text-muted-foreground">

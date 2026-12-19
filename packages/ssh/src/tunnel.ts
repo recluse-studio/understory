@@ -555,7 +555,7 @@ if ! undrstry_runtime_ready; then
     elif command -v wget >/dev/null 2>&1; then wget -q --timeout=30 --tries=1 "$1" -O "$2"
     else printf 'Remote host needs curl or wget to download %s.\\n' "$UNDRSTRY_ARCHIVE" >&2; exit 1
     fi || {
-      printf 'Could not download undrstry %s from %s. If this host cannot reach it, install undrstry %s on it with https://undrstry.codes/install.sh (UNDRSTRYCODE_VERSION=%s; UNDRSTRYCODE_RELEASE_BASE_URL selects a mirror).\\n' "$UNDRSTRY_ARCHIVE_VERSION" "$UNDRSTRY_RELEASE_BASE_URL_SHOWN" "$UNDRSTRY_ARCHIVE_VERSION" "$UNDRSTRY_ARCHIVE_VERSION" >&2
+      printf 'Could not download undrstry %s from %s. Put the matching Understory build on the remote PATH as undrstry or configure a reachable mirror with UNDRSTRYCODE_RELEASE_BASE_URL in the desktop app environment.\\n' "$UNDRSTRY_ARCHIVE_VERSION" "$UNDRSTRY_RELEASE_BASE_URL_SHOWN" >&2
       exit 1
     }
   }

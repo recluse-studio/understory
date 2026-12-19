@@ -22,9 +22,7 @@ export function unknownThreadLinkLabel(
 }
 
 /**
- * Writes each link with its thread's current title, a hosted link as a v2 link. A link `title`
- * cannot resolve becomes plain text, its written label or a neutral one, except a labeled v1
- * link, which may open elsewhere.
+ * Keep explicit links to other computers actionable so the client can offer direct pairing.
  */
 export function relabelThreadLinks(
   markdown: string,
@@ -42,6 +40,10 @@ export function relabelThreadLinks(
         { environmentId: written.environmentId, threadId: ref.threadId },
         current.trim() || text || ref.threadId,
       );
+    }
+    if (written.environmentId !== null && written.environmentId !== messageEnvironmentId) {
+      const environment = written.environmentId;
+      return formatThreadLink(written, text?.trim() || resolve(msg`Thread on ${{ environment }}`));
     }
     if (label !== undefined && written.environmentId === null) return undefined;
     return label?.trim() || unknownThreadLinkLabel(written, messageEnvironmentId, resolve);

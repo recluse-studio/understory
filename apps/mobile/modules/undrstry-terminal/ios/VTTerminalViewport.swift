@@ -25,7 +25,7 @@ final class VTTerminalViewport: UIView {
   private var grid = CGSize.zero
   private var gridScale: CGFloat = 0
   private var cellSize = CGSize(width: 1, height: 1)
-  private var font = UIFont.monospacedSystemFont(ofSize: 10, weight: .regular)
+  private var font = UIFont.monospacedSystemFont(ofSize: 14, weight: .regular)
   // Indexed by bold | italic << 1. Glyph and color caches keep CoreText layout out of the
   // per-cell path; only cells the primary font cannot draw go through NSString.
   private var styledFonts: [UIFont] = []

@@ -836,7 +836,7 @@ function UsageOverview({
         </div>
 
         <div className="flex min-w-0 flex-col gap-3">
-          <h2 className="text-sm font-medium text-foreground">
+          <h2 className="text-base font-medium text-foreground">
             {shownHourly
               ? metric === "tokens"
                 ? gt`Hourly processed tokens`
@@ -862,7 +862,7 @@ function UsageOverview({
       </section>
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-medium text-foreground">
+        <h2 className="text-base font-medium text-foreground">
           <T>Totals</T>
         </h2>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-1 md:grid-cols-5">
@@ -926,7 +926,7 @@ function UsageOverview({
 
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-medium text-foreground">
+          <h2 className="text-base font-medium text-foreground">
             <T>Breakdown</T>
           </h2>
           <ToggleGroup
@@ -1497,7 +1497,7 @@ function UsageSkeleton() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-medium text-foreground">
+        <h2 className="text-base font-medium text-foreground">
           <T>Totals</T>
         </h2>
         <MetricSkeletons
@@ -1521,7 +1521,7 @@ function UsageSkeleton() {
 
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-medium text-foreground">
+          <h2 className="text-base font-medium text-foreground">
             <T>Breakdown</T>
           </h2>
           <Skeleton shape="card" className="h-7 w-28" />

@@ -100,6 +100,8 @@ export default defineConfig({
       },
       outputOptions: { codeSplitting: false },
       entry: ["src/main.ts"],
+      // The UMD entry loads sibling files at runtime, outside the packaged app.
+      alias: { "jsonc-parser": "jsonc-parser/lib/esm/main.js" },
       clean: true,
       deps: {
         alwaysBundle: (id) => !id.startsWith("node:") && !isMainProcessExternal(id),

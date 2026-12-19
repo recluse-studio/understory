@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { Platform } from "react-native";
 
 export function formSheetDetents(initialDetent: number, androidExpandedDetent = 0.92) {
@@ -6,4 +7,4 @@ export function formSheetDetents(initialDetent: number, androidExpandedDetent = 
 }
 
 /** The design book's sheet: 20 px top corners on both platforms. */
-export const SHEET_CORNER_RADIUS = 20;
+export const SHEET_CORNER_RADIUS = WORKSPACE.radius.sheet;

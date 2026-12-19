@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { providerClients } from "@undrstrytools/client-runtime/provider-clients";
 import { runAtomCommand } from "@undrstrytools/client-runtime/state/runtime";
@@ -49,7 +50,11 @@ function Card(props: { readonly children: ReactNode; readonly gap?: number }) {
   return (
     <View
       layout={{ gap: props.gap ?? 12, padding: 16 }}
-      style={{ background: theme.groupedCard, cornerRadius: 24, cornerCurve: "continuous" }}
+      style={{
+        background: theme.groupedCard,
+        cornerRadius: WORKSPACE.radius.panel,
+        cornerCurve: "continuous",
+      }}
     >
       {props.children}
     </View>
@@ -68,7 +73,7 @@ function PillButton(props: {
         if (props.disabled !== true) props.onPress();
       }}
       layout={{
-        minHeight: 36,
+        minHeight: WORKSPACE.touch,
         justifyContent: "center",
         paddingLeft: 14,
         paddingRight: 14,
@@ -204,13 +209,13 @@ export function UsageAccountScreen() {
       ) : (
         <>
           <View layout={{ gap: 8 }}>
-            <Text fontSize={20} fontWeight="bold" color={theme.foreground}>
+            <Text font="serif" fontSize={20} fontWeight="bold" color={theme.foreground}>
               {account.displayName ?? providerClients.get(account.driver)?.label ?? account.driver}
             </Text>
             {account.email ? (
               <Pressable
                 onPress={() => setRevealed((value) => !value)}
-                layout={{ minHeight: 44, justifyContent: "center" }}
+                layout={{ minHeight: WORKSPACE.touch, justifyContent: "center" }}
               >
                 <Text fontSize={14} color={theme.secondary}>
                   {revealed ? account.email : "••••••@••••••"}

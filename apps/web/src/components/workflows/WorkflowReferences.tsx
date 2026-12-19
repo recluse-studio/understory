@@ -133,15 +133,11 @@ export function useOpenReferencePage(
         });
       };
     }
-    const pullRequest = workflowReferencePullRequest(reference);
-    if (pullRequest !== null) {
-      return null;
-    }
     return null;
   };
 }
 
-/** A reference opened beside its run: the Issues or Pull requests page's own view of it. */
+/** A reference opened beside its run: show issue details or link to the source. */
 export function WorkflowReferencePanel({
   environmentId,
   reference,

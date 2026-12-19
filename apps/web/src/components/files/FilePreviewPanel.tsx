@@ -5,7 +5,7 @@ import { msg, T, useGT, useMessages, Var, plural, part } from "@undrstrytools/cl
 import { m, type MessageResolver } from "~/i18n/messages";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import {
   type AssetResource,
   AuthPreviewOperateScope,
@@ -248,7 +248,7 @@ function WorkspaceImagePreview(props: {
     </MediaActions>
   ) : (
     <div className="flex min-h-0 flex-1 items-center justify-center text-muted-foreground">
-      <Spinner size="lg" />
+      <BusyMark size="lg" />
     </div>
   );
 }
@@ -368,7 +368,7 @@ export function WorkspaceBrowserPreview(props: {
   ) {
     return (
       <div className="flex min-h-0 flex-1 items-center justify-center text-muted-foreground">
-        <Spinner size="lg" />
+        <BusyMark size="lg" />
       </div>
     );
   }
@@ -1714,7 +1714,7 @@ function FilePreviewPanelContent({
     if (fileAccess.isPending) {
       return (
         <div className="flex min-h-0 flex-1 items-center justify-center gap-2 text-sm text-muted-foreground">
-          <Spinner className="size-4" />
+          <BusyMark className="size-4" />
           <T>Checking file access...</T>
         </div>
       );
@@ -2010,7 +2010,7 @@ function FilePreviewPanelContent({
             </div>
           ) : relativePath && file.data === null ? (
             <div className="flex min-h-0 flex-1 items-center justify-center text-muted-foreground">
-              <Spinner size="lg" />
+              <BusyMark size="lg" />
             </div>
           ) : relativePath && file.data ? (
             renderMermaid ? (

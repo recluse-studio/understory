@@ -128,7 +128,7 @@ internal class TerminalCanvasView(context: Context) : View(context) {
   private var selectionEndCol = 0
   private var selectionEndRow = 0
 
-  var fontSizeSp: Float = 10f
+  var fontSizeSp: Float = 14f
     set(value) {
       if (field == value) return
       field = value

@@ -6,7 +6,7 @@ import { audioMimeTypeFromExtension } from "@undrstrytools/shared/mediaPreview";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { ContextChip, ContextChipAction, ContextChipLabel } from "../ContextChip";
 import { middleTruncateAttachmentName } from "../composerInlineChip";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 
 export const AudioPreviewUnmountContext = createContext<((audio: HTMLAudioElement) => void) | null>(
   null,
@@ -153,7 +153,7 @@ function AudioChip(props: AudioPreviewProps) {
             });
         }}
       >
-        {loading && props.src ? <Spinner aria-hidden /> : <Icon aria-hidden />}
+        {loading && props.src ? <BusyMark aria-hidden /> : <Icon aria-hidden />}
       </ContextChipAction>
       <ContextChipLabel className={props.variant === "bubble" ? "flex-1" : "max-w-72"}>
         {open ? (

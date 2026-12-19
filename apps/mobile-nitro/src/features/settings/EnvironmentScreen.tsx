@@ -73,6 +73,9 @@ export function EnvironmentScreen() {
     <SettingsPage>
       <GroupedSection title={m(msg("Connection"))}>
         <ConnectionEnvironmentRow
+          onPairDirectly={() =>
+            navigation.push("AddEnvironment", { expectedEnvironmentId: environmentId })
+          }
           presentation={presentation}
           expanded={expanded}
           onToggle={() => setExpanded((value) => !value)}
@@ -85,7 +88,7 @@ export function EnvironmentScreen() {
           onChange={(pinned) => setEnvironmentPinned(environmentId, pinned)}
         />
       </GroupedSection>
-      <RoutesSection environmentId={environmentId} />
+      {!hasRelayRoute(entry) ? <RoutesSection environmentId={environmentId} /> : null}
       {permissionNotice === null ? null : <Note>{permissionNotice}</Note>}
       {version ? (
         <GroupedSection title="Understory">

@@ -110,7 +110,9 @@ function QuestionCard(props: {
           </Text>
         </View>
       )}
-      <Text className="font-undrstry-medium text-base text-foreground">{view.title}</Text>
+      <Text className="font-prose font-undrstry-medium text-base text-foreground">
+        {view.title}
+      </Text>
       {view.body === null ? null : (
         <Text className="text-sm text-foreground-secondary">{plain(view.body)}</Text>
       )}
@@ -318,7 +320,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
     >
       <View className="gap-1 px-1">
         <View className="flex-row items-start gap-3">
-          <Text className="min-w-0 flex-1 font-undrstry-bold text-lg text-foreground">
+          <Text className="font-prose min-w-0 flex-1 font-undrstry-bold text-lg text-foreground">
             {run.title}
           </Text>
           <Text className={cn("font-undrstry-medium text-sm", WORKFLOW_TONE_CLASS[state.tone])}>

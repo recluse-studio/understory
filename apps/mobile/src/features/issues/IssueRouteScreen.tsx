@@ -1,7 +1,6 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { issueEventSentence } from "@undrstrytools/client-runtime/issue-presentation";
-import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 import { createIssueCommentPager } from "@undrstrytools/client-runtime/state/issues";
 import { visibleLinkedThreads } from "@undrstrytools/client-runtime/state/threads";
 import type {
@@ -9,7 +8,6 @@ import type {
   IssueCommentAudience,
   IssueEvent,
   IssueEventReference,
-  IssueLinkedPullRequest,
   IssueReaction,
   IssueState,
   IssueSummary,
@@ -56,7 +54,6 @@ import { PullRequestMarkdown, PullRequestMarkdownRepository } from "../forge/Pul
 import { PullRequestAvatar } from "../forge/PullRequestPresentation";
 import { ReactionPills } from "../forge/PullRequestReactions";
 import { PullRequestSectionHeading } from "../forge/PullRequestSectionHeading";
-import { pullRequestStatus } from "../forge/pullRequestStatus";
 import { usePullRequestConnected } from "../forge/usePullRequestConnected";
 import { IssueCommentComposer } from "./IssueCommentComposer";
 import { issueIdentity, issueParamsKey, issueTarget, type IssueParams } from "./issueParams";
@@ -164,7 +161,7 @@ function IssueIdentity(props: {
         busy={props.busy}
         onMove={props.onMove}
       />
-      <Text selectable className="text-xl font-undrstry-bold leading-7">
+      <Text selectable className="font-prose text-xl font-undrstry-bold leading-7">
         {issue.title}
       </Text>
       <View className="flex-row items-center gap-2">
@@ -243,62 +240,6 @@ function IssueIdentity(props: {
   );
 }
 
-function LinkedPullRequests(props: {
-  readonly params: IssueParams;
-  readonly links: ReadonlyArray<IssueLinkedPullRequest>;
-}) {
-  const gt = useGT();
-  const navigation = useNavigation();
-  // Only a git host's tracker shares its host with the change request it links.
-  const sameHost = sourceControlClients.find(props.params.tracker) !== undefined;
-  return (
-    <View className="gap-2">
-      <PullRequestSectionHeading>
-        <T>Linked pull requests</T>
-      </PullRequestSectionHeading>
-      {props.links.map((link) => {
-        const status = pullRequestStatus(link);
-        return (
-          <Pressable
-            key={`${link.repository}#${link.number}`}
-            accessibilityRole="button"
-            accessibilityLabel={gt`${{ status: status.label }} pull request ${{ number: String(link.number) }}, ${{ title: link.title }}`}
-            onPress={() =>
-              sameHost
-                ? navigation.dispatch(
-                    StackActions.push("PullRequest", {
-                      environmentId: props.params.environmentId,
-                      projectId: props.params.projectId,
-                      repository: link.repository,
-                      number: link.number,
-                      ...(props.params.host ? { host: props.params.host } : {}),
-                    }),
-                  )
-                : void tryOpenExternalUrl(link.url)
-            }
-            className="flex-row items-center gap-2 rounded-2xl bg-grouped-card p-3 active:opacity-70"
-          >
-            <SymbolView name={status.icon} size={15} tintColorClassName={status.tint} />
-            <View className="min-w-0 flex-1">
-              <Text className="text-sm" numberOfLines={2}>
-                {link.title}
-              </Text>
-              <Text className="font-mono text-2xs text-foreground-muted" numberOfLines={1}>
-                {link.repository}#{link.number}
-                {link.closesIssue
-                  ? ` · ${gt({ context: "the pull request closes this issue" })`closes`}`
-                  : ""}
-              </Text>
-            </View>
-            <SymbolView name="chevron.right" size={12} tintColorClassName="accent-icon-muted" />
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
-
-/** The threads this issue is linked to, most recently active first; hidden while there are none. */
 function LinkedThreads(props: { readonly params: IssueParams; readonly host: string }) {
   const gt = useGT();
   const openThread = useOpenThread();
@@ -392,7 +333,7 @@ function IssueCommentCard(props: {
           {relativeTime(comment.createdAt, undefined, messages)}
         </Text>
       </View>
-      <PullRequestMarkdown markdown={comment.body} />
+      <PullRequestMarkdown markdown={comment.body} variant="comment" />
       {comment.reactions !== undefined ? (
         <IssueReactions
           params={props.params}
@@ -418,8 +359,6 @@ function IssueEventRow({
   const sentence = issueEventSentence(event, messages);
   const source = event.reference;
   const at = event.detail === null ? -1 : sentence.indexOf(event.detail);
-  // Only a git host's tracker shares its host with the change request it links.
-  const sameHost = sourceControlClients.find(params.tracker) !== undefined;
   const openSource = (target: IssueEventReference) => {
     const host = params.host ? { host: params.host } : {};
     if (target.kind === "issue") {
@@ -431,16 +370,6 @@ function IssueEventRow({
           ...host,
           scope: target.repository,
           issueKey: String(target.number),
-        }),
-      );
-    } else if (sameHost) {
-      navigation.dispatch(
-        StackActions.push("PullRequest", {
-          environmentId: params.environmentId,
-          projectId: params.projectId,
-          repository: target.repository,
-          number: target.number,
-          ...host,
         }),
       );
     } else {
@@ -748,9 +677,6 @@ function IssueRoute({ params }: { readonly params: IssueParams }) {
                         ) : undefined
                       }
                     />
-                    {detail.linkedPullRequests.length > 0 ? (
-                      <LinkedPullRequests params={params} links={detail.linkedPullRequests} />
-                    ) : null}
                     <LinkedThreads params={params} host={detail.host} />
                     <WorkflowRunsAbout
                       environmentId={issueTarget(params).environmentId}

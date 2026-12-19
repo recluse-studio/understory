@@ -35,7 +35,6 @@ import { ThreadAgentsScreen } from "../features/thread/ThreadAgentsScreen.tsx";
 import { ThreadBackgroundWorkScreen } from "../features/thread/ThreadBackgroundWorkScreen.tsx";
 import { NativeChildWorkSheet } from "../features/thread/NativeChildWorkSheet.tsx";
 import { ThreadHandoffSheet } from "../features/thread/ThreadHandoffSheet.tsx";
-import { ThreadPullRequestsScreen } from "../features/thread/ThreadPullRequestsScreen.tsx";
 import { ThreadScreen } from "../features/thread/ThreadScreen.tsx";
 import { ThreadWorkspaceSheet } from "../features/thread/ThreadWorkspaceSheet.tsx";
 import { WorkflowsScreen } from "../features/workflows/WorkflowsScreen.tsx";
@@ -51,7 +50,7 @@ function StandaloneWorkflowsScreen() {
 }
 const DetailStack = createStackNavigator<DetailRoutes>();
 
-/** Shared detail screens pushed onto any tab stack (Chats, PRs, Issues, and Settings overflow). */
+/** Shared detail screens pushed onto any tab stack (Chats, Issues, and Settings overflow). */
 export function detailScreens(m: MessageResolver) {
   return (
     <>
@@ -202,11 +201,6 @@ export function detailScreens(m: MessageResolver) {
         name="WorkflowStep"
         component={WorkflowStepScreen}
         options={({ route }) => ({ title: route.params.title })}
-      />
-      <DetailStack.Screen
-        name="ThreadPullRequests"
-        component={ThreadPullRequestsScreen}
-        options={{ title: m(msg("Linked pull requests")) }}
       />
       <DetailStack.Screen
         name="ThreadHandoff"

@@ -17,34 +17,14 @@ import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
 import { resolveHostCliCommand } from "./invocation.ts";
 import * as CliService from "./service.ts";
 
-type Route = "connect" | "lan";
-type Routes = Readonly<Record<Route, boolean>>;
-
 /** How other devices reach this machine now. */
 interface Setup {
   readonly service: BootService.BootServiceStatus;
-  /** Null in builds without Undrstry Connect. Off when Undrstry Connect revoked the link. */
-  readonly connect: boolean | null;
-  /** Undrstry Connect revoked the link; `undrstry connect` links again. */
-  readonly connectRevoked: boolean;
   readonly lan: boolean;
   /** An installed service with no UNDRSTRYCODE_LAN or UNDRSTRYCODE_HOST keeps the old default: on. */
   readonly lanFromOldDefault: boolean;
   readonly host: string | undefined;
 }
-
-/**
- * Undrstry Connect is on when this CLI asked for a managed link, or when the desktop or
- * web app made one: that saves the tunnel config but no CLI marker. Revoked is off.
- */
-export const connectEnabled = (link: {
-  readonly cliDesired: boolean;
-  readonly cliMode: "managed" | "publish_only";
-  readonly managedTunnel: boolean;
-  readonly revoked: boolean;
-}) =>
-  // The server starts no tunnel for a CLI publish-only link, even with an old tunnel config.
-  !link.revoked && (link.cliDesired ? link.cliMode === "managed" : link.managedTunnel);
 
 const readSetup = Effect.fn("cli.up.read_setup")(function* () {
   const { baseDir } = yield* ServerConfig.ServerConfig;
@@ -54,54 +34,16 @@ const readSetup = Effect.fn("cli.up.read_setup")(function* () {
   const lan = yield* Config.Boolean("UNDRSTRYCODE_LAN")
     .pipe(Config.option)
     .parse(ConfigProvider.fromEnv({ env: entries }));
-  const connectRevoked = false;
-  const connect: boolean | null = null;
   // Another home's service doesn't read this home's service.env.
   const servesThisHome = service.installed && service.otherBaseDir === undefined;
   return {
     service,
-    connect,
-    connectRevoked,
     lan: Option.getOrElse(lan, () => servesThisHome),
     lanFromOldDefault:
       Option.isNone(lan) && servesThisHome && entries.UNDRSTRYCODE_HOST === undefined,
     host: entries.UNDRSTRYCODE_HOST,
   } satisfies Setup;
 });
-
-/**
- * The routes `undrstry up` starts from. With no route flag it asks about every
- * route, starting a machine with no service from Undrstry Connect. Any route flag
- * means it asks nothing and keeps the routes not named as they are.
- */
-export const planRoutes = (
-  setup: { readonly installed: boolean; readonly connect: boolean | null; readonly lan: boolean },
-  flags: { readonly connect: Option.Option<boolean>; readonly lan: Option.Option<boolean> },
-) => {
-  const ask = Option.isNone(flags.connect) && Option.isNone(flags.lan);
-  const start = {
-    connect: setup.connect === true || (ask && !setup.installed && setup.connect !== null),
-    lan: setup.lan,
-  };
-  return {
-    routes: {
-      connect: Option.getOrElse(flags.connect, () => start.connect),
-      lan: Option.getOrElse(flags.lan, () => start.lan),
-    } satisfies Routes,
-    ask: ask
-      ? (["connect", "lan"] as const).filter((r) => r !== "connect" || setup.connect !== null)
-      : [],
-  };
-};
-
-/** A running service reads UNDRSTRYCODE_LAN and its Undrstry Connect link only when it starts. */
-const needsRestart = (before: Routes, after: Routes) =>
-  after.lan !== before.lan || (after.connect && !before.connect);
-
-const CHOICES = {
-  connect: { title: "Undrstry Connect", description: "Creates a tunnel to control your PC." },
-  lan: { title: "Local network", description: "LAN and tailnet. Pairing code required." },
-} satisfies Record<Route, { readonly title: string; readonly description: string }>;
 
 /** The commands hints name, run with the caller's --base-dir and launcher. */
 const resolveHints = Effect.fn("cli.up.resolve_hints")(function* (baseDir: Option.Option<string>) {
@@ -116,7 +58,6 @@ const resolveHints = Effect.fn("cli.up.resolve_hints")(function* (baseDir: Optio
     pair: yield* command("pair"),
     up: yield* command("up"),
     upNoLan: yield* command("up", ["--no-lan"]),
-    connect: yield* command("connect"),
   };
 });
 type Hints = Effect.Success<ReturnType<typeof resolveHints>>;
@@ -140,18 +81,6 @@ const formatSetup = (setup: Setup, hints: Hints) => {
           ? `installed · undrstry@${service.installedVersion ?? packageJson.version}`
           : "not installed",
     ],
-    ...(setup.connect === null
-      ? []
-      : [
-          [
-            "Undrstry Connect",
-            setup.connect
-              ? "on · your Undrstry account"
-              : setup.connectRevoked
-                ? `off · link revoked. Run \`${hints.connect}\`.`
-                : "off",
-          ] as const,
-        ]),
     [
       "Local network",
       setup.host !== undefined
@@ -177,26 +106,17 @@ const formatSetup = (setup: Setup, hints: Hints) => {
   ].join("\n");
 };
 
-const formatNextSteps = (routes: Routes, serviceInstalled: boolean, hints: Hints) =>
-  [
-    ...(routes.connect
-      ? ["On your other device, sign in to Undrstry Connect with the same account."]
-      : []),
-    ...(routes.lan ? [`Run \`${hints.pair}\`. Use the code on your other device.`] : []),
-    ...(routes.connect || routes.lan
-      ? []
-      : [
-          serviceInstalled
-            ? "Remote access is off. Understory still runs here in the background."
-            : `Remote access is off. Run \`${hints.run}\` to use Understory here.`,
-        ]),
-  ].join("\n");
+const formatNextSteps = (lan: boolean, serviceInstalled: boolean, hints: Hints) => {
+  if (lan) return `Run \`${hints.pair}\`. Use the code on your other device.`;
+  return serviceInstalled
+    ? "Remote access is off. Understory still runs here in the background."
+    : `Remote access is off. Run \`${hints.run}\` to use Understory here.`;
+};
 
 const interactiveTerminal = () => Boolean(process.stdin.isTTY && process.stdout.isTTY);
 
 const setUp = Effect.fn("cli.up")(function* (flags: {
   readonly baseDir: Option.Option<string>;
-  readonly connect: Option.Option<boolean>;
   readonly lan: Option.Option<boolean>;
   readonly yes: boolean;
   readonly headless: boolean;
@@ -216,47 +136,30 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
       baseDir,
     });
   }
-  if (before.connect === null && Option.getOrElse(flags.connect, () => false)) {
-    return yield* new CliError.UserError({
-      cause: "connect",
-      userMessage: "Undrstry Connect is unavailable in this build.",
-    });
-  }
-
-  const current = { connect: before.connect === true, lan: before.lan };
-  const plan = planRoutes({ ...before, installed: before.service.installed }, flags);
   const interactive = !flags.yes && interactiveTerminal();
-  let routes = plan.routes;
-  if (plan.ask.length > 0 && interactive) {
+  let lan = Option.getOrElse(flags.lan, () => before.lan);
+  if (Option.isNone(flags.lan) && interactive) {
     if (before.service.installed)
       yield* Console.log(`Current setup\n${formatSetup(before, hints)}\n`);
     const picked = yield* Prompt.run(
-      Prompt.MultiSelect({
-        message: "Allow connections through:",
-        selectAll: "Select all",
-        selectNone: "Clear all",
-        inverseSelection: "Invert selection",
-        choices: plan.ask.map((route) => ({
-          ...CHOICES[route],
-          value: route,
-          selected: plan.routes[route],
-        })),
+      Prompt.Confirm({
+        message: "Allow paired devices on your local network or tailnet to connect?",
+        initial: lan,
       }),
     ).pipe(Effect.catchTags({ QuitError: () => Effect.succeed(null) }));
     if (picked === null) return yield* Console.log("Nothing changed.");
-    routes = { connect: picked.includes("connect"), lan: picked.includes("lan") };
-  } else if (plan.ask.length > 0 && !flags.yes && !before.service.installed) {
+    lan = picked;
+  } else if (Option.isNone(flags.lan) && !flags.yes && !before.service.installed) {
     return yield* new CliError.UserError({
-      cause: "routes",
-      userMessage: `No terminal. Choose access with ${
-        before.connect === null ? "--lan" : "--connect or --lan"
-      }, or use --yes for the default. See \`undrstry up --help\`.`,
+      cause: "lan",
+      userMessage:
+        "No terminal. Choose --lan or --no-lan, or use --yes to keep the default. See `undrstry up --help`.",
     });
   }
   // Nothing to run in the background, but a route left on still gets turned off.
-  if (!before.service.installed && !routes.connect && !routes.lan) {
-    if (current.lan) yield* CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: "false" });
-    return yield* Console.log(formatNextSteps(routes, false, hints));
+  if (!before.service.installed && !lan) {
+    if (before.lan) yield* CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: "false" });
+    return yield* Console.log(formatNextSteps(lan, false, hints));
   }
   const { installedVersion } = before.service;
   const newer =
@@ -270,7 +173,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
   const restart =
     before.service.installed &&
     (before.service.current || newer) &&
-    (needsRestart(current, routes) || stopped);
+    (before.lan !== lan || stopped);
   // An older or broken service is reinstalled, which restarts it too.
   const update = before.service.installed && !before.service.current && !newer && !stopped;
   if ((restart || update) && interactive && !stopped) {
@@ -285,14 +188,11 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     if (!confirmed) return yield* Console.log("Nothing changed.");
   }
 
-  const unlinkFailed = false;
   const previousLan = (yield* CliService.readServiceEnv(baseDir)).entries.UNDRSTRYCODE_LAN;
   // Also with no service manager: the file records the choice that `undrstry status` shows.
-  yield* CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: String(routes.lan) });
+  yield* CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: String(lan) });
   // When the service step fails, an installed service still runs with the old
   // value, so the file goes back to match it.
-  // A new Undrstry Connect link is undone too, with any tunnel the failed start saved, so a
-  // rerun sees it as a change and restarts. The sign-in stays.
   const restoreServiceEnv = before.service.installed
     ? CliService.writeServiceEnv(baseDir, { UNDRSTRYCODE_LAN: previousLan })
     : Effect.void;
@@ -311,7 +211,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     const { command } = yield* resolveHostCliCommand("serve", [
       ...baseDirArgs,
       // Explicit either way, so a UNDRSTRYCODE_LAN in the shell cannot override the choice.
-      routes.lan ? "--lan" : "--no-lan",
+      lan ? "--lan" : "--no-lan",
     ]);
     yield* Console.log(`${reason} Keep this command running:\n  ${command}`);
     // A host wins over --lan and --no-lan, as it does in service.env.
@@ -322,7 +222,6 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
       );
     }
   });
-  let started = false;
   if (!before.service.supported) {
     yield* printServeCommand("Background service unavailable.");
   } else {
@@ -351,45 +250,27 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
       yield* printServeCommand(`Service setup failed: ${result.failed}`);
     } else if (result.changed) {
       yield* Console.log(CliService.formatServiceChange(result));
-      started = true;
-    } else if (restart || (unlinkFailed && before.service.installed)) {
-      const confirmed =
-        restart ||
-        !interactive ||
-        (yield* Prompt.run(
-          Prompt.Confirm({
-            message:
-              "The running service still has Undrstry Connect on. Restart it? Running agent turns will stop.",
-            initial: true,
-          }),
-        ).pipe(Effect.catchTags({ QuitError: () => Effect.succeed(false) })));
-      if (!confirmed) {
-        const { command } = yield* resolveHostCliCommand("service restart", baseDirArgs);
-        yield* Console.log(`Run \`${command}\` to turn Undrstry Connect off.`);
-      } else {
-        if (!interactive && !stopped) {
-          yield* Console.log("Restarting Understory. Running agent turns will stop.");
-        }
-        const outcome = yield* service.restart.pipe(Effect.tapError(() => rollBack));
-        if (outcome === "queued") {
-          yield* Console.log("Restart queued. This session will disconnect.");
-        }
-        if (outcome === "skipped") {
-          yield* Console.log(
-            "The installed service was not restarted. Run `undrstry service status` to see why.",
-          );
-        }
-        started = outcome === "restarted";
+    } else if (restart) {
+      if (!interactive && !stopped) {
+        yield* Console.log("Restarting Understory. Running agent turns will stop.");
+      }
+      const outcome = yield* service.restart.pipe(Effect.tapError(() => rollBack));
+      if (outcome === "queued") {
+        yield* Console.log("Restart queued. This session will disconnect.");
+      }
+      if (outcome === "skipped") {
+        yield* Console.log(
+          "The installed service was not restarted. Run `undrstry service status` to see why.",
+        );
       }
     }
   }
-  if (started && routes.connect && !current.connect) yield* Effect.succeed({ ok: false as const });
 
   const after = yield* readSetup();
   yield* Console.log(
     // From what took effect: a failed service step can undo a choice.
     `\nThis machine\n${formatSetup(after, hints)}\n\n${formatNextSteps(
-      { connect: after.connect === true, lan: after.lan },
+      after.lan,
       after.service.installed,
       hints,
     )}`,
@@ -398,12 +279,6 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
 
 export const upCommand = Command.make("up", {
   ...projectLocationFlags,
-  connect: Flag.Boolean("connect").pipe(
-    Flag.withDescription(
-      "Allow access through Undrstry Connect with your Undrstry account. Turn off with --no-connect.",
-    ),
-    Flag.optional,
-  ),
   lan: Flag.Boolean("lan").pipe(
     Flag.withDescription(
       "Allow LAN and tailnet connections. Anyone there can reach the port; a pairing code is the only lock. Turn off with --no-lan.",
@@ -412,7 +287,7 @@ export const upCommand = Command.make("up", {
   ),
   yes: Flag.Boolean("yes").pipe(
     Flag.withDescription(
-      "Ask nothing. Keep the access settings; a new machine gets Undrstry Connect. A restart stops running agent turns.",
+      "Keep the current access settings without prompting. New machines keep LAN access off. A restart stops running agent turns.",
     ),
     Flag.withDefault(false),
   ),
@@ -420,14 +295,10 @@ export const upCommand = Command.make("up", {
 }).pipe(
   Command.withShortDescription("Set up remote access and the Understory background service."),
   Command.withDescription(
-    "Set up remote access and the Understory background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
+    "Set up remote access and the Understory background service. Use --lan or --no-lan to choose access directly. Without a terminal, a needed restart runs without asking and stops running agent turns.",
   ),
   Command.withExamples([
     { command: "undrstry up", description: "Choose remote access." },
-    {
-      command: "undrstry up --connect",
-      description: "Turn on Undrstry Connect. Keep other settings.",
-    },
     { command: "undrstry up --lan", description: "Allow LAN access with pairing codes." },
     { command: "undrstry up --no-lan", description: "Stop LAN access." },
     { command: "undrstry up --yes", description: "Take the defaults with no questions." },
@@ -449,18 +320,6 @@ export const upCommand = Command.make("up", {
   ),
 );
 
-export const connectCommand = Command.make("connect", { ...projectLocationFlags }).pipe(
-  Command.withDescription("Undrstry Connect is unavailable in this build."),
-  Command.withHandler(() =>
-    Effect.fail(
-      new CliError.UserError({
-        cause: "connect",
-        userMessage: "Undrstry Connect is unavailable in this build.",
-      }),
-    ),
-  ),
-);
-
 /** `undrstry status --json`, for scripts and agents. */
 const setupJson = (setup: Setup) =>
   JSON.stringify(
@@ -471,8 +330,6 @@ const setupJson = (setup: Setup) =>
         installedVersion: setup.service.installedVersion ?? null,
         otherBaseDir: setup.service.otherBaseDir ?? null,
       },
-      connect:
-        setup.connect === null ? null : { enabled: setup.connect, revoked: setup.connectRevoked },
       lan: {
         enabled: setup.lan,
         inheritedDefault: setup.lanFromOldDefault,
@@ -500,7 +357,6 @@ export const statusCommand = Command.make("status", {
       const config = yield* resolveCliAuthConfig(flags, yield* GlobalFlag.LogLevel, {
         quietLogs: flags.json,
       });
-      // Only what readSetup reads: no database, unlike the Undrstry Connect commands.
       const setup = yield* readSetup().pipe(
         Effect.provide(
           Layer.merge(CliService.layer(config), ServerSecretStore.layer).pipe(

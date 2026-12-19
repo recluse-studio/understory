@@ -183,7 +183,7 @@ private constructor(
       val isSelected = i == active
       child.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp)
       child.setTextColor(if (isSelected) selectedFg else normalFg)
-      child.setTypeface(null, if (isSelected) Typeface.BOLD else Typeface.NORMAL)
+      child.setTypeface(Typeface.MONOSPACE, if (isSelected) Typeface.BOLD else Typeface.NORMAL)
       child.background = if (isSelected) {
         GradientDrawable().apply {
           setColor(selectedBg)

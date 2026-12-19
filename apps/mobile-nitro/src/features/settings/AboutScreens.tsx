@@ -17,8 +17,6 @@ import { clearEnvironmentCaches } from "../../state/clientCache.ts";
 import { environmentCatalog, environmentPresentations } from "../../state/environments.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { ActivityIndicator } from "../../ui/ActivityIndicator.tsx";
-import { Button } from "../../ui/Button.tsx";
-import { useAppearanceTypography } from "../../ui/fonts.ts";
 import { GroupedRow, GroupedSection } from "../../ui/Grouped.tsx";
 import { Icon } from "../../ui/Icon.tsx";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
@@ -26,7 +24,6 @@ import { Pressable } from "../../ui/Pressable.tsx";
 import { ScrollPage } from "../../ui/ScrollPage.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { copyText, hitchRecorder, shareFile } from "../../ui/uikit.ts";
-import { WebView } from "../../ui/WebView.tsx";
 import { ActionRow, ConfirmRow, Note, SettingsPage, TextBlock, ToggleRow } from "./controls.tsx";
 import { formatStartupCrashReport, type StartupCrashRecord } from "./crashLog.logic.ts";
 import { clearStartupCrashRecords, loadStartupCrashRecords } from "./crashLog.ts";
@@ -85,12 +82,6 @@ export function AboutScreen() {
           title={m(msg("Open source licenses"))}
           chevron
           onPress={() => navigation.push("Licenses", undefined)}
-        />
-        <GroupedRow
-          icon="doc.text"
-          title={m(msg("Legal"))}
-          chevron
-          onPress={() => navigation.push("Legal", undefined)}
         />
       </GroupedSection>
       {presentations.size === 0 ? null : (
@@ -289,7 +280,6 @@ export function LicensesScreen() {
 export function LicenseDetailScreen() {
   const m = useMessages();
   const theme = useTheme();
-  const typography = useAppearanceTypography();
   const { entryKey } = useRoute().params as SettingsRoutes["LicenseDetail"];
   const entry = findNitroLicense(NITRO_LICENSES, entryKey);
   const sourceUrl = entry?.source.match(/^https?:\/\//) ? entry.source : null;
@@ -305,7 +295,13 @@ export function LicenseDetailScreen() {
   return (
     <SettingsPage>
       <View layout={{ gap: 6, paddingLeft: 4, paddingRight: 4 }}>
-        <Text fontSize={22} fontWeight="bold" color={theme.foreground} numberOfLines={0}>
+        <Text
+          font="serif"
+          fontSize={22}
+          fontWeight="bold"
+          color={theme.foreground}
+          numberOfLines={0}
+        >
           {entry.name}
         </Text>
         <Text fontSize={15} color={theme.secondary} numberOfLines={0}>
@@ -331,140 +327,12 @@ export function LicenseDetailScreen() {
       </View>
       <GroupedSection>
         <View layout={{ padding: 16 }}>
-          <Text
-            fontSize={13}
-            lineHeight={19}
-            color={theme.foreground}
-            numberOfLines={0}
-            {...(typography.monoFont ? { font: typography.monoFont } : {})}
-          >
+          <Text fontSize={13} lineHeight={19} color={theme.foreground} numberOfLines={0}>
             {entry.noticeText}
           </Text>
         </View>
       </GroupedSection>
     </SettingsPage>
-  );
-}
-
-const LEGAL_URL = "https://undrstry.codes/legal";
-
-// apps/mobile's legal-document-url allow list: the legal index and the pages it links to.
-const LEGAL_DOCUMENT_URLS = [
-  LEGAL_URL,
-  "https://undrstry.codes/privacy-policy",
-  "https://undrstry.codes/terms-of-service",
-  "https://undrstry.codes/security-policy",
-];
-
-function isLegalDocumentUrl(value: string): boolean {
-  if (!URL.canParse(value)) return false;
-  const url = new URL(value);
-  const identity = `${url.origin}${url.pathname.replace(/\/+$/, "") || "/"}`;
-  return LEGAL_DOCUMENT_URLS.includes(identity);
-}
-
-/**
- * apps/mobile's legal web view: the legal pages without scripts, cookies or storage; links that
- * leave them open in the system browser.
- */
-export function LegalScreen() {
-  const theme = useTheme();
-  const m = useMessages();
-  const isAndroid = Platform.OS === "android";
-  const [reloadKey, setReloadKey] = useState(0);
-  const [loaded, setLoaded] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [currentUrl, setCurrentUrl] = useState(LEGAL_URL);
-  return (
-    <View layout={{ flex: 1 }} style={{ background: theme.screen }}>
-      <NavigationBar
-        itemStyle="standard"
-        actions={{
-          items: [
-            {
-              id: "browser",
-              title: isAndroid ? m(msg("Open in Browser")) : m(msg("Open in Safari")),
-              systemImage: isAndroid ? "globe" : "safari",
-            },
-          ],
-          onSelect: () => openUrl(isLegalDocumentUrl(currentUrl) ? currentUrl : LEGAL_URL),
-        }}
-      />
-      {error === null ? (
-        <WebView
-          key={reloadKey}
-          source={{ url: LEGAL_URL }}
-          allowedURLs={LEGAL_DOCUMENT_URLS}
-          opensLinksExternally
-          javaScriptEnabled={false}
-          ephemeral
-          layout={{ flex: 1 }}
-          onLoadEnd={(url) => {
-            setLoaded(true);
-            if (isLegalDocumentUrl(url)) setCurrentUrl(url);
-          }}
-          onLoadError={(status, description) =>
-            setError(
-              status > 0
-                ? m(msg`The server returned status ${{ status }}.`)
-                : description || m(msg("The page could not be loaded.")),
-            )
-          }
-        />
-      ) : (
-        <View
-          layout={{
-            flex: 1,
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 16,
-            paddingLeft: 32,
-            paddingRight: 32,
-          }}
-        >
-          <Icon name="exclamationmark.triangle" size={32} color={theme.iconSubtle} />
-          <View layout={{ alignItems: "center", gap: 8 }}>
-            <Text fontSize={18} fontWeight="bold" color={theme.foreground} textAlign="center">
-              {m(msg("Couldn't load the legal documents"))}
-            </Text>
-            <Text fontSize={14} color={theme.muted} textAlign="center">
-              {error}
-            </Text>
-          </View>
-          <View layout={{ alignItems: "center", gap: 8 }}>
-            <Button
-              label={m(msg("Try Again"))}
-              tone="primary"
-              onPress={() => {
-                setError(null);
-                setLoaded(false);
-                setReloadKey((value) => value + 1);
-              }}
-            />
-            <Button
-              label={m(msg("Open in Browser"))}
-              tone="text"
-              onPress={() => openUrl(LEGAL_URL)}
-            />
-          </View>
-        </View>
-      )}
-      {loaded || error !== null ? null : (
-        <View
-          layout={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <ActivityIndicator />
-        </View>
-      )}
-    </View>
   );
 }
 
@@ -479,7 +347,6 @@ function appIdentity() {
 
 function CrashRow(props: { readonly record: StartupCrashRecord }) {
   const theme = useTheme();
-  const typography = useAppearanceTypography();
   const timestamp = new Date(props.record.timestamp).toLocaleString();
   return (
     <View layout={{ gap: 6, paddingLeft: 18, paddingRight: 18, paddingTop: 12, paddingBottom: 12 }}>
@@ -490,13 +357,7 @@ function CrashRow(props: { readonly record: StartupCrashRecord }) {
         {props.record.description}
       </Text>
       {props.record.frames.length > 0 ? (
-        <Text
-          fontSize={12}
-          lineHeight={17}
-          color={theme.secondary}
-          numberOfLines={4}
-          {...(typography.monoFont ? { font: typography.monoFont } : {})}
-        >
+        <Text fontSize={12} lineHeight={17} color={theme.secondary} numberOfLines={4}>
           {props.record.frames.slice(0, 4).join("\n")}
         </Text>
       ) : null}

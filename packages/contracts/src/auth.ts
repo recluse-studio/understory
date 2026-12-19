@@ -151,7 +151,7 @@ export function sessionHasLegacyPermissions(session: SessionGrantInput): boolean
   );
 }
 
-// Shell and full-access agent scopes already confer access and relay authority.
+// Direct clients can reuse a paired session without any legacy relay grants.
 export const AuthStandardClientScopes = [
   AuthOrchestrationReadScope,
   AuthOrchestrationOperateScope,
@@ -165,14 +165,14 @@ export const AuthStandardClientScopes = [
   AuthSourceControlWriteScope,
   AuthFilesystemReadScope,
   AuthFilesystemWriteScope,
-  AuthRelayReadScope,
   AuthAccessReadScope,
   AuthAccessWriteScope,
-  AuthRelayWriteScope,
 ] as const;
 
 export const AuthAdministrativeClientScopes = [
   ...AuthStandardClientScopes,
+  AuthRelayReadScope,
+  AuthRelayWriteScope,
   AuthRelayConfigureScope,
 ] as const;
 

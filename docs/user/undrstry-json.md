@@ -11,13 +11,10 @@ Settings that `undrstry.json` can declare resolve in this order (first non-inher
 3. **`undrstry.json`** in the repository
 4. **Built-in default**
 
-## Schema reference
-
-Add `"$schema": "https://undrstry.codes/schema/undrstry.json"` for editor autocomplete and validation:
+## Example configuration
 
 ```json
 {
-  "$schema": "https://undrstry.codes/schema/undrstry.json",
   "iconPath": "assets/logo.svg",
   "defaultThreadEnvMode": "worktree",
   "worktreeSubmodules": "top-level",

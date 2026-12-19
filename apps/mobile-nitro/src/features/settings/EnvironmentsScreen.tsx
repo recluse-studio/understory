@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId } from "@undrstrytools/contracts";
 import { Fragment } from "react";
@@ -28,7 +29,7 @@ export function EnvironmentsScreen() {
     <View
       key={key}
       layout={{ overflow: "hidden" }}
-      style={{ background: theme.groupedCard, cornerRadius: 24 }}
+      style={{ background: theme.groupedCard, cornerRadius: WORKSPACE.radius.panel }}
     >
       {items.map((presentation, index) => (
         <Fragment key={presentation.entry.target.environmentId}>
@@ -36,6 +37,11 @@ export function EnvironmentsScreen() {
             <View layout={{ height: 1, marginLeft: 16 }} style={{ background: theme.separator }} />
           )}
           <ConnectionEnvironmentRow
+            onPairDirectly={() =>
+              navigation.push("AddEnvironment", {
+                expectedEnvironmentId: presentation.entry.target.environmentId,
+              })
+            }
             presentation={presentation}
             expanded={false}
             opensDetails
@@ -89,7 +95,7 @@ export function EnvironmentsScreen() {
               paddingTop: 32,
               paddingBottom: 32,
             }}
-            style={{ background: theme.groupedCard, cornerRadius: 24 }}
+            style={{ background: theme.groupedCard, cornerRadius: WORKSPACE.radius.panel }}
           >
             <View
               layout={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}

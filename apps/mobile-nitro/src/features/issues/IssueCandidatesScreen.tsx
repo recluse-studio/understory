@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { msg } from "@undrstrytools/shared/en";
 import type { ReactNode } from "react";
 import { Text, View } from "nitro-ui-renderer";
@@ -33,7 +34,7 @@ function CandidateRow(props: {
           flexDirection: "row",
           alignItems: "center",
           gap: 12,
-          minHeight: 56,
+          minHeight: WORKSPACE.touch,
           paddingLeft: 16,
           paddingRight: 16,
           paddingTop: 8,
@@ -43,6 +44,7 @@ function CandidateRow(props: {
         {candidate.leading}
         <View layout={{ flex: 1, gap: 2 }}>
           <Text
+            font="serif"
             fontSize={16}
             color={props.disabled ? theme.tertiary : theme.foreground}
             numberOfLines={1}

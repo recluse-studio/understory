@@ -9,7 +9,7 @@ import { NativeAppBar } from "./NativeAppBar.android";
 import { IconButton } from "./IconButton";
 import { AndroidAnchoredMenu } from "./AndroidAnchoredMenu.android";
 import { splitAndroidHeaderActions } from "./headerMenu.android";
-import { useScaledTextRole } from "../../features/settings/appearance/useScaledTextRole";
+import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import { useToolbarLayout } from "./useToolbarLayout";
 import { useControlTheme } from "./useControlTheme";
 import { RoutedFormSheetContext } from "./RoutedFormSheetContext";
@@ -51,8 +51,8 @@ export function AndroidScreenHeader(props: {
 }) {
   const gt = useGT();
   const { colors } = useControlTheme();
-  const titleTypography = useScaledTextRole("title");
-  const subtitleTypography = useScaledTextRole("label");
+  const titleTypography = MOBILE_TYPOGRAPHY.title;
+  const subtitleTypography = MOBILE_TYPOGRAPHY.label;
   const inFormSheet = use(RoutedFormSheetContext);
   const { paddingTop, paddingBottom } = useToolbarLayout(props.embedded || inFormSheet);
   const [headerWidth, setHeaderWidth] = useState(0);
@@ -104,7 +104,7 @@ export function AndroidScreenHeader(props: {
               color={colors["--color-header-foreground"]}
               maxLines={1}
               overflow="ellipsis"
-              style={titleTypography}
+              style={{ ...titleTypography, fontFamily: "serif" }}
             >
               {props.title}
             </NativeText>
@@ -114,7 +114,7 @@ export function AndroidScreenHeader(props: {
                 color={colors["--color-header-foreground"]}
                 maxLines={1}
                 overflow="ellipsis"
-                style={titleTypography}
+                style={{ ...titleTypography, fontFamily: "serif" }}
               >
                 {props.title}
               </NativeText>
@@ -123,7 +123,7 @@ export function AndroidScreenHeader(props: {
                   color={colors["--color-foreground-muted"]}
                   maxLines={1}
                   overflow="ellipsis"
-                  style={subtitleTypography}
+                  style={{ ...subtitleTypography, fontFamily: "monospace" }}
                 >
                   {props.subtitle}
                 </NativeText>

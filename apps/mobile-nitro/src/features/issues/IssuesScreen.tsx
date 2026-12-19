@@ -21,7 +21,7 @@ import type {
 import { msg, type Msg } from "@undrstrytools/shared/en";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
 import { Platform } from "nitro-ui-core";
-import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
+import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { createListDataSource, List, type ListRenderers, Text, View } from "nitro-ui-renderer";
 
 import { type MessageResolver, m as mNow, useMessages } from "../../i18n/messages.ts";
@@ -124,7 +124,7 @@ function IssueRow(props: Rows["issue"]) {
             }}
           >
             <Icon name="bubble.left" size={12} color={theme.iconMuted} />
-            <Text fontSize={11} color={theme.secondary}>
+            <Text fontSize={12} color={theme.secondary}>
               {String(entry.commentCount)}
             </Text>
           </View>
@@ -363,7 +363,6 @@ export function IssuesScreen() {
   const filtersNode = (
     <ChipRow>
       <SavedViewsChip
-        list="issue"
         matches={issueViewMatches}
         scope={{ query, state, involvement, sort, labels, assignee }}
         suggestedName={involvement === "assigned" ? m(msg("Issues Assigned to Me")) : ""}
@@ -441,10 +440,7 @@ export function IssuesScreen() {
   );
 
   const splitRole = useSplitRole();
-  const route = useRoute();
-  const selectedSplitDetail = useSelectedSplitDetail(
-    route.name === "IssueList" ? "IssuesTab" : "PullRequests",
-  );
+  const selectedSplitDetail = useSelectedSplitDetail("IssuesTab");
   const selectedIssueKey =
     splitRole === "sidebar" &&
     selectedSplitDetail?.name === "Issue" &&

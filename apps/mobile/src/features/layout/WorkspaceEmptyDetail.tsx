@@ -1,6 +1,6 @@
-import { T, useGT } from "@undrstrytools/client-runtime/en";
+import { useGT } from "@undrstrytools/client-runtime/en";
 import { SymbolView } from "../../components/ui/AppSymbol";
-import { Platform, Pressable, View } from "react-native";
+import { Platform, View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { NewThreadButton } from "../../components/NewThreadButton";
@@ -15,7 +15,6 @@ export function WorkspaceEmptyDetail(props: {
   readonly onAddConnection?: () => void;
 }) {
   const gt = useGT();
-  const pullRequests = props.tab === "pullRequests";
   const issues = props.tab === "issues";
   const settings = props.tab === "settings";
   if (props.tab !== undefined && props.tab !== "settings" && !workspaceUsesColumns(props.tab))
@@ -54,40 +53,20 @@ export function WorkspaceEmptyDetail(props: {
               tintColorClassName="accent-icon-subtle"
               type="hierarchical"
             />
-            <Text className="text-center text-xl font-undrstry-bold">
-              {settings
-                ? gt`Select a setting`
-                : pullRequests
-                  ? gt`Select a pull request`
-                  : issues
-                    ? gt`Select an issue`
-                    : gt`Select a thread`}
+            <Text className="font-prose text-center text-xl font-undrstry-bold">
+              {settings ? gt`Select a setting` : issues ? gt`Select an issue` : gt`Select a thread`}
             </Text>
             <Text className="text-center text-base text-foreground-muted">
               {settings
                 ? gt`Choose a page from the sidebar.`
-                : pullRequests
-                  ? gt`Choose a pull request from the sidebar to review it.`
-                  : issues
-                    ? gt`Choose an issue from the sidebar to read it.`
-                    : Platform.OS === "android"
-                      ? gt`Choose a thread from the sidebar or start a new thread.`
-                      : gt`Choose a thread from the sidebar or start a new task.`}
+                : issues
+                  ? gt`Choose an issue from the sidebar to read it.`
+                  : Platform.OS === "android"
+                    ? gt`Choose a thread from the sidebar or start a new thread.`
+                    : gt`Choose a thread from the sidebar or start a new task.`}
             </Text>
-            {props.onStartNewTask && !pullRequests && !issues && !settings ? (
-              Platform.OS === "android" ? (
-                <NewThreadButton extended className="mt-2" onPress={props.onStartNewTask} />
-              ) : (
-                <Pressable
-                  accessibilityRole="button"
-                  className="mt-2 flex-row items-center gap-2 rounded-full bg-primary px-5 py-3 active:opacity-70"
-                  onPress={props.onStartNewTask}
-                >
-                  <Text className="text-base font-undrstry-bold text-primary-foreground">
-                    <T>New thread</T>
-                  </Text>
-                </Pressable>
-              )
+            {props.onStartNewTask && !issues && !settings ? (
+              <NewThreadButton extended className="mt-2" onPress={props.onStartNewTask} />
             ) : null}
           </View>
         )}

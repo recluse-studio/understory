@@ -17,9 +17,9 @@ describe("workspace root navigation", () => {
     state = workspaceTabsReducer(state, { type: "query", query: "keyboard" });
     state = workspaceTabsReducer(state, { type: "scroll", tab: "threads", offset: 160 });
     state = workspaceTabsReducer(state, { type: "expand" });
-    state = workspaceTabsReducer(state, { type: "select", tab: "pullRequests" });
-    expect(state.tabs.pullRequests.query).toBe("");
-    state = workspaceTabsReducer(state, { type: "scroll", tab: "pullRequests", offset: 240 });
+    state = workspaceTabsReducer(state, { type: "select", tab: "issues" });
+    expect(state.tabs.issues.query).toBe("");
+    state = workspaceTabsReducer(state, { type: "scroll", tab: "issues", offset: 240 });
     state = workspaceTabsReducer(state, { type: "search" });
     state = workspaceTabsReducer(state, { type: "query", query: "navigation" });
     state = workspaceTabsReducer(state, { type: "select", tab: "threads" });
@@ -34,7 +34,7 @@ describe("workspace root navigation", () => {
       scrollOffset: 640,
       searchMode: "resting",
     });
-    expect(state.tabs.pullRequests).toMatchObject({
+    expect(state.tabs.issues).toMatchObject({
       query: "navigation",
       scrollOffset: 240,
       searchMode: "active",
@@ -51,7 +51,9 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("../../settings/appearance/AppearancePreferencesProvider", () => ({
-  useAndroidFloatingTabs: () => mocks.floating,
+  get hasFloatingAndroidTabs() {
+    return mocks.floating;
+  },
 }));
 vi.mock("react-native", () => ({
   BackHandler: {
@@ -80,7 +82,7 @@ vi.mock("../adaptive-workspace-context", () => ({
   useAdaptiveWorkspaceLayout: () => ({ openWorkspaceTab: mocks.openWorkspaceTab }),
 }));
 vi.mock("./navigation-tabs", () => ({
-  useEnabledNavigationTabs: () => ["threads", "pullRequests", "usage"],
+  useEnabledNavigationTabs: () => ["threads", "issues", "usage"],
 }));
 vi.mock("./WorkspaceTabsContext", () => ({
   WorkspaceTabsContext: createContext(null),
@@ -105,11 +107,6 @@ vi.mock("../../../components/ui/useAndroidControlSizing", () => ({
   useAndroidControlSizing: () => ({ fabClearance: 64, scale: 1, fabSize: 56 }),
 }));
 vi.mock("../../home/HomeRouteScreen", () => ({ HomeRouteScreen: () => null }));
-vi.mock("../../pull-requests/PullRequestFilterMenuContext", () => ({
-  PullRequestFilterMenuProvider: ({ children }: { children: ReactNode }) =>
-    createElement("div", null, children),
-}));
-vi.mock("../../pull-requests/PullRequestsScreen", () => ({ PullRequestsScreen: () => null }));
 vi.mock("../../issues/IssuesScreen", () => ({ IssuesScreen: () => null }));
 vi.mock("./ListSearchToolbar.android", () => ({ ListSearchToolbar: () => null }));
 vi.mock("./AndroidWorkspaceNavigation", () => ({
@@ -142,8 +139,8 @@ function pressBack() {
   return [...mocks.backListeners].reverse().some((listener) => listener());
 }
 
-it("Back from the Pulls tab returns to Threads instead of leaving the app", async () => {
-  using _actEnvironment = setup(false, false, selected("pullRequests"));
+it("Back from the Issues tab returns to Threads instead of leaving the app", async () => {
+  using _actEnvironment = setup(false, false, selected("issues"));
   const opened: string[] = [];
   mocks.openWorkspaceTab = (tab) => opened.push(tab);
   const root = createRoot(document.createElement("div"));

@@ -105,13 +105,6 @@ const FADE_OPACITY = 0.55;
 const FADE_STYLE = { opacity: FADE_OPACITY } as const;
 const VISIBLE_ROW_LINES = ["top", "middle", "bottom"] as const;
 
-export interface ThreadRowPrDisplay {
-  readonly icon: string;
-  readonly label: string;
-  readonly color: string;
-  readonly onPress?: () => void;
-}
-
 export interface ThreadRowItemContent {
   /** The row's text colors on its surface; the screen's when absent. */
   readonly tone?: { readonly foreground: string; readonly tertiary: string; readonly time: string };
@@ -135,7 +128,6 @@ export interface ThreadRowItemContent {
   readonly issues: ReadonlyArray<{ readonly displayKey: string }> | undefined;
   /** Makes the linked issue badge a button; the settings preview leaves it inert. */
   readonly issueAction?: (() => void) | undefined;
-  readonly pr: ThreadRowPrDisplay | null;
   readonly environmentLabel: string | null;
   readonly environmentMachine: EnvironmentMachineKind | undefined;
   readonly agents: {
@@ -198,6 +190,7 @@ export function renderThreadRowToken(
     case "title":
       return (
         <Text
+          font="serif"
           fontSize={16}
           lineHeight={TITLE_LINE_HEIGHT}
           fontWeight={content.recede === true ? "regular" : "medium"}
@@ -291,19 +284,6 @@ export function renderThreadRowToken(
           </Text>
         </View>
       );
-    }
-    case "pullRequest": {
-      if (content.pr === null) return null;
-      const pr = content.pr;
-      const badge = (
-        <View layout={INLINE_ROW_LAYOUT}>
-          <Icon name={pr.icon} size={12} color={pr.color} opacity={opacity} />
-          <Text fontSize={13} lineHeight={METADATA_LINE_HEIGHT} color={pr.color} style={dimStyle}>
-            {pr.label}
-          </Text>
-        </View>
-      );
-      return pr.onPress ? <Pressable onPress={pr.onPress}>{badge}</Pressable> : badge;
     }
     case "issues": {
       const issues = content.issues;

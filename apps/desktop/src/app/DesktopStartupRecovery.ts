@@ -1,6 +1,6 @@
-import type { DesktopUpdateState } from "@undrstrytools/contracts";
+import { MONO_FONT_STACK, READING_FONT_STACK } from "@undrstrytools/shared/typography";
+import { APPEARANCE_COLORS, type ThemeAppearance } from "@undrstrytools/shared/themePalettes";
 import * as Effect from "effect/Effect";
-import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import type * as Scope from "effect/Scope";
@@ -19,8 +19,6 @@ import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import * as DesktopObservability from "./DesktopObservability.ts";
 import * as DesktopState from "./DesktopState.ts";
 
-const RELEASES_URL = "https://github.com/pingdotgg/undrstrycode/releases";
-const LAST_STARTED_VERSION_FILE = "desktop-last-started-version";
 // Buttons are plain links to this host; will-navigate cancels them and runs the action.
 const ACTION_ORIGIN = "https://startup-recovery.invalid";
 
@@ -28,42 +26,8 @@ const { logInfo, logWarning } = DesktopObservability.makeComponentLogger(
   "desktop-startup-recovery",
 );
 
-export type StartupRecoveryOffer =
-  | { readonly _tag: "Checking" }
-  | { readonly _tag: "Update"; readonly version: string }
-  | { readonly _tag: "Downloading"; readonly version: string; readonly percent: number | null }
-  | { readonly _tag: "Reinstall"; readonly version: string }
-  | { readonly _tag: "Releases" };
-
-const STARTUP_RECOVERY_ACTIONS = ["update", "reinstall", "releases", "copy", "quit"] as const;
+const STARTUP_RECOVERY_ACTIONS = ["copy", "quit"] as const;
 type StartupRecoveryAction = (typeof STARTUP_RECOVERY_ACTIONS)[number];
-
-/** Prefer a newer build, then the last build that started on this machine, then the releases page. */
-export function resolveStartupRecoveryOffer(
-  update: DesktopUpdateState,
-  lastStartedVersion: string | null,
-): StartupRecoveryOffer {
-  if (update.status === "downloading" && update.availableVersion !== null) {
-    return {
-      _tag: "Downloading",
-      version: update.availableVersion,
-      percent: update.downloadPercent,
-    };
-  }
-  const updateVersion =
-    update.downloadedVersion ?? (update.status === "available" ? update.availableVersion : null);
-  // A version that already failed to apply here would loop through install and relaunch.
-  if (updateVersion !== null && updateVersion !== update.notAppliedVersion) {
-    return { _tag: "Update", version: updateVersion };
-  }
-  if (update.enabled && (update.status === "idle" || update.status === "checking")) {
-    return { _tag: "Checking" };
-  }
-  if (lastStartedVersion !== null && lastStartedVersion !== update.currentVersion) {
-    return { _tag: "Reinstall", version: lastStartedVersion };
-  }
-  return { _tag: "Releases" };
-}
 
 const escapeHtml = (value: string) =>
   value.replace(
@@ -75,72 +39,34 @@ const escapeHtml = (value: string) =>
 const actionLink = (action: StartupRecoveryAction, label: string, primary = false) =>
   `<a class="button${primary ? " primary" : ""}" href="${ACTION_ORIGIN}/${action}">${escapeHtml(label)}</a>`;
 
-function describeOffer(offer: StartupRecoveryOffer): { text: string; action: string } {
-  switch (offer._tag) {
-    case "Checking":
-      return { text: m(msg("Checking for a newer version…")), action: "" };
-    case "Update":
-      return {
-        text: m(msg`Version ${{ version: offer.version }} is available. It can contain a fix.`),
-        action: actionLink("update", m(msg`Update to ${{ version: offer.version }}`), true),
-      };
-    case "Downloading":
-      return {
-        text:
-          offer.percent === null
-            ? m(
-                msg`Downloading ${{ version: offer.version }}. Understory restarts when the download is done.`,
-              )
-            : m(
-                msg`Downloading ${{ version: offer.version }} (${{ percent: String(Math.floor(offer.percent / 10) * 10) }}%). Understory restarts when the download is done.`,
-              ),
-        action: "",
-      };
-    case "Reinstall":
-      return {
-        text: m(
-          msg`Version ${{ version: offer.version }} started correctly on this computer. Download it and install it to go back.`,
-        ),
-        action: actionLink("reinstall", m(msg`Download ${{ version: offer.version }}`), true),
-      };
-    case "Releases":
-      return {
-        text: m(msg("Get a different version from the releases page.")),
-        action: actionLink("releases", m(msg("Open releases")), true),
-      };
-  }
-}
-
 function buildStartupRecoveryHtml(input: {
+  readonly appearance: ThemeAppearance;
   readonly appVersion: string;
   readonly failure: BackendStartupFailure;
-  readonly offer: StartupRecoveryOffer;
   readonly logDir: string;
 }): string {
-  const offer = describeOffer(input.offer);
+  const colors = APPEARANCE_COLORS[input.appearance];
   const output = input.failure.output.trim();
   const title = escapeHtml(m(msg("Understory could not start")));
   return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${title}</title><style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#111;--muted:#666;--line:#ddd;--code:#f4f4f4}
-@media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#fff;--muted:#999;--line:#333;--code:#111}}
+:root{color-scheme:${input.appearance};--bg:${colors.canvas};--fg:${colors.text};--muted:${colors.textMuted};--line:${colors.border};--code:${colors.codeBackground}}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
-body{font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+body{font:max(16px,1rem)/1.5 ${READING_FONT_STACK};padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
 h1{font-size:18px;margin:0}p{margin:0}.muted{color:var(--muted)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.button{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+.button{font:0.875rem/1.5 ${MONO_FONT_STACK};color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
 .button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-pre{flex:1;min-height:60px;margin:0;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:10px;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+pre{flex:1;min-height:60px;margin:0;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:10px;font:max(12px,0.8125rem)/1.4 ${MONO_FONT_STACK};white-space:pre-wrap;word-break:break-word}
 </style></head><body>
 <h1>${title}</h1>
 <p>${escapeHtml(input.failure.reason)}</p>
-<p>${escapeHtml(offer.text)}</p>
-<div class="actions">${offer.action}${actionLink("copy", m(msg("Copy details")))}${actionLink("quit", m(msg({ context: "button, quits the app" })`Quit`))}</div>
+<div class="actions">${actionLink("copy", m(msg("Copy details")), true)}${actionLink("quit", m(msg({ context: "button, quits the app" })`Quit`))}</div>
 <pre>${escapeHtml(output.length > 0 ? output : m(msg("The server wrote no output.")))}</pre>
 <p class="muted">${escapeHtml(m(msg`Version ${{ version: input.appVersion }}. Understory tries again in the background. Logs: ${{ logDir: input.logDir }}`))}</p>
 </body></html>`;
 }
 
-/** Shows a self-contained error window while the primary backend fails to start, so a broken release still opens. */
+/** Keep diagnostics available while the backend retries startup. */
 export const listen: Effect.Effect<
   void,
   never,
@@ -150,7 +76,6 @@ export const listen: Effect.Effect<
   | ElectronShell.ElectronShell
   | ElectronTheme.ElectronTheme
   | ElectronWindow.ElectronWindow
-  | FileSystem.FileSystem
   | Scope.Scope
 > = Effect.gen(function* () {
   const { primaryBackendStartup, quitting } = yield* DesktopState.DesktopState;
@@ -159,55 +84,18 @@ export const listen: Effect.Effect<
   const electronShell = yield* ElectronShell.ElectronShell;
   const electronTheme = yield* ElectronTheme.ElectronTheme;
   const electronWindow = yield* ElectronWindow.ElectronWindow;
-  const fileSystem = yield* FileSystem.FileSystem;
   const runFork = Effect.runForkWith(yield* Effect.context<never>());
-
-  const lastStartedVersionPath = environment.path.join(
-    environment.stateDir,
-    LAST_STARTED_VERSION_FILE,
-  );
-  const lastStartedVersion = yield* fileSystem.readFileString(lastStartedVersionPath).pipe(
-    Effect.map((text) => text.trim() || null),
-    Effect.orElseSucceed(() => null),
-  );
 
   const windowRef = yield* Ref.make(Option.none<Electron.BrowserWindow>());
   // The failure that opened the window; later restarts do not reload its details.
   const failureRef = yield* Ref.make(Option.none<BackendStartupFailure>());
-  const renderedHtmlRef = yield* Ref.make("");
   let backendHasStarted = false;
-  const offer = Effect.succeed<StartupRecoveryOffer>({ _tag: "Releases" });
-
-  const render = Effect.gen(function* () {
-    const window = yield* Ref.get(windowRef);
-    const failure = yield* Ref.get(failureRef);
-    if (Option.isNone(window) || Option.isNone(failure) || window.value.isDestroyed()) return;
-    const html = buildStartupRecoveryHtml({
-      appVersion: environment.appVersion,
-      failure: failure.value,
-      offer: yield* offer,
-      logDir: environment.logDir,
-    });
-    if ((yield* Ref.getAndSet(renderedHtmlRef, html)) === html) return;
-    void window.value.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
-  });
 
   const runAction = Effect.fn("desktop.startupRecovery.runAction")(function* (
     action: StartupRecoveryAction,
   ) {
     yield* logInfo("startup recovery action", { action });
-    const current = yield* offer;
     switch (action) {
-      case "update":
-        return;
-      case "reinstall":
-        if (current._tag === "Reinstall") {
-          yield* electronShell.openExternal(`${RELEASES_URL}/tag/v${current.version}`);
-        }
-        return;
-      case "releases":
-        yield* electronShell.openExternal(RELEASES_URL);
-        return;
       case "copy": {
         const failure = yield* Ref.get(failureRef);
         if (Option.isNone(failure)) return;
@@ -223,7 +111,7 @@ export const listen: Effect.Effect<
   });
 
   const show = Effect.fn("desktop.startupRecovery.show")(
-    function* () {
+    function* (failure: BackendStartupFailure) {
       if (yield* Ref.get(quitting)) return;
       // A visible boot shell still needs recovery if the backend has never started.
       const main = yield* electronWindow.main;
@@ -239,7 +127,7 @@ export const listen: Effect.Effect<
         yield* electronWindow.reveal(existing.value);
         return;
       }
-      const shouldUseDarkColors = yield* electronTheme.shouldUseDarkColors;
+      const appearance = (yield* electronTheme.shouldUseDarkColors) ? "dark" : "light";
       const window = yield* electronWindow.create(
         {
           width: 640,
@@ -249,7 +137,7 @@ export const listen: Effect.Effect<
           show: false,
           title: m(msg("Understory could not start")),
           autoHideMenuBar: true,
-          backgroundColor: shouldUseDarkColors ? "#000000" : "#ffffff",
+          backgroundColor: APPEARANCE_COLORS[appearance].canvas,
           webPreferences: {
             contextIsolation: true,
             nodeIntegration: false,
@@ -269,12 +157,16 @@ export const listen: Effect.Effect<
         if (!window.isDestroyed()) window.show();
       });
       window.once("closed", () => {
-        runFork(
-          Ref.set(windowRef, Option.none()).pipe(Effect.andThen(Ref.set(renderedHtmlRef, ""))),
-        );
+        runFork(Ref.set(windowRef, Option.none()));
       });
       yield* Ref.set(windowRef, Option.some(window));
-      yield* render;
+      const html = buildStartupRecoveryHtml({
+        appearance,
+        appVersion: environment.appVersion,
+        failure,
+        logDir: environment.logDir,
+      });
+      void window.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
       yield* logInfo("startup recovery window shown");
     },
     Effect.catch((error) =>
@@ -300,15 +192,6 @@ export const listen: Effect.Effect<
     },
   );
 
-  const rememberStartedVersion = Effect.gen(function* () {
-    if (lastStartedVersion === environment.appVersion) return;
-    yield* fileSystem.writeFileString(lastStartedVersionPath, environment.appVersion);
-  }).pipe(
-    Effect.catch((error) =>
-      logWarning("could not record the started version", { errorTag: error._tag }),
-    ),
-  );
-
   yield* SubscriptionRef.changes(primaryBackendStartup).pipe(
     Stream.runForEach(
       Effect.fn("desktop.startupRecovery.onStartupChange")(function* (startup) {
@@ -316,7 +199,6 @@ export const listen: Effect.Effect<
           backendHasStarted = true;
           yield* Ref.set(failureRef, Option.none());
           yield* closeWhenMainReady;
-          yield* rememberStartedVersion;
           return;
         }
         if (startup._tag !== "Failing") return;
@@ -325,7 +207,7 @@ export const listen: Effect.Effect<
         yield* Ref.set(failureRef, Option.some(failure));
         // The backend manager already logs each failure's reason.
         yield* logWarning("primary backend failing to start");
-        yield* show();
+        yield* show(failure);
       }),
     ),
     Effect.catchCause((cause) =>
@@ -340,7 +222,7 @@ export const listen: Effect.Effect<
   yield* electronApp.on("activate", () => {
     runFork(
       Ref.get(failureRef).pipe(
-        Effect.flatMap((failure) => (Option.isSome(failure) ? show() : Effect.void)),
+        Effect.flatMap((failure) => (Option.isSome(failure) ? show(failure.value) : Effect.void)),
       ),
     );
   });

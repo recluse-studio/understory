@@ -3,6 +3,7 @@ import {
   type DeviceScreenSize,
 } from "@undrstrytools/client-runtime/device/stream";
 
+import { MONO_FONT_STACK } from "@undrstrytools/shared/typography";
 import type { DeviceStreamConfiguration } from "./device-stream-document";
 
 declare global {
@@ -40,7 +41,7 @@ export function start(configuration: DeviceStreamConfiguration) {
     overflow: "hidden",
     background: colors.background,
     color: colors.foreground,
-    fontFamily: "system-ui",
+    fontFamily: MONO_FONT_STACK,
   });
   const container = document.createElement("div");
   Object.assign(container.style, {

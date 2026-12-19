@@ -35,7 +35,6 @@ import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.TextAttribute
 import android.widget.EditText
 import androidx.annotation.RequiresApi
-import com.facebook.react.common.assets.ReactFontManager
 import expo.modules.kotlin.AppContext
 import expo.modules.kotlin.viewevent.EventDispatcher
 import expo.modules.kotlin.views.ExpoView
@@ -284,12 +283,7 @@ class UndrstryComposerEditorView(context: Context, appContext: AppContext) : Exp
   }
 
   fun setFontFamily(fontFamily: String) {
-    chipTypeface = UndrstryContextChip.typefaceFor(fontFamily)
-    editor.typeface = if (fontFamily.contains("Mono", ignoreCase = true)) {
-      Typeface.MONOSPACE
-    } else {
-      ReactFontManager.getInstance().getTypeface(fontFamily, Typeface.NORMAL, context.assets)
-    }
+    editor.typeface = if (fontFamily == "monospace") Typeface.MONOSPACE else Typeface.SERIF
     applyLineHeight()
     editor.applyPlaceholder()
     applyTokenSpans()
@@ -491,8 +485,6 @@ class UndrstryComposerEditorView(context: Context, appContext: AppContext) : Exp
       x >= minOf(left, right) && x <= maxOf(left, right)
   }
 
-  private var chipTypeface = UndrstryContextChip.typefaceFor("DMSans-Regular")
-
   private fun applyTokenSpans() {
     val editable = editor.text ?: return
     editable.getSpans(
@@ -515,7 +507,6 @@ class UndrstryComposerEditorView(context: Context, appContext: AppContext) : Exp
               tintsIcon = token.tintsIcon
             ),
             fontSize = editor.textSize,
-            chipTypeface = chipTypeface,
             color = UndrstryContextChip.color(token.accent, editor.currentTextColor),
             maximumWidth = (
               editor.width.takeIf {

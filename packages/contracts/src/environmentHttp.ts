@@ -522,44 +522,6 @@ export function formatConnectReachable(
   ].join(" · ");
 }
 
-/** Sections of docs/user/undrstry-connect-troubleshooting.md (GitHub heading anchors). */
-const UNDRSTRY_CONNECT_TROUBLESHOOTING_SECTIONS = [
-  "the-hosts-tunnel-is-offline",
-  "port-7844-is-blocked-on-the-host",
-  "the-tunnel-works-but-undrstry-code-does-not-answer",
-  "the-undrstry-connect-address-does-not-resolve-or-answer",
-  "this-device-cant-reach-undrstry-connect",
-  "sign-in-account-or-link-problems",
-  "the-clock-is-off",
-  "the-host-runs-an-older-undrstry-code",
-  "undrstry-connect-returned-an-error",
-] as const;
-export type UndrstryConnectTroubleshootingSection =
-  (typeof UNDRSTRY_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
-
-/** Clients, the CLI, and server logs link here as "More info". */
-export function undrstryConnectTroubleshootingUrl(
-  section: UndrstryConnectTroubleshootingSection,
-): string {
-  return `https://github.com/pingdotgg/undrstrycode/blob/main/docs/user/undrstry-connect-troubleshooting.md#${section}`;
-}
-
-const REACHABILITY_SECTION = {
-  not_linked: "sign-in-account-or-link-problems",
-  connector_not_running: "the-hosts-tunnel-is-offline",
-  connector_not_ready: "the-hosts-tunnel-is-offline",
-  no_connector: "the-hosts-tunnel-is-offline",
-  edge_unreachable: "port-7844-is-blocked-on-the-host",
-  origin_unreachable: "the-tunnel-works-but-undrstry-code-does-not-answer",
-  unexpected_response: "the-tunnel-works-but-undrstry-code-does-not-answer",
-  dns_failed: "the-undrstry-connect-address-does-not-resolve-or-answer",
-  timeout: "the-undrstry-connect-address-does-not-resolve-or-answer",
-} satisfies Record<EnvironmentConnectReachabilityCause, UndrstryConnectTroubleshootingSection>;
-
-export function connectReachabilityHelpUrl(cause: EnvironmentConnectReachabilityCause): string {
-  return undrstryConnectTroubleshootingUrl(REACHABILITY_SECTION[cause]);
-}
-
 export const EnvironmentCloudLinkStateResult = Schema.Struct({
   linked: Schema.Boolean,
   cloudUserId: Schema.NullOr(Schema.String),

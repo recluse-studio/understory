@@ -246,10 +246,10 @@ public final class UndrstryTerminalView: ExpoView, UITextFieldDelegate, UIEditMe
     }
   }
 
-  var fontSize: CGFloat = 10 {
+  var fontSize: CGFloat = 14 {
     didSet {
       guard oldValue != fontSize else { return }
-      inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 13))
+      inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 16))
       applyConfigInPlace()
     }
   }
@@ -258,7 +258,7 @@ public final class UndrstryTerminalView: ExpoView, UITextFieldDelegate, UIEditMe
   var fontFamily: String = "ui-monospace" {
     didSet {
       guard oldValue != fontFamily else { return }
-      inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 13))
+      inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 16))
       applyConfigInPlace()
     }
   }
@@ -335,7 +335,7 @@ public final class UndrstryTerminalView: ExpoView, UITextFieldDelegate, UIEditMe
     inputField.backgroundColor = UIColor.clear
     inputField.textColor = UIColor.clear
     inputField.tintColor = UIColor.clear
-    inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 13))
+    inputField.font = terminalMonoFont(family: fontFamily, size: max(fontSize, 16))
     inputField.placeholder = ""
     inputField.autocorrectionType = .no
     inputField.autocapitalizationType = .none

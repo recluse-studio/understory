@@ -147,6 +147,7 @@ private final class ModalScreenController: UIViewController, UIAdaptivePresentat
       }
     }
     sheet.detents = detents.isEmpty ? [.large()] : detents
+    sheet.preferredCornerRadius = 20
     sheet.prefersGrabberVisible = true
   }
 

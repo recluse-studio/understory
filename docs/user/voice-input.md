@@ -1,6 +1,6 @@
 # Voice input
 
-Dictate into the composer, citation comments, diff/file annotations, PR comments, and desktop browser annotations. Transcripts land in your draft for review—nothing is sent to an agent until you submit.
+Dictate into the composer, citation comments, diff/file annotations, and desktop browser annotations. Transcripts land in your draft for review—nothing is sent to an agent until you submit.
 
 ## Choose where audio goes
 
@@ -19,7 +19,7 @@ In **Settings → Voice → Transcription**, filter by language, download a mode
 
 ## Dictate and shortcuts
 
-- Press the microphone button or `mod+shift+d` to start/stop (`Esc` discards; max recording length: **5 minutes**).
+- Press the microphone button or `mod+shift+d` to start. Choose **Stop and transcribe** to put the words in your draft, or **Discard voice input** to leave them out. On web and desktop, `Esc` also discards the recording. Record up to **5 minutes**.
 - Configure tap vs. hold behavior in **Settings → Voice → Dictation shortcut** (**Auto**, **Hold**, or **Toggle**), or remap the chord in [Keybindings](./keybindings.md).
 - Pressing **Send** (or Save/Comment/Submit) while recording finishes transcription and submits automatically.
 

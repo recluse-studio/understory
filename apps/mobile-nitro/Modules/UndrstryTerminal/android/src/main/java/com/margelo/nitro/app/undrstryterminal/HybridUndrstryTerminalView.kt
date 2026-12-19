@@ -19,7 +19,7 @@ private constructor(
       terminalView.terminalKey = value
     }
 
-  override var fontSize: Double = 10.0
+  override var fontSize: Double = 14.0
     set(value) {
       if (field == value) return
       field = value

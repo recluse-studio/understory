@@ -97,7 +97,7 @@ class UndrstryTerminalView(context: Context, appContext: AppContext) : ExpoView(
     }
   private var hasPendingBuffer = false
 
-  var fontSize: Float = 10f
+  var fontSize: Float = 14f
     set(value) {
       field = value
       terminalCanvas.fontSizeSp = value
@@ -277,7 +277,7 @@ class UndrstryTerminalView(context: Context, appContext: AppContext) : ExpoView(
     inputView.setHintTextColor(Color.TRANSPARENT)
     inputView.setBackgroundColor(Color.TRANSPARENT)
     inputView.typeface = Typeface.MONOSPACE
-    inputView.textSize = max(fontSize, 13f)
+    inputView.textSize = max(fontSize, 16f)
     inputView.alpha = 0.01f
     inputView.isFocusableInTouchMode = true
     inputView.imeOptions = EditorInfo.IME_ACTION_SEND or

@@ -36,6 +36,7 @@ import { derivePendingBackgroundWork } from "@undrstrytools/shared/orchestration
 import { visibleThreadPullRequests } from "@undrstrytools/shared/threadPullRequests";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
+import * as Equal from "effect/Equal";
 import * as Context from "effect/Context";
 import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
@@ -1037,9 +1038,84 @@ export const interruptThreadTurn = Effect.fn("EnvironmentCommands.interruptThrea
   });
 });
 
+type AnswerCommand = Extract<
+  OrchestrationV2Command,
+  { type: "runtime-request.respond" | "thread.user-input.dismiss" }
+>;
+
+// A lost acknowledgement is not permission to submit an answer a second time.
+// Only the read can run again, even if the connection drops during that read.
+const dispatchAnswer = Effect.fn("EnvironmentCommands.dispatchAnswer")(function* (
+  command: AnswerCommand,
+) {
+  const supervisor = yield* EnvironmentSupervisor.EnvironmentSupervisor;
+  const check = Effect.gen(function* () {
+    const { runtimeRequests } = yield* getProjection(command.threadId, {
+      fields: ["runtimeRequests"],
+    });
+    const original = runtimeRequests.find((request) => request.id === command.requestId);
+    const decision = command.type === "thread.user-input.dismiss" ? "cancel" : command.decision;
+    const feedback = command.type === "runtime-request.respond" ? command.feedback : undefined;
+    const answers =
+      command.type === "runtime-request.respond" && command.answers !== undefined
+        ? Object.fromEntries(
+            Object.entries(command.answers).map(([id, value]) => [
+              id,
+              typeof value === "object" && value !== null && "answers" in value
+                ? value.answers
+                : value,
+            ]),
+          )
+        : undefined;
+    if (
+      original?.status === "resolved" &&
+      original.decision === decision &&
+      original.feedback === feedback &&
+      Equal.equals(original.answers, answers)
+    ) {
+      return { sequence: 0 };
+    }
+    return yield* new EnvironmentRpcUnavailableError({
+      environmentId: supervisor.target.environmentId,
+      ...translatableMessage(
+        original?.status === "pending"
+          ? msg("No answer was recorded. Review the request and try again.")
+          : original === undefined
+            ? msg(
+                "The answer could not be confirmed. Check the original thread before trying again.",
+              )
+            : msg("The request closed with a different outcome. Check the thread."),
+      ),
+    });
+  }).pipe(
+    Effect.timeoutOrElse({
+      duration: MESSAGE_DISPATCH_TIMEOUT,
+      orElse: () =>
+        Effect.fail(
+          new EnvironmentRpcUnavailableError({
+            environmentId: supervisor.target.environmentId,
+            ...translatableMessage(
+              msg("The answer is unconfirmed. Check the connection and the original thread."),
+            ),
+          }),
+        ),
+    }),
+  );
+  let sent = false;
+  return yield* resendAfterSocketLoss(
+    Effect.suspend(() => {
+      if (sent) return check;
+      sent = true;
+      return dispatch(command).pipe(
+        Effect.timeoutOrElse({ duration: MESSAGE_DISPATCH_TIMEOUT, orElse: () => check }),
+      );
+    }),
+  );
+});
+
 export const respondToThreadApproval = Effect.fn("EnvironmentCommands.respondToThreadApproval")(
   function* (input: RespondToThreadApprovalInput) {
-    return yield* dispatch({
+    return yield* dispatchAnswer({
       type: "runtime-request.respond",
       commandId: yield* allocateCommandId(input),
       threadId: input.threadId,
@@ -1052,7 +1128,7 @@ export const respondToThreadApproval = Effect.fn("EnvironmentCommands.respondToT
 
 export const respondToThreadUserInput = Effect.fn("EnvironmentCommands.respondToThreadUserInput")(
   function* (input: RespondToThreadUserInputInput) {
-    return yield* dispatch({
+    return yield* dispatchAnswer({
       type: "runtime-request.respond",
       commandId: yield* allocateCommandId(input),
       threadId: input.threadId,
@@ -1067,7 +1143,7 @@ export const respondToThreadUserInput = Effect.fn("EnvironmentCommands.respondTo
 
 export const dismissThreadUserInput = Effect.fn("EnvironmentCommands.dismissThreadUserInput")(
   function* (input: DismissThreadUserInputInput) {
-    return yield* dispatch({
+    return yield* dispatchAnswer({
       type: "thread.user-input.dismiss",
       commandId: yield* allocateCommandId(input),
       threadId: input.threadId,

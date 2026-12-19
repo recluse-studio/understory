@@ -1,0 +1,10 @@
+/* Only a pending human choice can move. Use the static version while typing. */
+@media (prefers-reduced-motion: no-preference) {
+  .poise-wait {
+    animation: poise-wait var(--poise-breath) var(--poise-breathCurve) infinite;
+  }
+}
+.still .poise-wait,
+.poise-freeze .poise-wait {
+  animation: none;
+}

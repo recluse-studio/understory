@@ -1,5 +1,4 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { resolveChangeRequestLinkTarget } from "@undrstrytools/client-runtime/change-request-links";
 import {
   type AtomCommandResult,
   runAtomCommand,
@@ -37,14 +36,9 @@ import type { DetailRoutes } from "../../../routes.ts";
 import { commandError, formatQueryError } from "../../../state/forge.ts";
 import { useOptionalAtomValue } from "../../../state/optionalAtom.ts";
 import { appAtomRegistry } from "../../../state/registry.ts";
-import {
-  serverEnvironment,
-  readEnvironmentScope,
-  useEnvironmentScope,
-} from "../../../state/server.ts";
+import { readEnvironmentScope, useEnvironmentScope } from "../../../state/server.ts";
 import { workspaceConnections } from "../../../state/threadList.ts";
 import {
-  environmentProjects,
   environmentThreadDetails,
   environmentThreadShells,
   projectAtomOrNone,
@@ -353,7 +347,6 @@ export async function pullThreadBranch(target: ThreadGitTarget): Promise<void> {
 export function runThreadGitAction(
   target: ThreadGitTarget,
   input: GitActionRequestInput & Pick<RunVcsStackedActionInput, "onProgress">,
-  navigation: Navigation,
 ): Promise<GitRunStackedActionResult | null> {
   return mutate(
     target,
@@ -391,7 +384,7 @@ export function runThreadGitAction(
       const { toast } = result.value;
       const prUrl = toast.cta.kind === "open_pr" ? toast.cta.url : undefined;
       showResult(toast.title, toast.description, prUrl, () => {
-        if (prUrl) void openThreadPullRequest(navigation, target, prUrl);
+        if (prUrl) openUrl(prUrl);
       });
       return result;
     },
@@ -438,41 +431,7 @@ export function termKind(status: VcsStatusResult | null): TermKind {
   return singular === "merge request" ? "mr" : singular === "change request" ? "cr" : "pr";
 }
 
-/** Opens a change request in its PR screen when a project here reads it, else in Safari. */
-export function openThreadPullRequest(
-  navigation: Navigation,
-  target: Pick<ThreadGitTarget, "environmentId" | "projectId">,
-  url: string,
-) {
-  const projects = appAtomRegistry.get(environmentProjects.projectsAtom);
-  const link = resolveChangeRequestLinkTarget({
-    url,
-    projects,
-    configLoaded: (environmentId) =>
-      appAtomRegistry.get(serverEnvironment.configValueAtom(environmentId)) !== null,
-    environmentId: target.environmentId,
-    projectId: target.projectId as never,
-    lendHostProject: true,
-  });
-  if (link === null) {
-    openUrl(url);
-    return;
-  }
-  navigation.push("PullRequest", {
-    environmentId: target.environmentId,
-    projectId: link.project.id,
-    repository: link.repository,
-    number: link.number,
-    title: `#${link.number}`,
-    ...(link.host === undefined ? {} : { host: link.host }),
-  });
-}
-
-export function openExistingPullRequest(
-  navigation: Navigation,
-  target: Pick<ThreadGitTarget, "environmentId" | "projectId">,
-  status: VcsStatusResult | null,
-) {
+export function openExistingPullRequest(status: VcsStatusResult | null) {
   const term = termKind(status);
   const url = status?.pr?.state === "open" ? status.pr.url : null;
   if (url === null) {
@@ -486,7 +445,7 @@ export function openExistingPullRequest(
     );
     return;
   }
-  openThreadPullRequest(navigation, target, url);
+  openUrl(url);
 }
 
 function confirmableAction(action: GitActionRequestInput["action"]) {
@@ -529,7 +488,7 @@ export async function runThreadGitActionWithPrompt(
     return;
   }
   returnToThread(navigation, git.target);
-  await runThreadGitAction(git.target, input, navigation);
+  await runThreadGitAction(git.target, input);
 }
 
 /**
@@ -546,15 +505,14 @@ export async function continueDefaultBranchAction(
   if (featureBranch ? !git.canChangeBranch : !git.canWrite) return;
   returnToThread(navigation, git.target);
   if (!featureBranch) {
-    await runThreadGitAction(
-      git.target,
-      { action, ...(expectedBranch !== undefined ? { expectedBranch } : {}) },
-      navigation,
-    );
+    await runThreadGitAction(git.target, {
+      action,
+      ...(expectedBranch !== undefined ? { expectedBranch } : {}),
+    });
     return;
   }
   if (action === "commit_push" || action === "commit_push_pr") {
-    await runThreadGitAction(git.target, { action, featureBranch: true }, navigation);
+    await runThreadGitAction(git.target, { action, featureBranch: true });
     return;
   }
   const branches = await readLocalBranches(git.target);
@@ -564,5 +522,5 @@ export async function continueDefaultBranchAction(
     resolveAutoFeatureBranchName(branches.map((branch) => branch.name)),
   );
   if (created === null) return;
-  await runThreadGitAction(git.target, { action }, navigation);
+  await runThreadGitAction(git.target, { action });
 }

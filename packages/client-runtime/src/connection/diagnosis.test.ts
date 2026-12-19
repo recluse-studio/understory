@@ -46,53 +46,23 @@ const unavailable = (endpointFailure: "tunnel_down" | "origin_unreachable") =>
 const diagnose = (state: SupervisorConnectionState, via: "relay" | "direct" = "relay") =>
   presentConnectionDiagnosis({ hostLabel: "Mac mini", state, via });
 
-const results = (state: SupervisorConnectionState, via?: "relay" | "direct") =>
-  diagnose(state, via)?.hops.map((hop) => `${hop.hop}:${hop.result}`);
-
 describe("presentConnectionDiagnosis", () => {
-  it("tells a working tunnel apart from Understory not answering", () => {
-    expect(diagnose(backoff(unavailable("origin_unreachable")))?.headline).toBe(
-      "Tunnel works, but Understory on Mac mini did not answer",
-    );
-    expect(results(backoff(unavailable("origin_unreachable")), "direct")).toEqual([
-      "device:ok",
-      "relay:ok",
-      "tunnel:ok",
-      "server:failed",
-    ]);
+  it("explains how to replace an old route without offering account sign-in", () => {
+    expect(diagnose(backoff(unavailable("origin_unreachable")))).toMatchObject({
+      headline: "Pair directly with Mac mini",
+      moreInfoUrl: null,
+      hops: [],
+    });
   });
 
-  it("stops at Undrstry Connect when this device cannot reach the relay", () => {
-    const failure = mapManagedRelayError(
-      new ManagedRelayRequestFailedError({
-        action: "connect relay environment",
-        transportFailed: true,
-        cause: new TypeError("Failed to fetch"),
+  it("ignores obsolete health checks when the direct connection works", () => {
+    expect(
+      presentConnectionDiagnosis({
+        hostLabel: "Mac mini",
+        state: AVAILABLE_CONNECTION_STATE,
+        via: "direct",
+        relayStatus: { status: "offline", endpointFailure: "origin_unreachable" },
       }),
-    );
-    expect(diagnose(backoff(failure))?.headline).toBe("This device can't reach Undrstry Connect");
-    expect(results(backoff(failure))).toEqual([
-      "device:ok",
-      "relay:failed",
-      "tunnel:unchecked",
-      "server:unchecked",
-    ]);
-  });
-
-  it("uses the relay health check before any connect attempt fails", () => {
-    const diagnosis = presentConnectionDiagnosis({
-      hostLabel: "Mac mini",
-      state: AVAILABLE_CONNECTION_STATE,
-      via: "relay",
-      relayStatus: { status: "offline", endpointFailure: "tunnel_down", endpointStatus: 530 },
-    });
-    expect(diagnosis?.headline).toBe("Mac mini's tunnel is offline");
-    const origin = presentConnectionDiagnosis({
-      hostLabel: "Mac mini",
-      state: AVAILABLE_CONNECTION_STATE,
-      via: "direct",
-      relayStatus: { status: "offline", endpointFailure: "origin_unreachable" },
-    });
-    expect(origin?.hops.map((hop) => hop.hop)).toEqual(["device", "relay", "tunnel", "server"]);
+    ).toBeNull();
   });
 });

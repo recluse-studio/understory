@@ -108,7 +108,7 @@ export function GitOverviewScreen(props?: { readonly inspector?: GitOverviewInsp
   const press = (item: GitActionMenuItem) => {
     if (item.disabled || target === null) return;
     if (item.kind === "open_pr") {
-      openFromInspector(() => openExistingPullRequest(navigation, target, status));
+      openFromInspector(() => openExistingPullRequest(status));
       return;
     }
     if (!git.canWrite) return;

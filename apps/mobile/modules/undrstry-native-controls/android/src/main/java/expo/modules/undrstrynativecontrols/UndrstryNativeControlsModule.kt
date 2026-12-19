@@ -1,5 +1,6 @@
 package expo.modules.undrstrynativecontrols
 
+import android.app.UiModeManager
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -28,8 +29,16 @@ class UndrstryNativeControlsModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("UndrstryNativeControls")
 
-    // React Native sets this once, at launch, from the system theme rather than the app's.
-    AsyncFunction("setNavigationBarStyle") { light: Boolean ->
+    AsyncFunction("applyWindowAppearance") { light: Boolean ->
+      val context = appContext.reactContext ?: return@AsyncFunction
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        context.getSystemService(UiModeManager::class.java)?.setApplicationNightMode(
+          if (light) UiModeManager.MODE_NIGHT_NO else UiModeManager.MODE_NIGHT_YES,
+        )
+      } else {
+        context.getSharedPreferences("appearance", Context.MODE_PRIVATE)
+          .edit().putBoolean("light", light).apply()
+      }
       // Below Android 10, React Native paints the navigation bar color itself.
       if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return@AsyncFunction
       val window = appContext.currentActivity?.window ?: return@AsyncFunction
@@ -90,38 +99,6 @@ class UndrstryNativeControlsModule : Module() {
         filePreviewPromise?.resolve(null)
         filePreviewPromise = null
       }
-    }
-
-    Function("getShowcasePairingUrl") {
-      appContext.currentActivity?.intent?.getStringExtra("showcasePairingUrl")
-    }
-
-    Function("getShowcaseScene") {
-      val storedScene = appContext.reactContext
-        ?.filesDir
-        ?.resolve("undrstry-showcase-scene")
-        ?.takeIf { it.isFile }
-        ?.readText()
-        ?.trim()
-        ?.takeIf { it.isNotEmpty() }
-      storedScene ?: appContext.currentActivity?.intent?.getStringExtra("showcaseScene")
-    }
-
-    // The palette is fixed for the whole capture, so it only ever arrives as a
-    // launch extra — unlike the scene, which the runner rewrites in place.
-    Function("getShowcaseTheme") {
-      appContext.currentActivity?.intent?.getStringExtra("showcaseTheme")
-    }
-
-    Function("prepareShowcaseCapture") {
-      // Android app data is cleared by the host runner before launch.
-    }
-
-    Function("markShowcaseReady") { scene: String ->
-      appContext.reactContext
-        ?.filesDir
-        ?.resolve("undrstry-showcase-ready")
-        ?.writeText(scene)
     }
   }
 

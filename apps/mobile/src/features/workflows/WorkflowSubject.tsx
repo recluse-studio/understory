@@ -1,7 +1,6 @@
 import {
   workflowReferenceIssue,
   workflowReferenceLabel,
-  workflowReferencePullRequest,
   workflowReferenceThreadId,
 } from "@undrstrytools/client-runtime/workflows";
 import type { EnvironmentId, WorkflowRunSubject } from "@undrstrytools/contracts";
@@ -34,19 +33,6 @@ export function useWorkflowSubjectOpener(environmentId: EnvironmentId) {
             ...(issue.host === undefined ? {} : { host: issue.host }),
             scope: issue.scope,
             issueKey: issue.key,
-          }),
-        );
-    }
-    const pullRequest = workflowReferencePullRequest(subject);
-    if (pullRequest !== null) {
-      return () =>
-        navigation.dispatch(
-          StackActions.push("PullRequest", {
-            environmentId,
-            projectId: pullRequest.projectId,
-            repository: pullRequest.repository,
-            number: pullRequest.number,
-            ...(pullRequest.host === undefined ? {} : { host: pullRequest.host }),
           }),
         );
     }

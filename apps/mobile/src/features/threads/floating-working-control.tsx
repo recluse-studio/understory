@@ -24,7 +24,7 @@ import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../native/native-glass";
 import { BrowserPreviewButton } from "../browser/browser-preview-button";
 import { DevicePreviewButton } from "../devices/device-preview-button";
 import type { FloatingStatusAction, FloatingWorkingStatus } from "./floating-working-status";
-import { ShimmeringWorkContent } from "./thread-work-log";
+import { WorkSummary } from "./thread-work-log";
 
 const CONTROL_HEIGHT = 38.5;
 const CONTROL_GAP = 8;
@@ -511,7 +511,7 @@ function FloatingStatusLabel(props: {
         tintColorClassName="accent-foreground"
         type="monochrome"
       />
-      <ShimmeringWorkContent
+      <WorkSummary
         className="flex-none"
         textClassName="font-undrstry-medium"
         compact

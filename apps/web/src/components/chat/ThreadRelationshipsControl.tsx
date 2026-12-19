@@ -96,7 +96,7 @@ import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { toastManager } from "../ui/toast";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { cn } from "~/lib/utils";
 import {
   THREAD_DETAILS_PANEL_CHEVRON_CLASS,
@@ -1093,7 +1093,7 @@ export function ThreadRelationshipsPanel(props: {
                   onClick={() => void merge()}
                 >
                   {busyAction === "merge" ? (
-                    <Spinner size="xs" />
+                    <BusyMark size="xs" />
                   ) : (
                     <PullRequestGlyph.merged className="size-3" />
                   )}
@@ -1137,7 +1137,7 @@ export function ThreadRelationshipsPanel(props: {
               side="left"
             >
               {stoppingId === threadId ? (
-                <Spinner aria-hidden size="xs" />
+                <BusyMark aria-hidden size="xs" />
               ) : (
                 <SquareIcon aria-hidden className="size-3 fill-current" />
               )}

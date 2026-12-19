@@ -6,7 +6,8 @@ import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { T, useGT } from "@undrstrytools/client-runtime/en";
 import { useEffect, useRef, useState } from "react";
-import { Platform, Pressable, View } from "react-native";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
+import { Pressable, View } from "react-native";
 import { RefreshControl } from "../../components/ui/RefreshControl";
 
 import { AppText as Text } from "../../components/ui/AppText";
@@ -63,22 +64,22 @@ const FileTreeRow = function FileTreeRow(props: {
         props.onPressFile(node.path);
       }}
       className={cn(
-        "mx-2 min-h-[46px] flex-row items-center gap-2 rounded-[12px] px-2 active:bg-subtle android:min-h-[48px]",
-        props.selected && "bg-thread-selected",
+        "mx-3 min-h-touch flex-row items-center gap-2 rounded-md px-3 active:bg-subtle",
+        props.selected && "border-l-4 border-foreground bg-thread-selected",
       )}
-      style={{ paddingLeft: 8 + depth * 18 }}
+      style={{ paddingLeft: WORKSPACE.gutter + depth * WORKSPACE.wideGutter }}
     >
       {node.kind === "directory" ? (
         <SymbolView
           name={props.expanded ? "chevron.down" : "chevron.right"}
-          size={12}
+          size={WORKSPACE.icon}
           tintColorClassName="accent-icon-muted"
           type="monochrome"
         />
       ) : (
-        <View className="w-3" />
+        <View className="w-6" />
       )}
-      <PierreEntryIcon path={node.path} kind={node.kind} size={17} />
+      <PierreEntryIcon path={node.path} kind={node.kind} size={WORKSPACE.icon} />
       <Text
         className={cn(
           "min-w-0 flex-1 text-sm leading-normal",
@@ -232,7 +233,7 @@ export function FileTreeBrowser(props: {
       automaticallyAdjustsScrollIndicatorInsets
       keyboardDismissMode="on-drag"
       keyboardShouldPersistTaps="handled"
-      estimatedItemSize={Platform.OS === "android" ? 48 : 46}
+      estimatedItemSize={WORKSPACE.touch}
       recycleItems
       maintainVisibleContentPosition
       extraData={extraData}

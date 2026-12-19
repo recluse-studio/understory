@@ -94,7 +94,7 @@ export function SourceControlTokenSettings({
     >
       {/* Locked while saving: a successful save clears the draft, which would drop edits made mid-request. */}
       <fieldset disabled={saving} className="contents">
-        <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
+        <p className="max-w-2xl text-xs leading-relaxed text-(--poise-mid) selection:bg-(--poise-bone)/15">
           <T>
             A token saved here is used before{" "}
             <code className="rounded bg-muted px-1 py-px text-2xs">

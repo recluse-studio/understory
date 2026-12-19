@@ -47,8 +47,6 @@ export type NewChatDraft = {
   readonly startFromOrigin: boolean | null;
   /** Tracked repositories the new worktree takes, by path; null leaves the choice to the server. */
   readonly repositories: ReadonlyArray<string> | null;
-  /** A pull request the thread starts from, in its own worktree at the PR's head. */
-  readonly pullRequestReference?: string;
 };
 
 const freshDraft = (previous?: NewChatDraft): NewChatDraft => ({
@@ -96,36 +94,10 @@ export function beginNewChat(): void {
   });
 }
 
-/** Opens a draft on the pull request's project, to run in the PR's worktree. */
-export function beginNewChatFromPullRequest(input: {
-  readonly environmentId: EnvironmentId;
-  readonly projectId: ProjectId;
-  readonly pullRequestReference: string;
-}): NewChatDraft {
-  const draft: NewChatDraft = {
-    ...freshDraft(),
-    environmentId: input.environmentId,
-    projectId: input.projectId,
-    workspaceMode: "worktree",
-    pullRequestReference: input.pullRequestReference,
-  };
-  appAtomRegistry.set(newChatDraftAtom, draft);
-  return draft;
-}
-
 export function updateNewChat(patch: Partial<Omit<NewChatDraft, "threadId">>): void {
   const current = appAtomRegistry.get(newChatDraftAtom);
   if (current === null) return;
-  const { pullRequestReference, ...rest } = current;
-  // A pull request belongs to the project it was opened on.
-  const sameProject =
-    (patch.environmentId === undefined || patch.environmentId === current.environmentId) &&
-    (patch.projectId === undefined || patch.projectId === current.projectId);
-  appAtomRegistry.set(newChatDraftAtom, {
-    ...rest,
-    ...(sameProject && pullRequestReference !== undefined ? { pullRequestReference } : {}),
-    ...patch,
-  });
+  appAtomRegistry.set(newChatDraftAtom, { ...current, ...patch });
 }
 
 export function projectSettingsOf(config: ServerConfig | null, project: EnvironmentProject | null) {
@@ -227,7 +199,6 @@ export async function startNewChat(input: {
   const startFromOrigin =
     input.isGitRepo !== false &&
     (draft.startFromOrigin ?? projectSettingsOf(config, project).newWorktreesStartFromOrigin);
-  // Context chips added to the draft, such as the pull request it starts from.
   const chips = takeReviewComments({ environmentId, threadId: draft.threadId }, text);
   const records = [...(input.mentions?.records ?? []), ...(chips.context?.records ?? [])];
   const title = deriveThreadTitleSeed(
@@ -247,7 +218,6 @@ export async function startNewChat(input: {
     commandId: CommandId.make(randomUUID()),
     text: chips.text,
     ...(records.length > 0 ? { context: { version: 1 as const, records } } : {}),
-    ...(draft.pullRequestReference ? { pullRequestReference: draft.pullRequestReference } : {}),
     attachments: input.attachments,
     title,
     modelSelection,

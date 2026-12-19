@@ -17,7 +17,9 @@ export function mermaidSvgForNative(svg: string, theme: Readonly<Record<string, 
         );
 
   const fontSize = /(\d+(?:\.\d+)?)px/.exec(declared.get("font") ?? "")?.[1] ?? "16";
-  const fontFamily = resolve(declared.get("font-family") ?? "sans-serif").replaceAll('"', "'");
+  const fontFamily = resolve(
+    declared.get("font-family") ?? theme["--pele-font"] ?? "monospace",
+  ).replaceAll('"', "'");
   const root = resolve(rootTag.replace(/\sstyle="[^"]*"/, "")).replace(
     />$/,
     ` font-family="${fontFamily}" font-size="${fontSize}">`,

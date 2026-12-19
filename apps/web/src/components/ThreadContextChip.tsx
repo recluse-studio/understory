@@ -2,6 +2,9 @@ import { scopeProjectRef } from "@undrstrytools/client-runtime/environment";
 import type { ThreadContextRecord, ProjectId } from "@undrstrytools/contracts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
+import { useAtomSet } from "@effect/atom-react";
+import { addEnvironmentPrefillAtom } from "~/state/linkedThreadView";
+import { useEnvironmentIdentities } from "~/state/environments";
 import { useGT } from "@undrstrytools/client-runtime/en";
 
 import { resolveThreadOpenRoute } from "~/lib/sideChatPane";
@@ -23,9 +26,11 @@ export function ThreadContextChip(props: {
 }) {
   const gt = useGT();
   const { environmentId, threadId } = props.record;
+  const saved = useEnvironmentIdentities().some((entry) => entry.environmentId === environmentId);
+  const setPrefill = useAtomSet(addEnvironmentPrefillAtom);
   const shell = useThreadShell({ environmentId, threadId });
   const lookup = useEnvironmentQuery(
-    shell === null && props.projectId === undefined
+    saved && shell === null && props.projectId === undefined
       ? orchestrationEnvironment.threadLinkMetadata({
           environmentId,
           input: { threadIds: [threadId] },
@@ -37,6 +42,28 @@ export function ThreadContextChip(props: {
   const project = useProject(projectId ? scopeProjectRef(environmentId, projectId) : null);
   const title = shell?.title?.trim() || metadata?.title.trim() || props.record.title;
   const navigate = useNavigate();
+  if (!saved) {
+    const label = gt`Connect to ${{ environment: environmentId }}`;
+    return (
+      <ContextChip
+        kind="thread"
+        render={
+          <button
+            type="button"
+            onClick={() => {
+              setPrefill({ environmentId, label: environmentId, host: null });
+              void navigate({ to: "/settings/connections" });
+            }}
+          />
+        }
+        aria-label={label}
+        data-markdown-copy={props.copyMarkdown}
+      >
+        <MessagesSquareIcon />
+        <ContextChipLabel>{label}</ContextChipLabel>
+      </ContextChip>
+    );
+  }
   return (
     <Tooltip>
       <TooltipTrigger

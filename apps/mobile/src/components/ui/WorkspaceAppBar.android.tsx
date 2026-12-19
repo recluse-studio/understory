@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useGT } from "@undrstrytools/client-runtime/en";
 import { Box, Icon, IconButton, RNHostView } from "@expo/ui/jetpack-compose";
 import { semantics, size } from "@expo/ui/jetpack-compose/modifiers";
@@ -23,9 +24,8 @@ import { useToolbarLayout } from "./useToolbarLayout";
 const SEARCH_ICON = require("../../../assets/icons/search.xml");
 const FILTER_ICON = require("../../../assets/icons/filter.xml");
 const FILTER_FILLED_ICON = require("../../../assets/icons/filter-filled.xml");
-// Material TopAppBar: 48dp icon buttons, the last one 4dp from the end.
-const ACTION_SIZE = 48;
-const ACTION_END_INSET = 4;
+const ACTION_SIZE = WORKSPACE.touch;
+const ACTION_END_INSET = WORKSPACE.grid;
 
 export interface WorkspaceAppBarProps {
   readonly title: string;
@@ -159,7 +159,7 @@ function WorkspaceAppBarView(props: WorkspaceAppBarProps) {
           <Pressable
             accessibilityLabel={filter.accessibilityLabel}
             accessibilityRole="button"
-            android_ripple={{ borderless: true, radius: 20 }}
+            android_ripple={{ borderless: true, radius: ACTION_SIZE / 2 }}
             onPress={open}
             style={{ width: ACTION_SIZE, height: ACTION_SIZE }}
           />
@@ -187,11 +187,7 @@ function WorkspaceAppBarView(props: WorkspaceAppBarProps) {
           <NativeAppBar
             title={
               <RNHostView matchContents={{ vertical: true }}>
-                <View
-                  collapsable={false}
-                  className="justify-center"
-                  style={{ height: ACTION_SIZE }}
-                >
+                <View collapsable={false} className="justify-center" style={{ height }}>
                   {props.titleContent ?? (
                     <AppText textRole="title" numberOfLines={1} className="text-header-foreground">
                       {props.title}

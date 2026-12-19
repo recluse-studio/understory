@@ -189,8 +189,6 @@ const applyAnnotationTheme = (
     "--undrstry-border": theme.border,
     "--undrstry-input": theme.input,
     "--undrstry-ring": theme.ring,
-    "--undrstry-font-sans": theme.fontSans,
-    "--undrstry-font-mono": theme.fontMono,
   };
   for (const [name, value] of Object.entries(variables)) {
     host.style.setProperty(name, value);
@@ -529,7 +527,7 @@ function createButton(label: string, title: string): HTMLButtonElement {
 function styleControl(input: HTMLInputElement | HTMLSelectElement): void {
   input.setAttribute("aria-label", input.getAttribute("aria-label") ?? "Style value");
   input.className =
-    "h-7 min-w-0 w-full appearance-none rounded-md border border-input bg-background px-2 font-mono text-xs text-foreground shadow-xs outline-none";
+    "h-7 min-w-0 w-full appearance-none rounded-md border border-input bg-background px-2 font-mono text-base text-foreground shadow-xs outline-none";
 }
 
 function createUnitControl(input: HTMLInputElement): HTMLElement {
@@ -666,7 +664,7 @@ function startAnnotation(
   comment.setAttribute("dir", "auto");
   comment.rows = 1;
   comment.className =
-    "min-h-8 max-h-24 min-w-0 flex-1 resize-none overflow-y-hidden border-0 border-b border-b-transparent bg-transparent px-0 py-1.5 font-sans text-sm leading-5 text-foreground outline-none ring-0 placeholder:text-muted-foreground focus:border-b-primary focus:outline-none focus:ring-0";
+    "min-h-8 max-h-24 min-w-0 flex-1 resize-none overflow-y-hidden border-0 border-b border-b-transparent bg-transparent px-0 py-1.5 font-mono text-base leading-5 text-foreground outline-none ring-0 placeholder:text-muted-foreground focus:border-b-primary focus:outline-none focus:ring-0";
   composerRow.appendChild(comment);
 
   // Recording happens in the application renderer, which owns the microphone consent.
@@ -1180,7 +1178,7 @@ function startAnnotation(
     text.type = "text";
     text.setAttribute("aria-label", `${labelText} value`);
     text.className =
-      "min-w-0 w-full border-0 bg-transparent font-mono text-xs text-foreground outline-none";
+      "min-w-0 w-full border-0 bg-transparent font-mono text-base text-foreground outline-none";
     color.addEventListener("input", () => {
       text.value = color.value;
       setStyleForSelected(property, color.value);

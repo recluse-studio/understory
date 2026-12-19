@@ -224,13 +224,11 @@ function routeAddressKey(route: ConnectionRoute): string | null {
   }
 }
 
-const UNDRSTRY_CONNECT_NAME = "Undrstry Connect";
-
 /** @public */
 export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mFallback): string {
   switch (connectionRouteKind(route)) {
     case "relay":
-      return UNDRSTRY_CONNECT_NAME;
+      return resolve(msg("Direct connection needed"));
     case "loopback":
       return resolve(msg("This device"));
     case "lan":
@@ -421,9 +419,18 @@ export function sendsTokenInClear(
   );
 }
 
+/** Older catalogs may also store addresses that require the retired account credential. */
+export function isDirectRoute(route: ConnectionRoute): boolean {
+  const profile = Option.getOrNull(route.profile);
+  return (
+    route.target._tag !== "RelayConnectionTarget" &&
+    !(profile?._tag === "BearerConnectionProfile" && profile.authorization === "undrstry-connect")
+  );
+}
+
 /** Routes a connect may use: none sends a paired token over plain HTTP it wasn't paired over. */
 export function usableRoutes(entry: ConnectionCatalogEntry): ReadonlyArray<ConnectionRoute> {
-  const routes = connectionRoutes(entry);
+  const routes = connectionRoutes(entry).filter(isDirectRoute);
   return routes.filter((route) => !sendsTokenInClear(routes, route));
 }
 

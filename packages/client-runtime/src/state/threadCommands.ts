@@ -149,6 +149,17 @@ export function createThreadEnvironmentAtoms<R, E>(
     key: ({ environmentId, input }: { environmentId: string; input: { threadId: string } }) =>
       JSON.stringify([environmentId, input.threadId]),
   };
+  // A decision awaiting reconnection must not hold Stop or another request behind it.
+  const decisionConcurrency = {
+    mode: "serial" as const,
+    key: ({
+      environmentId,
+      input,
+    }: {
+      environmentId: string;
+      input: { threadId: string; requestId: string };
+    }) => JSON.stringify([environmentId, input.threadId, input.requestId]),
+  };
   const loadEarlierHistory = Effect.fn("ThreadCommands.loadEarlierHistory")(function* (
     input: LoadEarlierThreadHistoryInput,
   ) {
@@ -441,19 +452,19 @@ export function createThreadEnvironmentAtoms<R, E>(
       label: "environment-data:commands:thread:respond-to-approval",
       execute: respondToThreadApproval,
       scheduler,
-      concurrency,
+      concurrency: decisionConcurrency,
     }),
     respondToUserInput: createEnvironmentCommand(runtime, {
       label: "environment-data:commands:thread:respond-to-user-input",
       execute: respondToThreadUserInput,
       scheduler,
-      concurrency,
+      concurrency: decisionConcurrency,
     }),
     dismissUserInput: createEnvironmentCommand(runtime, {
       label: "environment-data:commands:thread:dismiss-user-input",
       execute: dismissThreadUserInput,
       scheduler,
-      concurrency,
+      concurrency: decisionConcurrency,
     }),
     revertCheckpoint: createEnvironmentCommand(runtime, {
       label: "environment-data:commands:thread:revert-checkpoint",

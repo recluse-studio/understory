@@ -1,7 +1,9 @@
 // Exercise the raw Node HTTP boundary before Effect attaches serving handlers.
 // @effect-diagnostics nodeBuiltinImport:off
+import * as NodeCrypto from "node:crypto";
 import * as NodeHttp from "node:http";
 import * as NodeNet from "node:net";
+import { APPEARANCE_BOOTSTRAP } from "@undrstrytools/shared/appearanceBootstrap";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as Effect from "effect/Effect";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
@@ -197,7 +199,11 @@ describe("rejectRequestsUntilServing", () => {
     );
     const startupHtml = startup.body;
     expect(startupHtml).toContain("Upgrading database (2 of 7)");
-    expect(startupHtml).not.toContain("<script>");
+    expect(startupHtml).not.toContain("alert(1)");
+    const scripts = Array.from(startupHtml.matchAll(/<script>([\s\S]*?)<\/script>/g));
+    expect(scripts.map((match) => match[1])).toEqual([APPEARANCE_BOOTSTRAP]);
+    const digest = NodeCrypto.createHash("sha256").update(APPEARANCE_BOOTSTRAP).digest("base64");
+    expect(startup.headers["content-security-policy"]).toContain(`script-src 'sha256-${digest}'`);
     expect(startup.headers["cache-control"]).toBe("no-store");
     expect(startup.headers["content-security-policy"]).toContain("default-src 'none'");
     progress = { current: 3, total: 7 };

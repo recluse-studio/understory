@@ -248,7 +248,7 @@ private struct ReviewDiffNativeStyle: Equatable {
       fileHeaderCountGap: metric(payload?.fileHeaderCountGap, fallback: 6),
       codeFontSize: metric(payload?.codeFontSize, fallback: 12),
       codeFontWeight: fontWeight(payload?.codeFontWeight, fallback: .bold),
-      lineNumberFontSize: metric(payload?.lineNumberFontSize, fallback: 11),
+      lineNumberFontSize: metric(payload?.lineNumberFontSize, fallback: 12),
       lineNumberFontWeight: fontWeight(payload?.lineNumberFontWeight, fallback: .bold),
       hunkFontSize: metric(payload?.hunkFontSize, fallback: 12),
       hunkFontWeight: fontWeight(payload?.hunkFontWeight, fallback: .bold),
@@ -256,9 +256,9 @@ private struct ReviewDiffNativeStyle: Equatable {
       fileHeaderFontWeight: fontWeight(payload?.fileHeaderFontWeight, fallback: .bold),
       fileHeaderMetaFontSize: metric(payload?.fileHeaderMetaFontSize, fallback: 12),
       fileHeaderMetaFontWeight: fontWeight(payload?.fileHeaderMetaFontWeight, fallback: .bold),
-      fileHeaderSubtextFontSize: metric(payload?.fileHeaderSubtextFontSize, fallback: 11),
+      fileHeaderSubtextFontSize: metric(payload?.fileHeaderSubtextFontSize, fallback: 12),
       fileHeaderSubtextFontWeight: fontWeight(payload?.fileHeaderSubtextFontWeight, fallback: .medium),
-      fileHeaderStatusFontSize: metric(payload?.fileHeaderStatusFontSize, fallback: 10),
+      fileHeaderStatusFontSize: metric(payload?.fileHeaderStatusFontSize, fallback: 12),
       fileHeaderStatusFontWeight: fontWeight(payload?.fileHeaderStatusFontWeight, fallback: .semibold),
       emptyStateFontSize: metric(payload?.emptyStateFontSize, fallback: 13),
       emptyStateFontWeight: fontWeight(payload?.emptyStateFontWeight, fallback: .semibold),
@@ -306,38 +306,38 @@ private struct ReviewDiffNativeStyle: Equatable {
     }
   }
 
-  func applyingOverrides(rowHeight: CGFloat?, contentWidth: CGFloat?) -> ReviewDiffNativeStyle {
+  func applyingOverrides(rowHeight: CGFloat?, contentWidth: CGFloat?, textScale: CGFloat) -> ReviewDiffNativeStyle {
     ReviewDiffNativeStyle(
       wordWrap: wordWrap,
-      rowHeight: rowHeight ?? self.rowHeight,
+      rowHeight: (rowHeight ?? self.rowHeight) * textScale,
       contentWidth: contentWidth ?? self.contentWidth,
       changeBarWidth: changeBarWidth,
-      gutterWidth: gutterWidth,
+      gutterWidth: gutterWidth * textScale,
       codePadding: codePadding,
       textVerticalInset: textVerticalInset,
-      fileHeaderHeight: fileHeaderHeight,
+      fileHeaderHeight: fileHeaderHeight * textScale,
       fileHeaderHorizontalMargin: fileHeaderHorizontalMargin,
       fileHeaderVerticalMargin: fileHeaderVerticalMargin,
       fileHeaderCornerRadius: fileHeaderCornerRadius,
       fileHeaderHorizontalPadding: fileHeaderHorizontalPadding,
-      fileHeaderPathRightPadding: fileHeaderPathRightPadding,
-      fileHeaderCountColumnWidth: fileHeaderCountColumnWidth,
+      fileHeaderPathRightPadding: fileHeaderPathRightPadding * textScale,
+      fileHeaderCountColumnWidth: fileHeaderCountColumnWidth * textScale,
       fileHeaderCountGap: fileHeaderCountGap,
-      codeFontSize: codeFontSize,
+      codeFontSize: codeFontSize * textScale,
       codeFontWeight: codeFontWeight,
-      lineNumberFontSize: lineNumberFontSize,
+      lineNumberFontSize: lineNumberFontSize * textScale,
       lineNumberFontWeight: lineNumberFontWeight,
-      hunkFontSize: hunkFontSize,
+      hunkFontSize: hunkFontSize * textScale,
       hunkFontWeight: hunkFontWeight,
-      fileHeaderFontSize: fileHeaderFontSize,
+      fileHeaderFontSize: fileHeaderFontSize * textScale,
       fileHeaderFontWeight: fileHeaderFontWeight,
-      fileHeaderMetaFontSize: fileHeaderMetaFontSize,
+      fileHeaderMetaFontSize: fileHeaderMetaFontSize * textScale,
       fileHeaderMetaFontWeight: fileHeaderMetaFontWeight,
-      fileHeaderSubtextFontSize: fileHeaderSubtextFontSize,
+      fileHeaderSubtextFontSize: fileHeaderSubtextFontSize * textScale,
       fileHeaderSubtextFontWeight: fileHeaderSubtextFontWeight,
-      fileHeaderStatusFontSize: fileHeaderStatusFontSize,
+      fileHeaderStatusFontSize: fileHeaderStatusFontSize * textScale,
       fileHeaderStatusFontWeight: fileHeaderStatusFontWeight,
-      emptyStateFontSize: emptyStateFontSize,
+      emptyStateFontSize: emptyStateFontSize * textScale,
       emptyStateFontWeight: emptyStateFontWeight,
       codeFontFamily: codeFontFamily,
       uiFontFamily: uiFontFamily
@@ -387,6 +387,11 @@ final class UndrstryReviewDiffView: UIView, UIScrollViewDelegate {
 
   init() {
     super.init(frame: .zero)
+    if #available(iOS 17.0, *) {
+      registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (view: UndrstryReviewDiffView, _: UITraitCollection) in
+        view.applyStyle()
+      }
+    }
 
     clipsToBounds = true
     backgroundColor = contentView.theme.background
@@ -966,7 +971,11 @@ final class UndrstryReviewDiffView: UIView, UIScrollViewDelegate {
     let anchor = contentView.viewportRowAnchor()
     contentView.style = ReviewDiffNativeStyle
       .resolve(stylePayload)
-      .applyingOverrides(rowHeight: rowHeightOverride, contentWidth: contentWidthOverride)
+      .applyingOverrides(
+        rowHeight: rowHeightOverride,
+        contentWidth: contentWidthOverride,
+        textScale: UIFontMetrics.default.scaledValue(for: 1, compatibleWith: traitCollection)
+      )
     updateContentMetrics(rowAnchor: anchor)
   }
 
@@ -3021,7 +3030,7 @@ private func reviewDiffFont(
     ])
     return UIFont(descriptor: descriptor, size: size)
   }
-  return monospaced
+  return monospaced || family == "ui-monospace"
     ? .monospacedSystemFont(ofSize: size, weight: weight)
     : .systemFont(ofSize: size, weight: weight)
 }

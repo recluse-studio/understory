@@ -1,5 +1,4 @@
 import type { RelayEnvironmentStatusResponse } from "@undrstrytools/contracts/relay";
-import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
@@ -169,25 +168,9 @@ export function layerWithOptions(options: ConnectionLayerOptions) {
     Effect.gen(function* () {
       const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
       const platformSource = yield* PlatformConnectionSource.PlatformConnectionSource;
-      yield* watchDiscoveredCompatibility().pipe(Effect.forkScoped);
       yield* registry.start;
-      // Platform environments are applied first, or this machine's own environment, which the
-      // account also lists, would be saved as a Undrstry Connect one. An empty scan is a local backend
-      // that has not answered yet. The wait is bounded so a dead one does not block the rest.
-      const platformApplied = yield* Deferred.make<void>();
-      const markPlatformApplied = Deferred.succeed(platformApplied, undefined);
       yield* platformSource.registrations.pipe(
-        Stream.runForEach((registrations) =>
-          registry
-            .reconcilePlatform(registrations)
-            .pipe(Effect.andThen(registrations.length > 0 ? markPlatformApplied : Effect.void)),
-        ),
-        Effect.ensuring(markPlatformApplied),
-        Effect.forkScoped,
-      );
-      yield* Deferred.await(platformApplied).pipe(
-        Effect.timeoutOption("10 seconds"),
-        Effect.andThen(adoptDiscoveredEnvironments()),
+        Stream.runForEach((registrations) => registry.reconcilePlatform(registrations)),
         Effect.forkScoped,
       );
     }).pipe(Effect.withSpan("clientRuntime.connection.application.start")),

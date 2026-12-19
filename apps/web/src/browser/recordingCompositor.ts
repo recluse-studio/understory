@@ -1,3 +1,4 @@
+import { MONO_FONT_STACK } from "@undrstrytools/shared/typography";
 import type { DesktopPreviewRecordingInput } from "@undrstrytools/contracts";
 
 import { readPreviewAnnotationTheme } from "./annotationTheme";
@@ -184,7 +185,7 @@ class RecordingDecorations {
     const key = this.key;
     if (key && (key.expiresAt === null || now < key.expiresAt)) {
       context.save();
-      context.font = `500 ${26 * scale}px system-ui, sans-serif`;
+      context.font = `500 ${26 * scale}px ${MONO_FONT_STACK}`;
       const badgeWidth = Math.min(
         width - 32 * scale,
         context.measureText(key.label).width + 36 * scale,

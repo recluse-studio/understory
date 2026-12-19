@@ -1,9 +1,7 @@
-import { T, useGT } from "@undrstrytools/client-runtime/en";
-import { Pressable, type StyleProp, type ViewStyle } from "react-native";
+import { useGT } from "@undrstrytools/client-runtime/en";
+import type { StyleProp, ViewStyle } from "react-native";
 
-import { cn } from "../lib/cn";
-import { AppText } from "./ui/AppText";
-import { SymbolView } from "./ui/AppSymbol";
+import { FloatingActionButton } from "./ui/FloatingActionButton";
 
 export function NewThreadButton(props: {
   readonly onPress: () => void;
@@ -14,30 +12,12 @@ export function NewThreadButton(props: {
 }) {
   const gt = useGT();
   return (
-    <Pressable
-      accessibilityLabel={gt`New thread`}
-      accessibilityRole="button"
-      onPress={props.onPress}
-      className={cn(
-        "items-center justify-center bg-primary shadow-lg active:opacity-70",
-        props.extended
-          ? "h-[56px] flex-row gap-[8px] rounded-[16px] px-[16px]"
-          : "size-[80px] rounded-[20px]",
-        props.className,
-      )}
-      style={props.style}
-    >
-      <SymbolView
-        name="square.and.pencil"
-        size={props.extended ? 24 : 28}
-        tintColorClassName="accent-primary-foreground"
-        type="monochrome"
-      />
-      {props.extended && props.expanded !== false ? (
-        <AppText className="text-[16px] font-undrstry-medium text-primary-foreground">
-          <T>New thread</T>
-        </AppText>
-      ) : null}
-    </Pressable>
+    <FloatingActionButton
+      {...props}
+      icon="square.and.pencil"
+      label={gt`New thread`}
+      tone="primary"
+      variant={props.extended ? "extended" : "large"}
+    />
   );
 }

@@ -8,8 +8,6 @@ import type {
   ProjectScript,
   ResolvedKeybindingsConfig,
   ScopedThreadRef,
-  ThreadLinkedPullRequest,
-  ThreadPullRequestLink,
 } from "@undrstrytools/contracts";
 import { scopedThreadKey } from "@undrstrytools/client-runtime/environment";
 import { lazy, Suspense } from "react";
@@ -46,16 +44,6 @@ type RightPanelTerminalProps = Omit<
   "visible" | "threadRef" | "surface"
 >;
 
-interface RightPanelPullRequestProps {
-  readonly capabilityKnown: boolean;
-  readonly supported: boolean;
-  readonly projectId: ProjectId | null;
-  readonly pullRequests: ReadonlyArray<ThreadPullRequestLink>;
-  readonly linkedPullRequest: ThreadLinkedPullRequest | null;
-  readonly branchPullRequest: ThreadLinkedPullRequest | null | undefined;
-  readonly onBack: (() => void) | undefined;
-}
-
 interface RightPanelFileProps {
   readonly onAttachFile?: ((readFile: () => Promise<File>) => Promise<void>) | undefined;
   readonly projectId?: ProjectId | undefined;
@@ -86,7 +74,7 @@ export function RightPanelSurfaceContent(props: {
   ) => void;
   readonly onCloseSurface: (surface: RightPanelSurface) => void;
   readonly terminal: RightPanelTerminalProps;
-  readonly pullRequest: RightPanelPullRequestProps;
+  readonly capabilitiesKnown: boolean;
   readonly issuesSupported: boolean;
   readonly files: RightPanelFileProps;
   readonly sideChatParentPanel: SideChatParentPanel;
@@ -129,26 +117,8 @@ export function RightPanelSurfaceContent(props: {
           />
         </Suspense>
       );
-    case "pull-request": {
-      const pullRequest = props.pullRequest;
-      if (!pullRequest.capabilityKnown) return <PullRequestDetailGhost />;
-      if (!pullRequest.supported) {
-        return (
-          <PullRequestsUnavailableState
-            title={gt`Pull requests unavailable`}
-            error={gt`Update this environment's Understory server to browse pull requests.`}
-          />
-        );
-      }
-      return (
-        <PullRequestsUnavailableState
-          title={gt`Pull requests unavailable`}
-          error={gt`Pull request workbench has been removed.`}
-        />
-      );
-    }
     case "issue":
-      if (!props.pullRequest.capabilityKnown) return <PullRequestDetailGhost />;
+      if (!props.capabilitiesKnown) return <PullRequestDetailGhost />;
       if (!props.issuesSupported) {
         return (
           <PullRequestsUnavailableState
@@ -171,17 +141,6 @@ export function RightPanelSurfaceContent(props: {
             key: surface.key,
           }}
           threadRef={threadRef}
-          onSelectPullRequest={(reference) => {
-            useRightPanelStore.getState().openPullRequest(threadRef, {
-              ...(surface.environmentId === undefined
-                ? {}
-                : { environmentId: surface.environmentId }),
-              projectId: reference.projectId,
-              repository: reference.repository,
-              number: reference.number,
-              ...(reference.host ? { host: reference.host } : {}),
-            });
-          }}
           onSelectIssue={({ host, ...reference }) => {
             useRightPanelStore.getState().openIssue(threadRef, {
               ...(surface.environmentId === undefined
@@ -193,8 +152,6 @@ export function RightPanelSurfaceContent(props: {
           }}
         />
       );
-    case "pull-requests":
-      return null;
     case "thread":
       // Not lazy: revealing a suspended tiptap editor tears down its view and crashes the composer.
       return (

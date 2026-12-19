@@ -192,6 +192,7 @@ export function ComposerPermissionsSection(props: {
 }
 
 export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryActions(props: {
+  approvalNotice?: string | null;
   children?: React.ReactNode;
   compact: boolean;
   canOperateThread: boolean;
@@ -231,6 +232,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
     <>
       <ComposerPrimaryActions
         compact={props.compact}
+        approvalNotice={props.approvalNotice ?? null}
         canOperateThread={props.canOperateThread}
         pendingAction={props.pendingAction}
         isRunning={props.isRunning}

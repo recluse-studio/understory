@@ -1,16 +1,9 @@
 import { scopedThreadKey } from "@undrstrytools/client-runtime/environment";
 import { thrownErrorMessage } from "@undrstrytools/client-runtime/errors";
-import { parsePullRequestAnchor } from "@undrstrytools/shared/pullRequestAnchor";
-import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@undrstrytools/contracts";
-import { useAtomValue } from "@effect/atom-react";
+import type { ScopedThreadRef } from "@undrstrytools/contracts";
 import { useRouter } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
 import { msg } from "@undrstrytools/client-runtime/en";
-
-import {
-  resolveChangeRequestLinkTarget,
-  resolvePullRequestPreviewTarget,
-} from "@undrstrytools/client-runtime/change-request-links";
 
 import { sourceControlClients } from "@undrstrytools/client-runtime/source-control-clients";
 
@@ -19,55 +12,18 @@ import { useOpenLink } from "../browser/useOpenLink";
 import { useClientSettings } from "../hooks/useSettings";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { m } from "../i18n/messages";
-import { PULL_REQUESTS_PANEL_REF, rightPanelHostRef, useRightPanelStore } from "../rightPanelStore";
+import { rightPanelHostRef, useRightPanelStore } from "../rightPanelStore";
 import {
   selectThreadBranchBaseRef,
   selectThreadDiffPanelSelection,
   useDiffPanelStore,
 } from "../diffPanelStore";
 
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { readProject, readProjects, readThreadShell, useProjects } from "../state/entities";
-import { environmentServerConfigsAtom, serverEnvironment } from "../state/server";
-import { usePrimaryEnvironmentId } from "../state/environments";
+import { readProject, readThreadShell } from "../state/entities";
 import { reviewEnvironment } from "../state/review";
 import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 
-export function usePullRequestPreviewTarget(environmentId: EnvironmentId | null, url: string) {
-  const projects = useProjects();
-  const serverConfig = useAtomValue(serverEnvironment.configValueAtom(environmentId));
-  return resolvePullRequestPreviewTarget({
-    environmentId,
-    projects,
-    pullRequestsEnabled: serverConfig !== null,
-    url,
-  });
-}
-
-/** Where a click on this link opens the in-app panel, read at call time as the click reads it. */
-export function pullRequestLinkPanelTarget(input: {
-  readonly url: string;
-  readonly environmentId: EnvironmentId | undefined;
-  readonly projectId: ProjectId | undefined;
-  readonly primaryEnvironmentId: EnvironmentId | null;
-  readonly lendHostProject: boolean;
-}) {
-  // Read at click time: every provider status push replaces the config map, and
-  // subscribing would hand every rendered link a new handler. Projects likewise, so a
-  // link can resolve against a snapshot that arrived after this handler was built.
-  const serverConfigs = appAtomRegistry.get(environmentServerConfigsAtom);
-  return resolveChangeRequestLinkTarget({
-    url: input.url,
-    projects: readProjects(),
-    configLoaded: (environmentId) => serverConfigs.has(environmentId),
-    environmentId: input.environmentId,
-    projectId: input.projectId,
-    primaryEnvironmentId: input.primaryEnvironmentId,
-    lendHostProject: input.lendHostProject,
-  });
-}
-
-function shouldOpenPullRequestExternally(
+function isModifiedClick(
   event: Pick<MouseEvent<HTMLElement>, "metaKey" | "ctrlKey"> &
     Partial<Pick<MouseEvent<HTMLElement>, "button" | "shiftKey" | "altKey">>,
 ): boolean {
@@ -76,7 +32,6 @@ function shouldOpenPullRequestExternally(
 
 export function useOpenChangeRequestLink(
   threadRef?: ScopedThreadRef,
-  panelRef?: ScopedThreadRef,
 ): (
   event: Pick<
     MouseEvent<HTMLElement>,
@@ -85,12 +40,9 @@ export function useOpenChangeRequestLink(
     Partial<Pick<MouseEvent<HTMLElement>, "button" | "shiftKey" | "altKey">>,
   targetUrl: string,
   targetThreadRef?: ScopedThreadRef,
-  targetEnvironmentId?: EnvironmentId,
   onCommitUnavailable?: () => void,
 ) => boolean {
   const router = useRouter();
-  const primaryEnvironmentId = usePrimaryEnvironmentId();
-  const openInApp = useClientSettings((settings) => settings.pullRequestLinksOpenInApp);
   const ignoreWhitespace = useClientSettings((settings) => settings.diffIgnoreWhitespace);
   const browserLinkTarget = useClientSettings((settings) => settings.browserLinkTarget);
   const readDiffPreview = useAtomQueryRunner(reviewEnvironment.diffPreview, {
@@ -98,52 +50,16 @@ export function useOpenChangeRequestLink(
     refresh: true,
   });
   const openLink = useOpenLink(threadRef);
-  return (event, targetUrl, targetThreadRef, targetEnvironmentId, onCommitUnavailable) => {
-    if (!openInApp || shouldOpenPullRequestExternally(event)) return false;
+  return (event, targetUrl, targetThreadRef, onCommitUnavailable) => {
+    if (isModifiedClick(event)) return false;
+    if (sourceControlClients.parseChangeRequestUrl(targetUrl) !== null) {
+      event.preventDefault();
+      event.stopPropagation();
+      void openLink(targetUrl, { event, threadRef: targetThreadRef }).catch(console.error);
+      return true;
+    }
     const clickedThreadRef = targetThreadRef ?? threadRef;
     const resolvedThreadRef = clickedThreadRef ? rightPanelHostRef(clickedThreadRef) : undefined;
-    const resolvedPanelRef = panelRef ?? resolvedThreadRef;
-    const openPullRequest = () => {
-      const target = pullRequestLinkPanelTarget({
-        url: targetUrl,
-        environmentId: clickedThreadRef?.environmentId ?? targetEnvironmentId,
-        projectId:
-          (clickedThreadRef && clickedThreadRef !== resolvedThreadRef
-            ? readThreadShell(clickedThreadRef)?.projectId
-            : undefined) ?? commitThread?.projectId,
-        primaryEnvironmentId,
-        lendHostProject: resolvedPanelRef !== undefined,
-      });
-      if (target === null) return false;
-      const { project, repository, number, host } = target;
-      const revealUrl = parsePullRequestAnchor(targetUrl) === null ? undefined : targetUrl;
-      const _pullRequestsSearch = {
-        repository,
-        number,
-        ...(host === undefined ? {} : { selectedHost: host }),
-        selectedProjectId: project.id,
-        selectedEnvironmentId: project.environmentId,
-      };
-      if (resolvedPanelRef) {
-        useRightPanelStore.getState().openPullRequest(resolvedPanelRef, {
-          // The standalone PR panel has a synthetic ref; each tab keeps its real environment.
-          ...(resolvedPanelRef.environmentId === project.environmentId
-            ? {}
-            : { environmentId: project.environmentId }),
-          projectId: project.id,
-          ...(host === undefined ? {} : { host }),
-          repository,
-          url: targetUrl,
-          ...(revealUrl === undefined ? {} : { revealUrl }),
-          number,
-        });
-        if (resolvedPanelRef === PULL_REQUESTS_PANEL_REF) {
-          return false;
-        }
-        return true;
-      }
-      return false;
-    };
     const commitThread = resolvedThreadRef ? readThreadShell(resolvedThreadRef) : null;
     const commitProject =
       commitThread && resolvedThreadRef
@@ -154,14 +70,6 @@ export function useOpenChangeRequestLink(
         : null;
     const identity = commitProject?.repositoryIdentity;
     const parsedCommit = sourceControlClients.parseCommitUrl(targetUrl, identity?.provider);
-    // A plain commit link stays a workspace commit; one naming a file or line opens the PR's diff.
-    const anchor = parsePullRequestAnchor(targetUrl);
-    if (anchor !== null && anchor.kind !== "code" && openPullRequest()) {
-      event.preventDefault();
-      event.stopPropagation();
-      return true;
-    }
-
     if (
       parsedCommit !== null &&
       commitThread &&
@@ -220,7 +128,6 @@ export function useOpenChangeRequestLink(
             useRightPanelStore.getState().open(resolvedThreadRef, "diff");
             return;
           }
-          if (openPullRequest()) return;
           if (onCommitUnavailable) return onCommitUnavailable();
           // A popup opened after the lookup has lost the click's activation, so browsers block it.
           if (
@@ -251,10 +158,7 @@ export function useOpenChangeRequestLink(
         .finally(stopWatchingRoute);
       return true;
     }
-    if (!openPullRequest()) return false;
-    event.preventDefault();
-    event.stopPropagation();
-    return true;
+    return false;
   };
 }
 
@@ -288,19 +192,17 @@ export function startDeferredChangeRequestLinkOpen(panel?: ScopedThreadRef): () 
 }
 
 export function useOpenPrLink(threadRef?: ScopedThreadRef) {
-  const openChangeRequest = useOpenChangeRequestLink(threadRef);
   const openLink = useOpenLink(threadRef);
   return (event: MouseEvent<HTMLElement>, prUrl: string, targetThreadRef?: ScopedThreadRef) => {
     if (event.button > 1) return false;
     event.stopPropagation();
-    const openInBrowser = shouldOpenPullRequestExternally(event);
+    const openInBrowser = isModifiedClick(event);
     const isAnchor =
       event.currentTarget instanceof HTMLAnchorElement && event.currentTarget.href.length > 0;
     // Native links handle modified clicks; buttons still need openExternal.
     if (openInBrowser && isAnchor) return false;
 
     event.preventDefault();
-    if (!openInBrowser && openChangeRequest(event, prUrl, targetThreadRef)) return true;
 
     void openLink(prUrl, { event, threadRef: targetThreadRef }).catch((error: unknown) => {
       console.error(error);

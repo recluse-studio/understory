@@ -1,7 +1,12 @@
 // These guards run on the raw Node HTTP server before Effect handles requests.
 // @effect-diagnostics nodeBuiltinImport:off
+import * as NodeCrypto from "node:crypto";
 import type * as NodeHttp from "node:http";
 import type * as NodeStream from "node:stream";
+import {
+  APPEARANCE_BOOTSTRAP,
+  STANDALONE_APPEARANCE_CSS,
+} from "@undrstrytools/shared/appearanceBootstrap";
 import type { DatabaseMigrationProgress, ServerStartupStatus } from "@undrstrytools/contracts";
 
 export function guardHttpResponseWriteErrors<T extends NodeHttp.Server>(
@@ -46,6 +51,10 @@ export function keepIdleConnections<T extends NodeHttp.Server>(server: T): T {
   return server;
 }
 
+const startupScriptHash = NodeCrypto.createHash("sha256")
+  .update(APPEARANCE_BOOTSTRAP)
+  .digest("base64");
+
 /**
  * NodeHttpServer listens before serve() attaches its handlers, so requests in
  * between would hang. Its own pre-listen fallback stays silent while any other
@@ -63,7 +72,14 @@ export function rejectRequestsUntilServing<T extends NodeHttp.Server>(
       ? `Upgrading database (${migration.current} of ${migration.total})`
       : "Starting Understory…";
     const body = html
-      ? `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="1"><title>Starting Understory</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;font:16px system-ui}h1{font-size:20px}p{opacity:.7}</style></head><body><h1>${message}</h1><p>The app will open when startup finishes.</p></body></html>`
+      ? `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="1"><meta name="theme-color" content="#0b0b0e">
+<title>Starting Understory</title><script>${APPEARANCE_BOOTSTRAP}</script>
+<style>${STANDALONE_APPEARANCE_CSS}
+body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;font:max(16px,1rem) var(--poise-reading);background:var(--canvas);color:var(--ink)}
+h1{font-size:20px}p{color:var(--muted)}
+</style></head><body><h1>${message}</h1><p>The app will open when startup finishes.</p></body></html>`
       : JSON.stringify(status);
     response
       .writeHead(503, {
@@ -71,8 +87,7 @@ export function rejectRequestsUntilServing<T extends NodeHttp.Server>(
         connection: "close",
         "cache-control": "no-store",
         "content-type": html ? "text/html; charset=utf-8" : "application/json; charset=utf-8",
-        "content-security-policy":
-          "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+        "content-security-policy": `default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'${html ? `; script-src 'sha256-${startupScriptHash}'` : ""}`,
         "x-content-type-options": "nosniff",
       })
       .end(body);

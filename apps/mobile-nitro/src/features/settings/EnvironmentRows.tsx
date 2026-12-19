@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import {
   connectionRoutes,
@@ -282,6 +283,7 @@ export function ConnectionEnvironmentRow(props: {
   readonly expanded: boolean;
   readonly opensDetails?: boolean;
   readonly onToggle: () => void;
+  readonly onPairDirectly: () => void;
   readonly onRemoved?: () => void;
 }) {
   const theme = useTheme();
@@ -392,7 +394,12 @@ export function ConnectionEnvironmentRow(props: {
         </Pressable>
         <Pressable
           onPress={() => setEnvironmentPinned(environmentId, entry.pinned !== true)}
-          layout={{ minWidth: 40, minHeight: 40, alignItems: "center", justifyContent: "center" }}
+          layout={{
+            minWidth: WORKSPACE.touch,
+            minHeight: WORKSPACE.touch,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
           <Icon
             name="pin"
@@ -401,14 +408,27 @@ export function ConnectionEnvironmentRow(props: {
             opacity={entry.pinned === true ? 1 : 0.45}
           />
         </Pressable>
-        <Switch
-          value={relayOnly ? entry.enabled : status.enabled}
-          disabled={relayOnly ? !entry.enabled : status.unsupported && !status.canRetry}
-          onChange={(next) => setEnvironmentEnabled(environmentId, next)}
-        />
+        {relayOnly ? (
+          <PillButton
+            tone="primary"
+            title={m(msg("Pair directly"))}
+            onPress={props.onPairDirectly}
+          />
+        ) : (
+          <Switch
+            value={status.enabled}
+            disabled={status.unsupported && !status.canRetry}
+            onChange={(next) => setEnvironmentEnabled(environmentId, next)}
+          />
+        )}
         <Pressable
           onPress={props.onToggle}
-          layout={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" }}
+          layout={{
+            minWidth: WORKSPACE.touch,
+            minHeight: WORKSPACE.touch,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
           <Icon
             name={
@@ -461,12 +481,14 @@ export function ConnectionEnvironmentRow(props: {
                 </Text>
               </Pressable>
             )}
-            <SquareButton
-              icon="arrow.clockwise"
-              tone="neutral"
-              disabled={!status.enabled || relayOnly}
-              onPress={() => reconnectEnvironment(environmentId)}
-            />
+            {relayOnly ? null : (
+              <SquareButton
+                icon="arrow.clockwise"
+                tone="neutral"
+                disabled={!status.enabled}
+                onPress={() => reconnectEnvironment(environmentId)}
+              />
+            )}
             <SquareButton
               icon="trash"
               tone="danger"

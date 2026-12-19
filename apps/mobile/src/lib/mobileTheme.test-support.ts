@@ -1,16 +1,14 @@
 import * as NodeFS from "node:fs";
 
 import {
-  createMobileThemeVariables,
+  getMobileThemeVariables,
   type MobileThemeVariable,
   type MobileThemeAppearance,
   type MobileThemeVariables,
 } from "./mobileTheme";
 
-import { UNDRSTRY_CHAT_THEME } from "@undrstrytools/shared/themePalettes";
-
 const MOBILE_THEME_VARIABLE_NAMES = Object.keys(
-  createMobileThemeVariables(UNDRSTRY_CHAT_THEME.colors, "light"),
+  getMobileThemeVariables("light"),
 ) as ReadonlyArray<MobileThemeVariable>;
 
 export function readDefaultMobileThemeVariables(

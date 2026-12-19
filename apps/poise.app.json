@@ -1,0 +1,10 @@
+{
+  "profiles": ["productivity", "connected"],
+  "budget": {
+    "maxSettingsRoutes": 28,
+    "maxTotalSettingsControls": 160,
+    "maxControlsPerSettingsView": 25,
+    "maxMenuActions": 32,
+    "skipResetCheck": ["ScheduledTasksSettings.tsx", "ConnectionsSettings.tsx"]
+  }
+}

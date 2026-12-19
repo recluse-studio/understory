@@ -218,7 +218,7 @@ describe("learned routes", () => {
     const stale = learned(`learned:${ENVIRONMENT_ID}:${lanOrigin}@public`, `${lanOrigin}/`);
     const entry = entryWithRoutes(relayOnly, [stale, PUBLIC, RELAY]);
     expect(sendsTokenInClear([stale, PUBLIC, RELAY], stale)).toBe(true);
-    expect(ids(usableRoutes(entry))).toEqual(["public", "relay"]);
+    expect(ids(usableRoutes(entry))).toEqual(["public"]);
     const routes = mergeLearnedRoutes({
       entry,
       activeRoute: RELAY,

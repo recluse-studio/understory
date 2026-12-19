@@ -414,10 +414,10 @@ describe("scoped settings writes", () => {
         planScopedSettingsPatch(
           scope,
           environments,
-          { fontSizeInterface: 15 },
+          { confirmThreadArchive: true },
           { deviceOnly: true },
         ),
-      ).toMatchObject({ clientPatch: { fontSizeInterface: 15 }, unavailableReason: null });
+      ).toMatchObject({ clientPatch: { confirmThreadArchive: true }, unavailableReason: null });
     }
   });
 

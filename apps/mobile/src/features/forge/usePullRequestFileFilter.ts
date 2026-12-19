@@ -7,14 +7,14 @@ export function useHideTestFilesPreference() {
   const preferences = useAtomValue(mobilePreferencesAtom);
   const savePreferences = useAtomCommand(saveMobilePreferences);
   const hideTestFiles =
-    AsyncResult.isSuccess(preferences) && preferences.value.pullRequestHideTestFiles === true;
+    AsyncResult.isSuccess(preferences) && preferences.value.reviewHideTestFiles === true;
   return {
     hideTestFiles,
     toggle: () => {
-      void savePreferences({ pullRequestHideTestFiles: !hideTestFiles });
+      void savePreferences({ reviewHideTestFiles: !hideTestFiles });
     },
     showAll: () => {
-      void savePreferences({ pullRequestHideTestFiles: false });
+      void savePreferences({ reviewHideTestFiles: false });
     },
   };
 }

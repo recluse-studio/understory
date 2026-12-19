@@ -191,9 +191,10 @@ function LinkedEnvironmentRow({
                     ? "bg-destructive"
                     : "bg-muted-foreground/30"
               }
-              pingClassName={null}
             />
-            <h3 className="text-sm font-medium text-foreground">{link.label}</h3>
+            <h3 className="text-sm font-medium text-(--poise-ink) selection:bg-(--poise-bone)/15">
+              {link.label}
+            </h3>
           </div>
           <p className="text-xs text-muted-foreground">
             {m(accessConfig[link.access].label)} · {status}
@@ -296,7 +297,6 @@ export function LinkEnvironmentDialog({
         label: route.label,
         machine: "server" as const,
         connected: false,
-        connectOnly: false,
         linked: false,
         urls: route.urls,
       })),

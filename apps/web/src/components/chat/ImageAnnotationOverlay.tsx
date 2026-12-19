@@ -1,3 +1,4 @@
+import { MONO_FONT_STACK } from "@undrstrytools/shared/typography";
 import {
   addStrokePoint,
   openStrokePath,
@@ -87,7 +88,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 // The browser panel's Draw tool paints 4 CSS pixels wide in its theme's primary color.
 const STROKE_SCREEN_WIDTH = 4;
 const LABEL_SCREEN_SIZE = 20;
-const LABEL_FONT_FAMILY = "system-ui, sans-serif";
+const LABEL_FONT_FAMILY = MONO_FONT_STACK;
 const LABEL_FONT_WEIGHT = 600;
 const PRIMARY_COLOR = "var(--primary)";
 const STROKE_COLORS = [PRIMARY_COLOR, "#ef4444", "#f59e0b", "#22c55e", "#ffffff", "#000000"];

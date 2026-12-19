@@ -1,3 +1,4 @@
+import { setRecordingActive } from "../lib/waitingChoice";
 import {
   DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER,
   PreviewCaptureFailure,
@@ -213,6 +214,7 @@ const queueDisplayMediaGrant = <T>(
 };
 
 const publishActiveRecordingTabIds = (): void => {
+  setRecordingActive(activeRecordings, activeRecordings.size > 0);
   appAtomRegistry.set(activeBrowserRecordingTabIdsAtom, {
     tabIds: new Set(activeRecordings.keys()),
   });

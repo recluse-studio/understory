@@ -1,21 +1,18 @@
-import { DEFAULT_BASE_FONT_SIZE, normalizeBaseFontSize } from "./appearancePreferences";
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 
-export function resolveAndroidControlSizing(baseFontSize: number) {
-  const scale = normalizeBaseFontSize(baseFontSize) / DEFAULT_BASE_FONT_SIZE;
-  const iconSize = Math.round(24 * scale);
-  const buttonSize = Math.max(48, Math.round(48 * scale));
-  const fabSize = Math.max(48, Math.round(56 * scale));
+export function resolveAndroidControlSizing(scale: number, windowWidth: number) {
+  const fabSize = WORKSPACE.touch;
 
   return {
     scale,
-    iconSize,
+    iconSize: WORKSPACE.icon,
     smallIconSize: Math.round(16 * scale),
     mediumIconSize: Math.round(18 * scale),
-    buttonSize,
+    buttonSize: WORKSPACE.touch,
     fabSize,
     largeFabSize: Math.round(96 * scale),
-    menuWidth: Math.round(250 * scale),
-    menuItemHeight: Math.max(48, Math.round(48 * scale)),
+    menuWidth: Math.min(Math.round(252 * scale), Math.max(0, windowWidth - 2 * WORKSPACE.gutter)),
+    menuItemHeight: Math.max(WORKSPACE.touch, Math.round(WORKSPACE.control * scale)),
     fabClearance: fabSize * 2 + 36,
   };
 }

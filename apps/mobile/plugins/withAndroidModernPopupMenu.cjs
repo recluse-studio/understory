@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const themeVariables = require("../generated-uniwind-default-theme-variables.json");
 const {
   AndroidConfig,
   withAndroidColors,
@@ -54,8 +55,14 @@ const SUBMENU_ARROW_DRAWABLE = `<?xml version="1.0" encoding="utf-8"?>
 `;
 
 const COLORS = {
-  light: { background: "#F7F7F7", itemText: "#262626" },
-  night: { background: "#161616", itemText: "#F5F5F5" },
+  light: {
+    background: themeVariables.light["--color-card"],
+    itemText: themeVariables.light["--color-foreground"],
+  },
+  night: {
+    background: themeVariables.dark["--color-card"],
+    itemText: themeVariables.dark["--color-foreground"],
+  },
 };
 
 function assignStyleItem(style, name, value) {

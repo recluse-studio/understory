@@ -101,7 +101,6 @@ export function ComposerContextSheet(props: {
   readonly onClose: () => void;
   readonly onRemove?: () => void;
   readonly onOpenAttachment?: () => void;
-  readonly onOpenPullRequest?: () => void;
   readonly skillDescription?: string;
   readonly onOpenSkill?: () => void;
   readonly onOpenThread?: (thread: ScopedThreadRef) => void;
@@ -121,8 +120,8 @@ export function ComposerContextSheet(props: {
   const locale = useFormattingLocale();
   const reviewColors = useReviewCommentColors();
   const insets = useSafeAreaInsets();
-  const { themeId, themeAppearance } = useAppearancePreferences();
-  const terminalTheme = getMobileTerminalTheme(themeId, themeAppearance);
+  const { themeAppearance } = useAppearancePreferences();
+  const terminalTheme = getMobileTerminalTheme(themeAppearance);
   const record = props.record;
   const localAttachment =
     record && "attachmentId" in record
@@ -477,21 +476,6 @@ export function ComposerContextSheet(props: {
             label={gt`Open attachment`}
             tone="secondary"
             onPress={props.onOpenAttachment}
-            fullWidth
-          />
-        ) : null}
-        {props.onOpenPullRequest && !pullRequestUrl ? (
-          <Button
-            label={gt`Open ${select(
-              { term },
-              {
-                mr: "merge request",
-                cr: "change request",
-                other: "pull request",
-              },
-            )}`}
-            tone="secondary"
-            onPress={props.onOpenPullRequest}
             fullWidth
           />
         ) : null}

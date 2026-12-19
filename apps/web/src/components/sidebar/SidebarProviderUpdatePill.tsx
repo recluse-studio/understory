@@ -1,10 +1,11 @@
-import { Spinner } from "~/components/ui/spinner";
+import { SETTLE_MS } from "@undrstrytools/client-runtime/state/waiting-choice";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { useNavigate } from "@tanstack/react-router";
 import { useAtomValue } from "@effect/atom-react";
 import type { ServerProvider } from "@undrstrytools/contracts";
 import { CircleCheckIcon, DownloadIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { T, useGT, useMessages } from "@undrstrytools/client-runtime/en";
-import { useEffect, useEffectEvent, useState, type CSSProperties } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 
 import { primaryServerProvidersAtom } from "../../state/server";
 import {
@@ -12,9 +13,6 @@ import {
   type ProviderUpdateSidebarPillView,
 } from "../ProviderUpdateLaunchNotification.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-
-// Matches the pill's `duration-180` class.
-const PROVIDER_UPDATE_PILL_EXIT_MS = 180;
 
 const PROVIDER_UPDATE_PILL_STYLES = {
   loading:
@@ -25,12 +23,6 @@ const PROVIDER_UPDATE_PILL_STYLES = {
     "bg-warning/12 text-warning group-has-[button[data-provider-update-main]:hover]/provider-update:bg-warning/18",
   error:
     "bg-destructive/12 text-destructive group-has-[button[data-provider-update-main]:hover]/provider-update:bg-destructive/18",
-} as const;
-
-const PROVIDER_UPDATE_PILL_PROGRESS_STYLES = {
-  success: "bg-foreground/8",
-  warning: "bg-warning/14",
-  error: "bg-destructive/14",
 } as const;
 
 function latestProviderCheckedAt(
@@ -76,10 +68,6 @@ export function SidebarProviderUpdatePill() {
   const displayedView = renderedView?.key === view?.key ? view : (renderedView ?? view);
   const dismissAfterVisibleMs = displayedView?.dismissAfterVisibleMs;
   const viewKey = displayedView?.key ?? null;
-  const showDismissProgress =
-    dismissAfterVisibleMs !== undefined &&
-    displayedView?.tone !== "loading" &&
-    exitingKey !== viewKey;
 
   const startExit = (
     key: string,
@@ -120,11 +108,11 @@ export function SidebarProviderUpdatePill() {
     setDismissAfterExitKeys([]);
   });
 
-  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- fallback timer that finishes the exit if the CSS transition never ends
+  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- unmount the notice after its fade even with reduced motion
   useEffect(() => {
     if (exitingKey === null) return;
     // A cancelled or skipped CSS transition must not keep a hidden spinner mounted.
-    const timeoutId = window.setTimeout(finishExit, PROVIDER_UPDATE_PILL_EXIT_MS);
+    const timeoutId = window.setTimeout(finishExit, SETTLE_MS);
     return () => window.clearTimeout(timeoutId);
   }, [exitingKey]);
 
@@ -149,28 +137,10 @@ export function SidebarProviderUpdatePill() {
 
   return (
     <div
-      className={`group/provider-update relative mx-(--sidebar-row-content-inset) flex min-h-7 shrink-0 items-center overflow-hidden rounded-lg text-2xs leading-4 font-medium transform-gpu transition-all duration-180 ease-drawer will-change-transform ${
+      className={`group/provider-update relative mx-(--sidebar-row-content-inset) flex min-h-7 shrink-0 items-center overflow-hidden rounded-lg text-2xs leading-4 font-medium transition-opacity duration-600 ease-out ${
         PROVIDER_UPDATE_PILL_STYLES[displayedView.tone]
-      } ${
-        exitingKey === displayedView.key
-          ? "pointer-events-none translate-y-1.5 opacity-0"
-          : "translate-y-0 opacity-100"
-      }`}
+      } ${exitingKey === displayedView.key ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
-      {showDismissProgress ? (
-        <div
-          key={displayedView.key}
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-y-0 left-0 w-full origin-left scale-x-0 transition-transform duration-(--provider-update-pill-dismiss-ms) ease-linear starting:scale-x-100 border-r border-current/15 inset-shadow-2xs inset-shadow-white/8 ${
-            PROVIDER_UPDATE_PILL_PROGRESS_STYLES[displayedView.tone]
-          }`}
-          style={
-            {
-              "--provider-update-pill-dismiss-ms": `${dismissAfterVisibleMs}ms`,
-            } as CSSProperties
-          }
-        />
-      ) : null}
       <div className="pointer-events-none absolute inset-0 rounded-lg transition-colors" />
       <SharedTooltipTrigger
         render={
@@ -182,7 +152,7 @@ export function SidebarProviderUpdatePill() {
             onClick={openProviderSettings}
           >
             {displayedView.tone === "loading" ? (
-              <Spinner size="sm" className="shrink-0" />
+              <BusyMark size="sm" className="shrink-0" />
             ) : displayedView.tone === "success" ? (
               <CircleCheckIcon className="size-3.5 shrink-0" />
             ) : displayedView.tone === "error" ? (

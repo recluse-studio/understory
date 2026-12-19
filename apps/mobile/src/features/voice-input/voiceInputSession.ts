@@ -1,3 +1,4 @@
+import { waitingChoices } from "@undrstrytools/client-runtime/state/waiting-choice";
 import {
   VOICE_RECORDING_LIMIT_SECONDS,
   VoiceInputController,
@@ -138,6 +139,7 @@ export class VoiceInputSession {
   }
 
   dispose(): void {
+    waitingChoices.pause(this, false);
     this.controller.dispose();
     this.stopRecordingActivity();
     this.listeners.clear();
@@ -204,6 +206,7 @@ export class VoiceInputSession {
 
   private publish(snapshot: VoiceInputSnapshot): void {
     this.snapshot = snapshot;
+    waitingChoices.pause(this, voiceInputBlocksSubmission(snapshot.state));
     for (const listener of this.listeners) listener();
   }
 }

@@ -41,7 +41,8 @@ export function Button(props: ButtonProps) {
       onPress={props.onPress}
       className={cn(
         "flex-row items-center justify-center gap-2 rounded-full active:opacity-70",
-        props.size === "compact" ? "min-h-10 px-5" : "min-h-[44px] px-6 android:min-h-[48px]",
+        "min-h-touch min-w-touch",
+        props.size === "compact" ? "px-3" : "px-5",
         props.fullWidth ? "w-full" : "self-start",
         disabled ? "bg-subtle-strong" : containerClassName,
       )}
@@ -53,7 +54,7 @@ export function Button(props: ButtonProps) {
       ) : props.icon ? (
         <SymbolView
           name={props.icon}
-          size={18}
+          size={24}
           tintColorClassName={
             disabled ? "accent-foreground-muted" : labelClassName.replace("text-", "accent-")
           }

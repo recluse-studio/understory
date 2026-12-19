@@ -45,7 +45,7 @@ import {
 } from "lucide-react";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup } from "~/components/ui/radio-group";
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 import { Toggle, ToggleGroup } from "~/components/ui/toggle-group";
 import { cn } from "~/lib/utils";
 import {
@@ -378,7 +378,7 @@ function GitActionProgressButtonContent({
       )}
       role="status"
     >
-      <Spinner aria-hidden="true" className="row-start-1 -mx-0.5 shrink-0" />
+      <BusyMark aria-hidden="true" className="row-start-1 -mx-0.5 shrink-0" />
       <p className={cn("row-start-1 min-w-0 truncate text-left", THREAD_DETAILS_PANEL_LABEL_CLASS)}>
         {progress.status}
       </p>
@@ -388,7 +388,7 @@ function GitActionProgressButtonContent({
       />
       <div
         className={cn(
-          "col-start-2 grid min-w-0 transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
+          "col-start-2 grid min-w-0 transition-[grid-template-rows,opacity] ease-out motion-reduce:transition-none",
           hasOutput ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
@@ -424,7 +424,7 @@ function GitActionSuccessButtonContent({ success }: { success: InlineGitActionSu
       </p>
       <div
         className={cn(
-          "col-start-2 grid min-w-0 transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
+          "col-start-2 grid min-w-0 transition-[grid-template-rows,opacity] ease-out motion-reduce:transition-none",
           hasDescription ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
@@ -751,7 +751,7 @@ function PublishRepositoryDialog(props: PublishRepositoryDialogProps) {
                   }}
                   placeholder={publishPathPlaceholder}
                   disabled={publishRepositoryAction.isPending}
-                  className="w-full bg-transparent px-3 py-2 font-mono text-sm placeholder:text-muted-foreground/60 focus:outline-none"
+                  className="w-full bg-transparent px-3 py-2 font-mono text-base placeholder:text-muted-foreground/60 focus:outline-none"
                 />
               </div>
             </div>
@@ -875,7 +875,7 @@ function PublishRepositoryDialog(props: PublishRepositoryDialogProps) {
                 aria-live="polite"
                 className="flex items-center gap-2 rounded-md border border-input bg-muted/40 px-3 py-2 text-xs text-muted-foreground dark:border-transparent dark:bg-white/[0.035]"
               >
-                <Spinner size="sm" aria-hidden />
+                <BusyMark size="sm" aria-hidden />
                 <T>
                   Publishing repository to <Var>{publishProviderLabel}</Var>...
                 </T>
@@ -973,7 +973,7 @@ function PublishRepositoryDialog(props: PublishRepositoryDialogProps) {
                 <Button disabled={!canSubmitPublishRepository} onClick={submitPublishRepository}>
                   {publishRepositoryAction.isPending ? (
                     <>
-                      <Spinner size="sm" aria-hidden />
+                      <BusyMark size="sm" aria-hidden />
                       <T>Publishing...</T>
                     </>
                   ) : (
@@ -1893,7 +1893,7 @@ function CheckoutGitActionsControl({
                 </div>
                 {isCommitFilesLoading ? (
                   <div className="flex items-center py-2">
-                    <Spinner size="sm" />
+                    <BusyMark size="sm" />
                   </div>
                 ) : commitFilesError !== null ? (
                   <div

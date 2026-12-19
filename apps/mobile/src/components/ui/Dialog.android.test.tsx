@@ -35,9 +35,6 @@ vi.mock("./NativeThemeHost.android", () => ({
 vi.mock("../../features/settings/appearance/AppearancePreferencesProvider", () => ({
   useAppearancePreferences: () => ({ themeVariables: {} }),
 }));
-vi.mock("../../features/settings/appearance/useScaledTextRole", () => ({
-  useScaledTextRole: () => ({}),
-}));
 vi.mock("../../lib/mobileTheme", () => ({ themeColorWithContrast: () => "#ffffff" }));
 
 import * as Dialog from "./Dialog.android";

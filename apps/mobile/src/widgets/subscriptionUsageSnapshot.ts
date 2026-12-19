@@ -12,7 +12,7 @@ import { msg, plural, part } from "@undrstrytools/client-runtime/en";
 import { m, type MessageResolver } from "../i18n/messages";
 
 import { providerColors } from "../features/usage/providerColors";
-import type { WidgetTheme } from "./widgetTheme";
+import type { WidgetTheme } from "@undrstrytools/shared/mobileTheme";
 
 /**
  * Copy for the widget, which runs without the app's catalogs. `{name}` tokens are filled in by the

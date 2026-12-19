@@ -3,7 +3,7 @@ import type {
   NativeReviewDiffStyle,
   NativeReviewDiffToken,
 } from "../diffs/nativeReviewDiffSurface";
-import type { ResolvedMobileCodeSurface } from "../../lib/appearancePreferences";
+import type { ResolvedMobileCodeSurface } from "../../lib/typography";
 import type { HighlightedLines } from "../../lib/highlights";
 
 export const NATIVE_SOURCE_CONTENT_WIDTH = 32_000;

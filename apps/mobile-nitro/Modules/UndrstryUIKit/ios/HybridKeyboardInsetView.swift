@@ -125,7 +125,7 @@ final class KeyboardInsetHostView: UIView {
     let safeLeft = safeAreaInsets.left
     let safeWidth = max(0, bounds.width - safeLeft - safeAreaInsets.right)
     let scrollToEndFrame = CGRect(
-      x: safeLeft + (safeWidth - side) / 2, y: composerTop - side - 10, width: side, height: side)
+      x: safeLeft + (safeWidth - side) / 2, y: composerTop - side - 12, width: side, height: side)
     if scrollToEnd.frame != scrollToEndFrame {
       scrollToEnd.frame = scrollToEndFrame
     }
@@ -268,7 +268,7 @@ final class KeyboardInsetHostView: UIView {
     }
   }
 
-  private static let scrollToEndSize: CGFloat = 40
+  private static let scrollToEndSize: CGFloat = 60
   // About half a screen of history before the control appears, like apps/mobile.
   private static let scrollToEndThreshold: CGFloat = 320
 
@@ -282,7 +282,7 @@ final class KeyboardInsetHostView: UIView {
     }
     configuration.image = UIImage(
       systemName: "chevron.down",
-      withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .semibold))
+      withConfiguration: UIImage.SymbolConfiguration(pointSize: 24, weight: .regular))
     configuration.baseForegroundColor = .label
     configuration.cornerStyle = .capsule
     let button = UIButton(configuration: configuration)

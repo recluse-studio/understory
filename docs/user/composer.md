@@ -1,6 +1,6 @@
 # Messages and context
 
-Use the composer to send prompts, attach files, reference threads or pull requests, invoke skills, and steer or queue follow-ups.
+Use the composer to send prompts, attach files, reference threads, invoke skills, and steer or queue follow-ups.
 
 ## Limits and large pastes
 
@@ -51,9 +51,15 @@ Shortcuts while a turn is running:
 
 Slash commands (such as `/compact` or `/context`) wait for the current turn to finish rather than steering into it. [Goal](#goals) commands are the exception.
 
+## When the agent needs an answer
+
+Review the command, files or access in the request before you approve it. If **Send and decline** appears, sending your draft also declines the requests named in the warning. To keep them open, leave the draft unsent. **Stop** ends the current turn and keeps your draft.
+
+If you lose the connection while answering, keep typing in your draft. Understory checks the original request when you reconnect. If the answer was recorded, you don’t need to send it again. If it wasn’t, review the request before answering.
+
 ## Queue messages offline on mobile
 
-Mobile keeps local copies of draft attachments so you can preview them and queue messages offline. Uploads resume on reconnect, and drafts/queued messages survive app restarts and Undrstry Connect sign-out (restored when signing back into the same account).
+Mobile keeps local copies of draft attachments so you can preview them and queue messages offline. Uploads resume on reconnect, and drafts/queued messages survive app restarts. A message that would decline a pending approval waits for you to reconnect and send it yourself.
 
 ## Custom models and defaults
 
@@ -185,9 +191,8 @@ With Codex, Claude, and OpenCode 2.2.5+, send `/goal <criteria>` (for example, `
 
 ## Context in your message
 
-Attached context—files, terminal excerpts, diff/file review comments, preview annotations, pull requests, and threads—appears as inline chips at your cursor. Click a chip to inspect or open its source; copy/paste and [Prompt stash](#prompt-stash) preserve chips across drafts.
+Attached context—files, terminal excerpts, diff/file review comments, preview annotations and threads—appears as inline chips at your cursor. Click a chip to inspect or open its source; copy/paste and [Prompt stash](#prompt-stash) preserve chips across drafts.
 
-- **Pull requests (`#`)**: On web and desktop, type `#` to browse recent PRs in the current repository (linked PRs appear first), type digits to match by number, or type a word to search by text.
 - **Threads (`@`)**: Type `@` and part of a thread title to reference a thread on the same server (or on a linked machine when Linked environments is enabled). You can also drag threads from the sidebar onto the composer, or paste a copied thread link. The prompt carries only a reference—the agent reads the thread on demand. Dropping a thread from an unlinked environment attaches a snapshot transcript file instead.
 - **Projects (`@`)**: Type `@` and part of a project name to insert its folder path. Projects on the thread's machine appear with their full paths, even outside the current workspace. This references the project folder without changing the thread's workspace; the agent's file access permissions still apply.
 - **Models (`@`)**: Type `@` and part of a model or provider name (e.g. `@opus` or `@opus:opencode`) to reference a model in your prompt (such as for delegation) without changing the thread's model.

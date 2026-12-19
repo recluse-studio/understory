@@ -2,7 +2,6 @@ import {
   Box,
   DropdownMenu,
   Icon,
-  LoadingIndicator,
   RNHostView,
   Row,
   SplitButtonLayout,
@@ -20,7 +19,7 @@ import {
 import { useState } from "react";
 import { Pressable } from "react-native";
 
-import { useScaledTextRole } from "../../features/settings/appearance/useScaledTextRole";
+import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import { SymbolView } from "./AppSymbol";
 import { Button } from "./Button";
 import { MenuPopupItems } from "./MenuPopup.android";
@@ -31,8 +30,8 @@ import { useControlTheme } from "./useControlTheme";
 
 export function SplitButton(props: SplitButtonProps) {
   const { colors } = useControlTheme();
-  const typography = useScaledTextRole("footnote");
-  const { scale, iconSize, mediumIconSize, menuWidth } = useAndroidControlSizing();
+  const typography = MOBILE_TYPOGRAPHY.footnote;
+  const { scale, iconSize, mediumIconSize, menuWidth, buttonSize } = useAndroidControlSizing();
   const [expanded, setExpanded] = useState(false);
   if (props.actions.length === 0) return <Button {...props} tone="primary" fullWidth />;
   const enabled = !props.disabled && !props.loading;
@@ -55,10 +54,7 @@ export function SplitButton(props: SplitButtonProps) {
     <Row verticalAlignment="center">
       {props.loading ? (
         <>
-          <LoadingIndicator
-            modifiers={[size(mediumIconSize, mediumIconSize)]}
-            color={colors["--color-foreground-muted"]}
-          />
+          <Text style={typography}>…</Text>
           <Box modifiers={[size(8 * scale, 1)]} />
         </>
       ) : props.icon ? (
@@ -99,7 +95,7 @@ export function SplitButton(props: SplitButtonProps) {
             colors={buttonColors}
             modifiers={[
               fillMaxWidth(),
-              defaultMinSize({ minHeight: 48 }),
+              defaultMinSize({ minHeight: buttonSize }),
               semantics({ contentDescription: props.accessibilityLabel ?? props.label }),
             ]}
           >
@@ -113,7 +109,7 @@ export function SplitButton(props: SplitButtonProps) {
             enabled={menuEnabled}
             colors={trailingColors}
             modifiers={[
-              defaultMinSize({ minWidth: 48, minHeight: 48 }),
+              defaultMinSize({ minWidth: buttonSize, minHeight: buttonSize }),
               semantics({ contentDescription: props.menuTitle }),
             ]}
           >

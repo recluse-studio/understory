@@ -360,8 +360,8 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
                       <Text
                         className={
                           controls.isEditing
-                            ? "text-sm text-foreground-muted"
-                            : "text-sm text-foreground"
+                            ? "font-prose text-base text-foreground-muted"
+                            : "font-prose text-base text-foreground"
                         }
                         numberOfLines={1}
                       >

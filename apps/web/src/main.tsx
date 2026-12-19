@@ -5,7 +5,7 @@ import "@fontsource-variable/inter";
 import "./index.css";
 
 import { trackKeyboardLayout } from "./keyboardLayout";
-import { trackTypingPause } from "./lib/typingPause";
+import { trackWaitingChoices } from "./lib/waitingChoice";
 import { isElectron } from "./env";
 import { startAppServices } from "./appInit";
 import { AppRoot } from "./AppRoot";
@@ -13,10 +13,10 @@ import { whenLocaleReady } from "./i18n/runtime";
 import { chunkLoadState } from "./lib/chunkReloadGuard";
 
 const stopTrackingKeyboardLayout = trackKeyboardLayout();
-const stopTrackingTypingPause = trackTypingPause();
+const stopTrackingWaitingChoices = trackWaitingChoices();
 import.meta.hot?.dispose(() => {
   stopTrackingKeyboardLayout();
-  stopTrackingTypingPause();
+  stopTrackingWaitingChoices();
 });
 
 const router = startAppServices();

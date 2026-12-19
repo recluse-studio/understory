@@ -37,7 +37,8 @@ export function CodeBlockFrame(props: {
             styles.label,
             {
               color: themeColorWithAlpha(textStyle.codeColor, 0.6),
-              fontSize: textStyle.fontSize * 0.9 * 0.85,
+              fontFamily: textStyle.monoFontFamily,
+              fontSize: Math.max(12, textStyle.fontSize * 0.9 * 0.85),
             },
           ]}
         >

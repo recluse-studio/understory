@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import type { ReactNode } from "react";
 import { ScrollView, useWindowDimensions, View } from "react-native";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
@@ -40,7 +41,7 @@ export function FitSheet({
               className="mt-4 bg-sheet-solid pt-3"
               style={{ paddingBottom: Math.max(insets.bottom, 16) }}
             >
-              <View style={{ minHeight: 48 }}>{footer}</View>
+              <View style={{ minHeight: WORKSPACE.touch }}>{footer}</View>
             </View>
           ) : null}
         </ScrollView>

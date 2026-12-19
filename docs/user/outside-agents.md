@@ -1,16 +1,16 @@
 # Outside agents
 
-Connect external agents (Claude Code or Codex in your terminal, ChatGPT, or any OAuth-capable MCP client) to your Understory environment over MCP to read projects/threads, launch and message threads, and monitor events.
+Connect an OAuth-capable MCP client directly to an Understory environment to read projects and threads, send messages and monitor activity.
 
 ## Quick setup
 
-Open the command palette (`Cmd/Ctrl+K`) and run **Use Understory in another app (MCP)** (or open **Settings → Sharing & access**), pick your app, and follow the prompts.
+1. Open **Settings → Sharing & access** on the computer and copy its **MCP URL**. For a saved computer, open its menu in **Settings → Environments**.
+2. Use an address your agent can reach. A loopback address works only on the same computer. For a remote agent, use a reachable HTTPS address.
+3. Configure the client with that URL and approve its sign-in.
 
-- Cloud assistants (like ChatGPT or Claude) require **Undrstry Connect** enabled on the environment.
-- To also reach other machines through the same connection, enable **Settings → Labs → Linked environments** and [link them](./remote-access.md#link-another-environment).
-- To copy the raw MCP endpoint (`https://<environment-address>/mcp`) of the machine you are on, use **MCP URL** in **Settings → Sharing & access**: it is the Undrstry Connect address when the tunnel is on, otherwise a `localhost` or `https://` address. For a saved remote environment, open its menu in **Settings → Environments → Copy MCP URL**. OAuth requires `https://` or `localhost` (plain `http://` LAN/Tailscale addresses cannot complete OAuth).
+To also reach other machines through the same connection, enable **Settings → Labs → Linked environments** and [link them](./remote-access.md#link-another-environment).
 
-### CLI clients and ChatGPT
+### Client examples
 
 - **Claude Code**:
   ```sh
@@ -22,14 +22,15 @@ Open the command palette (`Cmd/Ctrl+K`) and run **Use Understory in another app 
   codex mcp add undrstry --url https://<environment-address>/mcp
   codex mcp login undrstry    # add --no-browser on headless hosts
   ```
-- **ChatGPT / other OAuth MCP clients**: Add a custom remote MCP server pointing to `https://<environment-address>/mcp` with **OAuth** authentication (no client ID or secret needed).
+
+For other clients, add the copied MCP URL and choose OAuth authentication.
 
 ## Approve access and permissions
 
-The first time an outside agent connects, approve its sign-in page (via your Undrstry Connect account, an already-authorized browser, or a one-time pairing code from **Settings → Sharing & access** / `undrstry auth pairing create`).
+Approve the first sign-in in an authorized browser or enter a one-time pairing code from **Settings → Sharing & access** on the host.
 
 - **Read only**: Inspect projects, threads, providers, and models.
-- **Supervised → Full access**: Also launch, message, and stop threads up to the granted permission mode. Managing [workflow runs](./workflows.md) or using approval-skipping agent modes requires **Full access** (or your policy's maximum mode).
+- **Supervised → Full access**: Also launch, message, and stop threads up to the granted permission mode. Managing [workflow runs](./workflows.md) or using approval-skipping agent modes requires **Full access**.
 - Sign-ins last **30 days**; revoke anytime in **Settings → Sharing & access**.
 
 ## Available tools and limits
@@ -38,7 +39,7 @@ Tools that act as a running Understory thread (`delegate_task`, `create_threads`
 
 - Use `undrstry_thread_launch` + `undrstry_thread_wait` / `undrstry_thread_read` to run and follow work.
 - Pass `projectId` or `threadId` explicitly (or `allProjects: true` on `undrstry_thread_list`).
-- **MCP Events (`io.modelcontextprotocol/events`)**: Bots can poll, stream, or subscribe via HTTPS webhooks (up to 1-hour leases; latest 1,000 milestones buffered in memory) for turn, approval, guest, PR watch, and workflow events. For local webhook testing, set `UNDRSTRYCODE_MCP_WEBHOOK_ALLOWED_HOSTS=localhost,127.0.0.1` on the server.
+- **MCP Events (`io.modelcontextprotocol/events`)**: Bots can poll, stream, or subscribe via HTTPS webhooks (up to 1-hour leases; latest 1,000 milestones buffered in memory) for turn, approval and workflow events. For local webhook testing, set `UNDRSTRYCODE_MCP_WEBHOOK_ALLOWED_HOSTS=localhost,127.0.0.1` on the server.
 
 ## Host scripts (`undrstry thread`)
 

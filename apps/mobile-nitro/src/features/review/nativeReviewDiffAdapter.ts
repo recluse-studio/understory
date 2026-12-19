@@ -19,10 +19,6 @@ import { msg } from "@undrstrytools/shared/en";
 
 import { m } from "../../i18n/messages.ts";
 import { resolveHighlightLanguage } from "../../lib/highlightLanguage.ts";
-import {
-  DEFAULT_CODE_FONT_SIZE,
-  resolveCodeSurfaceMetrics,
-} from "../../state/preferences.logic.ts";
 
 /** apps/mobile's draft review comment, reduced to what the rows show. */
 export interface ReviewInlineComment {
@@ -122,29 +118,13 @@ function opaqueNativeHexColor(color: string, background: string): string {
   return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
 }
 
-export interface NativeReviewDiffTypography {
-  readonly codeFontSize: number;
-  readonly codeFontFamily: string;
-  readonly uiFontFamily: string;
-  readonly uiBoldFontFamily: string;
-}
-
-// apps/mobile's code surface, scaled by the user's code font size and font family preferences.
-export function createNativeReviewDiffStyle(
-  wordWrap: boolean,
-  typography?: NativeReviewDiffTypography,
-) {
-  const metrics = resolveCodeSurfaceMetrics(typography?.codeFontSize ?? DEFAULT_CODE_FONT_SIZE);
-  const codeFontFamily =
-    typography?.codeFontFamily === "ui-monospace"
-      ? "Menlo"
-      : (typography?.codeFontFamily ?? "Menlo");
+export function createNativeReviewDiffStyle(wordWrap: boolean) {
   return {
     wordWrap,
-    codeFontFamily,
-    uiFontFamily: typography?.uiFontFamily ?? "System",
-    uiBoldFontFamily: typography?.uiBoldFontFamily ?? "System",
-    rowHeight: metrics.rowHeight,
+    codeFontFamily: "ui-monospace",
+    uiFontFamily: "ui-monospace",
+    uiBoldFontFamily: "ui-monospace",
+    rowHeight: NATIVE_REVIEW_DIFF_ROW_HEIGHT,
     contentWidth: NATIVE_REVIEW_DIFF_CONTENT_WIDTH,
     changeBarWidth: 4,
     gutterWidth: 40,
@@ -158,26 +138,26 @@ export function createNativeReviewDiffStyle(
     fileHeaderPathRightPadding: 118,
     fileHeaderCountColumnWidth: 38,
     fileHeaderCountGap: 5,
-    codeFontSize: metrics.fontSize,
+    codeFontSize: 14,
     codeFontWeight: "regular",
-    lineNumberFontSize: metrics.lineNumberFontSize,
+    lineNumberFontSize: 12,
     lineNumberFontWeight: "regular",
-    hunkFontSize: 11,
+    hunkFontSize: 12,
     hunkFontWeight: "medium",
-    fileHeaderFontSize: 11,
+    fileHeaderFontSize: 12,
     fileHeaderFontWeight: "semibold",
-    fileHeaderMetaFontSize: 10,
+    fileHeaderMetaFontSize: 12,
     fileHeaderMetaFontWeight: "semibold",
-    fileHeaderSubtextFontSize: 11,
+    fileHeaderSubtextFontSize: 12,
     fileHeaderSubtextFontWeight: "medium",
-    fileHeaderStatusFontSize: 9,
+    fileHeaderStatusFontSize: 12,
     fileHeaderStatusFontWeight: "bold",
     emptyStateFontSize: 12,
     emptyStateFontWeight: "medium",
   } as const;
 }
 
-export const NATIVE_REVIEW_DIFF_ROW_HEIGHT = 20;
+export const NATIVE_REVIEW_DIFF_ROW_HEIGHT = 22;
 
 export interface NativeReviewDiffData {
   readonly rows: ReadonlyArray<NativeReviewDiffRow>;

@@ -2,8 +2,6 @@ import { UndrstryReviewDiffView } from "app-undrstryreviewdiff";
 import { type Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { registerView, type SharedViewProps, viewPropsSetters } from "nitro-ui-renderer";
 
-import { resolveCodeSurfaceMetrics } from "../../state/preferences.logic.ts";
-import { useAppearanceTypography } from "../../ui/fonts.ts";
 import { useTheme } from "../../ui/theme.ts";
 import {
   createNativeReviewDiffStyle,
@@ -131,8 +129,6 @@ export function ReviewDiffView(
   },
 ) {
   const theme = useTheme();
-  const typography = useAppearanceTypography();
-  const codeMetrics = resolveCodeSurfaceMetrics(typography.appearance.codeFontSize);
   const dark = theme.appearance === "dark";
   const insets = useSafeArea("bottom", "top");
   const [view, setView] = useState<UndrstryReviewDiffView | null>(null);
@@ -149,15 +145,10 @@ export function ReviewDiffView(
   const styleJson = useMemo(
     () =>
       JSON.stringify({
-        ...createNativeReviewDiffStyle(props.wordWrap, {
-          codeFontSize: typography.appearance.codeFontSize,
-          codeFontFamily: typography.nativeMonoFont,
-          uiFontFamily: typography.nativeUiFonts.regular,
-          uiBoldFontFamily: typography.nativeUiFonts.bold,
-        }),
+        ...createNativeReviewDiffStyle(props.wordWrap),
         ...(props.source === true ? { changeBarWidth: 0 } : {}),
       }),
-    [props.wordWrap, props.source, typography],
+    [props.wordWrap, props.source],
   );
   const refreshable = props.onPullToRefresh !== undefined;
   const scheme = dark ? "dark" : "light";
@@ -253,7 +244,7 @@ export function ReviewDiffView(
       appearanceScheme={dark ? "dark" : "light"}
       themeJson={themeJson}
       styleJson={styleJson}
-      rowHeight={codeMetrics.rowHeight}
+      rowHeight={NATIVE_REVIEW_DIFF_ROW_HEIGHT}
       contentWidth={NATIVE_REVIEW_DIFF_CONTENT_WIDTH}
       initialFileId={props.initialFileId ?? ""}
       initialRowIndex={props.initialRowIndex ?? -1}

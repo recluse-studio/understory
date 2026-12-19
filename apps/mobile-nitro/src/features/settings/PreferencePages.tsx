@@ -64,7 +64,7 @@ export function KeyboardScreen() {
         <GroupedRow title={m(msg("Open files"))} detail="⇧⌘F" />
         <GroupedRow title={m(msg("Open terminal"))} detail="⇧⌘T" />
         <GroupedRow title={m(msg("Review changes"))} detail="⇧⌘R" />
-        <GroupedRow title={m(msg("Copy PR link or thread"))} detail="⇧⌘C" />
+        <GroupedRow title={m(msg("Copy thread"))} detail="⇧⌘C" />
         <GroupedRow title={m(msg("Next machine"))} detail="⇧⌘H" />
       </GroupedSection>
     </SettingsPage>

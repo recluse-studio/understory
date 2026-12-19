@@ -1,3 +1,5 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
+import { MenuOverlay } from "../../ui/MenuButton.tsx";
 import { useAtomValue } from "@effect/atom-react";
 import { errorDisplayMessage } from "@undrstrytools/client-runtime/errors";
 import {
@@ -59,7 +61,7 @@ import {
   proposedPlanTitle,
   stripDisplayedPlanMarkdown,
 } from "@undrstrytools/shared/proposedPlanText";
-import { hostedThreadLink } from "@undrstrytools/shared/threadLinks";
+import { threadLinkHref } from "@undrstrytools/shared/threadLinks";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, plural, part } from "@undrstrytools/shared/en";
 import { createContext, memo, useContext, useEffect, useRef, useState } from "react";
@@ -227,15 +229,9 @@ function summarySymbol(kind: ToolGroupSummaryKind): string {
 
 const COPY_FEEDBACK_MS = 1200;
 
-const COPY_LAYOUT_28 = {
-  width: 28,
-  height: 28,
-  alignItems: "center",
-  justifyContent: "center",
-} as const;
-const COPY_LAYOUT_30 = {
-  width: 30,
-  height: 30,
+const ACTION_LAYOUT = {
+  width: WORKSPACE.touch,
+  height: WORKSPACE.touch,
   alignItems: "center",
   justifyContent: "center",
 } as const;
@@ -246,7 +242,7 @@ const ICON_SLOT_TOP = { width: 20, paddingTop: 3 } as const;
 const CHEVRON_SLOT = { width: 16, alignItems: "center" } as const;
 const USER_OUTER_LAYOUT = {
   paddingLeft: 56,
-  paddingRight: 16,
+  paddingRight: WORKSPACE.gutter,
   paddingTop: 14,
   alignItems: "flex-end",
   gap: 6,
@@ -273,20 +269,24 @@ const USER_META_LAYOUT = {
 } as const;
 const ASSISTANT_META_LAYOUT = { flexDirection: "row", alignItems: "center", gap: 4 } as const;
 const ASSISTANT_OUTER_META = {
-  paddingLeft: 16,
-  paddingRight: 16,
+  paddingLeft: WORKSPACE.gutter,
+  paddingRight: WORKSPACE.gutter,
   paddingTop: 8,
   paddingBottom: 16,
   gap: 8,
 } as const;
 const ASSISTANT_OUTER_COMPACT = {
-  paddingLeft: 16,
-  paddingRight: 16,
+  paddingLeft: WORKSPACE.gutter,
+  paddingRight: WORKSPACE.gutter,
   paddingTop: 8,
   paddingBottom: 4,
   gap: 8,
 } as const;
-const RUN_FOLD_OUTER = { paddingLeft: 16, paddingRight: 16, paddingTop: 4 } as const;
+const RUN_FOLD_OUTER = {
+  paddingLeft: WORKSPACE.gutter,
+  paddingRight: WORKSPACE.gutter,
+  paddingTop: 4,
+} as const;
 const RUN_FOLD_ROW = {
   minHeight: 40,
   flexDirection: "row",
@@ -313,7 +313,7 @@ const RUN_FOLD_SKELETON_BARS = [
   { height: 10, width: "60%" },
   { height: 10, width: "33%" },
 ] as const;
-const WORK_TOGGLE_OUTER = { paddingLeft: 20, paddingRight: 16, gap: 2 } as const;
+const WORK_TOGGLE_OUTER = { paddingLeft: 20, paddingRight: WORKSPACE.gutter, gap: 2 } as const;
 const WORK_TOGGLE_THOUGHT = { flexDirection: "row", alignItems: "flex-start", gap: 6 } as const;
 const WORK_TOGGLE_ROW = {
   minHeight: 32,
@@ -323,12 +323,27 @@ const WORK_TOGGLE_ROW = {
 } as const;
 const WORK_READ_OUTER = { flexDirection: "row", alignItems: "center" } as const;
 const WORK_READ_ROW = { ...WORK_TOGGLE_ROW, flex: 1 } as const;
-const ACTIVITY_GROUP_CONT = { paddingLeft: 20, paddingRight: 16, paddingBottom: 0 } as const;
-const ACTIVITY_GROUP_END = { paddingLeft: 20, paddingRight: 16, paddingBottom: 4 } as const;
-const SENT_MESSAGE_OUTER = { paddingLeft: 16, paddingRight: 16, paddingBottom: 4 } as const;
+const ACTIVITY_GROUP_CONT = {
+  paddingLeft: 20,
+  paddingRight: WORKSPACE.gutter,
+  paddingBottom: 0,
+} as const;
+const ACTIVITY_GROUP_END = {
+  paddingLeft: 20,
+  paddingRight: WORKSPACE.gutter,
+  paddingBottom: 4,
+} as const;
+const SENT_MESSAGE_OUTER = {
+  paddingLeft: WORKSPACE.gutter,
+  paddingRight: WORKSPACE.gutter,
+  paddingBottom: 4,
+} as const;
 
 interface TimelineThemeStyles {
-  readonly userBubble: { readonly background: string; readonly cornerRadius: 20 };
+  readonly userBubble: {
+    readonly background: string;
+    readonly cornerRadius: typeof WORKSPACE.radius.panel;
+  };
   readonly divider: { readonly background: string };
   readonly skeletonIcon: { readonly background: string; readonly cornerRadius: 4 };
   readonly skeletonBar: { readonly background: string; readonly cornerRadius: 5 };
@@ -338,7 +353,7 @@ function getTimelineThemeStyles(theme: Theme): TimelineThemeStyles {
   let cached = timelineThemeStyles.get(theme);
   if (cached === undefined) {
     cached = {
-      userBubble: { background: theme.userBubble, cornerRadius: 20 },
+      userBubble: { background: theme.userBubble, cornerRadius: WORKSPACE.radius.panel },
       divider: { background: theme.borderSubtle },
       skeletonIcon: { background: theme.subtleStrong, cornerRadius: 4 },
       skeletonBar: { background: theme.subtleStrong, cornerRadius: 5 },
@@ -349,41 +364,32 @@ function getTimelineThemeStyles(theme: Theme): TimelineThemeStyles {
 }
 
 /** apps/mobile's CopyTextButton: copies with a haptic and shows a checkmark for a moment. */
-export const CopyButton = memo(function CopyButton(props: {
-  readonly text: string;
-  readonly size?: number;
-}) {
+export const CopyButton = memo(function CopyButton(props: { readonly text: string }) {
+  const m = useMessages();
   const theme = useTheme();
   const [copiedText, setCopiedText] = useState<string | null>(null);
   const copied = copiedText === props.text && props.text.length > 0;
-  const size = props.size ?? 28;
-  const layout =
-    size === 28
-      ? COPY_LAYOUT_28
-      : size === 30
-        ? COPY_LAYOUT_30
-        : {
-            width: size,
-            height: size,
-            alignItems: "center" as const,
-            justifyContent: "center" as const,
-          };
   return (
-    <Pressable
-      onPress={() => {
-        const text = props.text;
-        if (text.length === 0) return;
-        copyText(text);
-        setCopiedText(text);
-        setTimeout(
-          () => setCopiedText((current) => (current === text ? null : current)),
-          COPY_FEEDBACK_MS,
-        );
-      }}
-      layout={layout}
-    >
-      <Icon name={copied ? "checkmark" : "doc.on.doc"} size={13} color={theme.iconSubtle} />
-    </Pressable>
+    <View layout={ACTION_LAYOUT}>
+      <Icon
+        name={copied ? "checkmark" : "doc.on.doc"}
+        size={WORKSPACE.icon}
+        color={theme.iconSubtle}
+      />
+      <MenuOverlay
+        accessibilityTitle={copied ? m(msg("Copied")) : m(msg("Copy message"))}
+        onPress={() => {
+          const text = props.text;
+          if (text.length === 0) return;
+          copyText(text);
+          setCopiedText(text);
+          setTimeout(
+            () => setCopiedText((current) => (current === text ? null : current)),
+            COPY_FEEDBACK_MS,
+          );
+        }}
+      />
+    </View>
   );
 });
 
@@ -513,7 +519,7 @@ const UserMessage = memo(function UserMessage(props: {
       <View layout={USER_OUTER_LAYOUT}>
         {presentation.attribution === "undrstrycode" ? (
           <Text
-            fontSize={11}
+            fontSize={12}
             fontWeight="medium"
             color={theme.muted}
             layout={USER_ATTRIBUTION_LAYOUT}
@@ -576,7 +582,7 @@ const UserMessage = memo(function UserMessage(props: {
             {markdown !== null ? (
               <MessageMarkdown threadRef={threadRef} text={markdown} variant="userBubble" />
             ) : text.length > 0 ? (
-              <Text fontSize={16} lineHeight={22} color={theme.userBubbleForeground}>
+              <Text font="serif" fontSize={16} lineHeight={23} color={theme.userBubbleForeground}>
                 {shown}
               </Text>
             ) : null}
@@ -632,7 +638,7 @@ const AssistantMessage = memo(function AssistantMessage(props: {
       )}
       {props.showMeta ? (
         <View layout={ASSISTANT_META_LAYOUT}>
-          <CopyButton text={message.text} size={30} />
+          <CopyButton text={message.text} />
           {canQuote && hasText ? (
             <Pressable
               onPress={() =>
@@ -644,9 +650,9 @@ const AssistantMessage = memo(function AssistantMessage(props: {
                   onCite: onQuote,
                 })
               }
-              layout={COPY_LAYOUT_30}
+              layout={ACTION_LAYOUT}
             >
-              <Icon name="text.bubble" size={13} color={theme.iconSubtle} />
+              <Icon name="text.bubble" size={WORKSPACE.icon} color={theme.iconSubtle} />
             </Pressable>
           ) : null}
           {message.projectedItem ? (
@@ -757,7 +763,7 @@ function ThinkingRow(props: { readonly entry: Extract<ThreadFeedEntry, { type: "
         gap: 6,
         minHeight: 32,
         paddingLeft: 22,
-        paddingRight: 16,
+        paddingRight: WORKSPACE.gutter,
       }}
     >
       <Icon name="brain" size={14} color={theme.iconSubtle} />
@@ -785,7 +791,7 @@ const WorkToggle = memo(function WorkToggle(props: {
           <View layout={ICON_SLOT_TOP}>
             <Icon name="brain" size={14} color={theme.iconSubtle} />
           </View>
-          <Text fontSize={14} color={theme.muted} numberOfLines={4} layout={FLEX_ONE}>
+          <Text font="serif" fontSize={16} color={theme.muted} numberOfLines={4} layout={FLEX_ONE}>
             {entry.thought}
           </Text>
         </Pressable>
@@ -799,7 +805,8 @@ const WorkToggle = memo(function WorkToggle(props: {
           />
         </View>
         <Text
-          fontSize={14}
+          font="serif"
+          fontSize={16}
           color={entry.shimmer ? theme.working : theme.secondary}
           numberOfLines={1}
           layout={FLEX_ONE}
@@ -1033,10 +1040,7 @@ function ThreadReadLink(props: { readonly target: ScopedThreadRef }) {
   const { threadRef } = useActions();
   const openLink = useThreadLinkPress(threadRef);
   return (
-    <Pressable
-      onPress={() => openLink(hostedThreadLink(props.target))}
-      layout={{ width: 28, height: 28, alignItems: "center", justifyContent: "center" }}
-    >
+    <Pressable onPress={() => openLink(threadLinkHref(props.target))} layout={ACTION_LAYOUT}>
       <Icon name="arrow.up.right" size={12} color={theme.iconSubtle} />
     </Pressable>
   );
@@ -1155,7 +1159,7 @@ const WorkRow = memo(function WorkRow(props: {
         {label}
       </Text>
       {copied ? (
-        <Text fontSize={10} fontWeight="medium" color={theme.done}>
+        <Text fontSize={12} fontWeight="medium" color={theme.done}>
           {m(msg("Copied"))}
         </Text>
       ) : mcpSignIn !== null ? (
@@ -1236,16 +1240,28 @@ function ProposedPlan(props: { readonly planId: string; readonly markdown: strin
   };
 
   return (
-    <View layout={{ paddingLeft: 16, paddingRight: 16, paddingBottom: 12 }}>
+    <View
+      layout={{ paddingLeft: WORKSPACE.gutter, paddingRight: WORKSPACE.gutter, paddingBottom: 12 }}
+    >
       <View
         layout={{ gap: 12, padding: 16, borderWidth: 1 }}
-        style={{ background: theme.cardAlt, cornerRadius: 20, borderColor: theme.border }}
+        style={{
+          background: theme.cardAlt,
+          cornerRadius: WORKSPACE.radius.panel,
+          borderColor: theme.border,
+        }}
       >
         <View layout={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Text fontSize={16} fontWeight="bold" color={theme.foreground} layout={{ flex: 1 }}>
+          <Text
+            font="serif"
+            fontSize={16}
+            fontWeight="bold"
+            color={theme.foreground}
+            layout={{ flex: 1 }}
+          >
             {proposedPlanTitle(props.markdown) ?? m(msg("Proposed plan"))}
           </Text>
-          <CopyButton text={contents} size={30} />
+          <CopyButton text={contents} />
           {canQuote ? (
             <Pressable
               onPress={() =>
@@ -1257,9 +1273,9 @@ function ProposedPlan(props: { readonly planId: string; readonly markdown: strin
                   onCite: onQuote,
                 })
               }
-              layout={COPY_LAYOUT_30}
+              layout={ACTION_LAYOUT}
             >
-              <Icon name="text.bubble" size={13} color={theme.iconSubtle} />
+              <Icon name="text.bubble" size={WORKSPACE.icon} color={theme.iconSubtle} />
             </Pressable>
           ) : null}
         </View>
@@ -1305,7 +1321,14 @@ function Subagents(props: {
     m,
   );
   return (
-    <View layout={{ paddingLeft: 16, paddingRight: 16, paddingBottom: 4, gap: 4 }}>
+    <View
+      layout={{
+        paddingLeft: WORKSPACE.gutter,
+        paddingRight: WORKSPACE.gutter,
+        paddingBottom: 4,
+        gap: 4,
+      }}
+    >
       {grouped ? (
         <Pressable
           onPress={() => toggleRow(props.anchorId)}
@@ -1319,7 +1342,7 @@ function Subagents(props: {
               )}
             </Text>
             <Text
-              fontSize={11}
+              fontSize={12}
               color={
                 agents.some((agent) => isActiveSubagentStatus(agent.status))
                   ? theme.working
@@ -1418,8 +1441,8 @@ function ContextDivider(props: {
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        paddingLeft: 16,
-        paddingRight: 16,
+        paddingLeft: WORKSPACE.gutter,
+        paddingRight: WORKSPACE.gutter,
         paddingTop: 8,
         paddingBottom: 8,
       }}

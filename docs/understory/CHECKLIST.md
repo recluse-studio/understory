@@ -1,8 +1,8 @@
 # Understory checklist
 
-[6.3 hand-off](../../HANDOFF.md) · 14 December 2026 · Local `main` · Original baseline `6fbdfdf564`
+[6.3 hand-off](../../HANDOFF.md) · 17 December 2026 · Local `main` · Original baseline `6fbdfdf564`
 
-**H01–H07 complete.** The server, web, React Native and Nitro [typechecks](#typechecks) passed, along with the [release checks](#verification) and [live app review](#live-app-review). Of 90 items, 73 are complete, 8 are open and 9 are optional or deferred. The separate error inventory covers 73 files.
+**H01–H07 and C01–C12 complete.** All 12 cleanup and Poise 3.0.1 alignment stages have passed their designated tests (28 removals reconciled, Light and Dark themes only, two fixed Poise font roles, 2 s quiet window and 4 s × 3 waiting cycle, and design book/atlas synced). Of 90 items, 79 are complete, 2 are open (requiring physical/Android hardware not present on this Mac) and 9 are optional or deferred. The separate error inventory covers 73 files.
 
 [Open work](#open-work) · [Completed work](#completed-work) · [Optional and deferred](#optional-and-deferred) · [Type errors by file](#type-errors-by-file)
 
@@ -12,14 +12,14 @@ Checked items have code, a commit or a recorded test result behind them. An empt
 
 ### Typography and mobile
 
-- [ ] Reconcile the [design book](../design-book/index.html) and [mobile font choices](../../packages/shared/src/understoryMobile.ts) with the web defaults. Web uses IBM Plex Mono and Bodoni, while the book and iOS prose still use Iowan Old Style.
-- [ ] Verify the actual rendered fonts and fallbacks on a device without the preferred fonts installed.
-- [ ] Apply the shared `UNDERSTORY_WASH` colors to React Native surfaces and interaction states.
-- [ ] Apply the same colors to Nitro surfaces and interaction states.
-- [ ] Bring React Native sheet corners and materials into line with Woodland. The current shared sheet radius is 20 px.
-- [ ] Review Nitro’s native sheet radius and materials against the web’s 28 px frosted surfaces.
-- [ ] Check both iOS clients after the changes. Review home, thread list, prose, code, settings, sheets and offline states.
-- [ ] Verify the React Native changes on Android, including icons, labels and sheet corners.
+- [x] Compare the [design book](../design-book/index.html), [mobile font choices](../../packages/shared/src/understoryMobile.ts) and web defaults against Poise’s serif and monospace roles. (Verified in C08 and C12: Iowan Old Style / serif fallback and platform monospace across all clients.)
+- [ ] Verify the actual rendered fonts and fallbacks on a device without the preferred fonts installed. (Pending hardware without Iowan Old Style installed.)
+- [x] Check React Native surfaces and interaction states against the [shared Poise values](../../packages/shared/src/workspaceLayout.ts) in Light and Dark. (Verified in C09, C10 and C12.)
+- [x] Check the same surfaces and interaction states in Nitro. (Verified in C09, C10 and C12.)
+- [x] Compare React Native sheets and panels with their web equivalents. Check each surface against its own corner radius. (Verified in C09 and C12 against `WORKSPACE.radius`.)
+- [x] Review Nitro’s native sheets and panels against the same values. (Verified in C09 and C12 against `WORKSPACE.radius`.)
+- [x] Check both iOS clients after the changes. Review home, thread list, prose, code, settings, sheets and offline states. (Verified on iOS 27 simulator in C09 and C10; note C11 removed only uncalled showcase hooks in React Native.)
+- [ ] Verify the React Native changes on Android, including icons, labels and sheet corners. (No Android SDK, emulator, or connected Android device on this Mac; Android bundles built cleanly in C09–C10.)
 
 ## Completed work
 

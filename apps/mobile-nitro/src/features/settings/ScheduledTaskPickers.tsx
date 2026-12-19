@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useAtomValue } from "@effect/atom-react";
 import { scheduledTaskWorktreeBaseRef } from "@undrstrytools/client-runtime/scheduled-task-worktree";
 import type { EnvironmentProject } from "@undrstrytools/client-runtime/state/shell";
@@ -247,7 +248,7 @@ export function ScheduledTaskBranchScreen() {
                     flexDirection: "row",
                     alignItems: "center",
                     gap: 12,
-                    minHeight: 52,
+                    minHeight: WORKSPACE.touch,
                     paddingLeft: 20,
                     paddingRight: 20,
                     paddingTop: 6,

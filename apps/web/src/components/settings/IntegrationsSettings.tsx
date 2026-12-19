@@ -195,18 +195,6 @@ const importFailureReason = (cause: unknown): BrowserImportFailureReason => {
   );
 };
 
-/**
- * The desktop's refusal when the machine's managed policy forbids cookie import. IPC wraps the
- * message in its own prefixes, so the sentence is matched on the contract's wording.
- */
-const importPolicyRefusal = (cause: unknown): string | undefined => {
-  const message = String((cause as { message?: unknown } | undefined)?.message ?? "");
-  return (
-    /The managed policy at .* importing browser cookies is not allowed\./u.exec(message)?.[0] ??
-    /(?:^|: )([^:]*'s policy does not allow importing browser cookies\.)/u.exec(message)?.[1]
-  );
-};
-
 async function importBrowserCookiesIntoTarget(
   bridge: NonNullable<typeof previewBridge>,
   source: BrowserImportSource,
@@ -282,10 +270,7 @@ async function importBrowserCookiesIntoTarget(
       targetName,
     };
   } catch (cause) {
-    const policyRefusal = importPolicyRefusal(cause);
-    return policyRefusal !== undefined
-      ? { kind: "blocked", reason: "readFailed", message: policyRefusal }
-      : { kind: "blocked", reason: importFailureReason(cause) };
+    return { kind: "blocked", reason: importFailureReason(cause) };
   }
 }
 
@@ -825,37 +810,6 @@ function BrowserSearchEngineSetting() {
         />
       ) : null}
     </>
-  );
-}
-
-export function PullRequestLinksOpenInAppSetting() {
-  const searchableSetting = useSearchableSetting();
-  const gt = useGT();
-  const openInApp = useClientSettings((settings) => settings.pullRequestLinksOpenInApp);
-  const updateSettings = useUpdatePrimarySettings();
-
-  return (
-    <SettingsRow
-      {...searchableSetting("pull-request-links-open-in-app")}
-      description={gt`Clicking a pull request link opens it in Understory. Turn off to open pull request links like any other link, on your git host.`}
-      resetAction={
-        openInApp ? null : (
-          <SettingResetButton
-            ariaLabel={gt`Reset open pull requests in Understory to default`}
-            onClick={() => updateSettings({ pullRequestLinksOpenInApp: true })}
-          />
-        )
-      }
-      control={
-        <Switch
-          checked={openInApp}
-          onCheckedChange={(checked) =>
-            updateSettings({ pullRequestLinksOpenInApp: Boolean(checked) })
-          }
-          aria-label={gt`Open pull requests in Understory`}
-        />
-      }
-    />
   );
 }
 
@@ -1456,7 +1410,7 @@ function BrowserProfilesSetting({ disabled }: { readonly disabled: boolean }) {
                 {builtIn ? (
                   <span
                     className={cn(
-                      "truncate text-sm text-foreground",
+                      "truncate text-sm text-(--poise-ink) selection:bg-(--poise-bone)/15",
                       profileWritesDisabled && "opacity-64",
                     )}
                   >
@@ -1684,6 +1638,7 @@ export function BrowserSettingsPanel() {
         {/* Not desktop-only: web clients search from server-run browser tabs too. */}
         <BrowserSearchEngineSetting />
         <AdvancedSettings
+          label={gt`Default browser viewport, zoom, and appearance`}
           targetIds={[
             searchableSetting("browser-default-viewport").id,
             searchableSetting("browser-default-zoom").id,

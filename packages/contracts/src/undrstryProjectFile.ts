@@ -79,7 +79,7 @@ export type UndrstryProjectFileScript = typeof UndrstryProjectFileScript.Type;
 export const UndrstryProjectFile = Schema.Struct({
   $schema: Schema.optionalKey(
     Schema.String.annotate({
-      description: `URL of the JSON Schema for this file, typically "${UNDRSTRY_PROJECT_FILE_SCHEMA_URL}".`,
+      description: "URL of the JSON Schema for this file.",
     }),
   ),
   iconPath: Schema.optionalKey(
@@ -152,7 +152,7 @@ export const UndrstryProjectFile = Schema.Struct({
 }).annotate({
   title: "Undrstry project file",
   description:
-    "Checked-in project configuration for Understory (undrstry.json at the repository root). See https://undrstry.codes for documentation.",
+    "Checked-in project configuration for Understory (undrstry.json at the repository root).",
 });
 export type UndrstryProjectFile = typeof UndrstryProjectFile.Type;
 

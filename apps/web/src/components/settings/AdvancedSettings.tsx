@@ -11,9 +11,11 @@ import { useSettingsSearchTargetId } from "./settingsLayout";
  */
 export function AdvancedSettings({
   targetIds,
+  label,
   children,
 }: {
   readonly targetIds: ReadonlyArray<string>;
+  readonly label?: ReactNode;
   readonly children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -26,12 +28,12 @@ export function AdvancedSettings({
 
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
-      <CollapsibleTrigger className="group flex min-h-10 w-full items-center gap-1.5 rounded-b-xl px-3 text-left text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-panel-open:rounded-none sm:px-4">
+      <CollapsibleTrigger className="group flex w-full items-center gap-1.5 rounded-b-xl px-(--workspace-gutter) text-left text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-panel-open:rounded-none">
         <ChevronRightIcon
           aria-hidden
-          className="size-3.5 shrink-0 transition-transform duration-150 group-data-panel-open:rotate-90 motion-reduce:transition-none"
+          className="size-3.5 shrink-0 transition-transform group-data-panel-open:rotate-90 motion-reduce:transition-none"
         />
-        <T>Advanced</T>
+        {label ?? <T>Additional controls</T>}
       </CollapsibleTrigger>
       <CollapsiblePanel>
         <div className="border-t border-border/50 *:not-first:border-t *:not-first:border-border/50">

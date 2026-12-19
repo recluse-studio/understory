@@ -24,24 +24,7 @@ vi.mock("expo-linking", () => ({
 
 vi.mock("../features/settings/appearance/AppearancePreferencesProvider", () => ({
   useAppearancePreferences: () => ({
-    themeMode: "dark",
     themeAppearance: "dark",
-    themeVariablesByAppearance: {
-      light: {
-        "--color-background": "#ffffff",
-        "--color-card": "#f8f8f8",
-        "--color-foreground": "#111111",
-        "--color-muted-foreground": "#666666",
-        "--color-border": "#dddddd",
-      },
-      dark: {
-        "--color-background": "#111111",
-        "--color-card": "#1a1a1a",
-        "--color-foreground": "#f8f8f8",
-        "--color-muted-foreground": "#999999",
-        "--color-border": "#333333",
-      },
-    },
     isReady: true,
   }),
 }));

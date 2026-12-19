@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { fileBasename } from "@undrstrytools/shared/path";
 import { msg, part, plural } from "@undrstrytools/shared/en";
 import { createContext, useContext, useEffect, useState } from "react";
@@ -47,7 +48,7 @@ function ChangedFileRow(props: Rows["file"]) {
           flexDirection: "row",
           alignItems: "center",
           gap: 10,
-          minHeight: 48,
+          minHeight: WORKSPACE.touch,
           paddingLeft: 12,
           paddingRight: 12,
           paddingTop: 6,

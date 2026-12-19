@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import { useState } from "react";
 import { I18nManager, Platform, Pressable, View } from "react-native";
 import Animated, {
@@ -17,12 +18,13 @@ export type { SegmentedControlProps } from "./SegmentedControl.types";
 export function SegmentedControl<Value extends string | number>(
   props: SegmentedControlProps<Value>,
 ) {
-  const { colorScheme, colors, themeId } = useControlTheme();
-  const [layout, setLayout] = useState({ width: 0, height: 0 });
-  const { width } = layout;
+  const { colorScheme, colors } = useControlTheme();
+  const [width, setWidth] = useState(0);
   const reduceMotion = useReducedMotion();
   const selectedIndex = props.options.findIndex((option) => option.value === props.selected);
-  const segmentWidth = props.options.length ? Math.max(0, width - 6) / props.options.length : 0;
+  const segmentWidth = props.options.length
+    ? Math.max(0, width - 2 * WORKSPACE.grid) / props.options.length
+    : 0;
   const direction = I18nManager.isRTL ? -1 : 1;
   // The index animates, not the offset, so a resize moves the selection without sliding it.
   const selectedPosition = useDerivedValue(() =>
@@ -37,24 +39,19 @@ export function SegmentedControl<Value extends string | number>(
     colorScheme,
     props.variant,
     Platform.OS,
-    themeId,
   );
-  const minHeight = props.size === "compact" ? 32 : Platform.OS === "android" ? 40 : 36;
 
   return (
     <View collapsable={false} className={props.className}>
       <View
-        onLayout={(event) => setLayout(event.nativeEvent.layout)}
-        className="flex-row rounded-full p-[3px]"
-        style={{
-          minHeight,
-          backgroundColor: trackColor,
-        }}
+        onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+        className="flex-row rounded-full p-1"
+        style={{ backgroundColor: trackColor }}
       >
         {selectedIndex >= 0 && width > 0 ? (
           <Animated.View
             pointerEvents="none"
-            className="absolute bottom-[3px] start-[3px] top-[3px] rounded-full"
+            className="absolute bottom-1 start-1 top-1 rounded-full"
             style={[
               {
                 backgroundColor: selectedColor,
@@ -72,8 +69,8 @@ export function SegmentedControl<Value extends string | number>(
               accessibilityLabel={option.accessibilityLabel ?? option.label}
               accessibilityState={{ selected }}
               onPress={() => props.onSelect(option.value)}
-              className="flex-1 items-center justify-center rounded-full px-2 py-1 active:opacity-70"
-              style={{ minHeight: minHeight - 6 }}
+              className="min-h-touch flex-1 items-center justify-center rounded-full py-1 active:opacity-70"
+              style={{ paddingHorizontal: props.size === "compact" ? 4 : 8 }}
             >
               <AppText
                 textRole="footnote"

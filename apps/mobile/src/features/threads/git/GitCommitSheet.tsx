@@ -6,7 +6,8 @@ import { Button } from "../../../components/ui/Button";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { T, useGT, Var } from "@undrstrytools/client-runtime/en";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { AppActivityIndicator } from "../../../components/ui/AppActivityIndicator";
+import { Pressable, View } from "react-native";
 import { formatDiffCount } from "@undrstrytools/client-runtime/diff-count";
 
 import { SymbolView } from "../../../components/ui/AppSymbol";
@@ -268,7 +269,7 @@ export function GitCommitSheet(props: GitCommitSheetProps) {
         </View>
         {isFilesLoading ? (
           <View className="items-center py-4">
-            <ActivityIndicator />
+            <AppActivityIndicator />
           </View>
         ) : filesError !== null ? (
           <View className="gap-3 py-3">

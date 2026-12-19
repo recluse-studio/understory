@@ -11,7 +11,7 @@ export function FloatingActionButton(props: FloatingActionButtonProps) {
       accessibilityLabel={props.label}
       onPress={props.onPress}
       className={cn(
-        "min-h-14 min-w-14 flex-row items-center justify-center gap-2 rounded-2xl px-4",
+        "min-h-touch min-w-touch flex-row items-center justify-center gap-2 rounded-full px-5",
         props.tone === "primary" ? "bg-primary" : "bg-secondary",
         props.className,
       )}

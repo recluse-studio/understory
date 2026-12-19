@@ -24,7 +24,7 @@ import {
   ReadOnlyComposerLead,
   ReadOnlyComposerStatus,
 } from "./ReadOnlyComposerBar";
-import { Spinner } from "../ui/spinner";
+import { BusyMark } from "../ui/busy-mark";
 import { toastManager } from "../ui/toast";
 import type { MessagesTimelineHistoryControls } from "./MessagesTimeline";
 import { ReadOnlyThreadTimeline } from "./ReadOnlyThreadTimeline";
@@ -126,7 +126,7 @@ export function LinkedThread(props: {
       ? {
           id: "connecting",
           variant: "info",
-          icon: <Spinner size="sm" />,
+          icon: <BusyMark size="sm" />,
           title: gt`Connecting to ${{ label }}…`,
         }
       : connectState.phase === "unreachable"
@@ -205,7 +205,7 @@ export function LinkedThread(props: {
             <div className="chat-content-lane">
               {failure === null ? (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Spinner size="sm" />
+                  <BusyMark size="sm" />
                   <T>
                     Reading from <Var>{label}</Var>…
                   </T>

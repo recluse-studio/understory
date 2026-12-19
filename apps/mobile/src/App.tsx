@@ -70,7 +70,6 @@ import {
 import { useMobileNavigationTheme } from "./lib/useMobileNavigationTheme";
 import { installUiRuntimeMemoryWarningGc } from "./lib/useUiRuntimeMemoryWarningGc";
 import { SubscriptionUsageCoordinator } from "./widgets/SubscriptionUsageCoordinator";
-import { ConnectDeviceApprovalCoordinator } from "./features/connection/ConnectDeviceApprovalCoordinator";
 import { installSubscriptionUsageRefresh } from "./widgets/useSubscriptionUsage";
 import { GlobalVoiceInputControl } from "./features/voice-input/GlobalVoiceInputControl";
 import {
@@ -295,25 +294,31 @@ export default function App() {
 }
 
 function AppContent() {
-  const { themeAppearance } = useAppearancePreferences();
+  const { isReady, themeAppearance } = useAppearancePreferences();
   const navigationTheme = useMobileNavigationTheme();
+  const [rootLaidOut, setRootLaidOut] = useState(false);
 
-  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- matches the Android navigation bar to the app theme, as StatusBar does for the status bar
+  // oxlint-disable-next-line undrstrycode/no-unreasoned-state-sync -- keep the next native splash and Android navigation bar in sync with the saved choice
   useEffect(() => {
-    if (Platform.OS !== "android") return;
-    void requireNativeModule<{ setNavigationBarStyle(light: boolean): Promise<void> }>(
+    if (!isReady) return;
+    void requireNativeModule<{ applyWindowAppearance(light: boolean): Promise<void> }>(
       "UndrstryNativeControls",
-    ).setNavigationBarStyle(themeAppearance === "light");
-  }, [themeAppearance]);
+    )
+      .applyWindowAppearance(themeAppearance === "light")
+      .catch((error: unknown) => console.warn("Could not apply window appearance", error));
+  }, [isReady, themeAppearance]);
+
+  // Mounting the navigator early overrides the splash's status bar with the fallback mode.
+  if (!isReady) return null;
 
   return (
     <>
-      <SplashScreenCoordinator />
+      {rootLaidOut ? <SplashScreenCoordinator /> : null}
       <QuickActionsLanguage />
       <SubscriptionUsageCoordinator />
-      <ConnectDeviceApprovalCoordinator />
       <GestureHandlerRootView
-        className="flex-1"
+        style={{ flex: 1, backgroundColor: navigationTheme.colors.background }}
+        onLayout={rootLaidOut ? undefined : () => setRootLaidOut(true)}
         onTouchStartCapture={perfProbe?.touchStart}
         onTouchEndCapture={perfProbe?.touchEnd}
         onTouchCancelCapture={perfProbe?.touchEnd}

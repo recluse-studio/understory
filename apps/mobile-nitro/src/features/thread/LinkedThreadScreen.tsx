@@ -63,7 +63,7 @@ function LinkedThreadEntry(props: { readonly entry: ThreadFeedEntry }) {
       }}
       style={{ background: theme.userBubble, cornerRadius: 18 }}
     >
-      <Text fontSize={14} color={theme.userBubbleForeground} numberOfLines={0}>
+      <Text font="serif" fontSize={16} color={theme.userBubbleForeground} numberOfLines={0}>
         {entry.message.text}
       </Text>
     </View>

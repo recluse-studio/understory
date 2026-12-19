@@ -2,7 +2,7 @@ import { useGT } from "@undrstrytools/client-runtime/en";
 import type { ReactNode } from "react";
 import { Smartphone } from "lucide-react";
 
-import { Spinner } from "~/components/ui/spinner";
+import { BusyMark } from "~/components/ui/busy-mark";
 
 export function DeviceLoadingView(props: {
   readonly name: string;
@@ -29,7 +29,7 @@ export function DeviceLoadingView(props: {
           ) : null}
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          {!props.error ? <Spinner size="xs" /> : null}
+          {!props.error ? <BusyMark size="xs" /> : null}
           <span>{props.message}</span>
         </div>
         {props.children}

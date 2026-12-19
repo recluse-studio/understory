@@ -8,19 +8,9 @@ You need at least one installed, authenticated coding agent (provider) before st
 
 ## Command line
 
-Install the `undrstry` command to `~/.local/bin`:
+Build Understory from the source checkout using the [installation guide](../../README.md#install). The web app runs on that computer. Open the pairing URL printed at startup.
 
-```bash
-# macOS / Linux
-curl -fsSL https://undrstry.codes/install.sh | sh
-```
-
-```powershell
-# Windows (PowerShell)
-irm https://undrstry.codes/install.ps1 | iex
-```
-
-Set `UNDRSTRYCODE_CHANNEL=nightly` for nightly builds or `UNDRSTRYCODE_VERSION=<ver>` to pin a version. To try once without installing, run `npx undrstry@latest` (requires Node.js; always runs the latest stable release).
+If you already have the `undrstry` command from an Understory build, run it on the computer that hosts your projects.
 
 | Task                          | Command                                                                       |
 | ----------------------------- | ----------------------------------------------------------------------------- |
@@ -28,36 +18,14 @@ Set `UNDRSTRYCODE_CHANNEL=nightly` for nightly builds or `UNDRSTRYCODE_VERSION=<
 | Start server without browser  | `undrstry serve`                                                              |
 | Set up remote access          | `undrstry up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `undrstry service install` ([Background service](./background-service.md))    |
-| Update                        | `undrstry update`                                                             |
 | Reclaim database space        | `undrstry doctor` ([Details](./background-service.md#reclaim-database-space)) |
 | Uninstall                     | `undrstry uninstall`                                                          |
 
 If `undrstry` reports a server is already running, connect with `undrstry pair` or pass a separate `--base-dir`. Run `undrstry --help` for all commands.
 
-### Intel Macs
-
-There is no standalone `undrstry` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/pingdotgg/undrstrycode/blob/main/docs/operations/00_development.md#first-checkout)):
-
-```bash
-git clone https://github.com/pingdotgg/undrstrycode
-cd undrstrycode && vp i && vp run build:desktop
-node apps/server/dist/bin.mjs
-```
-
 ## Desktop app
 
-Download from [GitHub Releases](https://github.com/pingdotgg/undrstrycode/releases) or install via a package manager:
-
-| Platform                | Command                                                                            |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| macOS                   | `brew install --cask undrstry-code`                                                |
-| Windows                 | `winget install UndrstryTools.UndrstryCode` or `scoop install extras/undrstrycode` |
-| Debian / Ubuntu         | `sudo apt install ./Undrstry-Code-*.deb`                                           |
-| Arch Linux              | `yay -S undrstrycode-bin` (or `yay -S undrstrycode-nightly-bin`)                   |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#undrstrycode`                 |
-
-- **Linux AppImage**: `chmod +x ./Undrstry-Code-*.AppImage && ./Undrstry-Code-*.AppImage` (x86_64 and ARM64). `.deb` self-updates with a password prompt; update AUR packages via your AUR helper (`yay -Syu`).
-- **NixOS / Home Manager**: Add `pkgs.undrstrycode` to `environment.systemPackages` or `home.packages` (`undrstrycode-desktop` launches the app; `undrstry` is included). Update via Nix rather than the in-app updater.
+Use the [desktop build instructions](../operations/00_development.md#desktop-artifacts) for your platform. The desktop app can run a local server and connect directly to other machines.
 
 ### The `undrstry` command
 
@@ -65,16 +33,9 @@ The desktop app bundles `undrstry` and sets it up on first launch (manage anytim
 
 - **Open a folder in the running desktop app**: Run `undrstry app` (or `undrstry app ../my-project`) from a terminal, or drag folders from your file manager onto the desktop sidebar.
 
-### Windows Subsystem for Linux
-
-Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). Understory manages its own server runtime inside WSL automatically.
-
 ## Mobile app
 
-Install from the [App Store](https://apps.apple.com/us/app/undrstry-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.undrstrytools.undrstrycode) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
-
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/pingdotgg/undrstrycode/releases?q=android-beta-).
-- If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
+Pair an Understory build on iOS or Android with the computer running your agents. Open a fresh pairing link or scan its QR code. See [remote access](./remote-access.md).
 
 ## Providers
 

@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, type ThreadPullRequestLink } from "@undrstrytools/contracts";
+import { EnvironmentId, ThreadId } from "@undrstrytools/contracts";
 import {
   decodeComposerContextFragment,
   encodeComposerContextFragment,
@@ -13,42 +13,15 @@ const thread = {
   title: "Fix the login flow",
 };
 
-const crossRepositoryPullRequest: ThreadPullRequestLink = {
-  host: "github.com",
-  repository: "other/repo",
-  number: 42,
-  url: "https://github.com/other/repo/pull/42",
-  source: "manual",
-  linkedAt: "2026-01-01T00:00:00.000Z",
-  snapshot: null,
-  stack: null,
-};
-
 describe("resolveThreadReferenceCopyTarget", () => {
-  it("prefers the open panel pull request over the thread pull request", () => {
-    expect(
-      resolveThreadReferenceCopyTarget({
-        ...thread,
-        openPanelPullRequestUrl: "https://github.com/undrstry/pr/14",
-        pullRequests: [crossRepositoryPullRequest],
-        linkedPullRequestUrl: "https://github.com/undrstry/pr/12",
-      }),
-    ).toMatchObject({
-      kind: "pull-request",
-      value: "https://github.com/undrstry/pr/14",
-      successTitle: "PR link copied",
-    });
-  });
-
   it("copies a thread chip that pastes back as the same thread on its machine", () => {
-    const target = resolveThreadReferenceCopyTarget({ ...thread, linkedPullRequestUrl: null });
+    const target = resolveThreadReferenceCopyTarget(thread);
 
     expect(target).toMatchObject({
-      kind: "thread",
       description: "Fix the login flow",
       successTitle: "Thread copied",
     });
-    const pasted = decodeComposerContextFragment(encodeComposerContextFragment(target!.fragment!));
+    const pasted = decodeComposerContextFragment(encodeComposerContextFragment(target.fragment));
     expect(pasted).toEqual({
       version: 1,
       source: { environmentId: "env-1" },
@@ -61,9 +34,8 @@ describe("resolveThreadReferenceCopyTarget", () => {
         }),
       ],
     });
-    // The plain text opens the thread anywhere and pastes back as the copied record's chip.
-    expect(target!.value).toBe("https://app.undrstry.codes/threads/env-1/thread-1");
-    expect(threadLinkContextReferences(target!.value, pasted!.records, () => undefined)).toEqual({
+    expect(target.value).toBe("undrstry-thread://v2/env-1/thread-1");
+    expect(threadLinkContextReferences(target.value, pasted!.records, () => undefined)).toEqual({
       text: `[Fix the login flow](undrstry-context://v1/thread/${pasted!.records[0]!.contextId})`,
       records: pasted!.records,
     });

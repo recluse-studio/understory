@@ -113,7 +113,7 @@ function QuestionCard(props: {
           </Text>
         </View>
       )}
-      <Text fontSize={16} fontWeight="medium" color={theme.foreground}>
+      <Text font="serif" fontSize={16} fontWeight="medium" color={theme.foreground}>
         {view.title}
       </Text>
       {view.body === null ? null : (
@@ -316,7 +316,13 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
     <ScrollPage gap={12} paddingTop={12} paddingBottom={24} paddingHorizontal={16}>
       <View key="header" layout={{ gap: 4, paddingLeft: 4, paddingRight: 4 }}>
         <View layout={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
-          <Text fontSize={18} fontWeight="bold" color={theme.foreground} layout={{ flex: 1 }}>
+          <Text
+            font="serif"
+            fontSize={18}
+            fontWeight="bold"
+            color={theme.foreground}
+            layout={{ flex: 1 }}
+          >
             {run.title}
           </Text>
           <Text fontSize={14} fontWeight="medium" color={workflowToneColor(theme, state.tone)}>
@@ -420,7 +426,13 @@ function CenteredMessage(props: { readonly title: string; readonly detail: strin
         paddingRight: insets.right + 24,
       }}
     >
-      <Text fontSize={16} fontWeight="semibold" color={theme.foreground} textAlign="center">
+      <Text
+        font="serif"
+        fontSize={16}
+        fontWeight="semibold"
+        color={theme.foreground}
+        textAlign="center"
+      >
         {props.title}
       </Text>
       <Text fontSize={14} color={theme.muted} textAlign="center">

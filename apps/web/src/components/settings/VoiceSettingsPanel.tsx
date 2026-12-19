@@ -138,6 +138,7 @@ import {
   SettingsRow,
   SettingsSearchTarget,
   SettingsSection,
+  SettingResetButton,
 } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 import { useOptionalSettingsScope, useSettingsScope } from "./SettingsScopeContext";
@@ -305,7 +306,7 @@ function ModelCard(props: ModelCardProps) {
                 className="h-1 overflow-hidden rounded-full bg-muted"
               >
                 <div
-                  className="h-full bg-primary transition-[width] duration-200"
+                  className="h-full bg-primary transition-[width]"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -860,7 +861,10 @@ function AdvancedSpeechSettings({
   if (!status?.supported) return null;
   const supported = status;
   return (
-    <AdvancedSettings targetIds={[setting("speech-streaming").id, setting("speech-hardware").id]}>
+    <AdvancedSettings
+      label={gt`Streaming and speech hardware`}
+      targetIds={[setting("speech-streaming").id, setting("speech-hardware").id]}
+    >
       <SettingsRow
         {...setting("speech-streaming")}
         title={gt`Streaming transcription`}
@@ -1786,6 +1790,21 @@ export function VoiceSettingsPanel() {
               settings.speechPostProcessingPrompt.mode === "custom"
                 ? gt`Your own instructions for cleanup.`
                 : gt`Fix punctuation, numbers, lists, and spoken corrections.`
+            }
+            resetAction={
+              settings.speechPostProcessingPrompt.mode === "custom" ? (
+                <SettingResetButton
+                  ariaLabel={gt`Reset cleanup instructions to default`}
+                  onClick={() =>
+                    void updateClientSettings({
+                      speechPostProcessingPrompt: {
+                        mode: "default",
+                        customInstructions: DEFAULT_SPEECH_POST_PROCESSING_PROMPT,
+                      },
+                    })
+                  }
+                />
+              ) : null
             }
             control={
               <Select

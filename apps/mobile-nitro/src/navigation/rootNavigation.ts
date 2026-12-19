@@ -363,7 +363,7 @@ export function openAppLink(link: AppLink): void {
     case "workflows":
       selectForgeList("workflows");
       container.navigate("Tabs", {
-        screen: hasTab("PullRequests") ? "PullRequests" : "SettingsTab",
+        screen: hasTab("IssuesTab") ? "IssuesTab" : "SettingsTab",
       });
       return;
     case "workflow-run": {
@@ -373,7 +373,7 @@ export function openAppLink(link: AppLink): void {
         title: m(msg("Workflow")),
       };
       showDetailInTab(
-        hasTab("PullRequests") ? "PullRequests" : "SettingsTab",
+        hasTab("IssuesTab") ? "IssuesTab" : "SettingsTab",
         { name: "WorkflowRun", params },
         [],
         (route) =>
@@ -460,28 +460,8 @@ export function openAppLink(link: AppLink): void {
       );
       return;
     }
-    case "pull-request": {
-      const params = {
-        environmentId: EnvironmentId.make(link.environmentId),
-        projectId: ProjectId.make(link.projectId),
-        ...(link.host ? { host: link.host } : {}),
-        repository: link.repository,
-        number: link.number,
-        title: `#${link.number}`,
-      };
-      showDetailInTab(
-        hasTab("PullRequests") ? "PullRequests" : "SettingsTab",
-        { name: "PullRequest", params },
-        [],
-        (route) =>
-          route.name === "PullRequest" &&
-          routeParams(route).environmentId === link.environmentId &&
-          routeParams(route).repository === link.repository &&
-          routeParams(route).number === link.number,
-      );
-      return;
-    }
     case "issue": {
+      selectForgeList("issues");
       const params = {
         environmentId: EnvironmentId.make(link.environmentId),
         projectId: ProjectId.make(link.projectId),
@@ -491,11 +471,7 @@ export function openAppLink(link: AppLink): void {
         issueKey: link.issueKey,
         title: `#${link.issueKey}`,
       };
-      const targetTab: keyof TabRoutes = hasTab("IssuesTab")
-        ? "IssuesTab"
-        : hasTab("PullRequests")
-          ? "PullRequests"
-          : "SettingsTab";
+      const targetTab: keyof TabRoutes = hasTab("IssuesTab") ? "IssuesTab" : "SettingsTab";
       showDetailInTab(
         targetTab,
         { name: "Issue", params },
@@ -570,7 +546,7 @@ export function openAppLink(link: AppLink): void {
   }
 }
 
-/** App's NavigationContainer `onStateChange`: suppresses foreground banners, tracks split selection & resolves prompt links. */
+/** App's NavigationContainer `onStateChange`: suppresses foreground banners, tracks split selection. */
 export function recordRootNavigationState(): void {
   const route = container?.getCurrentRoute();
   const params = route ? routeParams(route) : {};

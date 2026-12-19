@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import type { MenuAction, MenuComponentProps } from "@react-native-menu/menu";
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { use, useRef, useState } from "react";
@@ -21,8 +22,8 @@ import { OverlayPortal } from "./OverlayPortal";
 import { useAndroidControlSizing } from "./useAndroidControlSizing";
 import { MenuPopup } from "./MenuPopup";
 
-const SCREEN_MARGIN = 12;
-const ANCHOR_GAP = 6;
+const SCREEN_MARGIN = WORKSPACE.gutter;
+const ANCHOR_GAP = 8;
 
 // Freeze both snapshots at opening so keyboard and screen reflows cannot flip menu direction.
 type AnchorSnapshot = {
@@ -153,7 +154,7 @@ function extractTriggerAccessibility(
 }
 
 export function AndroidAnchoredMenu(props: AndroidAnchoredMenuProps) {
-  const { scale, menuWidth: desiredMenuWidth, menuItemHeight } = useAndroidControlSizing();
+  const { menuWidth: desiredMenuWidth, menuItemHeight } = useAndroidControlSizing();
   const [anchor, setAnchor] = useState<AnchorSnapshot | null>(null);
   const [path, setPath] = useState<readonly MenuAction[]>([]);
   const [overlay, setOverlay] = useState<OverlayFrame | null>(null);
@@ -234,7 +235,7 @@ export function AndroidAnchoredMenu(props: AndroidAnchoredMenuProps) {
           keyboardInset: keyboardVisible ? keyboardHeight : 0,
           gap: ANCHOR_GAP,
           margin: SCREEN_MARGIN,
-          minHeight: 2 * menuItemHeight + 14 * scale,
+          minHeight: 2 * menuItemHeight + 16,
         });
 
   const onPressItem = (action: MenuAction) => {
@@ -332,7 +333,7 @@ export function AndroidAnchoredMenu(props: AndroidAnchoredMenuProps) {
                 style={{
                   left,
                   width: menuWidth,
-                  borderRadius: 4 * scale,
+                  borderRadius: WORKSPACE.radius.panel,
                   ...verticalPlacement,
                 }}
               >
@@ -340,7 +341,7 @@ export function AndroidAnchoredMenu(props: AndroidAnchoredMenuProps) {
 
                 {/* The first item tap must act while the keyboard is open. */}
                 <ScrollView
-                  contentContainerStyle={{ paddingVertical: 7 * scale }}
+                  contentContainerStyle={{ paddingVertical: 8 }}
                   bounces={false}
                   keyboardShouldPersistTaps="always"
                   showsVerticalScrollIndicator={false}

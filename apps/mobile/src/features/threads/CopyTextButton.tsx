@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import * as Dialog from "../../components/ui/Dialog";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { useGT } from "@undrstrytools/client-runtime/en";
@@ -35,7 +36,6 @@ export const CopyTextButton = memo(function CopyTextButton(props: {
       accessibilityRole="button"
       accessibilityLabel={copied ? gt`Copied` : props.accessibilityLabel}
       disabled={props.text.length === 0}
-      hitSlop={8}
       onLongPress={props.onLongPress}
       onPress={async () => {
         props.onBeforeCopy?.();
@@ -52,11 +52,11 @@ export const CopyTextButton = memo(function CopyTextButton(props: {
         setCopiedAtMs(Date.now());
       }}
       style={({ pressed }) => ({
-        width: props.buttonSize ?? 30,
-        height: props.buttonSize ?? 30,
+        width: props.buttonSize ?? WORKSPACE.touch,
+        height: props.buttonSize ?? WORKSPACE.touch,
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: 9,
+        borderRadius: WORKSPACE.radius.button,
         borderWidth: props.borderColor ? 1 : 0,
         borderColor: props.borderColor,
         backgroundColor: props.backgroundColor,
@@ -69,7 +69,7 @@ export const CopyTextButton = memo(function CopyTextButton(props: {
             ? { ios: "checkmark", android: "check" }
             : { ios: "doc.on.doc", android: "content_copy" }
         }
-        size={props.iconSize ?? 13}
+        size={props.iconSize ?? WORKSPACE.icon}
         tintColor={copied ? (props.copiedTintColor ?? props.tintColor) : props.tintColor}
         tintColorClassName={props.tintColor ? undefined : "accent-foreground"}
         type="monochrome"

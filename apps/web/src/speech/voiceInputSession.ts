@@ -1,3 +1,4 @@
+import { setRecordingActive } from "../lib/waitingChoice";
 import {
   postProcessEnvironmentTranscript,
   VoiceInputController,
@@ -357,12 +358,14 @@ export class VoiceInputSession {
     this.disposed = true;
     this.pendingSubmission = null;
     this.controller.dispose();
+    setRecordingActive(this, false);
     this.listeners.clear();
     this.activityListeners.clear();
   }
 
   private publish(snapshot: VoiceInputSessionSnapshot): void {
     this.snapshot = snapshot;
+    setRecordingActive(this, !this.disposed && voiceInputBlocksSubmission(snapshot.state));
     for (const listener of this.listeners) listener();
   }
 

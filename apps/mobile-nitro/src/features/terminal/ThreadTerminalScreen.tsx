@@ -16,17 +16,10 @@ import { useMemo, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";
 
-import { useFormattingLocale, useMessages } from "../../i18n/messages.ts";
+import { useMessages } from "../../i18n/messages.ts";
 import { randomUUID, undrstryPlatform } from "../../platform/native.ts";
 import type { DetailRoutes } from "../../routes.ts";
 import { environmentCatalog, environmentPresentations } from "../../state/environments.ts";
-import {
-  MAX_TERMINAL_FONT_SIZE,
-  MIN_TERMINAL_FONT_SIZE,
-  normalizeTerminalFontSize,
-  TERMINAL_FONT_SIZE_STEP,
-} from "../../state/preferences.logic.ts";
-import { preferencesAtom, savePreferences } from "../../state/preferences.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { environmentSession, readEnvironmentScope } from "../../state/server.ts";
 import {
@@ -44,7 +37,7 @@ import { EnvironmentConnectionNotice } from "../../ui/EnvironmentConnectionNotic
 import { type MenuItem, NavigationBar } from "../../ui/NavigationBar.tsx";
 import { useSafeArea } from "../../ui/safeArea.ts";
 import { alert, confirm } from "../../ui/uikit.ts";
-import { useAppearanceTypography } from "../../ui/fonts.ts";
+import { monoFontFamily } from "../../ui/fonts.ts";
 import { useTheme } from "../../ui/theme.ts";
 import {
   hostPlatformFromOs,
@@ -233,20 +226,10 @@ function ThreadTerminal(props: {
     error: sessionsError,
   } = props.knownSessions;
   const m = useMessages();
-  const locale = useFormattingLocale();
-  const fontSizeFormat = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  });
   const theme = useTheme();
   const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
   const appearance = theme.appearance;
-  const typography = useAppearanceTypography();
-  const activeThemeId = useAtomValue(preferencesAtom, (p) =>
-    appearance === "dark" ? p.darkThemeId : p.lightThemeId,
-  );
-  const fontSize = typography.appearance.terminalFontSize;
-  const terminalTheme = getMobileTerminalTheme(activeThemeId, appearance);
+  const terminalTheme = getMobileTerminalTheme(appearance);
   const presentation = useAtomValue(environmentPresentations.presentationAtom(environmentId));
   const isEnvironmentReady = presentation?.connection.phase === "connected";
   const environmentLabel = presentation?.entry.target.label ?? m(msg("Environment"));
@@ -516,11 +499,6 @@ function ThreadTerminal(props: {
     else alert(m(msg("Couldn't close terminal")), m(msg("Check the connection and try again.")));
   };
 
-  const setFontSize = (direction: -1 | 1) =>
-    void savePreferences({
-      terminalFontSize: normalizeTerminalFontSize(fontSize + direction * TERMINAL_FONT_SIZE_STEP),
-    });
-
   const handleAccessoryAction = (key: string) => {
     if (key === "dismiss") {
       surface.current?.dismissKeyboard();
@@ -571,24 +549,6 @@ function ThreadTerminal(props: {
               },
             ]
           : []),
-        {
-          id: "terminal-font-decrease",
-          title: m(
-            msg`A- ${{ size: fontSizeFormat.format(Math.max(MIN_TERMINAL_FONT_SIZE, fontSize - TERMINAL_FONT_SIZE_STEP)) }} pt`,
-          ),
-          icon: "textformat.size.smaller",
-          disabled: fontSize <= MIN_TERMINAL_FONT_SIZE,
-          onPress: () => setFontSize(-1),
-        },
-        {
-          id: "terminal-font-increase",
-          title: m(
-            msg`A+ ${{ size: fontSizeFormat.format(Math.min(MAX_TERMINAL_FONT_SIZE, fontSize + TERMINAL_FONT_SIZE_STEP)) }} pt`,
-          ),
-          icon: "textformat.size.larger",
-          disabled: fontSize >= MAX_TERMINAL_FONT_SIZE,
-          onPress: () => setFontSize(1),
-        },
         ...menuSessions.map((session) => ({
           id: `terminal-session:${session.terminalId}`,
           title: session.displayLabel,
@@ -716,8 +676,8 @@ function ThreadTerminal(props: {
         terminalKey={terminalKey}
         output={terminal.version === 0 ? null : terminal.output}
         grid={terminal.grid}
-        fontSize={fontSize}
-        fontFamily={typography.nativeMonoFont}
+        fontSize={14}
+        fontFamily={monoFontFamily}
         theme={terminalTheme}
         appearance={appearance}
         readOnly={!canOperate}
@@ -835,7 +795,13 @@ function TerminalMessage(props: { readonly title: string; readonly detail: strin
         paddingRight: insets.right + 24,
       }}
     >
-      <Text fontSize={16} fontWeight="semibold" color={theme.foreground} textAlign="center">
+      <Text
+        font="serif"
+        fontSize={16}
+        fontWeight="semibold"
+        color={theme.foreground}
+        textAlign="center"
+      >
         {props.title}
       </Text>
       <Text fontSize={14} color={theme.muted} textAlign="center" numberOfLines={0}>

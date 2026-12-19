@@ -45,7 +45,7 @@ import { useDebouncedValue } from "../../state/queries";
 import { environmentPresentations } from "../../state/presentation";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useWorkspaceState } from "../../state/workspace";
-import { ListFilterMenu } from "../layout/workspace/ListFilterMenu";
+import { ListFilterMenu, type IssueFilterMenu } from "../layout/workspace/ListFilterMenu";
 import { useSearchScrollRestoration } from "../layout/workspace/useSearchScrollRestoration";
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
 import {
@@ -54,7 +54,6 @@ import {
 } from "../layout/workspace/WorkspaceTabsContext";
 import { isSelectedIssueRow, issueParamsKey } from "./issueParams";
 import { IssueListRow } from "./IssueListRow";
-import type { PullRequestFilterMenu } from "../forge/PullRequestListFilters";
 import { issueListFiltersAtom, issueSearchQuery } from "./issueListFilters";
 import { issueViewMatches } from "./issueSavedViews";
 import { SavedViewsMenu } from "../layout/workspace/SavedViewsMenu";
@@ -76,7 +75,6 @@ const SORTS = {
   updated: msg("Recently updated"),
   created: msg({ context: "sort order" })`Newest`,
 } as const satisfies Record<IssueListSort, string | Msg>;
-// A 12dp inset keeps 16dp chips concentric with Android's 28dp ScreenContent corner.
 const FILTER_ROW_STYLE =
   Platform.OS === "android"
     ? { paddingHorizontal: 12, paddingTop: 12, paddingBottom: 8, gap: 8 }
@@ -110,7 +108,7 @@ export function IssuesScreen(
     readonly sidebar?: boolean;
     readonly selectedIssueKey?: string | null;
     /** Places the list under a header of the caller's (the Android toolbar). */
-    readonly renderFrame?: (filters: PullRequestFilterMenu | null, list: ReactNode) => ReactNode;
+    readonly renderFrame?: (filters: IssueFilterMenu | null, list: ReactNode) => ReactNode;
   } = {},
 ) {
   const gt = useGT();
@@ -262,8 +260,7 @@ export function IssuesScreen(
     sort !== "updated" ||
     labels.length > 0 ||
     assignee !== null;
-  // The Android header's filter button opens every filter, as the pull request list's does.
-  const headerMenu: PullRequestFilterMenu | null =
+  const headerMenu: IssueFilterMenu | null =
     Platform.OS === "android"
       ? {
           actions: [
@@ -381,7 +378,6 @@ export function IssuesScreen(
               <SavedViewsMenu
                 read={(preferences) => preferences.issueSavedViews}
                 write={(issueSavedViews) => ({ issueSavedViews })}
-                list="issue"
                 suggestedName={involvement === "assigned" ? gt`Issues Assigned to Me` : ""}
                 matches={issueViewMatches}
                 scope={{

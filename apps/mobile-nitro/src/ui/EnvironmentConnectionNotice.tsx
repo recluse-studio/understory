@@ -1,3 +1,4 @@
+import { WORKSPACE } from "@undrstrytools/shared/workspaceLayout";
 import {
   connectionErrorText,
   type EnvironmentConnectionPhase,
@@ -115,8 +116,8 @@ export function EnvironmentConnectionNotice(props: {
         flex: 1,
         alignItems: "center",
         justifyContent: "center",
-        paddingLeft: insets.left + 32,
-        paddingRight: insets.right + 32,
+        paddingLeft: insets.left + WORKSPACE.wideGutter,
+        paddingRight: insets.right + WORKSPACE.wideGutter,
       }}
     >
       <View layout={{ maxWidth: 320, alignItems: "center", gap: 12 }}>
@@ -131,7 +132,13 @@ export function EnvironmentConnectionNotice(props: {
           size={24}
           color={theme.iconMuted}
         />
-        <Text fontSize={18} fontWeight="bold" color={theme.foreground} numberOfLines={0}>
+        <Text
+          font="serif"
+          fontSize={18}
+          fontWeight="bold"
+          color={theme.foreground}
+          numberOfLines={0}
+        >
           {noticeTitle(connection.phase, props.environmentLabel, awaitingApproval, m)}
         </Text>
         <Text fontSize={14} lineHeight={20} color={theme.secondary} numberOfLines={0}>
@@ -155,12 +162,12 @@ export function EnvironmentConnectionNotice(props: {
             onPress={props.onRetry}
             layout={{
               marginTop: 4,
-              minHeight: 40,
-              paddingLeft: 16,
-              paddingRight: 16,
+              minHeight: WORKSPACE.touch,
+              paddingLeft: WORKSPACE.wideGutter,
+              paddingRight: WORKSPACE.wideGutter,
               justifyContent: "center",
             }}
-            style={{ background: theme.subtle, cornerRadius: 14 }}
+            style={{ background: theme.subtle, cornerRadius: WORKSPACE.radius.button }}
           >
             <Text fontSize={15} fontWeight="semibold" color={theme.foreground}>
               {m(msg("Retry now"))}

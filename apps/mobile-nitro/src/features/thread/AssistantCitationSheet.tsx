@@ -241,7 +241,13 @@ function AssistantCitationSheetContent(props: {
               {contextBefore(citation.prefix)}
             </Text>
           ) : null}
-          <Text fontSize={15} lineHeight={22} fontWeight="medium" color={theme.foreground}>
+          <Text
+            font="serif"
+            fontSize={16}
+            lineHeight={23}
+            fontWeight="medium"
+            color={theme.foreground}
+          >
             {citation.text}
           </Text>
           {citation.suffix ? (
@@ -413,8 +419,9 @@ function QuoteAssistantMessageContent(props: {
                 }}
               >
                 <Text
-                  fontSize={14}
-                  lineHeight={20}
+                  font="serif"
+                  fontSize={16}
+                  lineHeight={23}
                   color={selected ? theme.foreground : theme.secondary}
                   numberOfLines={4}
                   layout={{ flex: 1 }}
