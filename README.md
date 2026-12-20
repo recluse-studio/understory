@@ -24,6 +24,10 @@
   <a href="#build-from-source">Build from source</a>
 </p>
 
+## Attribution
+
+Understory is an unofficial fork based on the T3 Code source code. It is not affiliated with or endorsed by T3 Tools, Inc. The original code is shared under the MIT License, Copyright (c) 2026 T3 Tools Inc.; see [LICENSE](./LICENSE).
+
 <p align="center">
   <img src="./assets/readme/screenshot-threads.png" width="960" alt="Understory showing several agent threads in the sidebar, with finished work marked Done and settled" />
 </p>
