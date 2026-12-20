@@ -40,7 +40,24 @@ The host has to stay awake while other devices use it. For unattended machines, 
 
 Other devices pair over a reachable local network, Tailscale, or desktop-managed SSH. See [remote access](./docs/user/remote-access.md).
 
-This repository does not publish GitHub release builds or app store listings. Build from source.
+There are no app store listings. Desktop installers are published as GitHub Releases after a version tag is pushed.
+
+<p align="center">
+  <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-arm64.dmg">
+    <img alt="Download Understory" src="https://img.shields.io/badge/Download-Understory-2f5d50" />
+  </a>
+</p>
+
+The button downloads the latest macOS Apple Silicon disk image. Other platforms use the same stable names:
+
+- macOS Apple Silicon: [Understory-mac-arm64.dmg](https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-arm64.dmg)
+- macOS Intel: [Understory-mac-x64.dmg](https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-x64.dmg)
+- Linux x86_64: [Understory-linux-x86_64.AppImage](https://github.com/recluse-studio/understory/releases/latest/download/Understory-linux-x86_64.AppImage)
+- Windows x64: [Understory-windows-x64.exe](https://github.com/recluse-studio/understory/releases/latest/download/Understory-windows-x64.exe)
+
+Those links work only after a release exists. Until then, build from source.
+
+macOS builds are unsigned and not notarized. Gatekeeper will say the app is from an unidentified developer. Open it with right-click, then Open, or allow it in **System Settings → Privacy & Security**. Windows SmartScreen may warn because the installer is unsigned.
 
 ## Install from source
 
