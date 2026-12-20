@@ -4,78 +4,99 @@
 
 <h1 align="center">Understory</h1>
 
-<p align="center">A Recluse Studio control plane for coding agents.</p>
+<p align="center">A Recluse Studio app for supervising coding agents on your own machines.</p>
 
-> [!IMPORTANT]
-> **Understory is an unofficial fork based on the Understory source code.** It is not affiliated with, endorsed by, sponsored by, or maintained by Undrstry Tools, Inc. "Understory", "Undrstry Connect", "Undrstry Tools", and the Undrstry logos are trademarks of Undrstry Tools, Inc. The official project lives at [github.com/pingdotgg/undrstrycode](https://github.com/pingdotgg/undrstrycode). Please send Understory bugs to [this repository](https://github.com/recluse-studio/understory/issues), not to the Understory maintainers. See [NOTICE.md](./NOTICE.md).
+Understory runs a server on the computer that holds your code and agent CLIs. Desktop, web, and phone clients connect to that server so you can start threads, review work, and answer approvals from one place.
 
-Understory runs coding agents on your machine and gives them one interface on desktop, web and phone. You can use agents you already have signed in, including Claude Code, Codex, OpenCode, Cursor, Antigravity, Pi and Muse Code.
+It is for people who already use coding agents and want to watch several of them without living in each agent's own interface. Understory does not resell model tokens. You bring the agents and subscriptions you already have.
 
-## What Understory changes
+Understory is published by Recluse Studio at [github.com/recluse-studio/understory](https://github.com/recluse-studio/understory). Report problems in [this repository's issues](https://github.com/recluse-studio/understory/issues).
 
-- **Hosting.** The server runs on your computer and serves the web app. Pair other devices directly over a reachable network or use Tailscale or SSH for remote access.
-- **Language.** The interface is in English. [Local formatting helpers](./docs/internals/14_i18n.md) handle messages and plurals.
-- **Icon.** The app icon and in-app mark are the Recluse Studio spider with a U, built from the studio's spider master. No Undrstry logo, wordmark, or icon artwork is used, and the Undrstry blueprint and night-sky icon backgrounds are gone.
-- **Notices.** This README, [NOTICE.md](./NOTICE.md), and the fork notes at the top of [CONTRIBUTING.md](./CONTRIBUTING.md) and [SECURITY.md](./SECURITY.md).
+## Calm attention
 
-For compatibility with existing installs, the code keeps the `@undrstrytools/*` package names, the `undrstry` command, the `~/.undrstry` data folder, `UNDRSTRYCODE_*` environment variables and app bundle identifiers.
+Understory follows Recluse Studio's Poise approach to calm computing. Status stays at the edge of the screen until you choose to look at it. Waiting indicators settle instead of looping forever. The interface is in English. The app icon is the Recluse Studio spider with a U.
 
-## Install
+## Agents
 
-Understory does not publish release builds or app store listings yet. Build it from source.
+Understory drives agents installed on the host. Built-in providers are:
 
-1. Install [Vite+](https://viteplus.dev/guide/), which provides the pinned Node version:
+- Claude Code
+- Codex
+- Grok Build
+- OpenCode
+- Google Antigravity
+- Pi
+- Muse Code
 
-   ```sh
-   curl -fsSL https://vite.plus | bash
-   ```
+Claude Code and Codex are enabled by default. The others can be turned on in **Settings → Providers**. You need at least one installed, signed-in agent before a thread can run. Setup steps are in [Install Understory](./docs/user/install.md#providers).
 
-2. Clone and start the development build:
+## Platforms
 
-   ```sh
-   git clone https://github.com/recluse-studio/understory.git
-   cd understory
-   vp i
-   vp run dev
-   ```
+- **Desktop.** Electron app for macOS, Windows, and Linux. It can run a local server and connect to other machines.
+- **Web.** Served by the Understory server on the host.
+- **Phone.** A React Native client and a separate Nitro client for iOS and Android, built from source and paired with a running server.
 
-3. Open the pairing URL that the dev runner prints.
+The host has to stay awake while other devices use it. For unattended machines, see [background service](./docs/user/background-service.md).
 
-To run agent turns, install and sign in to a provider such as [Claude Code](https://claude.com/product/claude-code) (`claude auth login`) or [Codex CLI](https://developers.openai.com/codex/cli) (`codex login`). You can [exercise approvals and questions without model credits](./docs/operations/00_development.md#approvals-and-questions-without-model-credits) using local browser tests. The [development guide](./docs/operations/00_development.md) covers ports, test data and dev containers.
+Other devices pair over a reachable local network, Tailscale, or desktop-managed SSH. See [remote access](./docs/user/remote-access.md).
 
-Do not install the `undrstry` npm package, run the `undrstry.codes` install scripts, or use the Understory app store listings to get Understory. Those install official Understory.
+This repository does not publish GitHub release builds or app store listings. Build from source.
 
-## Services that still belong to Undrstry
+## Install from source
 
-- **Usage analytics** go to Undrstry's analytics endpoint by default. Set `UNDRSTRYCODE_TELEMETRY_ENABLED=false` to turn them off.
-- **Feedback reports** that you approve inside the app go to the Undrstry team.
-
-[NOTICE.md](./NOTICE.md) has the details.
-
-## Keeping up with upstream
-
-The `main` branch follows `pingdotgg/undrstrycode` `main`. To pull in upstream changes:
+Install [Vite+](https://viteplus.dev/guide/). The `vp` command provides the Node version pinned in `package.json`:
 
 ```sh
-git remote add upstream https://github.com/pingdotgg/undrstrycode.git
-git fetch upstream
-git merge upstream/main
+curl -fsSL https://vite.plus | bash
+# Windows PowerShell: irm https://vite.plus/ps1 | iex
 ```
 
-Review upstream changes for the fork’s branding and self-hosted configuration. Edit English text in the source and run focused checks for the affected clients.
+Clone the repository. On Windows, enable long paths so `.repos/` checks out cleanly:
+
+```sh
+git clone https://github.com/recluse-studio/understory.git
+cd understory
+```
+
+```powershell
+git clone -c core.longpaths=true https://github.com/recluse-studio/understory.git
+cd understory
+```
+
+From the repository root:
+
+```sh
+vp i
+vp run dev
+```
+
+Open the pairing URL that the dev runner prints. The bare origin does not authenticate a new browser.
+
+Useful variants:
+
+- `vp run dev:desktop` starts the Electron app
+- `vp run dev:server` and `vp run dev:web` start one side
+- `vp run dev --share` exposes the web port over Tailscale and prints a pairing URL
+
+To run agent turns, install and sign in to a provider on the host, for example [Claude Code](https://claude.com/product/claude-code) (`claude auth login`) or [Codex CLI](https://developers.openai.com/codex/cli) (`codex login`). You can [exercise approvals and questions without model credits](./docs/operations/00_development.md#approvals-and-questions-without-model-credits). The [development guide](./docs/operations/00_development.md) covers ports, test data, and desktop artifacts. Mobile builds are documented in [apps/mobile](./apps/mobile/README.md) and [apps/mobile-nitro](./apps/mobile-nitro/README.md).
+
+Some internal names still use `undrstry` for compatibility with existing installs: `@undrstrytools/*` packages, the `undrstry` command, the `~/.undrstry` data folder, and `UNDRSTRYCODE_*` environment variables.
+
+The server can send product usage events. Disable them with `UNDRSTRYCODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1`. See [product usage data](./docs/user/telemetry.md).
 
 ## Documentation
 
+- [User guide](./docs/user/README.md)
 - [Remote access from a phone or another machine](./docs/user/remote-access.md)
 - [Permission modes](./docs/user/permission-modes.md)
 - [Source control](./docs/user/source-control.md)
 - [Connect outside agents over MCP](./docs/user/outside-agents.md)
 - [Architecture overview](./docs/internals/01_architecture.md)
 
-[All docs](./docs/README.md) has the full list. Some documentation still describes official Understory downloads and services; for Understory, build from source as shown above.
+[All docs](./docs/README.md) has the full list.
 
 ## License
 
-The source code is licensed under the [MIT License](./LICENSE). The original copyright notice of Undrstry Tools, Inc. is kept as the license requires, alongside the Recluse Studio notice for Understory's changes.
+The source code and documentation in this repository are licensed under the [MIT License](./LICENSE). [LICENSE](./LICENSE) keeps the original copyright notice and adds Recluse Studio's notice for Understory's changes. Include that copyright notice and permission notice with copies or substantial portions of the software.
 
-The MIT License covers source code only. It grants no rights to Undrstry Tools, Inc.'s trademarks; see upstream's [TRADEMARK.md](./TRADEMARK.md). The Recluse Studio name, the Understory name, and the Recluse spider artwork are Recluse Studio's.
+The MIT License does not grant rights to names, logos, or other branding. The Recluse Studio name, the Understory name, and the Recluse spider artwork belong to Recluse Studio.
