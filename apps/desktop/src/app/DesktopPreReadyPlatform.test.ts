@@ -132,7 +132,7 @@ describe("DesktopPreReadyPlatform", () => {
           "Exec=/xdg/com.undrstrytools.UndrstryCode/open-url %U",
         );
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
-        assert.include(identity.desktopEntry ?? "", "Name=Understory (Beta)");
+        assert.include(identity.desktopEntry ?? "", "Name=Understory\n");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/undrstrycode;");
         assert.include(
           identity.desktopEntry ?? "",
