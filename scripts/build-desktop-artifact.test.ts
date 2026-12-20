@@ -21,6 +21,7 @@ import {
   createBuildConfig,
   DESKTOP_FILE_EXCLUSIONS,
   packWindowsServerAsar,
+  renderMacHardenedRuntimeEntitlements,
   renderMacPasskeyEntitlements,
   resolveMacFileExclusions,
   resolveMacWebAuthnEntitlements,
@@ -307,6 +308,40 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         enableNodeCliInspectArguments: false,
         resetAdHocDarwinSignature: false,
       });
+
+      for (const [platform, target] of [
+        ["mac", "dmg"],
+        ["linux", "AppImage"],
+        ["win", "nsis"],
+      ] as const) {
+        const config = yield* createBuildConfig(
+          platform,
+          target,
+          "0.0.33",
+          false,
+          false,
+          undefined,
+          undefined,
+        );
+        const license = (config.extraResources as Array<{ from: string; to: string }>).find(
+          (entry) => entry.to === "LICENSE",
+        );
+        assert.strictEqual(license?.to, "LICENSE");
+        assert.isTrue(license?.from.endsWith(`${NodePath.sep}LICENSE`) ?? false);
+      }
+
+      const signedMac = yield* createBuildConfig(
+        "mac",
+        "dmg",
+        "0.0.33",
+        true,
+        false,
+        undefined,
+        undefined,
+      );
+      assert.strictEqual(signedMac.forceCodeSigning, true);
+      assert.strictEqual((signedMac.mac as { hardenedRuntime: boolean }).hardenedRuntime, true);
+      assert.strictEqual((signedMac.mac as { notarize: boolean }).notarize, true);
     }),
   );
 
@@ -738,6 +773,12 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     assert.match(entitlements, /<key>com\.apple\.security\.device\.audio-input<\/key>\s*<true\/>/u);
     assert.notInclude(entitlements, "keychain-access-groups");
     assert.notInclude(entitlements, "com.apple.developer.web-browser.public-key-credential");
+
+    const hardenedRuntime = renderMacHardenedRuntimeEntitlements();
+    assert.include(hardenedRuntime, "<key>com.apple.security.cs.allow-jit</key>");
+    assert.match(hardenedRuntime, /<key>com\.apple\.security\.device\.camera<\/key>\s*<true\/>/u);
+    assert.notInclude(hardenedRuntime, "com.apple.application-identifier");
+    assert.notInclude(hardenedRuntime, "com.apple.developer.team-identifier");
   });
 
   it("grants in-app browser passkey entitlements only when the provisioning profile does", () => {

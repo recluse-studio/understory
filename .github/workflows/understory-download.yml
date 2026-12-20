@@ -1,5 +1,7 @@
-# Builds unsigned desktop installers and publishes a GitHub Release with
-# stable asset names so /releases/latest/download/<name> stays constant.
+# Builds desktop installers and publishes a GitHub Release with stable asset
+# names so /releases/latest/download/<name> stays constant.
+# macOS builds are Developer ID signed, notarized, and stapled. Missing Apple
+# secrets fail the macOS jobs instead of publishing unsigned disk images.
 # Existing release.yml is gated to another repository and is left unchanged.
 name: Understory download
 
@@ -83,17 +85,173 @@ jobs:
       - name: Install dependencies
         run: vp install --filter=@undrstrytools/desktop... --filter=undrstry... --filter=@undrstrytools/scripts...
 
-      - name: Build unsigned desktop artifact
+      - name: Require macOS signing secrets
+        if: matrix.platform == 'mac'
         shell: bash
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          missing=()
+          for name in CSC_LINK CSC_KEY_PASSWORD APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER APPLE_TEAM_ID; do
+            if [[ -z "${!name}" ]]; then
+              missing+=("$name")
+            fi
+          done
+          if [[ ${#missing[@]} -gt 0 ]]; then
+            echo "macOS download builds must be Developer ID signed and notarized." >&2
+            echo "Missing GitHub Actions secrets: ${missing[*]}" >&2
+            echo "Required: CSC_LINK (base64 .p12), CSC_KEY_PASSWORD, APPLE_API_KEY (.p8 contents), APPLE_API_KEY_ID, APPLE_API_ISSUER, APPLE_TEAM_ID." >&2
+            exit 1
+          fi
+          if [[ ! "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]; then
+            echo "APPLE_TEAM_ID must be a 10-character Apple Developer Team ID." >&2
+            exit 1
+          fi
+
+      - name: Build desktop artifact
+        shell: bash
+        env:
+          CSC_LINK: ${{ matrix.platform == 'mac' && secrets.CSC_LINK || '' }}
+          CSC_KEY_PASSWORD: ${{ matrix.platform == 'mac' && secrets.CSC_KEY_PASSWORD || '' }}
+          APPLE_API_KEY: ${{ matrix.platform == 'mac' && secrets.APPLE_API_KEY || '' }}
+          APPLE_API_KEY_ID: ${{ matrix.platform == 'mac' && secrets.APPLE_API_KEY_ID || '' }}
+          APPLE_API_ISSUER: ${{ matrix.platform == 'mac' && secrets.APPLE_API_ISSUER || '' }}
+          APPLE_TEAM_ID: ${{ matrix.platform == 'mac' && secrets.APPLE_TEAM_ID || '' }}
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ matrix.platform == 'mac' && 'true' || 'false' }}
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
           if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
             version="$(node -p "require('./apps/desktop/package.json').version")"
           fi
-          vp run dist:desktop:artifact --platform "${{ matrix.platform }}" --target "${{ matrix.target }}" --arch "${{ matrix.arch }}" --build-version "$version"
+          args=(
+            --platform "${{ matrix.platform }}"
+            --target "${{ matrix.target }}"
+            --arch "${{ matrix.arch }}"
+            --build-version "$version"
+          )
+          if [[ "${{ matrix.platform }}" == "mac" ]]; then
+            key_path="$RUNNER_TEMP/AuthKey_${APPLE_API_KEY_ID}.p8"
+            (umask 077 && printf '%s' "$APPLE_API_KEY" > "$key_path")
+            export APPLE_API_KEY="$key_path"
+            echo "APPLE_API_KEY=$key_path" >> "$GITHUB_ENV"
+            args+=(--signed)
+          fi
+          vp run dist:desktop:artifact "${args[@]}"
+
+      - name: Verify signed macOS app and staple the DMG
+        if: matrix.platform == 'mac'
+        shell: bash
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          matches=(release/${{ matrix.glob }})
+          if [[ ${#matches[@]} -ne 1 || ! -f "${matches[0]}" ]]; then
+            echo "Expected one ${{ matrix.glob }} in release/, found: ${matches[*]-none}" >&2
+            ls -la release || true
+            exit 1
+          fi
+          dmg="${matches[0]}"
+          mount="$(mktemp -d "$RUNNER_TEMP/understory-dmg.XXXXXX")"
+          cleanup() { hdiutil detach "$mount" -quiet || true; }
+          trap cleanup EXIT
+          hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$dmg"
+          app="$(find "$mount" -maxdepth 1 -name '*.app' -print -quit)"
+          if [[ -z "$app" ]]; then
+            echo "Mounted DMG is missing the Understory app bundle." >&2
+            exit 1
+          fi
+          if [[ ! -f "$app/Contents/Resources/LICENSE" ]]; then
+            echo "Packaged macOS app is missing Contents/Resources/LICENSE." >&2
+            exit 1
+          fi
+          cmp -s "$app/Contents/Resources/LICENSE" LICENSE
+          codesign --verify --deep --strict --verbose=2 "$app"
+          signature="$(codesign -dv --verbose=4 "$app" 2>&1)"
+          if [[ "$signature" != *"Authority=Developer ID Application"* ]]; then
+            echo "macOS app is not signed with a Developer ID Application certificate." >&2
+            echo "$signature" >&2
+            exit 1
+          fi
+          if [[ "$signature" != *"TeamIdentifier=${APPLE_TEAM_ID}"* ]]; then
+            echo "macOS app TeamIdentifier does not match APPLE_TEAM_ID." >&2
+            echo "$signature" >&2
+            exit 1
+          fi
+          xcrun stapler validate "$app"
+          hdiutil detach "$mount" -quiet
+          trap - EXIT
+
+          # electron-builder notarizes and staples the .app; notarize and staple the DMG as well.
+          xcrun notarytool submit "$dmg" \
+            --key "$APPLE_API_KEY" \
+            --key-id "$APPLE_API_KEY_ID" \
+            --issuer "$APPLE_API_ISSUER" \
+            --wait
+          xcrun stapler staple "$dmg"
+          xcrun stapler validate "$dmg"
+
+      - name: Verify LICENSE is inside the Linux AppImage
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          matches=(release/${{ matrix.glob }})
+          if [[ ${#matches[@]} -ne 1 || ! -f "${matches[0]}" ]]; then
+            echo "Expected one ${{ matrix.glob }} in release/, found: ${matches[*]-none}" >&2
+            exit 1
+          fi
+          chmod +x "${matches[0]}"
+          extract_dir="$(mktemp -d)"
+          (
+            cd "$extract_dir"
+            "$GITHUB_WORKSPACE/${matches[0]}" --appimage-extract >/dev/null
+          )
+          if [[ ! -f "$extract_dir/squashfs-root/resources/LICENSE" ]]; then
+            echo "Packaged Linux app is missing resources/LICENSE." >&2
+            exit 1
+          fi
+          cmp -s "$extract_dir/squashfs-root/resources/LICENSE" LICENSE
+
+      - name: Verify LICENSE is inside the Windows installer
+        if: matrix.platform == 'win'
+        shell: bash
+        run: |
+          set -euo pipefail
+          matches=(release/${{ matrix.glob }})
+          if [[ ${#matches[@]} -ne 1 || ! -f "${matches[0]}" ]]; then
+            echo "Expected one ${{ matrix.glob }} in release/, found: ${matches[*]-none}" >&2
+            exit 1
+          fi
+          extract_dir="$(mktemp -d)"
+          seven_zip="$(command -v 7z || true)"
+          if [[ -z "$seven_zip" && -x "/c/Program Files/7-Zip/7z.exe" ]]; then
+            seven_zip="/c/Program Files/7-Zip/7z.exe"
+          fi
+          if [[ -z "$seven_zip" ]]; then
+            echo "7-Zip is required to inspect the Windows installer for LICENSE." >&2
+            exit 1
+          fi
+          "$seven_zip" x -y "-o${extract_dir}" "${matches[0]}" >/dev/null
+          nested_archive="$(find "$extract_dir" -iname '*.7z' -print -quit)"
+          if [[ -n "$nested_archive" ]]; then
+            "$seven_zip" x -y "-o${extract_dir}/app" "$nested_archive" >/dev/null
+          fi
+          license_path="$(find "$extract_dir" -name LICENSE -print -quit)"
+          if [[ -z "$license_path" ]]; then
+            echo "Packaged Windows installer is missing LICENSE." >&2
+            exit 1
+          fi
+          cmp -s "$license_path" LICENSE
 
       - name: Rename to stable asset name
         shell: bash
@@ -136,11 +294,13 @@ jobs:
             --repo "${GITHUB_REPOSITORY}" \
             --title "Understory ${GITHUB_REF_NAME}" \
             --notes "$(cat <<'EOF'
-          Unsigned desktop builds for Understory.
+          Desktop builds for Understory.
 
-          macOS builds are not signed or notarized. Gatekeeper will warn that the app is from an unidentified developer. Open it with right-click → Open, or allow it in System Settings → Privacy & Security.
+          macOS disk images are Developer ID signed and notarized.
 
           Windows SmartScreen may warn because the installer is unsigned.
+
+          On Linux, chmod +x the AppImage, then run it.
           EOF
           )" \
             dist-download/Understory-mac-arm64.dmg \
