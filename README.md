@@ -44,11 +44,20 @@ There are no app store listings. Desktop installers are published as GitHub Rele
 
 <p align="center">
   <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-arm64.dmg">
-    <img alt="Download Understory" src="https://img.shields.io/badge/Download-Understory-2f5d50" />
+    <img alt="Download Understory for macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-2f5d50" />
+  </a>
+  <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-x64.dmg">
+    <img alt="Download Understory for macOS Intel" src="https://img.shields.io/badge/macOS-Intel-2f5d50" />
+  </a>
+  <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-linux-x86_64.AppImage">
+    <img alt="Download Understory for Linux AppImage" src="https://img.shields.io/badge/Linux-AppImage-2f5d50" />
+  </a>
+  <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-windows-x64.exe">
+    <img alt="Download Understory for Windows" src="https://img.shields.io/badge/Windows-x64-2f5d50" />
   </a>
 </p>
 
-The button downloads the latest macOS Apple Silicon disk image. Other platforms use the same stable names:
+These buttons use the stable download names:
 
 - macOS Apple Silicon: [Understory-mac-arm64.dmg](https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-arm64.dmg)
 - macOS Intel: [Understory-mac-x64.dmg](https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-x64.dmg)
@@ -57,7 +66,7 @@ The button downloads the latest macOS Apple Silicon disk image. Other platforms 
 
 Those links work only after a release exists. Until then, build from source.
 
-macOS builds are unsigned and not notarized. Gatekeeper will say the app is from an unidentified developer. Open it with right-click, then Open, or allow it in **System Settings → Privacy & Security**. Windows SmartScreen may warn because the installer is unsigned.
+On Linux, `chmod +x Understory-linux-x86_64.AppImage`, then run it. Windows builds are unsigned for now, so SmartScreen may warn.
 
 ## Install from source
 
