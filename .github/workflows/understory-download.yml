@@ -1,0 +1,149 @@
+# Builds unsigned desktop installers and publishes a GitHub Release with
+# stable asset names so /releases/latest/download/<name> stays constant.
+# Existing release.yml is gated to another repository and is left unchanged.
+name: Understory download
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: understory-download-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macOS arm64
+            runner: macos-latest
+            platform: mac
+            target: dmg
+            arch: arm64
+            asset: Understory-mac-arm64.dmg
+            glob: "*.dmg"
+          - label: macOS x64
+            runner: macos-26-intel
+            platform: mac
+            target: dmg
+            arch: x64
+            asset: Understory-mac-x64.dmg
+            glob: "*.dmg"
+          - label: Linux x64
+            runner: ubuntu-24.04
+            platform: linux
+            target: AppImage
+            arch: x64
+            asset: Understory-linux-x86_64.AppImage
+            glob: "*.AppImage"
+          - label: Windows x64
+            runner: windows-latest
+            platform: win
+            target: nsis
+            arch: x64
+            asset: Understory-windows-x64.exe
+            glob: "*.exe"
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb # v1.15.0
+        with:
+          node-version-file: package.json
+          cache: true
+          run-install: false
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: stable
+
+      - name: Install Linux packaging libraries
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libsecret-1-dev pkg-config imagemagick libgtk-3-0t64 libnss3 libasound2t64 libgbm1
+
+      - name: Install dependencies
+        run: vp install --filter=@undrstrytools/desktop... --filter=undrstry... --filter=@undrstrytools/scripts...
+
+      - name: Build unsigned desktop artifact
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
+            version="$(node -p "require('./apps/desktop/package.json').version")"
+          fi
+          vp run dist:desktop:artifact --platform "${{ matrix.platform }}" --target "${{ matrix.target }}" --arch "${{ matrix.arch }}" --build-version "$version"
+
+      - name: Rename to stable asset name
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist-download
+          matches=(release/${{ matrix.glob }})
+          if [[ ${#matches[@]} -ne 1 || ! -f "${matches[0]}" ]]; then
+            echo "Expected one ${{ matrix.glob }} in release/, found: ${matches[*]-none}" >&2
+            ls -la release || true
+            exit 1
+          fi
+          cp "${matches[0]}" "dist-download/${{ matrix.asset }}"
+
+      - name: Upload stable asset
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.asset }}
+          path: dist-download/${{ matrix.asset }}
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download stable assets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist-download
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Understory ${GITHUB_REF_NAME}" \
+            --notes "$(cat <<'EOF'
+          Unsigned desktop builds for Understory.
+
+          macOS builds are not signed or notarized. Gatekeeper will warn that the app is from an unidentified developer. Open it with right-click → Open, or allow it in System Settings → Privacy & Security.
+
+          Windows SmartScreen may warn because the installer is unsigned.
+          EOF
+          )" \
+            dist-download/Understory-mac-arm64.dmg \
+            dist-download/Understory-mac-x64.dmg \
+            dist-download/Understory-linux-x86_64.AppImage \
+            dist-download/Understory-windows-x64.exe
