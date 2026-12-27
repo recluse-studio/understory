@@ -798,7 +798,10 @@ interface SimctlDevice {
   readonly isAvailable: boolean;
 }
 
-async function findIosSimulator(name: string): Promise<SimctlDevice | null> {
+const REUSE_FALLBACK_SIMULATOR_UDID = "A2ABB2E1-2D8F-49E9-B9EA-4E5BAC54DFB9";
+
+// Digital hygiene: only one iOS simulator may exist. Reuse it; never create, erase, or delete one.
+async function findReusableIosSimulator(): Promise<SimctlDevice | null> {
   const parsed = JSON.parse(
     await commandOutput("xcrun", ["simctl", "list", "devices", "available", "-j"]),
   ) as {
@@ -807,34 +810,25 @@ async function findIosSimulator(name: string): Promise<SimctlDevice | null> {
   const candidates = Object.entries(parsed.devices)
     .filter(([runtime]) => runtime.includes("iOS"))
     .flatMap(([, devices]) => devices)
-    .filter((device) => device.isAvailable && device.name === name);
-  return candidates.at(-1) ?? null;
+    .filter((device) => device.isAvailable);
+  return (
+    candidates.find((device) => device.state === "Booted") ??
+    candidates.find((device) => device.udid === REUSE_FALLBACK_SIMULATOR_UDID) ??
+    (candidates.length === 1 ? (candidates[0] ?? null) : null)
+  );
 }
 
-async function ensureIosSimulator(device: ShowcaseIosDevice): Promise<{
+async function ensureIosSimulator(_device: ShowcaseIosDevice): Promise<{
   readonly simulator: SimctlDevice;
   readonly createdByRunner: boolean;
 }> {
-  const existing = await findIosSimulator(device.simulator);
-  if (existing) return { simulator: existing, createdByRunner: false };
-  if (!device.simulatorDeviceType) {
+  const existing = await findReusableIosSimulator();
+  if (!existing) {
     throw new Error(
-      `iOS simulator '${device.simulator}' is not installed and has no simulatorDeviceType configured.`,
+      "No existing iOS simulator is available to reuse. Simulators are never created by this script; keep the one allowed simulator installed and try again.",
     );
   }
-  const udid = (
-    await commandOutput("xcrun", ["simctl", "create", device.simulator, device.simulatorDeviceType])
-  ).trim();
-  if (!udid) throw new Error(`Could not create iOS simulator '${device.simulator}'.`);
-  return {
-    simulator: {
-      name: device.simulator,
-      udid,
-      state: "Shutdown",
-      isAvailable: true,
-    },
-    createdByRunner: true,
-  };
+  return { simulator: existing, createdByRunner: false };
 }
 
 async function iosSimulatorDataPath(udid: string): Promise<string> {
@@ -1627,9 +1621,6 @@ async function main(): Promise<void> {
       for (const cleanup of iosCleanups) {
         if (cleanup.startedByRunner || cleanup.createdByRunner) {
           await runCommand("xcrun", ["simctl", "shutdown", cleanup.udid]).catch(() => undefined);
-        }
-        if (cleanup.createdByRunner) {
-          await runCommand("xcrun", ["simctl", "delete", cleanup.udid]).catch(() => undefined);
         }
       }
       await Promise.all([
