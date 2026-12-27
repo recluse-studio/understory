@@ -1,6 +1,6 @@
 {
   "fill": {
-    "solid": "display-p3:0.03529,0.03529,0.04314,1.00000"
+    "solid": "srgb:0.02353,0.02353,0.02353,1.00000"
   },
   "groups": [
     {
@@ -10,7 +10,7 @@
           "image-name": "spider.png",
           "name": "Spider",
           "position": {
-            "scale": 0.8,
+            "scale": 1,
             "translation-in-points": [0, 0]
           }
         }
