@@ -15,7 +15,6 @@
   <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-x64.dmg"><img alt="Download for macOS, Intel" src="https://img.shields.io/badge/Download-macOS%20Intel-2f5d50?style=for-the-badge&logo=apple&logoColor=white" /></a>
   <br />
   <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-linux-x86_64.AppImage"><img alt="Download for Linux, x86_64" src="https://img.shields.io/badge/Download-Linux%20x86__64-3d4a45?style=for-the-badge&logo=linux&logoColor=white" /></a>
-  <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-windows-x64.exe"><img alt="Download for Windows, x64" src="https://img.shields.io/badge/Download-Windows%20x64-3d4a45?style=for-the-badge&logo=windows&logoColor=white" /></a>
 </p>
 
 <p align="center">
@@ -36,7 +35,7 @@ Understory runs a server on the computer that holds your code and agent CLIs. De
 
 It is for people who already use coding agents and want to watch several of them without living in each agent's own interface. Understory does not resell model tokens. You bring the agents and subscriptions you already have.
 
-The macOS downloads are signed with a Developer ID certificate issued to Andrew Wiberg and notarized by Apple. On Linux, run `chmod +x Understory-linux-x86_64.AppImage`, then open it. The Windows download is unsigned for now, so SmartScreen may warn; choose **More info**, then **Run anyway**.
+The macOS downloads are signed with a Developer ID certificate issued to Andrew Wiberg and notarized by Apple. On Linux, run `chmod +x Understory-linux-x86_64.AppImage`, then open it.
 
 ## A calm kind of attention
 
@@ -63,7 +62,7 @@ Understory follows Recluse Studio's Poise approach to calm computing. The screen
 
 - **Many agents, one place.** Supervise threads from several agents and projects side by side.
 - **Your own agents.** Built-in providers are Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Pi, and Muse Code. Claude Code and Codex are enabled by default; turn on the others in **Settings → Providers**.
-- **Desktop, web, and phone.** Use the Electron desktop app on macOS, Windows, and Linux, the web app served by the Understory server, or a phone client paired with a running server.
+- **Desktop, web, and phone.** Use the Electron desktop app on macOS and Linux, the web app served by the Understory server, or a phone client paired with a running server.
 - **Work from anywhere you can reach the host.** Other devices pair over a local network, Tailscale, or desktop-managed SSH. See [remote access](./docs/user/remote-access.md).
 - **Approvals you control.** Choose how much an agent may do on its own. See [permission modes](./docs/user/permission-modes.md).
 
@@ -77,18 +76,12 @@ Install [Vite+](https://viteplus.dev/guide/). The `vp` command provides the Node
 
 ```sh
 curl -fsSL https://vite.plus | bash
-# Windows PowerShell: irm https://vite.plus/ps1 | iex
 ```
 
-Clone the repository. On Windows, enable long paths so `.repos/` checks out cleanly:
+Clone the repository:
 
 ```sh
 git clone https://github.com/recluse-studio/understory.git
-cd understory
-```
-
-```powershell
-git clone -c core.longpaths=true https://github.com/recluse-studio/understory.git
 cd understory
 ```
 
