@@ -12,7 +12,6 @@
 
 <p align="center">
   <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-arm64.dmg"><img alt="Download for macOS, Apple Silicon" src="https://img.shields.io/badge/Download-macOS%20Apple%20Silicon-2f5d50?style=for-the-badge&logo=apple&logoColor=white" /></a>
-  <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-x64.dmg"><img alt="Download for macOS, Intel" src="https://img.shields.io/badge/Download-macOS%20Intel-2f5d50?style=for-the-badge&logo=apple&logoColor=white" /></a>
   <br />
   <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-linux-x86_64.AppImage"><img alt="Download for Linux, x86_64" src="https://img.shields.io/badge/Download-Linux%20x86__64-3d4a45?style=for-the-badge&logo=linux&logoColor=white" /></a>
 </p>
@@ -35,7 +34,7 @@ Understory runs a server on the computer that holds your code and agent CLIs. De
 
 It is for people who already use coding agents and want to watch several of them without living in each agent's own interface. Understory does not resell model tokens. You bring the agents and subscriptions you already have.
 
-The macOS downloads are signed with a Developer ID certificate issued to Andrew Wiberg and notarized by Apple. On Linux, run `chmod +x Understory-linux-x86_64.AppImage`, then open it.
+The macOS download is for Apple silicon Macs on the latest macOS. It is signed with a Developer ID certificate issued to Andrew Wiberg and notarized by Apple. On Linux, run `chmod +x Understory-linux-x86_64.AppImage`, then open it.
 
 ## A calm kind of attention
 
