@@ -11,13 +11,11 @@
 <p align="center"><b>A calm place to supervise many local AI coding agents, where only the thing waiting on you moves.</b></p>
 
 <p align="center">
-  <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-mac-arm64.dmg"><img alt="Download for macOS, Apple Silicon" src="https://img.shields.io/badge/Download-macOS%20Apple%20Silicon-2f5d50?style=for-the-badge&logo=apple&logoColor=white" /></a>
-  <br />
-  <a href="https://github.com/recluse-studio/understory/releases/latest/download/Understory-linux-x86_64.AppImage"><img alt="Download for Linux, x86_64" src="https://img.shields.io/badge/Download-Linux%20x86__64-3d4a45?style=for-the-badge&logo=linux&logoColor=white" /></a>
+  <b>This is the earlier version. It is no longer offered for download.</b><br />
+  Get the current Understory at <a href="https://recluse.studio/understory/">recluse.studio/understory</a>, with its source in <a href="https://github.com/recluse-studio/understory-swift">understory-swift</a>.
 </p>
 
 <p align="center">
-  <a href="https://github.com/recluse-studio/understory/releases/latest">All downloads</a> ·
   <a href="./docs/user/README.md">User guide</a> ·
   <a href="#build-from-source">Build from source</a>
 </p>
@@ -33,8 +31,6 @@ Understory is an unofficial fork based on the T3 Code source code. It is not aff
 Understory runs a server on the computer that holds your code and agent CLIs. Desktop, web, and phone clients connect to that server, so you can start threads, review work, and answer approvals from one place.
 
 It is for people who already use coding agents and want to watch several of them without living in each agent's own interface. Understory does not resell model tokens. You bring the agents and subscriptions you already have.
-
-The macOS download is for Apple silicon Macs on the latest macOS. It is signed with a Developer ID certificate issued to Andrew Wiberg and notarized by Apple. On Linux, run `chmod +x Understory-linux-x86_64.AppImage`, then open it.
 
 ## A calm kind of attention
 
